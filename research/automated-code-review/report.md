@@ -4,11 +4,14 @@
 
 *Sweep 2026-11-02: ultrareview description (§2.6), ORION, Macroscope Terra note. Eval-baseline arm rejected 2026-11-06.*
 
+*Sweep 2026-11-30: ChainVul root-cause-chain gold (§2.4), four-reviewer overlap (§2.2), Sensor on Martian (§2.4), link ranking off-scope (§4). Opened 2026-11-30.*
+
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
-CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), and Foresight-SWE
-(opened 2026-11-05); anything that could not be opened is listed in "Not verified". Numbers from
-different benchmarks are not comparable.
+CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
+(opened 2026-11-05), and the 2026-11-30 sweep (ChainVul, the four-reviewer post, Sensor's
+Martian post, and the link-ranking paper); anything that could not be opened is listed in
+"Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -197,6 +200,24 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   ([post](https://x.com/_alphashark_/status/2097274562077508040)); another requires a failing test
   before a bug claim ([post](https://x.com/terminalxw/status/2097213279240413198)). Anecdotes;
   note the second conflicts with Matt's "no reproduce-or-drop" finding.
+- *2026-11-30 sweep.* ⚠️ **[X]** *Best AI Code Reviewer in 2026? We Ran 4 in Parallel for 3 Weeks
+  (146 PRs, 679 Findings)*
+  [dev.to](https://dev.to/_vjk/best-ai-code-reviewer-in-2026-we-ran-4-in-parallel-for-3-weeks-146-prs-679-findings-1c0f)
+  (posted 2026-05-12; data and ingester
+  [pr-review-bench](https://github.com/vlad-ko/pr-review-bench), anonymized CSVs, no code or
+  comment bodies; surfaced on X 2026-11-28
+  [status](https://x.com/vibecoding_app/status/2126669206796239161)). CodeRabbit, Sentry Seer,
+  Greptile and Cursor BugBot, default configs, on one team's PHP/React SaaS repo. Of 617 distinct
+  (file, line) locations, 576 (93.4%) were flagged by exactly one reviewer, 37 by two, 4 by
+  three, and 0 by all four. Pairwise co-flags were flat (5–7 per pair). The author works at
+  Sentry, one of the four vendors. One repo. Matching is exact file:line, which undercounts
+  overlap. Findings include nits, and "false positive" is only author pushback via a
+  "Not applicable" reply, so there is no recall against gold. It shows reviewers flag different
+  places, not that their unions catch more real bugs. Evidence: practitioner, thin. The reply
+  protocol ("Fixed in <sha>" / "Not applicable:") is a cheap in-production label, close to the
+  actioned-finding rate item (C23,
+  [PR #30](https://github.com/MattFlower/agentic-dev-research/pull/30)). Evidence note on C2 and
+  item 10, not a new item.
 
 ### 2.3 Severity, caps and what developers act on
 
@@ -253,6 +274,10 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
 - **Martian Code Review Bench** [repo](https://github.com/withmartian/code-review-benchmark): 50 PRs /
   173 golden comments offline plus an online set scored against developers' post-review fixes;
   three judge models. (in Matt's docs)
+- *2026-11-30 sweep.* **Sensor on Martian's benchmark**
+  [post](https://sensor.dev/blog/martian-benchmark) (2026-11-21) **[VB]**: vendor claim of
+  116/158, the mean of three self-run thorough-mode runs (118, 112, 119), vs
+  Martian-published results for the other reviewers. Vendor, self-scored. Report-only.
 - **Statistics:** Miller, *Adding Error Bars to Evals* [arXiv 2411.00640](https://arxiv.org/abs/2411.00640);
   Bowyer et al., *Don't use the CLT with fewer than a few hundred datapoints* [arXiv 2503.01747](https://arxiv.org/abs/2503.01747);
   TREC pooling (Buckley & Voorhees) [NIST](https://www.nist.gov/node/761376). (in Matt's docs)
@@ -260,6 +285,22 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   SecBench.js [repo](https://github.com/cristianstaicu/SecBench.js), Greptile benchmarks
   [page](https://www.greptile.com/benchmarks), agentpatterns review [page](https://agentpatterns.ai/verification/open-code-review-benchmarks/),
   SZZ evaluation (Rosa et al.) [2102.03300](https://arxiv.org/abs/2102.03300).
+- *2026-11-30 sweep.* **ChainVul**, *A Root-Cause-Chain-Based Vulnerability Benchmark for Precise
+  LLM and Agent Assessment* [arXiv 2611.37035](https://arxiv.org/abs/2611.37035)
+  ([HTML](https://arxiv.org/html/2611.37035); Sun et al.; Institute of Software, Chinese Academy
+  of Sciences; submitted 2026-11-27) **[arXiv]**: 1,000 vulnerability samples. Each gold defect
+  is a root-cause chain (RCC): the key statements plus the triggering condition. Manual check:
+  87.8% key-statement coverage, 98.0% triggering-condition accuracy. 59.7% of samples needed
+  context beyond the patch-based annotation. Matching accuracy against human labels over 400
+  reports from four LLMs (Table I): binary matching 58/56/40/35% vs RCC-based LLM-judge matching
+  78/66/73/73% (GPT-5.5, DeepSeek-V4-Flash non-thinking, DeepSeek-V4-Flash thinking,
+  Qwen3.5-27B). Replacing automatic matching with human matching left the model ranking
+  unchanged. The "binary" baseline accepts any report as positive regardless of rationale, so
+  the ~30% gain is over a straw man, not over a description-based LLM judge like ours (the
+  two-judge matcher, §1.2). The gain for our matcher is unmeasured. Vulnerability-only,
+  C/C++-style CVE data. Verbose reasoning-model reports were the ones most misjudged by loose
+  matching. ⚠️ Thin for this skill. Backlog **C32**, ranked low. **Also relevant to limitless**
+  (security recall 0/12, §1.2).
 
 ### 2.5 Execution, security and spec (sources behind Matt's options A, D, E)
 
@@ -389,3 +430,6 @@ rejected on cost; see [BACKLOG.md](BACKLOG.md) Rejected, "Claude Code ultrarevie
 - I did not open the full text of every arXiv paper; for §2.5 I verified that each page exists and
   matches the title Matt's docs cite, and rely on Matt's Report for the specific numbers.
 - `human-review/SKILL.md`'s "one in five" statistic: source not found (§0).
+- *2026-11-30 sweep.* [arXiv 2611.36967](https://arxiv.org/abs/2611.36967), *Which Link Should I
+  Look At First?: Automated Link Ranking in Code Reviews* (link ranking in PR descriptions;
+  accepted at APSEC 2026). Off-scope for an LLM bug reviewer. Opened 2026-11-30. Report-only.

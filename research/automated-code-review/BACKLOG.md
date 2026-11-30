@@ -130,6 +130,9 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   this backlog.
 - **Test:** security-slice recall on the eval (SecBench.js-style cases already cited) without raising
   clean-case false blocks.
+- **Evidence note (2026-11-30), not a new item.** Four commercial reviewers on one repo mostly
+  flagged different lines ([report.md](report.md) §2.2). That records overlap, not security
+  recall, and it does not show that a second reviewer catches more real bugs. Full note on C2.
 
 ### 11. PR-specific brief + mutation check (oracle replica) — `proposed`, cost M–L
 - = Report **Option A** / Plan **T5**. "Gold comes from a procedure, not a better model" (Report; Notes).
@@ -206,6 +209,23 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
    fields — `proposed`, S. [Matt] Notes e2.
 2. **Other-vendor sample as an extra union finder** (comment channel only) — `proposed`, S, modest:
    Sol 30.6% → ∪ Opus any-severity 39.8% (~+5–9), clean 2/8 unchanged (RESULTS 0c). Opus alone is rejected.
+   **Evidence note (2026-11-30), not a new item.** A practitioner ran CodeRabbit, Sentry Seer,
+   Greptile and Cursor BugBot, default configs, on one team's PHP/React SaaS repo
+   ([post](https://dev.to/_vjk/best-ai-code-reviewer-in-2026-we-ran-4-in-parallel-for-3-weeks-146-prs-679-findings-1c0f),
+   posted 2026-05-12; data and ingester
+   [pr-review-bench](https://github.com/vlad-ko/pr-review-bench), anonymized CSVs, no code or
+   comment bodies; surfaced on X 2026-11-28
+   [status](https://x.com/vibecoding_app/status/2126669206796239161)). Of 617 distinct (file, line)
+   locations, 576 (93.4%) were flagged by exactly one reviewer, 37 by two, 4 by three, and 0 by
+   all four. Pairwise co-flags were flat (5–7 per pair). The author works at Sentry, one of the
+   four vendors. One repo. Matching is exact file:line, which undercounts overlap. Findings
+   include nits, and "false positive" is only author pushback via a "Not applicable" reply, so
+   there is no recall against gold. It shows reviewers flag different places, not that their
+   unions catch more real bugs. Evidence: practitioner, thin. Also on item 10.
+   Eval plumbing: the reply protocol ("Fixed in <sha>" / "Not applicable:") is a cheap
+   in-production label, close to the actioned-finding rate item (C23,
+   [PR #30](https://github.com/MattFlower/agentic-dev-research/pull/30)).
+   [report.md](report.md) §2.2.
 3. **Re-review only the fix diff on re-runs** — `proposed`, S. Beko: redundant re-reviews, PR closure +42%. ⚠️
 4. **Outdated-rate tracking** (did flagged lines change later?) as an online acceptance metric — `proposed`, M.
    BitsAI-CR. ⚠️
@@ -248,6 +268,39 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
       quality-review is a post-implement gate in an agent loop.
     - **Test:** On escapes-dev, independent adversarial×2 vs same-session self-review after implement;
       blocking recall + clean must-fix (and resolve-rate if used in a factory loop).
+
+*2026-11-30 sweep.*
+
+32. **Gold defects as root-cause chains for the matcher (security lens first)** — `proposed`,
+    cost S–M (labelling time). **Also relevant to limitless** (limitless review recall on
+    security was 0/12; [report.md](report.md) §1.2).
+    Ranks low in section C, below the measured eval items (C1, C2). The paper's lift is over a
+    straw-man matcher, and the gain for our two-judge matcher is unmeasured.
+    - **Idea:** Write each gold defect as a root-cause chain (RCC): the key statements plus the
+      triggering condition. The matcher credits a finding only when it names the same root
+      cause, not just a nearby line. Start with the planned security lens; the bug lens can use
+      the same shape.
+    - **Source:** [ChainVul](https://arxiv.org/abs/2611.37035) (*ChainVul: A
+      Root-Cause-Chain-Based Vulnerability Benchmark for Precise LLM and Agent Assessment*;
+      Sun et al.; Institute of Software, Chinese Academy of Sciences; submitted 2026-11-27;
+      [HTML](https://arxiv.org/html/2611.37035)). Opened 2026-11-30.
+      [report.md](report.md) §2.4.
+    - **Why:** Gold for the security lens, and for the bug lens, could record the key statements
+      plus the trigger condition, so a credit requires the same root cause. Verbose
+      reasoning-model reports were the ones most misjudged by loose matching.
+    - **Test:** On the existing labelled set, write RCC-style gold for ~20 defects. Run the
+      matcher with current gold and with RCC gold. Compare agreement with the adjudicated
+      human match labels. Adopt only if agreement rises and the ranking of arms is stable.
+    - **Evidence:** thin for our matcher. 1,000 vulnerability samples. Manual check: 87.8%
+      key-statement coverage, 98.0% triggering-condition accuracy. 59.7% of samples needed
+      context beyond the patch-based annotation. Matching accuracy against human labels over
+      400 reports from four LLMs (Table I): binary matching 58/56/40/35% vs RCC-based LLM-judge
+      matching 78/66/73/73% (GPT-5.5, DeepSeek-V4-Flash non-thinking, DeepSeek-V4-Flash
+      thinking, Qwen3.5-27B). Replacing automatic matching with human matching left the model
+      ranking unchanged. The "binary" baseline accepts any report as positive regardless of
+      rationale, so the ~30% gain is over a straw man, not over a description-based LLM judge
+      like ours (the two-judge matcher). The gain for our matcher is unmeasured.
+      Vulnerability-only, C/C++-style CVE data.
 
 ---
 
