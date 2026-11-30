@@ -161,6 +161,19 @@ factory's deliver/review stages.
   exposes the contradiction, and credit for a higher level waits for two or more independent checks, at
   least one of them unprompted recall. The skill is a generic tutor. The rules still fit the quiz.
   See "Changes (2026-11-10 sweep)".
+- **Diff Broker (2026-11-30).** Opening a pull request card "opens a lesson, not a wall of diff: what the
+  author says, the background, the intuition, a walkthrough of the real changes with the mechanical
+  edits set aside, the full diff, the discussion, and a short quiz." The quiz is "First-try scoring,
+  pass at 80%. The card shows whether you understood the current version, and when the pull request
+  moves on, it asks again only about what changed."
+  [site](https://diff.broker/). The companion gem is
+  [diffbroker](https://rubygems.org/gems/diffbroker) 0.17.2, published November 16, 2026. The
+  RubyGems page, read 2026-11-30, lists 4,207 total downloads and 216 for this version, author Yuri
+  Sidorov, MIT. Those figures are the RubyGems download counts. Evidence: `vendor`. **Our own idea:** when the page
+  is rebuilt after feedback, re-quiz only on the interdiff, and show whether the reader's
+  understanding is of the current version. The "since you looked" sticker is #17. The verifier is
+  #11. Ask-on-a-selection is #6. The rank stays with the measured quiz results above. See "Changes
+  (2026-11-30 sweep)".
 
 ### 2. Measure it: time per file and stop, reveal events, quiz score in the export — `proposed`, cost S, target HR
 - **Idea:** add timestamps per `focus` stop and per file, the reveal time, and quiz answers to the **Copy feedback**
@@ -378,6 +391,18 @@ reading Matt Pocock's `teach`.*
   bookmarks 42, replies 31, reposts 7, quotes 2, views 3737. The brief's impression figure was 3732.
   X API `get_posts_by_id` returned `client-not-enrolled`. Evidence: `practitioner` + `engagement`.
   The narrower-question rule is on #1. The map is on #9. No new row.
+- **Intraview (2026-11-30).** A VS Code extension. Tours are agent-generated and stored as JSON in
+  the repo. "Tours live as JSON files in your repo." "Intraview detects drift when the underlying
+  code changes and prompts you to update." "Select code, hit CMD+H. Intraview captures the file
+  path, line numbers, and code snippet. Export for your agent."
+  [site](https://www.intraview.ai/). Evidence: `vendor`. Corroboration of this item. Not a new row.
+- **CodeTours (2026-11-30).** Paste a Git URL or a pull request and follow a tour in the browser.
+  The page says it "produces 8–15 steps covering architecture, entry points, build, run, and
+  extension points" and that "A guided walkthrough runs in the browser." "Three panels: step list,
+  the code the step is pointing at, and a narration panel." The example steps on the page are
+  Overview, Entry point, Request handler, Data model, Background worker, Build & run, and Where to
+  extend. [site](https://codetours.ai/). Evidence: `vendor`. Corroboration. Not a second course.
+  See "Changes (2026-11-30 sweep)".
 
 ### 4. Worked example with real values ("intuition with toy data") — `proposed`, cost M, target HR + item 3
 - **Idea:** an `example` block that traces one concrete input through the changed path: input → each stop (file:line)
@@ -526,6 +551,13 @@ reading Matt Pocock's `teach`.*
   [site](https://loomtide.ai/atlasreview), [repo](https://github.com/Loomtide/atlas-review).
   Evidence: `vendor`. The walkthrough is a shipped peer. The policy file is #10. Step-read marks are #17.
   Findings and the verdict are handed off.
+- **Diff Broker, ask about a selection (2026-11-30).** "Select a line of code, a comment or a
+  paragraph and ask your own agent about exactly that. It gets the quote and where it came from,
+  the file and lines or the comment, and answers in the Chat tab." "A small companion runs the
+  Claude Code or Codex you already have, in a separate git worktree."
+  [site](https://diff.broker/). The gem says asking from a PR card "creates a worktree and runs
+  your own agent there" ([diffbroker](https://rubygems.org/gems/diffbroker)). Evidence: `vendor`.
+  The quiz and the sticker are #1 and #17. See "Changes (2026-11-30 sweep)".
 
 ### 18. Intent map and unexplained files — `proposed`, cost S, target HR
 - **Idea:** Quote, verbatim, each thing the author says the pull request does. Take the words from a spec,
@@ -695,6 +727,15 @@ reading Matt Pocock's `teach`.*
   the whole. The authors say the value is the developer's confidence in their own evaluation. The
   abstract reports no comprehension quiz. Evidence: `measured-obs` (qualitative field study). The
   per-edit map is #17, in Changes (2026-11-16 sweep).
+- **Nodeway (2026-11-30).** A local app for Mac, Windows, and Linux. "Nothing leaves your computer
+  to build the map." [site](https://nodeway.app/). It "maps every function, route and
+  table in your repo, 87 seconds for Twenty's 29,645 files" and "every pull request opens with what
+  to read first and everything it reaches." "The TypeScript compiler, and tree-sitter for thirteen
+  more languages, pick out every function, import, call, HTTP route and database table." The
+  benchmark table on the same page lists Twenty as 29,645 files in 1m 27s, and says "Measured 16
+  Nov 2026 on a MacBook Pro (M1 Pro, 16 GB): the average of at least two cold runs per repo at its
+  latest commit on 15 Nov, with test files left out." The 87 s figure is vendor-reported.
+  Evidence: `vendor`. Not a new row. See "Changes (2026-11-30 sweep)".
 
 ### 8. Semantic "lines to read", call-graph order, and test reach — `proposed`, cost M, target HR
 - **Idea:** before the model's prose, and beside it, run a local tree-sitter semantic diff. Collapse moves,
@@ -868,6 +909,14 @@ reading Matt Pocock's `teach`.*
   of the shipped reading order and of grouping. Those table rows are unchanged. Wattenberger's prompt
   on #14 asks for diagrams from several perspectives. Evidence: `vendor` for the post. The UI lines
   are secondhand.
+- **Diff Broker verifier (2026-11-30).** "A separate verifier pass must support every claim in the
+  walkthrough and the quiz, and every hunk must be covered." "A model that retypes code can invent
+  it. Walkthroughs should pull snippets from the source with tools, so the code you read is the
+  code in the pull request." [site](https://diff.broker/). Rationale, pointers only: Geoffrey
+  Litt, "Understanding is the new bottleneck"; Margaret-Anne Storey, "Cognitive debt" (the page
+  also names Simon Willison on cognitive debt); Andy Matuschak, "Why books don't work" (the page
+  also names Quantum Country). This sweep does not summarize those pieces. #19 is not a heading on
+  `main`. Evidence: `vendor`. The quiz is #1. See "Changes (2026-11-30 sweep)".
 
 ### 12. Split and size advisor — `proposed`, cost S–M, target HR
 - **Idea:** when the concerns show more than one independent cluster, or the estimated reading time is more than one
@@ -1064,6 +1113,12 @@ header, the notes list, and the ranked item bodies are unchanged. Notes:
   last look, from the snapshot's commit id. The per-change risk pass is not cached yet, and a cached
   "why" can go stale when only callers change. The README is on #7. Evidence: `vendor`. This item
   stays the interdiff of hunks and notes since the last page.
+- **Diff Broker, since you looked (2026-11-30).** The same page as #1.
+  [site](https://diff.broker/). "Only what changed since you looked." "A NEW! sticker marks a card
+  whose code changed after you last looked. Open it and see only the files and lines that moved. A
+  rebase that changes nothing stays quiet, and your agent can explain the change in plain words."
+  The re-quiz, only about what changed, and whether the score is of the current version, are #1.
+  Evidence: `vendor`. See "Changes (2026-11-30 sweep)".
 
 ---
 
@@ -1486,6 +1541,51 @@ the commands.
   impressions). Repowise v0.60's C4 map and wiki. Graphify Cloud's marketing claims. No second copy of
   codebase-memory-mcp, Floorplan, IronBee, PR Lens, DiffNotes, perspica, or Qodo.
 - Notes: [`notes/sweep-2026-11-06.md`](notes/sweep-2026-11-06.md).
+
+## Changes (2026-11-30 sweep)
+
+This section sits after the draft 6 changelog and before `## Rejected`. The lines around that
+heading match on open PRs #31, #33, #35, #37, #39, #41, #43, and #45. The seven that add a
+changelog each use a different `##` boundary. #45 adds no changelog section. The draft header and
+the notes list under it are unchanged. There is no `RESEARCH.md` in this repo. Notes:
+[`notes/2026-11-30.md`](notes/2026-11-30.md).
+
+- #1 Comprehension quiz. [Diff Broker](https://diff.broker/) opens a pull request card as "a lesson,
+  not a wall of diff": what the author says, the background, the intuition, a walkthrough with the
+  mechanical edits set aside, the full diff, the discussion, and a short quiz. "First-try scoring,
+  pass at 80%. The card shows whether you understood the current version, and when the pull request
+  moves on, it asks again only about what changed." Companion gem
+  [diffbroker](https://rubygems.org/gems/diffbroker) 0.17.2 (November 16, 2026; RubyGems on
+  2026-11-30: 4,207 total downloads, 216 for this version). Evidence: `vendor`. **Our own idea:**
+  when the page is rebuilt after feedback, re-quiz only on the interdiff, and show whether the
+  reader's understanding is of the current version. The rank stays with the measured quiz results.
+- #17 "Since you last looked". The same page: "Only what changed since you looked." A NEW! sticker,
+  only the files and lines that moved, and "A rebase that changes nothing stays quiet." The re-quiz
+  on what changed is #1. Evidence: `vendor`.
+- #11 Grounded claims. "A separate verifier pass must support every claim in the walkthrough and
+  the quiz, and every hunk must be covered." "Walkthroughs should pull snippets from the source
+  with tools" (the page also says a model that retypes code can invent it). Rationale, pointers
+  only: Geoffrey Litt, "Understanding is the new bottleneck"; Margaret-Anne Storey, "Cognitive
+  debt"; Andy Matuschak, "Why books don't work". The page also names Simon Willison beside Storey
+  and Quantum Country beside Matuschak. #19 is not a heading on `main`. Evidence: `vendor`.
+- #6 "Ask about this". Select a line, a comment, or a paragraph. The agent's quote includes the
+  file and lines, or the comment. Claude Code or Codex, in a separate worktree. Evidence: `vendor`.
+- #3 `teach-code`. [Intraview](https://www.intraview.ai/) (VS Code) stores agent-generated tours as
+  JSON in the repo, "detects drift when the underlying code changes and prompts you to update", and
+  CMD+H captures path, lines, and snippet. [CodeTours](https://codetours.ai/) turns a Git URL or a
+  pull request into an 8–15 step browser tour. Three panels: step list, code, narration. The
+  example steps include a background worker the 8–15 sentence does not name. Both are
+  corroboration. Not a new row. Evidence: `vendor`.
+- #7 Blast radius. [Nodeway](https://nodeway.app/), a local app, maps functions, routes, tables,
+  imports, and calls with the TypeScript compiler and tree-sitter for thirteen more languages. The
+  page says "87 seconds for Twenty's 29,645 files" and that every pull request "opens with what to
+  read first and everything it reaches." The same page's table lists that repo at 1m 27s, measured
+  16 Nov 2026 on a MacBook Pro (M1 Pro, 16 GB), cold runs, test files left out. The 87 s figure is
+  vendor-reported. Evidence: `vendor`.
+- #15 Narrated explainer. The item body is unchanged. One low-signal pointer is in the notes: an X
+  post, evidence weak. X API search for the weekend was forbidden, so the "quiet weekend" claim is
+  unverified. See the note.
+- Rank: unchanged. Vendor evidence does not move a row above a measured one. No new numbered item.
 
 ## Rejected
 
