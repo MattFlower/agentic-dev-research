@@ -1374,6 +1374,7 @@ list. The other sweep changelogs sit with the draft history, lower in this file.
 This section sits after Merged and before the 2026-11-10 changelog. The lines around that boundary
 are in none of the open code-understanding diffs #31, #33, #35, #37, #39, #41, #43, #45, and #47.
 Each of those that adds a changelog uses a different `##` boundary. #45 adds no changelog section.
+A trial merge of this branch with each of the nine applied cleanly on 2026-12-01 and was not kept.
 The draft header, the notes list, and the shipped table are unchanged. Open PRs edit them. Notes:
 [`notes/sweep-2026-12-01.md`](notes/sweep-2026-12-01.md).
 
