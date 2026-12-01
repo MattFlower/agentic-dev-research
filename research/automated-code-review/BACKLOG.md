@@ -58,6 +58,11 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   (one-sided 95% lower bound +5.3), 2/18 clean false blocks. In production (49 reviews) p50 went from 63 s to
   77 s and median cost about doubled; request-changes rate held at about 30%.
 - **Test:** accelerate eval in both runtimes.
+- **2026-12-01 sweep:** GitHub's same-model 1 − (1 − p)^n framing matches this union of two, and they
+  report diminishing returns after 3 runs
+  ([post](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)).
+  That matches the rejection of a third same-model sample in section B (union of three). Item 9
+  rejected a different third sample, the trust-boundary pass.
 
 ### 3. Rule-guided severity (consequence × trigger → deterministic mapping) — `proposed`, cost S
 - **Idea:** finder emits `consequence` + `trigger` + scenario; script maps to severity using the Rubric line
@@ -206,6 +211,16 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
    fields — `proposed`, S. [Matt] Notes e2.
 2. **Other-vendor sample as an extra union finder** (comment channel only) — `proposed`, S, modest:
    Sol 30.6% → ∪ Opus any-severity 39.8% (~+5–9), clean 2/8 unchanged (RESULTS 0c). Opus alone is rejected.
+   - **Evidence note (2026-12-01 sweep), not a new item.** First large-scale vendor data at matched
+     cost for a mixed-vendor union finder. On ReviewBench, at $3 per PR, GPT-6.1 Sol (high) plus
+     Claude Opus 5.5 (high) raised critical bugs found from 61.3% to 66.2% (+4.9 pts) over the best
+     single-model repeated-run option at that price
+     ([post](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/),
+     2026-11-30). Same-model reruns plateau after 3: some bugs stay hard for a given model.
+     **Our own idea:** compare at matched cost "Sol ×2 union" vs "Sol + other-vendor union" on the
+     escapes set, not just "add a third sample". Evidence: moderate (vendor post; one offline
+     benchmark number, plus online recall that is pooled gold). Also helps limitless (its reviewer
+     uses a 2× same-model union). [report.md](report.md) §2.2.
 3. **Re-review only the fix diff on re-runs** — `proposed`, S. Beko: redundant re-reviews, PR closure +42%. ⚠️
 4. **Outdated-rate tracking** (did flagged lines change later?) as an online acceptance metric — `proposed`, M.
    BitsAI-CR. ⚠️
@@ -261,6 +276,10 @@ Each with the evidence so it isn't retried without new reason.
 
 - **Majority vote across samples** — kills recall; validators accept nearly everything and consensus
   worsens it (Report: Bugbot dropped its voting pipeline; Beyond Consensus TNR 19.2%). [Plan Don'ts]
+  *2026-12-01 sweep:* GitHub ships voting only in its cheapest tier (Lite) and says agentic
+  aggregation gave higher-quality findings, with no numbers for that comparison
+  ([post](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)).
+  Consistent with this rejection. Status unchanged.
 - **Multi-round debate** — raises recall and false positives, not precision (Report: VulTrial). [Plan Don'ts]
 - **Reproduce-or-drop filter** — execution must add findings, never filter; arm probe+setup −9.2 judged
   (22.4 vs 31.6), −6.4 pool gold; #661 21.4% vs 31.6% (Report: AIxCC SoK). [RESULTS; `L` issue #661]
