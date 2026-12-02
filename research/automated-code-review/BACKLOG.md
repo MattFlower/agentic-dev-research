@@ -139,6 +139,18 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   ⚠️ Python-only, single paper, baselines' configuration unknown. **also relevant to limitless**
   (Option A / T5).
 - **Test:** recall vs core; time budget (<20 min typical, Plan answers).
+- **Evidence note (2026-12-02 sweep), not a new item.** FineCR,
+  [arXiv 2612.01019](https://arxiv.org/abs/2612.01019) — 500 manually verified review
+  comments from 240 real PRs (10 SWE-bench Python repos, 349 instances). GPT-5.6 Luna,
+  Qwen3-Coder-30B-A3B and Qwen3.5-9B raised every reviewer issue in 45.8% / 25.8% / 26.4%
+  of instances, but their patches resolving those comments were judged correct in 86.0% /
+  57.3% / 46.4%. Across criteria the models ask for tests most often but rarely notice that
+  existing tests do not verify the intended behaviour. This supports making the test-adequacy
+  question deterministic (the mutation check: revert the source diff, the PR's tests must
+  fail) rather than relying on the reviewer prompt to notice it. ⚠️ LLM-as-judge scoring
+  (an issue-level LLM-as-a-Judge for raising issues; RRSJ for the patch), Python only, no
+  mutation arm tested. **Also relevant to limitless** (its mutation check).
+  [report.md](report.md) §2.5.
 
 ---
 
@@ -248,6 +260,42 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
       quality-review is a post-implement gate in an agent loop.
     - **Test:** On escapes-dev, independent adversarial×2 vs same-session self-review after implement;
       blocking recall + clean must-fix (and resolve-rate if used in a factory loop).
+
+*2026-12-02 sweep.*
+
+33. **Mine candidate eval cases from PR histories** — `proposed`, cost M.
+    **Also relevant to limitless** (its review eval set could grow the same way).
+    Ranks low-to-mid in section C. It is an eval-data lever, not a reviewer change, so it
+    sits behind the harness (item 1) and behind reviewer changes. The yield after the
+    major/blocker rubric may be low.
+    - **Idea:** Take merged PRs whose review comments were followed by a fixing commit
+      (accepted findings) versus withdrawn or rejected ones, reconstruct the reviewed
+      snapshot, and use them as a cheap candidate pool to grow the eval set (item 1)
+      beyond hand-labelled cases. Every candidate must still pass Matt's approved
+      labelling rubric (real at the reviewed commit, code not process, introduced or newly
+      exposed by the PR, major or blocker) before it counts as gold.
+    - **Source:** [LegoReview](https://arxiv.org/abs/2612.00862) (*LegoReview: Scaling Code
+      Review Data with Verification from Pull Request Histories*; Wang et al.;
+      2026-12-01). From 556k merged PRs it builds 168k review tasks and 60k verified
+      trajectories across eight languages and eight finding categories (such as
+      correctness, maintainability, and design), using discussions and revisions as
+      implicit verification of which findings were accepted or fixed and which were
+      withdrawn or rejected. Fine-tuning Qwen3.5-35B-A3B-Base on 1k verified trajectories
+      raises LegoReview-Bench F1 from 5.7 to 43.1, and scaling to 60k raises it to 56.1.
+      [report.md](report.md) §2.4.
+    - **Why:** Item 1 needs many real diffs. Same-system runs differ by 8–10 points, and
+      +10 points at 80% power needs ~160–200 gold defects at k=2
+      ([report.md](report.md) §1.2), so more cases per arm buy detection power. The 8-run
+      noise note on item 1 is the same point
+      ([PR #30](https://github.com/MattFlower/agentic-dev-research/pull/30)).
+      History-derived labels are cheap to mine.
+    - **Test:** Mine ~30 candidates from a few TS/JS repos, adjudicate them with the
+      rubric, and report the share that qualify as major/blocker gold and the
+      adjudication cost per accepted case versus hand-labelling.
+    - **Evidence:** thin for our use. The paper uses PR history to train reviewers and
+      scores them on its own benchmark. It does not show that history-derived labels meet
+      a major/blocker bar. Many accepted findings will be maintainability or design nits,
+      so the yield after the rubric may be low.
 
 ---
 

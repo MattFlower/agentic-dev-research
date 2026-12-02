@@ -4,11 +4,15 @@
 
 *Sweep 2026-11-02: ultrareview description (§2.6), ORION, Macroscope Terra note. Eval-baseline arm rejected 2026-11-06.*
 
+*Sweep 2026-12-02: PR-history eval mining (LegoReview, C33; §2.4), FineCR test-adequacy gap
+(§2.5), Codit-Bench (§2.4). Opened 2026-12-02.*
+
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
-CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), and Foresight-SWE
-(opened 2026-11-05); anything that could not be opened is listed in "Not verified". Numbers from
-different benchmarks are not comparable.
+CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
+(opened 2026-11-05), and the 2026-12-02 sweep (LegoReview, FineCR, Codit-Bench); anything that
+could not be opened is listed in "Not verified". Numbers from different benchmarks are not
+comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -260,6 +264,28 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   SecBench.js [repo](https://github.com/cristianstaicu/SecBench.js), Greptile benchmarks
   [page](https://www.greptile.com/benchmarks), agentpatterns review [page](https://agentpatterns.ai/verification/open-code-review-benchmarks/),
   SZZ evaluation (Rosa et al.) [2102.03300](https://arxiv.org/abs/2102.03300).
+- *2026-12-02 sweep.* **LegoReview**, *Scaling Code Review Data with Verification from Pull
+  Request Histories* [arXiv 2612.00862](https://arxiv.org/abs/2612.00862) (Wang et al.;
+  2026-12-01) **[arXiv]**: from 556k merged PRs, 168k review tasks and 60k verified
+  trajectories across eight languages and eight finding categories (such as correctness,
+  maintainability, and design). Discussions and revisions implicitly verify which findings
+  were accepted or fixed and which were withdrawn or rejected. Fine-tuning
+  Qwen3.5-35B-A3B-Base on 1k verified trajectories raises LegoReview-Bench F1 from 5.7 to
+  43.1; 60k raises it to 56.1. The paper trains reviewers and scores its own benchmark; it
+  does not show that history-derived labels meet a major/blocker bar. ⚠️ Thin for our use.
+  Backlog **C33**. **Also relevant to limitless** (its review eval set could grow the same
+  way).
+- *2026-12-02 sweep.* **Codit-Bench**, *Can Large Language Models Find Bugs in Code
+  Auditing?* [arXiv 2612.01110](https://arxiv.org/abs/2612.01110) (Feng, Zhang, Ding, Wang;
+  2026-12-01) **[arXiv]**: 516 bug-finding tasks from 39 repositories, built from real
+  GitHub issues and linked pull requests. Read-only tools, no execution feedback. 11 LLMs,
+  pass rates 12.02–48.06%. In a paired comparison, bug-fixing pass rates exceed bug-finding
+  by 48–50 percentage points. LLM judges match root-cause explanations to ground truth
+  (related to C32's root-cause matching,
+  [PR #46](https://github.com/MattFlower/agentic-dev-research/pull/46)). Corroboration that
+  finding unknown bugs without execution is the hard part, consistent with the limitless
+  finding that 9 of 30 production misses needed running code (§1.2). Report note only, no
+  backlog item.
 
 ### 2.5 Execution, security and spec (sources behind Matt's options A, D, E)
 
@@ -306,6 +332,19 @@ scaling agent systems [2512.08296](https://arxiv.org/abs/2512.08296).
   That matches §1.2, where execution used as a filter cut recall, and it targets the 9/30
   production misses that needed running code. ⚠️ Python-only, single paper, baselines'
   configuration unknown.
+- *2026-12-02 sweep.* **FineCR**, *A Fine-Grained Benchmark for Evaluating LLMs on Raising
+  Code Review and its Resolution* [arXiv 2612.01019](https://arxiv.org/abs/2612.01019)
+  (Khan, Wang, Zhang, Asaduzzaman; 2026-12-01) **[arXiv]**: 500 manually verified review
+  comments from 240 real PRs in 10 SWE-bench Python repositories, grouped into 349
+  instances. GPT-5.6 Luna, Qwen3-Coder-30B-A3B and Qwen3.5-9B raised every reviewer issue
+  in 45.8% / 25.8% / 26.4% of instances, but their patches were judged correct in 86.0% /
+  57.3% / 46.4%. Across criteria the models ask for tests most often but rarely notice
+  that existing tests do not verify the intended behaviour. Supports making that
+  test-adequacy question deterministic (item 11's mutation check: revert the source diff;
+  the PR's tests must fail) rather than relying on the reviewer prompt to notice it. ⚠️
+  LLM-as-judge scoring (an issue-level LLM-as-a-Judge for raising issues; RRSJ for the
+  patch), Python only, no mutation arm tested. Evidence note on item 11. **Also relevant
+  to limitless** (its mutation check).
 
 ### 2.6 Runtime facts for a Claude Code + Codex skill [doc]
 
