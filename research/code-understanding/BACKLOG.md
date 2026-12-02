@@ -90,6 +90,28 @@ factory's deliver/review stages.
   Evidence: `vendor`. For 1–2 reading-order stops, withhold that stop's annotation until the reader answers one or
   two such questions, then reveal it. The multiple-choice block at the end stays. That slice is cost S–M. The
   end-of-page quiz stays cost S.
+  **Explanation Gate (2026-12-02).** A teach-back step, measured. Sankaranarayanan, *Mitigating "Epistemic
+  Debt" in Generative AI-Scaffolded Novice Programming using Metacognitive Scripts* (L@S '26)
+  ([arXiv 2602.20206](https://arxiv.org/abs/2602.20206); replication package
+  [vibecheck](https://github.com/sreecharansankaranarayanan/vibecheck), GitHub API 2026-12-02: 3 stars). N=78
+  undergraduates and AI-native learners from Prolific and UserInterviews.com, stratified random assignment,
+  n=26 per group: manual, unrestricted AI, and AI behind an Explanation Gate. The gate is a Cursor plugin.
+  Before AI code can be applied, the learner explains its causal logic in their own words. A GPT-4o judge
+  (temperature 0.1) scores the explanation on a SOLO-taxonomy rubric and passes it at level 3 or above. Below
+  that, it replies with 2–3 Socratic guiding questions and does not give the answer. Both AI groups beat
+  manual on the build task and did not differ from each other (p=.64). On a 30-minute maintenance task with
+  the AI switched off, 77% of the unrestricted group failed and 39% of the gated group failed (pass rates
+  23.1% and 61.5%; manual 69.2%). The gate cost a median 14.2 minutes. Evidence: `measured-RCT` (novice
+  sample, single author, a build task, not review). **Our own idea:** after the reviewer's pass and before the
+  multiple-choice block, one optional "explain it back" box. The reviewer writes how the core change works.
+  The judge scores it against the checklist of atomic facts already named under Test (each tied to a
+  `path:line`). A miss returns 2–3 guiding questions, not the answer. HR cannot block a merge, so the score
+  and the attempt count go into the **Copy feedback** export (#2) instead of gating. Test: on half of the same
+  6–10 PRs, add the box; compare canary-defect finding (#2), the multiple-choice score, and time added. The
+  quiz row stays cost S; the box is cost S–M. Found through IronBee's X article "Nobody reads the code
+  anymore. So who understands it?" ([X](https://x.com/Dev_ErcanEr/status/2127755185128686013), X API
+  2026-12-02: 4 likes, 1 bookmark, 1 repost, 4 replies, 443 impressions; the article discloses that IronBee
+  sells Code wiki). See "Changes (2026-12-02 sweep)".
   **Predict before the ask.** Addy Osmani's article "Critical thinking when agents do the work"
   ([X](https://x.com/addyosmani/status/2117512471930167377), posted 2026-11-03; the text was read at
   [nitter](https://nitter.gq/addyosmani/article/2117512471930167377)) says to form an expected answer
@@ -447,6 +469,13 @@ reading Matt Pocock's `teach`.*
   **Flatbread** is a handoff that keeps the dead ends from a Claude Code, Codex, or Cursor session, so the next
   agent can pull an execution brief
   ([X](https://x.com/bulentongun/status/2116366373920391218): 7 likes). Evidence: `engagement` (low).
+  **Decisions as the human contribution (2026-12-02).** Agarwal, Hata, Macvean, Meyer, Mockus, Murphy, Nourry,
+  Sergeyuk, and Vasilescu, *Tracing Decisions to Value: Measuring What People Contribute When Agents Build
+  Software* ([arXiv 2612.01940](https://arxiv.org/abs/2612.01940)). As agents take the implementation, the
+  engineer's contribution becomes the decisions that steer them: what to build, which design constraints to
+  impose, how to set up the harness. Agents leave written traces of those decisions. One of the paper's three
+  open questions is how to identify decisions automatically in those traces, which is the extraction step this
+  item needs. Evidence: position paper, no measurement.
   **perspica**, for the author's own change, can read the local Claude Code or Codex session and show those
   prompts. With the optional model pass, a group is marked *asked* (a short quote checked word for word against
   the prompts) or *agent's call*. It does not read sessions for someone else's pull request
@@ -748,6 +777,16 @@ reading Matt Pocock's `teach`.*
   ([gist](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524)). This is the earlier report's #10
   "familiarity-adaptive density", which hasn't shipped. HR always writes for a newcomer (`HR/SKILL.md` "Write for
   someone new to this code"). Evidence: `practitioner` + `measured-obs` (Bacchelli & Bird, via the earlier report).
+  **Three modes, one skill (2026-12-02).** Chris Graffagnino's explain-diff, credited to Litt's skill, has
+  three modes: `summary` (one screen for triage), `teach-me` (background, a running toy example, a guided code
+  tour, and a 5-question quiz), and `expert` (no background; delta semantics, cross-file impact, and a ranked
+  review-focus map) ([README](https://github.com/Chris-Graffagnino/explain-diff); GitHub API 2026-12-02: 28
+  stars, 2 forks, MIT, created 2026-07-03). The reader picks the depth. This item would pick it from git
+  signals. The README also separates stated intent (commit messages, PR description) from inferred intent,
+  which is #5's source tag. One user post on 2026-12-02 ran `/explain-diff teach-me --html <commit>` and said
+  skills like this are hard to evaluate quantitatively, which is #2's problem
+  ([X](https://x.com/haruki_ai_k/status/2128108393550541300), X API 2026-12-02: 0 likes, 22 impressions).
+  Evidence: `vendor`. The row does not move.
   **Code Tour tone pad (2026-11-16).** GitHub Copilot's Code Tour is in testing, "coming soon alongside
   our new GitHub 2.0 UI." Lichin Lin (Design Engineer at GitHub), 2026-11-13,
   [post](https://x.com/lichinlin/status/2121233913406214200). X `public_metrics` read 2026-11-16
@@ -1021,6 +1060,20 @@ header, the notes list, and the ranked item bodies are unchanged. Notes:
   Evidence: `vendor` + `engagement`. The README says Anatomy invents the object, so the metaphor is
   not taken from the repository's code and can mislead. A use in HR stays gated, the figure stays tied
   to the real code, and the quiz (#1) is the guard. Not a new row.
+  **video-explainer (2026-12-02).** Peter Yang's open-source skill turns "any topic, doc, codebase, or URL"
+  into a one-minute 1080p explainer in Motion, Illustrated, or 3D style, with voiceover and captions
+  ([repo](https://github.com/petergyang/video-explainer); GitHub API 2026-12-02: 737 stars, 82 forks, MIT,
+  created 2026-11-15). Launch post, 2026-11-25 ([X](https://x.com/petergyang/status/2125609241264456150)), X
+  API 2026-12-02: 1,388 likes, 2,014 bookmarks, 140 reposts, 91 replies, 12 quotes, 79,365 impressions. Three
+  parts carry over to the narrated modality here. A browser review page lets you pause on a frame and pin a
+  comment to it on a scene timeline before the next draft. A written checklist
+  ([eval.md](https://github.com/petergyang/video-explainer/blob/main/skills/video-explainer/eval.md)) asks
+  whether every claim, number, quote, and step was verified against the user's files or primary sources, and
+  whether one concrete example is traced end to end. A `qa.py` pass runs 10 automated checks, and a second
+  agent sends back frames that look like a slide deck or clip art. One part does not carry over: the default
+  audience is "general," with "zero file paths, variable names, error codes, or unexplained acronyms." A video
+  about a change needs the opposite: every scene tied to a `path:line` (#11). Evidence: `vendor` +
+  `engagement`. Not a new row. The gate on this item stays.
 - **Test:** only on PRs tagged algorithmic. Compare quiz and time with and without the block. The narrated
   modality is a separate pass: on 3 PRs, does the reader still open the page for a line the voice mentioned?
 
@@ -1323,6 +1376,29 @@ Notes: [`notes/sweep-2026-11-13.md`](notes/sweep-2026-11-13.md).
   diff. It was not in `notes/` on main. Not a new row
   ([post](https://cline.bot/blog/cline-v3-39-explain-changes)).
 - Hand-off: nothing new for review quality. PR Explainer's findings half is already handed off.
+
+## Changes (2026-12-02 sweep)
+
+Notes: [`notes/sweep-2026-12-02.md`](notes/sweep-2026-12-02.md).
+
+- #1 Quiz. Explanation Gate, arXiv 2602.20206: randomized, N=78 novices, teach-back judged on a SOLO rubric
+  before AI code could be applied. AI-off maintenance failure 77% unrestricted vs 39% gated, median 14.2
+  minutes added. Evidence: `measured-RCT` (novice sample). Proposes an optional "explain it back" box after
+  the pass, scored against the `path:line` fact checklist, result in the export, no gate. Quiz cost unchanged;
+  the box is S–M.
+- #15 Animated explainer. Peter Yang's video-explainer: frame-pinned review comments, an eval checklist that
+  asks for claims verified against the user's files, 10 automated QA checks, and a second agent that rejects
+  slide-like frames. Its default "general" audience strips file paths, which a change video cannot do.
+  Evidence: `vendor` + `engagement` (1,388 likes, 2,014 bookmarks, 79,365 impressions, X API 2026-12-02).
+- #9 Two-depth. Chris Graffagnino's explain-diff: summary, teach-me, and expert modes, chosen by the reader.
+  Evidence: `vendor` (28 stars).
+- #5 Decision log. arXiv 2612.01940: decisions are the human contribution and agents leave traces of them;
+  identifying them automatically is an open question. Evidence: position paper.
+- Hand-off to Code Review Research Bot (not ranked here): arXiv 2612.01434 (Treude, review by exception),
+  arXiv 2612.01914 (code slop in long-horizon agents), arXiv 2612.00544 (effort opacity in review of
+  AI-assisted work).
+- Rank: no row moves and no new row. The Explanation Gate strengthens #1, which is already first. #19 stays on
+  open PR #35 and #20 on open PR #49; neither is a heading on this branch.
 
 ## Changes in draft 3 (2026-11-02)
 
