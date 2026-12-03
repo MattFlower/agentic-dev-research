@@ -4,11 +4,15 @@
 
 *Sweep 2026-11-02: ultrareview description (§2.6), ORION, Macroscope Terra note. Eval-baseline arm rejected 2026-11-06.*
 
+*Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
+(C2; §2.2), MergeReady-Bench (§2.4), closing findings (§2.3). Opened 2026-12-03.*
+
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
-CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), and Foresight-SWE
-(opened 2026-11-05); anything that could not be opened is listed in "Not verified". Numbers from
-different benchmarks are not comparable.
+CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
+(opened 2026-11-05), and the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and
+"Did the Finding Go Away?"); anything that could not be opened is listed in "Not verified".
+Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -197,6 +201,20 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   ([post](https://x.com/_alphashark_/status/2097274562077508040)); another requires a failing test
   before a bug claim ([post](https://x.com/terminalxw/status/2097213279240413198)). Anecdotes;
   note the second conflicts with Matt's "no reproduce-or-drop" finding.
+- *2026-12-03 sweep.* **Frontier Review, model pairs**
+  [page](https://capy.ai/research/frontier-review) (Bing Yu Yap and Justin Sun; Capy
+  Research; December 2026; announcement
+  [status](https://x.com/capydotai/status/2128210896514376031)) **[VB]**: across 561
+  two-model pairs at best effort on 74 known (author-fixed) bugs, 9 of the top 10
+  pairs combine different labs. Cross-lab pairs overlap less than same-lab pairs
+  (mean Jaccard 0.41 vs 0.50). The best single model caught 57/74. Adding a
+  different-lab model reached 66/74 (+9, $3.85/PR). The best same-lab pair reached
+  65/74 (+8, $1.77/PR). Direction matches limitless's cross-vendor panel (+16 points
+  recall at 3.5× false blocks, §1.2). It conflicts with that finding in spirit only
+  on cost, not direction. ⚠️ Vendor benchmark, one shared prompt, no code execution,
+  coverage counted on known bugs only, no false-block cost reported for pairs.
+  Evidence note on C2, not a new item. Method and the lookup guard are in §2.4.
+  **Also relevant to limitless.**
 
 ### 2.3 Severity, caps and what developers act on
 
@@ -227,6 +245,14 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
 - **Automated Code Review in Practice (Beko, Qodo PR-Agent)** [arXiv 2412.18531](https://arxiv.org/abs/2412.18531):
   73.8% of bot comments labelled resolved, but mean PR closure time rose from 5h52 to 8h20 and
   re-reviews after each fix became "redundant and unhelpful". Older model (GPT-4); one company. ⚠️
+- *2026-12-03 sweep.* **"Did the Finding Go Away? Evidence for Closing Automated Code
+  Review Findings"** [arXiv 2612.02546](https://arxiv.org/abs/2612.02546) (Xuechun Luo
+  and Weicheng Wang) **[arXiv]**: an empty re-review report can follow both a repair
+  and an unchanged finding. Coverage and file-selection records are needed to tell
+  them apart. Beside the revision-aware re-review idea (C24) in open
+  [PR #32](https://github.com/MattFlower/agentic-dev-research/pull/32); that item is
+  not edited here. ⚠️ Very thin: three single-file repairs, in CPython, NumPy and
+  HBase. Report note only.
 
 ### 2.4 Benchmarks and eval method
 
@@ -260,6 +286,45 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   SecBench.js [repo](https://github.com/cristianstaicu/SecBench.js), Greptile benchmarks
   [page](https://www.greptile.com/benchmarks), agentpatterns review [page](https://agentpatterns.ai/verification/open-code-review-benchmarks/),
   SZZ evaluation (Rosa et al.) [2102.03300](https://arxiv.org/abs/2102.03300).
+- *2026-12-03 sweep.* **Frontier Review**
+  [page](https://capy.ai/research/frontier-review) (Bing Yu Yap and Justin Sun; Capy
+  Research; December 2026; announcement
+  [status](https://x.com/capydotai/status/2128210896514376031)) **[VB]**: 60 merged
+  PRs (each >500 changed lines) from Biome, Ruff, TypeScript, Vitess, gRPC-Go,
+  Cargo, Tokio, Fastify and Vite. Each had a human-caught bug fixed before merge.
+  Review is at the commit before the fix, inside a read-only harness with a repo
+  checkout, git, search and web, and no code execution. One shared prompt. Grading
+  matches findings to the author-fixed bugs, then checks unmatched medium- or
+  high-severity findings against the source at the reviewed commit, confirming one
+  only when the source shows the full failure path with script-verified line
+  citations. Unmatched low-severity findings stay unscored. 63% of counted bugs
+  (4,442 of 7,103) were verifier-confirmed new bugs, not author fixes. Re-running
+  the verifier on 257 findings kept 90.3% of verdicts and flipped 8.9%. Two
+  other-lab verifiers agreed on 96.0% and 95.3% of confirmed verdicts on a
+  400-finding sample. Averaged over the 16 models run at all four settings, bugs
+  per PR rose at every step from low to xhigh (Rust 2.03×, Go 1.98×, TypeScript
+  1.51×, JavaScript 1.92×). A newer model beat more effort: GPT-5.6 Terra to
+  GPT-6.1 Terra at high added +2.07 bugs/PR at 0.47× the cost. Same knob as C30,
+  the effort-level arm in open
+  [PR #42](https://github.com/MattFlower/agentic-dev-research/pull/42); that item
+  is not edited here. Their verifier-confirmed new bugs resemble the Rubric's
+  "shown in code" gold path (quoted code at the reviewed commit that shows the
+  mechanism). Ours additionally requires two different-vendor adjudicators.
+  Because the PRs are public, every trace is scanned for searches or fetches of
+  the upstream PR or the fix commit, and those reviews score zero. Across 100
+  runs, 106 PR-reviews in 35 runs scored zero: 88 for answer lookups, 18 for no
+  submitted review. ⚠️ Vendor benchmark. Pair overlap is in §2.2. Backlog **C34**.
+  **Also relevant to limitless** (its evals also replay public PRs).
+- *2026-12-03 sweep.* **MergeReady-Bench**, *Evaluating and Improving Coding Agents
+  Beyond Test Passing* [arXiv 2612.02506](https://arxiv.org/abs/2612.02506)
+  (Priyatham Kattakinda, Wenxiao Wang, Soheil Feizi) **[arXiv]**: 50 tasks, 900
+  agent attempts. 400 were solved and only 172 were merge-ready. Merge-ready
+  outcomes were poorly reproducible: the top agent was merge-ready at least once
+  on 20 tasks but in all three runs on only 6. That supports item 1's run-to-run
+  noise (same-system runs differ 8–10 points, §1.2). Adding a read-only reviewer
+  subagent plus a bug-fix workflow raised merge-ready from 23% to 49% on seven Vue
+  tasks. ⚠️ Thin: n=7, one setup, and the reviewer and the workflow changed
+  together. Report note only, no backlog item. **Also relevant to limitless.**
 
 ### 2.5 Execution, security and spec (sources behind Matt's options A, D, E)
 
@@ -389,3 +454,7 @@ rejected on cost; see [BACKLOG.md](BACKLOG.md) Rejected, "Claude Code ultrarevie
 - I did not open the full text of every arXiv paper; for §2.5 I verified that each page exists and
   matches the title Matt's docs cite, and rely on Matt's Report for the specific numbers.
 - `human-review/SKILL.md`'s "one in five" statistic: source not found (§0).
+- *2026-12-03 sweep.* The Frontier Review page's citation block says December 2026.
+  The Dec 2, 2026 date is the announcement post
+  ([status](https://x.com/capydotai/status/2128210896514376031)), which was not
+  opened.

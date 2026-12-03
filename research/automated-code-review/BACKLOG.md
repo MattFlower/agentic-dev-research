@@ -171,6 +171,36 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
 
 ## C. Post-v1 improvements
 
+*2026-12-03 sweep.*
+
+34. **Answer-lookup guard for public-PR eval runs** — `proposed`, cost S.
+    **Also relevant to limitless** (its evals also replay public PRs).
+    Ranks high in section C. Cost S, and it protects every other eval result: a
+    reviewer that finds the later fix inflates recall on every arm. It sits with
+    the harness (item 1), ahead of C20 and the reviewer changes.
+    - **Idea:** When an eval replays a public diff, scan the trace and the
+      checkout for a lookup of the answer, and score that review zero.
+    - **Source:** [Capy, Frontier Review](https://capy.ai/research/frontier-review)
+      (Bing Yu Yap and Justin Sun; Capy Research; vendor benchmark, December 2026;
+      announcement
+      [status](https://x.com/capydotai/status/2128210896514376031), Dec 2, 2026).
+      Reviewers ran with a repo checkout, git, search and web tools on 60 public
+      merged PRs. Capy scanned every trace for searches or fetches of the upstream
+      PR or the fix commit and scored such reviews zero. Across 100 runs, 106
+      PR-reviews in 35 runs scored zero: 88 for answer lookups, 18 for no
+      submitted review. Opened 2026-12-03. [report.md](report.md) §2.4.
+    - **Why:** Our eval replays real public diffs through Claude Code and Codex,
+      which have web and git access. A reviewer that finds the later fix commit
+      or the PR discussion inflates recall.
+    - **Test:** Add a trace scan to the eval harness (fetched URLs, and gh or git
+      commands that touch the upstream PR number, the fix SHA, or later commits).
+      Also check the checkout contains no commits after the reviewed SHA. Run on
+      the existing gold set, report the lookup rate per arm, and score lookups as
+      zero. Bar: the harness flags a planted lookup in a seeded trace; report the
+      rate.
+    - **Evidence:** moderate for the risk (one vendor's measured rate, 88 lookups
+      over ~6,000 PR-reviews). The exact harness check is **our own idea**.
+
 *2026-11-16 sweep.*
 
 20. **Privacy slice + explicit privacy intent in the security lens (PrivacyPR)** — `proposed`,
@@ -206,6 +236,19 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
    fields — `proposed`, S. [Matt] Notes e2.
 2. **Other-vendor sample as an extra union finder** (comment channel only) — `proposed`, S, modest:
    Sol 30.6% → ∪ Opus any-severity 39.8% (~+5–9), clean 2/8 unchanged (RESULTS 0c). Opus alone is rejected.
+   - **Evidence note (2026-12-03 sweep), not a new item.** Capy Frontier Review
+     ([page](https://capy.ai/research/frontier-review), December 2026; announcement
+     [status](https://x.com/capydotai/status/2128210896514376031)). Across 561
+     two-model pairs at best effort on 74 known (author-fixed) bugs, 9 of the top
+     10 pairs combine different labs. Cross-lab pairs overlap less than same-lab
+     pairs (mean Jaccard 0.41 vs 0.50). The best single model caught 57/74. Adding
+     a different-lab model reached 66/74 (+9, $3.85/PR). The best same-lab pair
+     reached 65/74 (+8, $1.77/PR). Direction matches limitless's cross-vendor panel
+     (+16 points recall at 3.5× false blocks). It conflicts with that finding in
+     spirit only on cost, not direction. Caveats: vendor benchmark, one shared
+     prompt, no code execution, coverage counted on known bugs only, no
+     false-block cost reported for pairs. **Also relevant to limitless.**
+     [report.md](report.md) §2.2.
 3. **Re-review only the fix diff on re-runs** — `proposed`, S. Beko: redundant re-reviews, PR closure +42%. ⚠️
 4. **Outdated-rate tracking** (did flagged lines change later?) as an online acceptance metric — `proposed`, M.
    BitsAI-CR. ⚠️
