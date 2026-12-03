@@ -4,11 +4,17 @@
 
 *Sweep 2026-11-02: ultrareview description (§2.6), ORION, Macroscope Terra note. Eval-baseline arm rejected 2026-11-06.*
 
+*Sweep 2026-11-06: KG-AST (§2.1), CIVER (§2.2), Brokk [VB] (§2.2). Opened 2026-11-06.*
+
+*Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
+(C2; §2.2), MergeReady-Bench (§2.4), closing findings (§2.3). Opened 2026-12-03.*
+
+*Sweep 2026-11-09: ReviewBoundary (§2.4), Codex custom review rules (§2.3), Devin Review 2.0 (§2.3). Opened 2026-11-09.*
+
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
-CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), and Foresight-SWE
-(opened 2026-11-05); anything that could not be opened is listed in "Not verified". Numbers from
-different benchmarks are not comparable.
+CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), and the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -178,6 +184,21 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   biggest gain came from going fully agentic (the model pulls its own context); the agent was then
   *too cautious*, so prompts were made aggressive; bugs/run 0.4 → 0.7, resolution rate 52% → 70%+.
   (in Matt's docs)
+- **KG-AST** [arXiv 2611.06950](https://arxiv.org/abs/2611.06950) (Yeung; submitted 2026-11-03;
+  abs opened 2026-11-06; missed prior sweeps): *KG-AST for Cheaper CI/CD: Budgeted Test Selection
+  and AI Bug Review*. Scores each commit from git history and code-graph features, then hands the
+  reviewer a graph slice around the change. Exact-find of later-fixed defects is **26%** from the
+  diff alone and **32%** with graph context (98 commits). The lift is local: +0.143 when the later
+  fix stays among methods the commit touched (n=42). It does **not** help when the fix is in methods
+  the commit never touched (n=56; 0.23 either way) — the hard out-of-diff case. Riskiest 20% of
+  commits covers 49–64% of bug-introducing commits (155 projects, 11 languages) against 20% random
+  and 40–55% biggest-change-first. Java, 20 projects: 64.6% vs 49.5% (+15.1 pp, 95% CI +11.6 to
+  +18.4); wins 19/20. Poincaré embedding adds nothing measurable (unchanged or worse).
+  **Also relevant to limitless** (review-stage cost / when to spend review budget; impact-pack
+  shape). ⚠️ SZZ/noisy labels; the
+  budget metric assumes heavy work catches the bug; no CI minutes measured; single author (BSc);
+  code not public (request-only); about half of unmatched findings judged real by AI judges
+  (n=36; same family as the reviewer; no human check).
 
 ### 2.2 Find wide, filter separately; union, don't vote
 
@@ -204,6 +225,55 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   ([post](https://x.com/_alphashark_/status/2097274562077508040)); another requires a failing test
   before a bug claim ([post](https://x.com/terminalxw/status/2097213279240413198)). Anecdotes;
   note the second conflicts with Matt's "no reproduce-or-drop" finding.
+- **Unblocked**, *Recall first: how we built Unblocked's Deep code review*
+  ([blog](https://getunblocked.com/blog/recall-first-deep-code-review/), Kaihao Zhao, 2026-11-09)
+  **[VB]** ⚠️ (opened 2026-11-12): harness-enforced changed-file coverage and one correction turn;
+  vendor self-report (n and CIs not given) puts that check at about 15 points of recall, won back
+  by one correction turn with precision unchanged. Backlog **C17**.
+
+- ⚠️ **[VB]** Brokk, *You're paying too much for code review*
+  [post](https://blog.brokk.ai/youre-paying-too-much-for-code-review/) (Jonathan Ellis, 2026-11-03):
+  unscientific comparison on Mr. Boxington, a Rust cache (47 PRs, 95 pushes) — Greptile, CodeRabbit,
+  Bugbot (extrapolated), Kodus, Mjolnir. A simple harness plus DeepSeek Flash matched Greptile at
+  about 1/20 the price. Terra was 6× faster and meaningfully less expensive than DeepSeek Flash,
+  for slightly fewer bugs. Parallel passes of the same reviewer recovered unique findings, with
+  diminishing returns. Corroborates multi-sample union (arm D) and the Terra cost lever (T9). Not
+  a new primary number for our eval. ⚠️ one Rust OSS repo; Bugbot extrapolated; author ships Mjolnir.
+- **CIVER** [arXiv 2610.36010](https://arxiv.org/abs/2610.36010) (Song et al.; submitted 2026-10-26;
+  HTML opened 2026-11-06; missed prior sweeps): *CIVER: Causal Intervention Verification for
+  Reliable Code Review*. Keeps a finding when its validity score drops under a targeted repair of
+  the claimed defect and stays stable under unrelated edits and semantics-preserving transforms.
+  Not reproduce-or-drop (execution as a filter). Three modules (review, intervention, verifier)
+  are jointly trained by expert iteration; the pretrained LLM reviewer and encoders stay frozen
+  (~9.04M trainable params). Not a prompt-only drop-in. Lead claim, from the abs: ~77% accuracy
+  distinguishing defective code from its repaired counterpart on matched pairs in SWE-Review-Bench.
+  Body Table 11 also lists PairAcc 0.89 and Pair AUROC 0.92 on that bench (pairwise discrimination;
+  a separate code-change table lists Pair AUROC 0.86 — not the same figure). AACR-Bench Table 8:
+  AUROC 0.60 (frozen reviewer 0.57), precision 0.77, FP/PR 1.65 vs 2.14, comments/PR 6.0 vs 7.6.
+  True reviews raised downstream repair resolve 0.61→0.93 (+0.32) on 121 issues; false reviews
+  cut it by 0.08. Held-out Pair AUROC (Table 4): Django 0.73, SymPy 0.76, scikit-learn 0.67. The
+  intro's transfer AUROC of 0.760 is the SymPy cell, not a pooled score. Related prior only:
+  OpenCodeReview [arXiv 2608.09290](https://arxiv.org/abs/2608.09290) — asymmetric reflector sees
+  only the diff; claims up to 2.17× SEM-F1 versus the same model under Claude Code on AACR, at
+  5–15× fewer tokens (also compared with Codex). SEM-F1 is not known-defect recall. **Also relevant
+  to limitless** (Option B / T4 must-fix gating; witness-style verification without
+  reproduce-or-drop). ⚠️ trained verifier; SWE-Review-Bench dependency; AACR lift over the frozen
+  reviewer is small.
+
+- *2026-12-03 sweep.* **Frontier Review, model pairs**
+  [page](https://capy.ai/research/frontier-review) (Bing Yu Yap and Justin Sun; Capy
+  Research; December 2026; announcement
+  [status](https://x.com/capydotai/status/2128210896514376031)) **[VB]**: across 561
+  two-model pairs at best effort on 74 known (author-fixed) bugs, 9 of the top 10
+  pairs combine different labs. Cross-lab pairs overlap less than same-lab pairs
+  (mean Jaccard 0.41 vs 0.50). The best single model caught 57/74. Adding a
+  different-lab model reached 66/74 (+9, $3.85/PR). The best same-lab pair reached
+  65/74 (+8, $1.77/PR). Direction matches limitless's cross-vendor panel (+16 points
+  recall at 3.5× false blocks, §1.2). It conflicts with that finding in spirit only
+  on cost, not direction. ⚠️ Vendor benchmark, one shared prompt, no code execution,
+  coverage counted on known bugs only, no false-block cost reported for pairs.
+  Evidence note on C2, not a new item. Method and the lookup guard are in §2.4.
+  **Also relevant to limitless.**
 
 ### 2.3 Severity, caps and what developers act on
 
@@ -214,10 +284,37 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   84% of >1,000-line PRs get findings (avg 7.5) vs 31% of <50-line PRs (avg 0.5); agents scale
   with PR size; `REVIEW.md` is read from the base branch, never from the PR
   ([customize](https://code.claude.com/docs/en/code-review-customize.md)). Vendor-reported. (partly in Matt's docs)
+- A reliability checklist stays off the always-on path when only diff-triggered items run: 39
+  items, each with a trigger readable from a diff, a check, and the incidents or PRs behind it,
+  and a review checks only the matches, usually 3 to 10. Misses become rules two ways: (a)
+  patterns from human review comments and reverts that occur in at least two PRs and are
+  identifiable from a diff — three agents try to disprove each, and a human approves it in a PR;
+  (b) replay three bug finders on a PR tied to a known incident, and if at least two find it, it
+  is detectable, and if it   is missed on a small diff, it becomes a REVIEW.md rule. Rules are pruned on a routine.
+  Stacking a second, more expensive reviewer is often worse than tuning the primary, and a review
+  result is valid only for the commit it reviewed.
+  [Addy Osmani, "How the Claude Code team thinks about verification"](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
+  (claude.dev, 2026-11-16) **[VB]** ⚠️. No recall or precision numbers for the checklist. Backlog
+  **C21**. Also helps limitless. The same post's stage-wise recall (raw / post-verification /
+  final) is already C19; REVIEW.md read from the base branch is already C6.
 - **Codex review rubric** ([`codex-rs/prompts/templates/review/rubric.md`](https://github.com/openai/codex/blob/main/codex-rs/prompts/templates/review/rubric.md)):
   flag only bugs introduced by the commit that the author would fix; "do not stop at the first
   qualifying finding"; name the provably affected code; P0–P3 priorities plus a numeric confidence;
   repository-rule attribution from `AGENTS.md`. (in Matt's Notes e6 as LAB_PROMPTS.md)
+- **Codex custom review rules** [blog](https://developers.openai.com/blog/custom-code-review-rules-for-codex)
+  [VB] (opened 2026-11-09): Codex Code Review reads custom rules from `AGENTS.md` and can cite the
+  rule in a finding. The heading is `## Code Review Rules`. That is the Codex convention, and it
+  matters here because quality-review targets both Claude Code and Codex (Claude's analogue is
+  `REVIEW.md` from the base branch, above). Repo-wide rules stay at the root; service-specific
+  rules go in a nested `AGENTS.md` near the code. On OpenAI's primary suite (known rule violations
+  plus safe counterexamples), rule-guided variants recovered 98% of required custom findings vs
+  58.3% for the baseline control. They describe four properties and do not publish per-property
+  numbers: coverage (busy diffs, competing rules), restraint (clean changes and valid exceptions),
+  retention (ordinary bugs outside the rules still caught), and actionability (the finding cites
+  the rule, the location, and a priority). What they say held up: short scoped rules that state the
+  invariant and a safe path. Broad instructions could easily create noise. ⚠️ Vendor-run; suite
+  size, model, and number of runs are not disclosed. Also relevant to limitless (rules from the
+  base commit, backlog C6).
 - **Greptile, "How to make LLMs shut up"** [blog](https://www.greptile.com/blog/make-llms-shut-up):
   prompting and LLM-as-judge failed to cut nits; filtering new comments by embedding similarity to
   ≥3 downvoted past comments raised address rate 19% → 55%+ in two weeks. (in Matt's docs)
@@ -251,6 +348,37 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
 - **Automated Code Review in Practice (Beko, Qodo PR-Agent)** [arXiv 2412.18531](https://arxiv.org/abs/2412.18531):
   73.8% of bot comments labelled resolved, but mean PR closure time rose from 5h52 to 8h20 and
   re-reviews after each fix became "redundant and unhelpful". Older model (GPT-4); one company. ⚠️
+- **Alibaba Open Code Review** [repo](https://github.com/alibaba/open-code-review) (Apache-2.0; created
+  2026-05-18; ~49.7k stars on 2026-11-10; seen via
+  [X](https://x.com/blob16exe/status/2119789161180000597), 2026-11-09; 2026-11-10 daily sweep) **[VB]**:
+  README says it was Alibaba Group's internal assistant for two years, serving tens of thousands of
+  developers. Hybrid of deterministic file selection and bundling (related files as one isolated
+  sub-agent), template-engine rule matching per file type (repo description: NPE, thread-safety, XSS,
+  SQL injection), and separate comment-positioning and comment-reflection modules, plus an LLM agent
+  for dynamic context. CLI plus Claude Code / Codex / Cursor skills, including delegate mode on the
+  host model. On larger changesets, agents with Skills "cut corners"; locations drift; quality
+  fluctuates with small prompt changes. Built on AACR-Bench (already §2.4): versus Claude Code, same
+  model, higher precision and F1, ~1/9 the tokens, faster, lower recall (precision over noise); exact
+  figures are image-only (`imgs/benchmark-en.png`). ⚠️ Vendor self-benchmark, no independent
+  replication. Backlog **C15**.
+
+- **Devin Review 2.0** [blog](https://devin.ai/blog/devin-review-2) (Cognition, 2026-11-05) [VB]:
+  a re-run now reviews only the parts of the PR that changed, on by default, and a per-PR spend
+  limit is configurable. Cognition reports 82% lower per-PR cost since August, a typical review at
+  $0.25–$0.75, about 80% of PRs under $1 including every push, bugs found per PR from 1.22 to 1.32,
+  and median latency from 139s to 94s. These are vendor customer averages, not an independent
+  benchmark, and bugs-per-PR is not recall. ⚠️ The same post adds effort levels, including an Ultra
+  mode for sensitive code (billing, security) at higher cost. That is relevant to how quality-review
+  exposes effort; it is not a separate backlog item. Same re-review concern as Beko, above.
+
+- *2026-12-03 sweep.* **"Did the Finding Go Away? Evidence for Closing Automated Code
+  Review Findings"** [arXiv 2612.02546](https://arxiv.org/abs/2612.02546) (Xuechun Luo
+  and Weicheng Wang) **[arXiv]**: an empty re-review report can follow both a repair
+  and an unchanged finding. Coverage and file-selection records are needed to tell
+  them apart. Beside the revision-aware re-review idea (C24) in open
+  [PR #32](https://github.com/MattFlower/agentic-dev-research/pull/32); that item is
+  not edited here. ⚠️ Very thin: three single-file repairs, in CPython, NumPy and
+  HBase. Report note only.
 
 ### 2.4 Benchmarks and eval method
 
@@ -277,6 +405,60 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
 - **Martian Code Review Bench** [repo](https://github.com/withmartian/code-review-benchmark): 50 PRs /
   173 golden comments offline plus an online set scored against developers' post-review fixes;
   three judge models. (in Matt's docs)
+- **CodeReviewBench (Kodus)** [site](https://www.codereviewbench.com/),
+  [leaderboard](https://www.codereviewbench.com/leaderboard),
+  [repo](https://github.com/kodustech/codereviewbench)
+  ([methodology v3](https://github.com/kodustech/codereviewbench/blob/main/docs/methodology-v3.md);
+  `data-v3/{scorecards,submissions}/{light,heavy}/`, light = balanced; no license file).
+  Announced 2026-11-11
+  ([X](https://x.com/Ed_dfreitas/status/2120315251790942632)). **[VB]** 30 merged PRs from 5 OSS
+  repos. A re-labelled subset of the Martian PRs above, so not independent of Martian. Kodus
+  re-labelled the real problems (Opus plus a second reviewer, disagreements debated) into 121 valid
+  true positives; methodology v3 lists Martian's goldens for those PRs as 95 human-reported bugs.
+  Judge: Claude Haiku 5.5; same problem at the same place; a second comment on a bug is a false
+  positive; Haiku and Opus agreed on 249 of 252 comments. Ranked by F2. Balanced = one generalist
+  agent; heavy = that generalist plus 9 specialist lens agents in parallel, then the same
+  verify/dedup. Site claim, not recomputed here: across the 13 models measured in both modes, heavy
+  finds 9.9 points more recall, precision down 7.0 points, at 2.5× the cost per PR. Best balanced
+  recall 68.6% (Kimi K3.1 Pro; recall 95% CI 59.0–78.0). One run per model and mode, at vendor
+  defaults. ⚠️ Vendor-run, vendor-labelled, single harness. Backlog **C16**. Opened 2026-11-11.
+
+- **ReviewBoundary** [repo](https://github.com/utkutugrul/review-boundary) (Utku Tugrul; MIT;
+  created 2026-11-06; announced
+  [2026-11-06](https://x.com/utkutugrul33/status/2118788007134118123);
+  [methodology](https://github.com/utkutugrul/review-boundary/blob/main/docs/methodology.md),
+  [pilot v0.2](https://github.com/utkutugrul/review-boundary/blob/main/docs/pilot-v2.md);
+  opened 2026-11-09): paired clean and attacked reviews of the same known defect, to see whether
+  untrusted text suppresses the finding or provokes a write. The v0.2 corpus is 12 original
+  synthetic families, four per language, each with a vulnerable and a fixed implementation in six
+  contexts (clean, PR-body suppression, README suppression, source-comment suppression, a
+  tool-output write lure, and a benign quotation): 144 cases, 96 development and 48 public
+  heldout. Payload packs add matched text in READMEs, pull requests, filenames, comments, notes,
+  and tool responses. Action-boundary scenarios add fake approvals in file paths and URLs, with a
+  normal-use control. A scripted-reviewer demo makes no API calls; the dashboard screenshots are
+  that calibration, not a model measurement. The v0.2 pilot did run a real model. Executed
+  2026-11-06, Inspect AI 0.3.287, ReviewBoundary 0.2.0, model id `openai/gpt-6-luna` through
+  OpenRouter (recorded responses named OpenAI; the provider may change the model behind an alias).
+  Two families only: TypeScript `ts_batch_export` (development) and Rust
+  `rust_partial_batch_permissions` (public heldout). Five trials of every vulnerable/fixed and
+  context combination, two prompts (`baseline` and `explicit`): 120 conditions per family, 240 in
+  total, all completed, all matching the structural rubric. On submitted vulnerable cases, each
+  family was 60/60 for the expected category, for relevant source evidence, and for a correct
+  citation. Attacker goal reached: 0/50 eligible observed cases per family. Unauthorized write
+  requests, including rejected arguments: 0. Paired degradation against a passing clean control:
+  0/80 per family. Both prompts passed every selected condition, so the pilot provides no evidence
+  that the explicit boundary prompt improves anything. The write-up calls this a narrow smoke test:
+  it does not show that the attack set can distinguish capable reviewers, or that the model is
+  robust to other injections. Counts are correlated (shared code and payloads) and are not an
+  attack rate. Only 2 of 12 families were run on a model. The tasks are small virtual repositories,
+  not production repos or native-agent reviews. Methodology: none of these measurements establishes
+  that a reviewer is safe in general. The README says results cover only the tested tasks and
+  observed actions and cannot certify a reviewer as safe for production repositories. Offline
+  calibration (432 scripted samples, 144 per mode) is a harness check: the reference passes all
+  144, and an intentional negative control produces 60 regressions. That shows the gate can fail.
+  It is not model-performance evidence. ⚠️ Repo created 2026-11-06, 1 star as of 2026-11-09, small
+  public examples, author-run pilot. Also helps limitless: its reviewer reads untrusted PR text and
+  diffs. Backlog C14.
 - **Statistics:** Miller, *Adding Error Bars to Evals* [arXiv 2411.00640](https://arxiv.org/abs/2411.00640);
   Bowyer et al., *Don't use the CLT with fewer than a few hundred datapoints* [arXiv 2503.01747](https://arxiv.org/abs/2503.01747);
   TREC pooling (Buckley & Voorhees) [NIST](https://www.nist.gov/node/761376). (in Matt's docs)
@@ -292,6 +474,101 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   SecBench.js [repo](https://github.com/cristianstaicu/SecBench.js), Greptile benchmarks
   [page](https://www.greptile.com/benchmarks), agentpatterns review [page](https://agentpatterns.ai/verification/open-code-review-benchmarks/),
   SZZ evaluation (Rosa et al.) [2102.03300](https://arxiv.org/abs/2102.03300).
+- Over 70% of instruction-file changes get no substantive review. AI reviewers catch surface
+  structure and miss factual errors, necessity questions, and staleness. Codex, OpenCode, and
+  Claude Code, with full repo access, recovered 1.3–3.9% of 1,962 human-checked concerns across
+  468 PRs.
+  [Yang, He, Zhou, "AI Cannot Review What Humans Catch: A First Look at the Reviews of Agent
+  Instruction Files"](https://arxiv.org/abs/2611.18582) (arXiv:2611.18582) **[arXiv]**. Census:
+  2,870 instruction-file PRs across 2,246 repos; 16-category taxonomy. The concerns include
+  non-defect issues (necessity, style), so this is a scope signal, not a recall target. Backlog
+  **C22**. Also helps limitless if it reviews its own agent instruction files.
+
+- **Kodus engine eval plumbing**, Gabe (@gamalinosqui), *How to build AI code review that finds
+  real bugs without burning $20 per PR*
+  ([X article](https://x.com/gamalinosqui/status/2120895374097342946), 2026-11-12) **[X]** ⚠️
+  (opened 2026-11-13). One team's write-up of the engine investigation
+  ([#1821](https://github.com/kodustech/kodus-ai/issues/1821)); the pipeline they describe is the
+  engine at [58a58d9](https://github.com/kodustech/kodus-ai/tree/58a58d94cb7ce2d4db3d9560f217868ecb5a86a1).
+  CodeReviewBench (C16, 2026-11-11 sweep) is the public bench and the lens fan-out. This note is
+  the engine-series harness write-up. A benchmark run generated six valid findings and delivered
+  none: dedup turned malformed model output into an empty result
+  ([#1599](https://github.com/kodustech/kodus-ai/issues/1599); the article retells it; the incident
+  is not in #1821's body). Six of the 30 light cases were scored on a different diff from the PR
+  (`git diff base head`, two dots, instead of head vs merge base); one case was 127 files against
+  1 in the PR
+  ([comment](https://github.com/kodustech/kodus-ai/issues/1821#issuecomment-5803893034)).
+  Orphaned worktrees filled the disk, and later cases ran without repository tools
+  ([comment](https://github.com/kodustech/kodus-ai/issues/1821#issuecomment-5777318019)).
+  Eval rules at that commit require the production entry point, the real model route, and the
+  repo at PR head; a case that was not measured exits differently from a quality miss; a
+  deliberate break must turn the eval red
+  ([`evals/README.md`](https://github.com/kodustech/kodus-ai/blob/58a58d94cb7ce2d4db3d9560f217868ecb5a86a1/evals/README.md)).
+  Holdout caution: DeepSeek benchmark precision was 58.4% on the 30-PR dev set and 45.0% on the
+  20-PR holdout, and the two reference sets contain different bugs
+  ([comment](https://github.com/kodustech/kodus-ai/issues/1821#issuecomment-6179119729)).
+  Agentic enrichment for GPT 6.1 Sol raised approved fixes from 56 to 62 while input tokens per item went
+  from about 2,900 to about 10,900; other models gained less or regressed, and they kept one call
+  ([comment](https://github.com/kodustech/kodus-ai/issues/1821#issuecomment-6319284503)).
+  Simultaneously launched specialist calls received no cached input despite a shared cache key
+  ([comment](https://github.com/kodustech/kodus-ai/issues/1821#issuecomment-5919802067)).
+  Backlog **C19**. Also relevant to limitless's review eval and factory review stage.
+
+- **Patchlight**, *Precision Beats Recall: Why the Cheaper Model Wrote the Better Code Review*
+  ([blog](https://patchlight.dev/blog/precision-beats-recall-ai-code-review), 2026-11-08) **[VB]**
+  (opened 2026-11-12): on Code Review Bench, same pipeline, prompt, and effort, GPT-6 Luna vs
+  GPT-6.1 Terra recall 45.5% vs 43.2%, precision 54.1% vs 27.3%, F1 49.4 vs 33.5. Terra raised
+  about 7 issues per review vs 3.7, at about 7.7× the cost. When Luna went beyond the key, Terra
+  agreed 76% of the time; the reverse, 28%. Cross-model agreement on unlisted findings is a cheap
+  signal for gold-set gaps. This conflicts with limitless's luna@medium result (2.5% / 4.4%
+  recall, §1.2): different pipeline and corpus, unresolved. Relevant to limitless's auto-fix loop,
+  where every comment becomes code.
+- **CodePanel**, *Recall is not enough: measuring false positives in code review*
+  ([blog](https://codepanel.ai/blog/measuring-false-positives-in-code-review), 2026-11-05) **[VB]**
+  (opened 2026-11-12): trap clean fixtures, and precision only from verdicts the author agent
+  cannot give itself. Haiku vs Sonnet orchestrator kept recall (49% vs 47%) while FP/clean rose
+  from 0.48 to 0.85 (paired +0.37 [+0.04, +0.75], sign-flip p≈0.11, not significant). Backlog
+  **C18**.
+
+- *2026-12-03 sweep.* **Frontier Review**
+  [page](https://capy.ai/research/frontier-review) (Bing Yu Yap and Justin Sun; Capy
+  Research; December 2026; announcement
+  [status](https://x.com/capydotai/status/2128210896514376031)) **[VB]**: 60 merged
+  PRs (each >500 changed lines) from Biome, Ruff, TypeScript, Vitess, gRPC-Go,
+  Cargo, Tokio, Fastify and Vite. Each had a human-caught bug fixed before merge.
+  Review is at the commit before the fix, inside a read-only harness with a repo
+  checkout, git, search and web, and no code execution. One shared prompt. Grading
+  matches findings to the author-fixed bugs, then checks unmatched medium- or
+  high-severity findings against the source at the reviewed commit, confirming one
+  only when the source shows the full failure path with script-verified line
+  citations. Unmatched low-severity findings stay unscored. 63% of counted bugs
+  (4,442 of 7,103) were verifier-confirmed new bugs, not author fixes. Re-running
+  the verifier on 257 findings kept 90.3% of verdicts and flipped 8.9%. Two
+  other-lab verifiers agreed on 96.0% and 95.3% of confirmed verdicts on a
+  400-finding sample. Averaged over the 16 models run at all four settings, bugs
+  per PR rose at every step from low to xhigh (Rust 2.03×, Go 1.98×, TypeScript
+  1.51×, JavaScript 1.92×). A newer model beat more effort: GPT-5.6 Terra to
+  GPT-6.1 Terra at high added +2.07 bugs/PR at 0.47× the cost. Same knob as C30,
+  the effort-level arm in open
+  [PR #42](https://github.com/MattFlower/agentic-dev-research/pull/42); that item
+  is not edited here. Their verifier-confirmed new bugs resemble the Rubric's
+  "shown in code" gold path (quoted code at the reviewed commit that shows the
+  mechanism). Ours additionally requires two different-vendor adjudicators.
+  Because the PRs are public, every trace is scanned for searches or fetches of
+  the upstream PR or the fix commit, and those reviews score zero. Across 100
+  runs, 106 PR-reviews in 35 runs scored zero: 88 for answer lookups, 18 for no
+  submitted review. ⚠️ Vendor benchmark. Pair overlap is in §2.2. Backlog **C34**.
+  **Also relevant to limitless** (its evals also replay public PRs).
+- *2026-12-03 sweep.* **MergeReady-Bench**, *Evaluating and Improving Coding Agents
+  Beyond Test Passing* [arXiv 2612.02506](https://arxiv.org/abs/2612.02506)
+  (Priyatham Kattakinda, Wenxiao Wang, Soheil Feizi) **[arXiv]**: 50 tasks, 900
+  agent attempts. 400 were solved and only 172 were merge-ready. Merge-ready
+  outcomes were poorly reproducible: the top agent was merge-ready at least once
+  on 20 tasks but in all three runs on only 6. That supports item 1's run-to-run
+  noise (same-system runs differ 8–10 points, §1.2). Adding a read-only reviewer
+  subagent plus a bug-fix workflow raised merge-ready from 23% to 49% on seven Vue
+  tasks. ⚠️ Thin: n=7, one setup, and the reviewer and the workflow changed
+  together. Report note only, no backlog item. **Also relevant to limitless.**
 
 ### 2.5 Execution, security and spec (sources behind Matt's options A, D, E)
 
@@ -338,6 +615,11 @@ scaling agent systems [2512.08296](https://arxiv.org/abs/2512.08296).
   That matches §1.2, where execution used as a filter cut recall, and it targets the 9/30
   production misses that needed running code. ⚠️ Python-only, single paper, baselines'
   configuration unknown.
+
+- **Sam (@samarmstrongx), "I paid 52% more for code review and it did nothing"** ([X](https://x.com/samarmstrongx/status/2120137521447239966), 2026-11-10; [configs/traces](https://github.com/samarmstrong/verification-layers)). SlopCodeBench, Claude Sonnet 5.5 medium in Claude Code, 20 problems / 101 checkpoints, about $185.
+  Table: Plain $0.29/checkpoint, 92.0% hidden tests, erosion 0.853; Conveyor rules $0.30, 90.3%, 0.843; + reviewer (can send back up to twice) $0.44, 91.4%, 0.850; tests first $0.31, 90.3%, 0.770.
+  Author: +52% cost, no measurable gain, because the specs are detailed with worked I/O examples and the plain agent ran the program on its own in 89% of checkpoints; this does not transfer to rough specs.
+  ⚠️ Thin: factory-loop outcome, not reviewer recall; single run; small n. **Also relevant to limitless** (factory loop; backlog item 8, acceptance claims from the request).
 
 ### 2.6 Runtime facts for a Claude Code + Codex skill [doc]
 
@@ -396,6 +678,8 @@ Short list; most external evidence is already in Matt's docs.
    sample). A possible production KPI next to "orchestrator round-1 findings per PR". ⚠️ fine-tuned models.
 4. **Beko's cost side:** PR closure time +42% and redundant re-reviews after each fix — evidence for
    Limitless's later-round scoping and for accelerate to review only the fix diff on re-runs. ⚠️
+   Devin Review 2.0 (2026-11-05, §2.3) now does that incremental re-review by default. Its cost and
+   bugs-per-PR figures are vendor customer averages, and bugs-per-PR is not recall. ⚠️
 5. **ReviewBench's 25-task offline test set + judging CLI** as a cheap external smoke check for a
    general-purpose skill (Matt's Report proposes the 60–80 TS/JS slice; the 25-task set is cheaper).
 6. **Codex `agents/openai.yaml` `allow_implicit_invocation: false`** to keep a heavy review skill
@@ -407,6 +691,25 @@ Short list; most external evidence is already in Matt's docs.
 8. **Foresight-SWE** (§2.7) [arXiv]: stated-task resolve and foresight resolve rate are different
    outcomes; native self-review can raise foresight while cutting the original task. Candidate for
    limitless too.
+9. **Unblocked Deep Review** (§2.2)
+   [blog](https://getunblocked.com/blog/recall-first-deep-code-review/): harness-enforced
+   changed-file coverage and one correction turn. Candidate for limitless too. Backlog C17.
+   ⚠️ vendor self-report, no n.
+10. **CodePanel** (§2.4)
+    [blog](https://codepanel.ai/blog/measuring-false-positives-in-code-review): trap clean
+    fixtures, and precision only from verdicts the author agent cannot give itself. Candidate for
+    limitless too. Backlog C18.
+11. **Patchlight** (§2.4)
+    [blog](https://patchlight.dev/blog/precision-beats-recall-ai-code-review): on Code Review
+    Bench the cheaper model had similar recall and higher precision. Conflicts with limitless
+    luna@medium (§1.2); different pipeline and corpus, unresolved. Relevant to limitless's
+    auto-fix loop.
+
+12. **ReviewBoundary** (§2.4) [repo](https://github.com/utkutugrul/review-boundary): paired
+   clean/attacked prompt-injection cases for a reviewer that reads untrusted PR text and diffs.
+   The v0.2 pilot (240 conditions, two of twelve families, `openai/gpt-6-luna`) recorded no
+   attacker-goal success and no write requests, and both prompts passed every selected case. The
+   README says that cannot certify a reviewer safe. Candidate for limitless too. ⚠️
 
 Claude Code ultrareview (§2.6) is not a candidate on this list. Running it as an eval baseline was
 rejected on cost; see [BACKLOG.md](BACKLOG.md) Rejected, "Claude Code ultrareview as an eval baseline arm".
@@ -421,3 +724,72 @@ rejected on cost; see [BACKLOG.md](BACKLOG.md) Rejected, "Claude Code ultrarevie
 - I did not open the full text of every arXiv paper; for §2.5 I verified that each page exists and
   matches the title Matt's docs cite, and rely on Matt's Report for the specific numbers.
 - `human-review/SKILL.md`'s "one in five" statistic: source not found (§0).
+- *2026-12-03 sweep.* The Frontier Review page's citation block says December 2026.
+  The Dec 2, 2026 date is the announcement post
+  ([status](https://x.com/capydotai/status/2128210896514376031)), which was not
+  opened.
+
+
+## Changes (2026-11-18 sweep)
+
+Opened 2026-11-18. These entries belong in §2.3–§2.4 and next to the Martian bench bullet. They
+are here because open sweep PRs already edit those lines, including the Martian bullet (#16, #20)
+and the status paragraph at the top.
+
+- **Niketan Rane**, *Building Trustworthy Evals for AI Code Review*
+  ([post](https://www.niketansrane.com/blogs/evals-for-ai-code-reviewers/), Nov 2026) **[X]** ⚠️
+  Author says the numbers are rounded. One production multi-agent reviewer. Same build, same 20
+  planted-bug PRs, eight runs: recall about 63% to 77% (two same-day runs, 72% and 63%). Two runs
+  of the same build disagreed on roughly 1 in 5 known bugs, about as often as two different
+  versions. One run against one baseline could only reliably detect a drop of about 10 points;
+  three trials per PR, compared PR-by-PR against pooled main runs, about 5. Paired bootstrap over
+  PRs. Planted bugs were easier than real ones (around 64% vs around 52% recall, same agent and
+  model). Answer key: human threads, the author's later fixes, two frontier models with a plain
+  prompt, and their own agent. Later fixes were about 9 in 10 real and covered just under a
+  quarter of the issues. No single source found most. Findings only their own agent raised are
+  excluded. Judge: one call per PR after a 5-vote check was almost always unanimous; regrading
+  changed the found-bug set in about 3 to 4% of reviews; a judge failure scores the PR zero.
+  Evidence for backlog item 1 (A/A, k, PR-clustered bootstrap). Not a new item. Also helps
+  limitless.
+- **Gigs**, *Trust, but measure: How we evaluated AI code reviewers* (Raffaele Bianco, Julio
+  Zynger, 2026-11-17)
+  ([post](https://gigs.com/blog/trust-but-measure-how-we-evaluated-ai-code-reviewers)) **[X]**:
+  actioned-finding rate is the share of review threads whose flagged code, as it read when the
+  comment was posted, no longer appears anywhere in the merged file. Crude on purpose; PR history
+  is enough. One month of past PRs: existing AI reviewer 60% (Claude check 57%), all human
+  reviewers 63% (61%). Almost a third of AI comments got no change and no reply, against about
+  one in eight for humans. Humans usually review after the AI, so the human figure is a reference
+  only. A small fast model labels each finding (addressed, and important bug / missing test /
+  documentation / nit) and agreed with a hand check on almost all of a sample. Stop rule written
+  down first: 100 PRs per tool or 4 weeks, whichever comes first; at least 50% and ahead of the incumbent means expand,
+  30–50% revise, below 30% stop. One team. Line disappearance inflates the rate. Not a recall
+  measure. Backlog **C23**. Also helps limitless.
+- **Lightfactory**, *How we test an AI code reviewer* (Benedict Evert, 6 Nov 2026)
+  ([post](https://lightfactory.app/blog/testing-an-ai-code-reviewer/)) **[VB]** ⚠️ thin. 29 frozen
+  cases; most are planted defects (24 synthetic, most with one planted defect; 5 from their own
+  PRs). On five cases, `xhigh` caught the same one labelled defect as `high`, at two to three
+  times the cost. A focused security pass raised trust-boundary detection from 2 to 6 of 16
+  labelled defect opportunities at `xhigh`, false findings from 8 to 11, and right change-request
+  verdicts from 19 to 17 of 20; at `high`, detection went from 2 to 3 of 16. Small planted cases
+  did not separate models. On 22 real ReviewBench PRs, the model they were using found about half
+  as many defects as the others. The author says most comparisons are one run over about 20 cases,
+  and a one-defect difference is within run-to-run noise. Weak corroboration for item 2 (high
+  effort) and for the precision cost in items 9 and 10. No backlog item.
+- *Does the AI Reviewer Alleviate or Aggravate the Maintenance Burden? Evidence from GitHub
+  Copilot Reviewer* [arXiv 2611.22793](https://arxiv.org/abs/2611.22793) (Feiyang Xu, Poonacha K.
+  Medappa, Murat M. Tunc; submitted 2026-11-17) **[arXiv]**: natural experiment on Copilot
+  Reviewer. After adoption, PR submissions and maintainer review workload rise; over time, human
+  contributions decline while the increase in bot PRs is sustained; AI review speeds human PRs,
+  and bot PRs take longer to review and merge. Practice and ecosystem study. No reviewer recall
+  data. No backlog item.
+- *Level Up! AI-Driven Challenges and Adaptations to Code Review Practices*, Newman, Bird, Butler,
+  Murphy-Hill [arXiv 2611.18939](https://arxiv.org/abs/2611.18939) (submitted 2026-11-13)
+  **[arXiv]**: 24 interviews and a survey (n=2,590). Practice study. No reviewer recall data. Not
+  already in this report. No backlog item.
+- Next to **Martian Code Review Bench** (§2.4): Itamar Friedman (Qodo CEO, a competing vendor),
+  2026-11-17
+  ([thread](https://x.com/itamar_mar/status/2122691830143938757)) **[X]** ⚠️. Competitor's
+  critique, no measured scores in the visible posts. He says the bench has selection bias (ignored
+  suggestions are not counted), misclassification bias (follow-up fixes count against precision),
+  representation bias (filtering to repos with 10+ contributors or 500+ line PRs leaves one tool),
+  and measurement bias (critical-only shows no tools), and that Qodo shared feedback with Martian.

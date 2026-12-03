@@ -13,6 +13,8 @@ until a `report.md` is written.*
 
 *2026-11-12 sweep: [`notes/sweep-2026-11-12.md`](notes/sweep-2026-11-12.md).*
 
+*2026-11-25 sweep: [`notes/sweep-2026-11-25.md`](notes/sweep-2026-11-25.md).*
+
 **Baseline.** `accelerate/skills/human-review` (v0.6.2, 2026-10-30) is ground truth. Everything here is ranked by
 what it adds *on top of* that skill. Ideas the skill already does are listed under **Shipped**, with the file path.
 Abbreviations: `HR/` = `https://github.com/MattFlower/accelerate/blob/main/skills/human-review/`.
@@ -23,6 +25,8 @@ report warns that saving time by reading less core logic lets defects through). 
 (S ≈ ≤1 day, M ≈ 2–5 days, L ≈ 1–3 weeks). Measured evidence beats practitioner reports, and practitioner reports beat
 engagement alone. Measurement items come first because nothing below can be ranked honestly without them. That is the
 same rule as the code-review backlog's "fix the eval first".
+
+*2026-11-26 sweep: [`notes/sweep-2026-11-26.md`](notes/sweep-2026-11-26.md).*
 
 **Evidence labels.** `measured-RCT` (randomized or controlled study) · `measured-obs` (observational or field data) ·
 `practitioner` (someone describes their own use) · `vendor` (launch post or docs) · `engagement` (X numbers only, as
@@ -38,6 +42,8 @@ factory's deliver/review stages.
 ---
 
 *2026-11-13 sweep: [`notes/sweep-2026-11-13.md`](notes/sweep-2026-11-13.md).*
+
+*2026-11-18 sweep: [`notes/sweep-2026-11-18.md`](notes/sweep-2026-11-18.md).*
 
 ## A. Ranked
 
@@ -73,6 +79,12 @@ factory's deliver/review stages.
   Evidence: `measured-obs` (pilot, small). **Our own idea:** at least one question should ask for an
   output, checked against the code or a run. A fluent explanation is weak evidence the model traced
   the code. See #4 and #11.
+  **PRIMM predict-run (2026-11-25).** Kerslake, Koli Calling '26, published 2026-11-04
+  ([doi](https://doi.org/10.1145/3856208.3856264)). Undergraduates explain Python in plain English
+  with GenAI, then predict outputs and check them by running the code (PRIMM: predict, run,
+  investigate, modify, make). Evidence: `measured-obs` (novice/education; abstract only, no effect
+  sizes quoted). Supports the output-prediction question above, checked against a run. See
+  "Changes (2026-11-25 sweep)".
   **RepoProbe** is a model benchmark, not a study of people: 500 GitHub Discussions pairs from 50 repositories,
   scored by a checklist of atomic weighted facts and discrete rubrics, rationale written before the score. That
   protocol was more stable than a scalar LLM-as-a-Judge. In the results table, every model's clarity score is
@@ -90,6 +102,28 @@ factory's deliver/review stages.
   Evidence: `vendor`. For 1–2 reading-order stops, withhold that stop's annotation until the reader answers one or
   two such questions, then reveal it. The multiple-choice block at the end stays. That slice is cost S–M. The
   end-of-page quiz stays cost S.
+  **Explanation Gate (2026-12-02).** A teach-back step, measured. Sankaranarayanan, *Mitigating "Epistemic
+  Debt" in Generative AI-Scaffolded Novice Programming using Metacognitive Scripts* (L@S '26)
+  ([arXiv 2602.20206](https://arxiv.org/abs/2602.20206); replication package
+  [vibecheck](https://github.com/sreecharansankaranarayanan/vibecheck), GitHub API 2026-12-02: 3 stars). N=78
+  undergraduates and AI-native learners from Prolific and UserInterviews.com, stratified random assignment,
+  n=26 per group: manual, unrestricted AI, and AI behind an Explanation Gate. The gate is a Cursor plugin.
+  Before AI code can be applied, the learner explains its causal logic in their own words. A GPT-4o judge
+  (temperature 0.1) scores the explanation on a SOLO-taxonomy rubric and passes it at level 3 or above. Below
+  that, it replies with 2–3 Socratic guiding questions and does not give the answer. Both AI groups beat
+  manual on the build task and did not differ from each other (p=.64). On a 30-minute maintenance task with
+  the AI switched off, 77% of the unrestricted group failed and 39% of the gated group failed (pass rates
+  23.1% and 61.5%; manual 69.2%). The gate cost a median 14.2 minutes. Evidence: `measured-RCT` (novice
+  sample, single author, a build task, not review). **Our own idea:** after the reviewer's pass and before the
+  multiple-choice block, one optional "explain it back" box. The reviewer writes how the core change works.
+  The judge scores it against the checklist of atomic facts already named under Test (each tied to a
+  `path:line`). A miss returns 2–3 guiding questions, not the answer. HR cannot block a merge, so the score
+  and the attempt count go into the **Copy feedback** export (#2) instead of gating. Test: on half of the same
+  6–10 PRs, add the box; compare canary-defect finding (#2), the multiple-choice score, and time added. The
+  quiz row stays cost S; the box is cost S–M. Found through IronBee's X article "Nobody reads the code
+  anymore. So who understands it?" ([X](https://x.com/Dev_ErcanEr/status/2127755185128686013), X API
+  2026-12-02: 4 likes, 1 bookmark, 1 repost, 4 replies, 443 impressions; the article discloses that IronBee
+  sells Code wiki). See "Changes (2026-12-02 sweep)".
   **Predict before the ask.** Addy Osmani's article "Critical thinking when agents do the work"
   ([X](https://x.com/addyosmani/status/2117512471930167377), posted 2026-11-03; the text was read at
   [nitter](https://nitter.gq/addyosmani/article/2117512471930167377)) says to form an expected answer
@@ -114,11 +148,25 @@ factory's deliver/review stages.
   [BabaKhaliid](https://x.com/BabaKhaliid/status/2119430173972107301) likes 0, views 9;
   [Khaled865412521](https://x.com/Khaled865412521/status/2119711655726576089) likes 0, views 26.
   Evidence: `vendor`, plus `engagement` that is tiny. No study.
+  **Blind quiz-taker (2026-12-01).** explain-diff-html, still in progress. A second model receives
+  the page with the quiz answers removed. If it cannot answer, the explanation has a gap. If the
+  page gives the answer away, the question is weak. That is a cheap automatic check on quiz
+  quality, beside the shuffle and the equal-length warning. The write-up and the star count are
+  on #11. Evidence: `practitioner`. See "Changes (2026-12-01 sweep)".
   **perspica's Learn tab** is a smaller quiz on the concepts behind one change. It is one to three questions, or the
   words "nothing to learn" when the change needs no background. The lessons are model-written and checked against
   the code. Noted here, not a second quiz. See #3 and #15.
   [README](https://github.com/sshah03/perspica),
   [examples](https://sshah03.github.io/perspica/). Evidence: `vendor`. The rest of the tool is #8.
+  **Explain the solution, separate from the process (2026-12-03).** Qiao, Haque, and Hundhausen,
+  *Beyond the Prompt: Linking What Developers Ask, Do, and Understand with Coding Agents*
+  ([arXiv 2609.33712](https://arxiv.org/abs/2609.33712)). Observational, n=10 experienced developers,
+  Copilot's agent, an unfamiliar codebase. Separate rubrics for explaining the process and explaining
+  the solution. Test pass rate and understanding agreed for 8 of 10 and split for 2: one passed most
+  tests but could not explain the solution, and another passed few tests but explained it well. The
+  authors say the patterns are descriptive and do not generalize. Keep "explain the solution"
+  questions separate from "what did the agent do" questions. Passing tests is not evidence of
+  understanding. Evidence: low (n=10, descriptive). See "Changes (2026-12-03 sweep)".
   **Learning Opportunities** (Cat Hicks) offers an optional 10 to 15 minute exercise after architectural work,
   using prediction, generation, and retrieval on the reader's own project
   ([repo](https://github.com/DrCatHicks/learning-opportunities), 2,540 stars per the GitHub API on 2026-11-05).
@@ -128,6 +176,43 @@ factory's deliver/review stages.
   ([essay](https://addyosmani.com/blog/cognitive-surrender/)). Evidence: `practitioner`. Replies on an X
   thread were named in the 2026-11-06 brief and were not opened. See
   [`notes/sweep-2026-11-06.md`](notes/sweep-2026-11-06.md).
+  **Pre-merge comprehension gates (2026-11-27).**
+  [pr-quiz](https://github.com/dkamm/pr-quiz) is a GitHub Action that uses AI to generate a quiz
+  from a pull request. The GitHub API on 2026-11-27 reports 211 stars, created 2025-06-19, last
+  push 2025-11-24. Promo post
+  [JohnDoritosKane](https://x.com/JohnDoritosKane/status/2112490958059348400), 0 likes.
+  Evidence: `practitioner`. Stars are the signal.
+  [Mironyx](https://mironyx.dev/product) has a Feature Comprehension Score (FCS) and a PR
+  Comprehension Check (PRCC). The product page says an AI generates 3 to 8 comprehension
+  questions from the PR diff, description, linked issues, and design docs, with reference
+  answers and weights, and that "the rubric is fixed before anyone sees the questions".
+  Questions target Naur's three layers ("Programming as Theory Building"): domain mapping,
+  design justification, and modification capacity. The example is "What would break if we
+  changed the retry policy from exponential to fixed-interval, and which tests would catch
+  it?" Participants answer independently. Individual scores are never tracked or reported.
+  The unit is the team. PRCC fires when a PR is opened or updated, in a soft or a hard
+  merge-gate mode. A web-search summary of their site says hard mode defaults to a 70%
+  threshold. That 70% is from their site via search, and it was not verified on the page.
+  FCS is admin-initiated after a feature. The write-up is
+  [Feature Comprehension Score](https://mironyx.dev/blog/feature-comprehension-score)
+  (March 2026, Leonid Sokolovskiy).
+  [@leonidmironyx](https://x.com/leonidmironyx/status/2087643997997064363) posts with about 0
+  likes. Evidence: `vendor`, no engagement.
+  Sphinx is a Git hook that quizzes you on your AI agent's code before push and blocks the
+  push if you cannot explain it. The only source is a teardown post
+  ([DaDw26](https://x.com/DaDw26/status/2117323355032617161), 2026-11-02, 7 likes, 11 replies,
+  277 impressions). Evidence: `practitioner`, low engagement. No repo link found.
+  [Bridgekeeper](https://bridgekeeper.io/) returned HTTP 500 on 2026-11-27. The description
+  comes from a search index only, so it is unverified. It filters the diff to material
+  changes, asks the reviewer to predict the implementation and the rationale before
+  revealing the diff, then asks category-specific Socratic questions (index or access
+  pattern, latency, concurrency, security boundary, migrations, API breaks). An LLM judge
+  decides whether understanding is enough to merge. See the PRIMM note in sweep 2026-11-25.
+  **Our own idea:** borrow Mironyx's three question types for this quiz. One domain-mapping
+  question, one design-justification question, and one modification-capacity question. Check
+  the last against the code or the tests. Have the build write the answer key, with
+  `path:line`, before the quiz renders, so the key cannot drift to fit the reader. Keep HR's
+  quiz a self-check. A merge gate is out of scope for human-review.
 - **Why it helps:** today the page shows what changed but never checks that it landed in your head. A quiz turns
   passive reading into retrieval, and it shows you which part you didn't get. It also gives us a **comprehension
   metric**, which the earlier report said human-review lacks.
@@ -161,6 +246,32 @@ factory's deliver/review stages.
   exposes the contradiction, and credit for a higher level waits for two or more independent checks, at
   least one of them unprompted recall. The skill is a generic tutor. The rules still fit the quiz.
   See "Changes (2026-11-10 sweep)".
+- **rederive, generative (2026-11-18).** [rederive](https://github.com/EricJujianZou/rederive) asks how
+  you would build a part, adds constraints one at a time, and names the pattern only once you reach
+  the design the code uses. The FAQ's example is a middleware chain. That is the open-ended,
+  generative counterpart to this item's multiple-choice block. Stars, the struggle log, and the
+  derive mode are on #3. Evidence: `practitioner`. No outcome data. See "Changes (2026-11-18 sweep)".
+- **Code Bearings (2026-11-18).** Michael Pellegrin, 4 November 2026. A local browser viewer opens a
+  prepared quiz file about a repository or a committed change. Questions are about relationships and
+  behavior: where a responsibility belongs, and how data moves. Source excerpts, with filenames and
+  original line numbers, stay hidden until the reveal. There is an "I'm not sure" option. One person
+  can share the browser during a team call
+  ([post](https://mdpellegrin.com/blog/2026-11-04-code-bearings/)). Evidence: `practitioner` (his own
+  report). Support for reveal-gated source evidence and the "I'm not sure" option.
+
+- **Diff Broker (2026-11-30).** Opening a pull request card "opens a lesson, not a wall of diff: what the
+  author says, the background, the intuition, a walkthrough of the real changes with the mechanical
+  edits set aside, the full diff, the discussion, and a short quiz." The quiz is "First-try scoring,
+  pass at 80%. The card shows whether you understood the current version, and when the pull request
+  moves on, it asks again only about what changed."
+  [site](https://diff.broker/). The companion gem is
+  [diffbroker](https://rubygems.org/gems/diffbroker) 0.17.2, published November 16, 2026. The
+  RubyGems page, read 2026-11-30, lists 4,207 total downloads and 216 for this version, author Yuri
+  Sidorov, MIT. Those figures are the RubyGems download counts. Evidence: `vendor`. **Our own idea:** when the page
+  is rebuilt after feedback, re-quiz only on the interdiff, and show whether the reader's
+  understanding is of the current version. The "since you looked" sticker is #17. The verifier is
+  #11. Ask-on-a-selection is #6. The rank stays with the measured quiz results above. See "Changes
+  (2026-11-30 sweep)".
 
 ### 2. Measure it: time per file and stop, reveal events, quiz score in the export — `proposed`, cost S, target HR
 - **Idea:** add timestamps per `focus` stop and per file, the reveal time, and quiz answers to the **Copy feedback**
@@ -174,6 +285,15 @@ factory's deliver/review stages.
   ([agent contract](https://sdsvn.github.io/co-review/docs/reference/agent-contract/)). That is a
   reading signal, next to the quiz. It is not itself a comprehension score. Evidence: `vendor`. The
   guide is #3. See "Changes (2026-11-11 sweep)".
+  **Run-to-run variance (2026-12-01).** explain-diff-html ran the same pull request six times and
+  got pages of 2,245 to 2,552 words. One page before a prompt change and one page after it cannot
+  separate the edit from that spread. The write-up judges a change on several checks at once:
+  whether the page got shorter, whether it still covers the important behavior, whether the
+  background runs longer than the walkthrough, and whether the quiz tests understanding or only a
+  sentence the page already showed. Regenerating nine samples made six shorter and three longer,
+  and the longer ones covered more of the core change. The same evals include requests that should
+  not trigger the explainer, such as fixing a failing test or reviewing a pull request. The word
+  counts are the author's. Evidence: `practitioner`. See "Changes (2026-12-01 sweep)".
   Supporting evidence for the second measure below: (Im)Paired Programming found that a completion metric missed the
   harm, and an "extend the code without the agent" task showed it
   ([arXiv 2607.26375](https://arxiv.org/abs/2607.26375)). Evidence for that result: `measured-RCT` (student sample).
@@ -182,6 +302,10 @@ factory's deliver/review stages.
   edits stay small ([arXiv 2610.10610](https://arxiv.org/abs/2610.10610)). Evidence: `measured-obs`. It is not a
   human study, and it is not a reason to add an agent-eval skill. It is a reason to keep a comprehension measure
   next to time-to-approve. See #1.
+  **Mironyx, team aggregate only (2026-11-27).** Mironyx reports a team-level aggregate only and
+  never individual scores ([product](https://mironyx.dev/product)), so if this item ships quiz
+  scores in the export, keep them in the reader's own Copy feedback export and do not aggregate
+  per person.
   **White et al.** ([arXiv 2611.12019](https://arxiv.org/abs/2611.12019), published 2026-11-09T07:56:58Z)
   is the same warning on self-report. 3×2 within-subjects, N=20 after two exclusions from 22. Java snippets
   of about 30, 45, and 70 lines. Gemini's web chat on a second monitor, then a four-question quiz with the
@@ -204,6 +328,11 @@ factory's deliver/review stages.
   "0/13 snippets" as the reader moves through the tour. That is a peer of the viewed state this item
   already notes. It is not a time-per-file measure. Evidence: `vendor`. The count string is secondhand.
   Notes: [`notes/sweep-2026-11-16.md`](notes/sweep-2026-11-16.md).
+- **Dan Vega, comprehension debt (2026-11-18).** Notes only, as signal.
+  [post](https://x.com/therealdanvega/status/2122774329951768813). Counts as read from the X API on
+  2026-11-18 ~13:35 UTC, not re-counted: 93 likes, 9 bookmarks. "Comprehension debt" is the new tech
+  debt. "if I can't explain the diff, or don't have verifications and gates I trust. I don't merge
+  it." The page description ends at "Small PRs. Read every…". Evidence: `engagement`.
 
 ### 3. `teach-code`: stateful, mission-led lessons about a repo or one area of it — `proposed`, cost M (v1) / L (v2), target new skill in accelerate (reuses the HR renderer)
 *Merges the old #3 (slice explainer), #10 (repo onboarding course), and #14 (learner profile), 2026-11-01, after
@@ -378,6 +507,41 @@ reading Matt Pocock's `teach`.*
   bookmarks 42, replies 31, reposts 7, quotes 2, views 3737. The brief's impression figure was 3732.
   X API `get_posts_by_id` returned `client-not-enrolled`. Evidence: `practitioner` + `engagement`.
   The narrower-question rule is on #1. The map is on #9. No new row.
+- **rederive, a derive mode (2026-11-18).** MIT skill for Claude Code and Codex.
+  `npx skills add EricJujianZou/rederive`. GitHub API on 2026-11-18: `stargazers_count` 1046, created
+  2026-10-19T03:05:36Z. The site badge showed 1,025★. The map holds 5 to 10 problems in build order,
+  in `.rederive/map.md`. Hints add constraints one at a time. When you are stuck it narrows to a few
+  approaches, and after two wrong answers in a row the README offers a sketch. The struggle log is
+  `.rederive/log.md`. `.rederive/` is in the local git exclude. A background agent maps the repo from
+  the code, the imports between files, and the commits where the design changed. The FAQ says it
+  reads diffs and does not trust commit messages, so a few large AI commits still work.
+  [repo](https://github.com/EricJujianZou/rederive),
+  [site](https://ericzou.dev/rederive/). X counts as read from the X API on 2026-11-18 ~13:35 UTC,
+  not re-counted:
+  [vintcessun](https://x.com/vintcessun/status/2121869821575078201) 21 likes, 13 bookmarks, 21 replies;
+  [fngly343149](https://x.com/fngly343149/status/2122540806925844634) 4 likes. Evidence: `practitioner`
+  + `engagement` (stars). No outcome data. A possible derive mode: problems in build order,
+  constraint-by-constraint hints, and the struggle log as the learner profile. **Our own idea** for
+  the test: run `/rederive` and teach-code v1 on the same area of accelerate, then compare how well
+  the reader can explain the design a day later. The generative half is #1.
+- **Hierarchical context, notes only (2026-11-18).** The same paper as the pointer on #9. In silico.
+  It varies how much of the function, class, and module hierarchy the model sees when it writes
+  documentation. [arXiv 2611.18964](https://arxiv.org/abs/2611.18964). The arXiv comment says SBQS
+  2026. Submitted 13 Nov 2026, before this window. Weak relevance to this item's background. No
+  design change.
+
+- **Intraview (2026-11-30).** A VS Code extension. Tours are agent-generated and stored as JSON in
+  the repo. "Tours live as JSON files in your repo." "Intraview detects drift when the underlying
+  code changes and prompts you to update." "Select code, hit CMD+H. Intraview captures the file
+  path, line numbers, and code snippet. Export for your agent."
+  [site](https://www.intraview.ai/). Evidence: `vendor`. Corroboration of this item. Not a new row.
+- **CodeTours (2026-11-30).** Paste a Git URL or a pull request and follow a tour in the browser.
+  The page says it "produces 8–15 steps covering architecture, entry points, build, run, and
+  extension points" and that "A guided walkthrough runs in the browser." "Three panels: step list,
+  the code the step is pointing at, and a narration panel." The example steps on the page are
+  Overview, Entry point, Request handler, Data model, Background worker, Build & run, and Where to
+  extend. [site](https://codetours.ai/). Evidence: `vendor`. Corroboration. Not a second course.
+  See "Changes (2026-11-30 sweep)".
 
 ### 4. Worked example with real values ("intuition with toy data") — `proposed`, cost M, target HR + item 3
 - **Idea:** an `example` block that traces one concrete input through the changed path: input → each stop (file:line)
@@ -429,6 +593,13 @@ reading Matt Pocock's `teach`.*
   ([home](https://theseus.dev/), [guides](https://theseus.dev/product/guides),
   [pricing](https://theseus.dev/pricing)). Starter is $99 a month for 100 guides. GitHub only.
   No launch date on those pages. Evidence: `vendor`. Unknown entries are #11. The daily digest is #17.
+  **inline.dev Walkthroughs (2026-11-24).** Groups a pull request into 2–6 ordered layers, with
+  file ranges and Mermaid diagrams, a visual recap (before/after wireframes, and data-model and
+  endpoint cards for UI and API changes), and an "Ask inline" chat scoped to the diff. Off by
+  default. Two passes by a fast model. The diff is frozen into a shareable link.
+  [docs](https://inline.dev/docs/walkthrough.html). Evidence: `vendor`. A peer of the shipped
+  grouping and reading-order rows, same as the Theseus change list above. Those table cells are
+  unchanged. Not a new row. See "Changes (2026-11-24 sweep)".
   **DiffNotes** is the same premise, built: the agent that wrote the PR annotates it with a summary, a deploy card
   (migrations, flags, rollback), a risk list, and one why-not-what note per changed block. A browser extension
   overlays the notes on GitHub's Files changed tab. Nothing is posted to the PR. Notes expire. Per-repo rules live
@@ -447,6 +618,13 @@ reading Matt Pocock's `teach`.*
   **Flatbread** is a handoff that keeps the dead ends from a Claude Code, Codex, or Cursor session, so the next
   agent can pull an execution brief
   ([X](https://x.com/bulentongun/status/2116366373920391218): 7 likes). Evidence: `engagement` (low).
+  **Decisions as the human contribution (2026-12-02).** Agarwal, Hata, Macvean, Meyer, Mockus, Murphy, Nourry,
+  Sergeyuk, and Vasilescu, *Tracing Decisions to Value: Measuring What People Contribute When Agents Build
+  Software* ([arXiv 2612.01940](https://arxiv.org/abs/2612.01940)). As agents take the implementation, the
+  engineer's contribution becomes the decisions that steer them: what to build, which design constraints to
+  impose, how to set up the harness. Agents leave written traces of those decisions. One of the paper's three
+  open questions is how to identify decisions automatically in those traces, which is the extraction step this
+  item needs. Evidence: position paper, no measurement.
   **perspica**, for the author's own change, can read the local Claude Code or Codex session and show those
   prompts. With the optional model pass, a group is marked *asked* (a short quote checked word for word against
   the prompts) or *agent's call*. It does not read sessions for someone else's pull request
@@ -462,6 +640,10 @@ reading Matt Pocock's `teach`.*
   the idea (rank the diff's decisions, flag an ADR or the #10 rules file, ask the human) is
   `our own idea`, adapted from that skill. The article on #1 also says to have the agent list the
   decisions it made, then quiz yourself. That list is the agent's. The entry stored here is the author's.
+  **Credit questions stay off the page (2026-12-01).** explain-diff-html's publish rule, stated on
+  #11: when a page cannot verify something it names the public artifact, and it does not publish an
+  unresolved question about a person's credit. A decision entry here is the author's why, with a
+  source. Evidence: `practitioner`.
   **Tracybot** maps each agent-written line to a Tasklet: up to five preceding prompts that changed no
   files, the build prompt, and the replies. OpenCode is read through its SDK. Claude Code and Codex
   are recorded through hooks. Snapshots
@@ -474,6 +656,21 @@ reading Matt Pocock's `teach`.*
   [repo](https://github.com/TracyTeam/tracybot). GitHub API on 2026-11-09, in the call that started at
   the clock read 2026-11-09T13:23:42Z: `stargazers_count` 10, `forks_count` 0, GPL-3.0. Evidence:
   `vendor` for the tool. The study measured usability. It did not measure comprehension.
+  **Catalan et al. (2026-11-24).** "Useful but Unwieldy: How Software Engineers Perceive the
+  Design of Chain-of-Thought Explanations in Coding Agents"
+  ([arXiv 2611.30894](https://arxiv.org/abs/2611.30894); Samsung R&D Philippines / Hanyang /
+  UC Berkeley). Survey of 36 software engineers and semi-structured interviews, on chain-of-thought
+  messages in Cline. The messages are valued for transparency, scrutability, and trust. They are
+  too verbose, mismatched to the user's expertise, and feel "detached" ("the agent monologue-ing,
+  like it's talking to itself"). Engineers mostly skip them and "re-attach" only when they suspect
+  an error in the output, then scan the reasoning to find the cause. Participants asked for
+  "visual links of answers back to the chain of thought" and "grouping of relevant contexts and
+  reasoning". The authors propose visible links between the chain-of-thought content and the
+  agent's output, building on Callisto. Takeaway: keep decisions short and collapsed by default,
+  link each decision to the exact hunk it explains, and make this log the place to jump when a
+  reader distrusts a hunk. Evidence: paper (qualitative, n=36, no controlled task measure). The
+  method's interview count is 4. The expertise step is #9. The diagram caution is #11. See
+  "Changes (2026-11-24 sweep)".
   The earlier report recommended "label each why by source; write *why: not stated*" (`report.md`, row "Brief and
   summary drawn from…"). It hasn't shipped: HR tags signals and `risk.why`, not the brief or rationale. Evidence
   for the item: `practitioner` + `vendor`.
@@ -483,6 +680,13 @@ reading Matt Pocock's `teach`.*
   `not stated` gaps. Make sure no decision entry leaks a held-back finding. On one real limitless or
   accelerate session diff, check whether the author's explanation names a mismatch with an ADR or a
   rules file, and score a second reader on the quiz with that entry and without it.
+- **GitHub artifacts when there is no session (2026-11-18).** Nevo, Raz, and Yorav ground an LLM
+  explanation in pull request descriptions, issue descriptions and discussions, and commit messages.
+  The pipeline extracts that context, explains the code's purpose, and validates the explanation. A
+  standalone tool and an MCP server. A small-scale user study.
+  [arXiv 2511.03549](https://arxiv.org/abs/2511.03549), v1 on 5 Nov 2025. A search of these notes
+  found no earlier cite. Evidence: the paper's user study. Research support for drawing the "why"
+  from those artifacts when there is no agent session.
 
 ### 6. "Ask about this" from any line or block, answered in the agent session — `proposed`, cost S, target HR
 - **Idea:** next to **Comment**, add **Ask** (a question tagged `?`). The feedback export puts questions first. The
@@ -512,6 +716,11 @@ reading Matt Pocock's `teach`.*
   prompts that changed no files, the build prompt, and the replies, plus earlier Tasklets for that line.
   The paper's table sets that unit beside a whole session and beside one prompt. The stars, the sample,
   and the paper are on #5. Evidence: `vendor`. Ask stays one button. The unit is this design point.
+  **Trail, Explain (2026-12-01).** Select code and press Explain. Claude Code reads the repository
+  at the head of the change and answers in read-only Ask mode, with links back to the lines. The
+  write-up is [Trail v0.1.0](https://dev.to/johndiego/ai-writes-code-faster-than-i-can-review-it-so-i-built-trail-4jha).
+  Stars are on #20. Find problems, posting the notes as a GitHub review, and Edit mode are handed
+  off. Evidence: `vendor`.
 - **Why it helps:** a static page can't answer the reader's own question, and that is usually the one that blocks
   understanding. The cost is small because the feedback loop already exists (`HR/SKILL.md` "When feedback comes back").
 - **Test:** count the questions per review and how many answers turned into page edits. Also check whether question
@@ -526,6 +735,13 @@ reading Matt Pocock's `teach`.*
   [site](https://loomtide.ai/atlasreview), [repo](https://github.com/Loomtide/atlas-review).
   Evidence: `vendor`. The walkthrough is a shipped peer. The policy file is #10. Step-read marks are #17.
   Findings and the verdict are handed off.
+- **Diff Broker, ask about a selection (2026-11-30).** "Select a line of code, a comment or a
+  paragraph and ask your own agent about exactly that. It gets the quote and where it came from,
+  the file and lines or the comment, and answers in the Chat tab." "A small companion runs the
+  Claude Code or Codex you already have, in a separate git worktree."
+  [site](https://diff.broker/). The gem says asking from a PR card "creates a worktree and runs
+  your own agent there" ([diffbroker](https://rubygems.org/gems/diffbroker)). Evidence: `vendor`.
+  The quiz and the sticker are #1 and #17. See "Changes (2026-11-30 sweep)".
 
 ### 18. Intent map and unexplained files — `proposed`, cost S, target HR
 - **Idea:** Quote, verbatim, each thing the author says the pull request does. Take the words from a spec,
@@ -613,6 +829,13 @@ reading Matt Pocock's `teach`.*
   ([guide](https://repowise.dev/blog/guides/generate-architecture-diagram-from-github-repo)). That is the same
   trust split as Floorplan: scripts for structure, the model for names. Evidence: `vendor` (author is a party;
   one repo).
+  **Glimpse view spec (2026-12-03).** A Claude Code plugin and a local MCP server. The agent writes a
+  short view spec naming components and data sources. Local analyzers compute the data, and a browser
+  viewer renders it, including a working-tree diff with its blast radius
+  ([repo](https://github.com/svailla4/glimpse)). The model never hand-draws the diagram or relays the
+  data. Source-available (FSL-1.1-ALv2). The project describes itself as early, and as run on macOS
+  with Chromium only. First-party claims only. Evidence: `vendor`, unverified, low. The diagram half
+  is #11. See "Changes (2026-12-03 sweep)".
   **codebase-memory-mcp** is a local knowledge graph for agents, with an optional architecture UI (CBM Lens, open
   beta v0.0.1). GitHub API at 2026-11-03T13:22:10Z: 48,045 stars, created 2026-02-24
   ([repo](https://github.com/DeusData/codebase-memory-mcp)). The star count is large. The job is the map this item
@@ -682,6 +905,24 @@ reading Matt Pocock's `teach`.*
   condition as the Graphify posts: parent 131 likes, 215 bookmarks, 9620 impressions, 9 replies, 9 reposts;
   follow-up 12 likes, 32 bookmarks, 1248 impressions. The post links are on #3. Evidence: `engagement` +
   `practitioner`.
+- **Warp, what it is wired into (2026-12-01).** Ben Holmes, 2026-11-29. The goal in the post is to
+  feel confident in a pull request without opening the files-changed tab. The description carries a
+  compact visual: component boundaries and state for a UI change, the path from the request to its
+  side effects for a backend change, and the file tree for a refactor. Impact names the blast
+  radius and the sensitive paths. The blog's examples are auth, permissions, and database schemas.
+  The skill's list is auth, permissions, payments, PII, secrets, data migrations, dependency bumps,
+  and infra or config. Rollback is a step-by-step recovery plan: a two-way door (revert a commit or
+  flip a feature flag) or a one-way door (the blog's example is a destructive schema change; the
+  skill says destructive actions and hard-to-reverse decisions). Error detection says whether a
+  break shows up in monitoring and logs, or stays swallowed until a user reports it. A short "if
+  this breaks" block on the page is this note. #10 still fails the build when a migration is
+  missing its rollback note. The low/medium/high score is in the hand-off list. The text diagrams
+  the post recommends are show-me, on #11.
+  [blog](https://www.warp.dev/blog/agent-risk-assessment-code-review),
+  [merge-risk](https://github.com/warpdotdev/common-skills/blob/main/.agents/skills/merge-risk/SKILL.md).
+  [X](https://x.com/BHolmesDev/status/2127067108588618169): 250 likes, 419 bookmarks, 38 replies,
+  17 reposts, 18,187 impressions. Those counts were supplied for this sweep, read 2026-12-01, and
+  were not re-counted here. Evidence: `vendor` + `engagement`.
 - **Why it helps:** HR's blast radius is honest but text-only, covers 5 languages, and says "mentioned", never
   "called" (`HR/SKILL.md` "Blast radius"). A resolved graph answers "what else does this touch" faster.
 - **Test:** on 5 PRs, compare the grep and graph outputs by hand: false mentions removed, real callers missed. Time to
@@ -695,6 +936,28 @@ reading Matt Pocock's `teach`.*
   the whole. The authors say the value is the developer's confidence in their own evaluation. The
   abstract reports no comprehension quiz. Evidence: `measured-obs` (qualitative field study). The
   per-edit map is #17, in Changes (2026-11-16 sweep).
+- **Nodeway (2026-11-30).** A local app for Mac, Windows, and Linux. "Nothing leaves your computer
+  to build the map." [site](https://nodeway.app/). It "maps every function, route and
+  table in your repo, 87 seconds for Twenty's 29,645 files" and "every pull request opens with what
+  to read first and everything it reaches." "The TypeScript compiler, and tree-sitter for thirteen
+  more languages, pick out every function, import, call, HTTP route and database table." The
+  benchmark table on the same page lists Twenty as 29,645 files in 1m 27s, and says "Measured 16
+  Nov 2026 on a MacBook Pro (M1 Pro, 16 GB): the average of at least two cold runs per repo at its
+  latest commit on 15 Nov, with test files left out." The 87 s figure is vendor-reported.
+  Evidence: `vendor`. Not a new row. See "Changes (2026-11-30 sweep)".
+
+- **Archify, one hop (2026-11-26).** `archify-pr` skill for Claude Code, Codex, and Cursor
+  ([repo](https://github.com/tt-a1i/archify),
+  [pr-review](https://github.com/tt-a1i/archify/blob/main/archify/references/pr-review.md)).
+  Views follow the change: storage shape (`erd`), then boundaries and state (`lifecycle`,
+  `architecture`, `workflow`), then interaction and payloads (`sequence`, `dataflow`, before
+  and after payloads). Unchanged context stops at one hop: the direct caller, the store
+  written, the state left. GitHub API on 2026-11-26: `stargazers_count` 100316. v3.3.0
+  released 2026-11-22
+  ([write-up](https://codebumble.net/insights/archify-v3-3-agent-skill-interactive-diagrams)).
+  X: [@EthanLinAI](https://x.com/EthanLinAI/status/2125925092970664446), 5 likes when read.
+  Evidence: `vendor` + `engagement` (stars). No measured outcome. Diagram rules are #11. The
+  materiality gate is #12. See "Changes (2026-11-26 sweep)".
 
 ### 8. Semantic "lines to read", call-graph order, and test reach — `proposed`, cost M, target HR
 - **Idea:** before the model's prose, and beside it, run a local tree-sitter semantic diff. Collapse moves,
@@ -706,6 +969,13 @@ reading Matt Pocock's `teach`.*
   [homepage](https://sshah03.github.io/perspica/). pmndrs/react-three-fiber#4008 is "152 of 545".
   apache/spark#59118 is "87 of 633", and that card also says tests reach 30 of the 31 changed functions.
   jhy/jsoup#2618 says tests reach all 20 changed functions. pallets/flask#5818 is one of the twelve examples.
+  **Trail chapters (2026-12-01).** John Diego, Trail v0.1.0, 2026-11-28. Chapters follow the logic:
+  data shapes, the core change, its callers, the tests, and the mechanical edits last. On one
+  pull request of 29 files and 105 hunks, the walkthrough was 8 chapters. Every hunk sits in
+  exactly one chapter. That coverage rule is #11. The pure-move fold on that same pull request,
+  273 lines, is #20 at cost S. This row stays the call-graph order and the test reach, at cost M.
+  [write-up](https://dev.to/johndiego/ai-writes-code-faster-than-i-can-review-it-so-i-built-trail-4jha).
+  Stars are on #20. Evidence: `vendor`.
   **CodeLens, what reaches the change (2026-11-11).** The README on #7 also lists which routes, CLIs,
   and jobs reach a change, and the queue starts from a suggested place to read. Callers and external
   systems are on #7. The cache is on #17. Evidence: `vendor`. 1 star at 2026-11-11T13:20:30Z.
@@ -715,6 +985,13 @@ reading Matt Pocock's `teach`.*
   [vibeleaderboard](https://x.com/vibeleaderboard/status/2117626768110596353): 1 like, 26 impressions (X API,
   2026-11-05). Evidence: `vendor`, plus `engagement` that is tiny. "What you asked for" is cited on #5. Learn is
   cited on #1, #3, and #15.
+  **Familiarity in the file order (2026-12-03).** SmartLens ranks pending changes by review priority
+  `p = 100*(0.5*origin + 0.3*size + 0.2*(1 - familiarity))`
+  ([arXiv 2611.34377](https://arxiv.org/abs/2611.34377)). The authors call the formula their own
+  heuristic, and cite that reviewers find more defects in the files they see first. A familiarity
+  term, the reader's prior authorship of the file, is one input to file order. It is an unvalidated
+  heuristic. Evidence: preliminary tool paper, no user study. Medium-low. Learn is on #9. The same
+  familiarity data is on #13. See "Changes (2026-12-03 sweep)".
   **Structured code reveal** ([arXiv 2609.24616](https://arxiv.org/abs/2609.24616), submitted
   2026-09-21, revised 2026-10-29). A within-subjects eye-tracking study of three Java snippets. 53
   participants were recruited. Gaze analysis used 44. Structured reveal, syntax before the details,
@@ -722,6 +999,11 @@ reading Matt Pocock's `teach`.*
   static, 5.000 structured, and 4.932 character (Table 4, N=44). The scores sit together. The study is
   about how a short snippet appears on screen. Evidence: `measured-RCT` (lab snippets). The item stays
   at this rank.
+  **LeadDev, where to look (2026-11-26).** Key takeaways on
+  [The AI Code Review Report 2026](https://leaddev.com/the-ai-code-review-report-2026):
+  26% "fully understand the AI code they review", and 68% "don't always know which changes
+  need deeper scrutiny" (377 engineers and engineering leaders; the full report is behind
+  login). Evidence: `survey`, vendor-partnered. A pointer only. See "Changes (2026-11-26 sweep)".
 - **Why it helps:** agent pull requests are often majority mechanical. HR's mechanical tier is path-based, so a
   move or a rename inside a file still looks like logic. The `focus` order is not taken from the call graph.
   "Tests cover / don't cover" does not say which changed test reaches which changed function.
@@ -735,6 +1017,14 @@ reading Matt Pocock's `teach`.*
 - **Test:** on 5–8 real PRs (limitless, plus public PRs like the perspica examples), compare HR's mechanical tags
   with perspica's noise tags by hand. Time the questions "what is the real logic delta?" and "do the tests hit
   the risky functions?" Check false move collapses.
+- **Genesis Map, test reach (2026-11-25).** Local CLI and skill, open source (Apache 2.0 per X
+  posts), 0 stars when fetched
+  ([repo](https://github.com/GenesisAgentInfra/genesis)). It flags agent changes that are untested
+  or risky. Author-reported, unverified, no methodology seen: Claude Code flagged 38% of untested
+  changes with it vs 8% without
+  ([poweredbymuse](https://x.com/poweredbymuse/status/2125370422225256857),
+  [jayjayq8](https://x.com/jayjayq8/status/2125530667564097627)). Evidence: `vendor`. The flow map
+  is #7. See "Changes (2026-11-25 sweep)".
 - **code-walkthrough** orders callers before callees inside a theme. The shipped concerns row says
   callees first. This item walks entry points, then what they call. The compiler-or-parser caveat
   and the stars are on #6 and #7
@@ -748,6 +1038,16 @@ reading Matt Pocock's `teach`.*
   ([gist](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524)). This is the earlier report's #10
   "familiarity-adaptive density", which hasn't shipped. HR always writes for a newcomer (`HR/SKILL.md` "Write for
   someone new to this code"). Evidence: `practitioner` + `measured-obs` (Bacchelli & Bird, via the earlier report).
+  **Three modes, one skill (2026-12-02).** Chris Graffagnino's explain-diff, credited to Litt's skill, has
+  three modes: `summary` (one screen for triage), `teach-me` (background, a running toy example, a guided code
+  tour, and a 5-question quiz), and `expert` (no background; delta semantics, cross-file impact, and a ranked
+  review-focus map) ([README](https://github.com/Chris-Graffagnino/explain-diff); GitHub API 2026-12-02: 28
+  stars, 2 forks, MIT, created 2026-07-03). The reader picks the depth. This item would pick it from git
+  signals. The README also separates stated intent (commit messages, PR description) from inferred intent,
+  which is #5's source tag. One user post on 2026-12-02 ran `/explain-diff teach-me --html <commit>` and said
+  skills like this are hard to evaluate quantitatively, which is #2's problem
+  ([X](https://x.com/haruki_ai_k/status/2128108393550541300), X API 2026-12-02: 0 likes, 22 impressions).
+  Evidence: `vendor`. The row does not move.
   **Code Tour tone pad (2026-11-16).** GitHub Copilot's Code Tour is in testing, "coming soon alongside
   our new GitHub 2.0 UI." Lichin Lin (Design Engineer at GitHub), 2026-11-13,
   [post](https://x.com/lichinlin/status/2121233913406214200). X `public_metrics` read 2026-11-16
@@ -760,12 +1060,17 @@ reading Matt Pocock's `teach`.*
   [vqv.me](https://vqv.me/s/qp7zi/). Evidence: `vendor` + `engagement`. This is the strongest vendor
   evidence on this item so far. **Our own idea:** widen the two fixed depths to that two-axis
   re-render, still cost S. The pad sits beside the git-signal collapse. Quiz score stays the guard.
+  **Beginner and familiar levels (2026-12-01).** explain-diff-html is working on separate beginner
+  and familiar pages, still in progress. A reader new to the code needs the concepts. A reader who
+  maintains it does not need a long introduction to an API they already know. The write-up and the
+  stars are on #11. Evidence: `practitioner`. Quiz score stays the guard. This row stays here.
 - **Add a level check, the gap `teach` users report most:** "There is no assessment step… It never did grilling to
   establish my starting point" (`teach` docs, [common questions](https://github.com/mattpocock/skills/blob/main/docs/productivity/teach.md); request
   [#725](https://github.com/mattpocock/skills/issues/725)). Collapse or open the deep background from (a) the git
   signals, (b) the learner records from #3, or (c) when neither exists, one optional question at the top ("new to this
   area?"). The community "teach pr" skill asks for a teaching level 1–4 up front
   ([#727](https://github.com/mattpocock/skills/issues/727)).
+- **Getting-to-know (2026-11-24).** Catalan et al. on #5: expertise mismatch was a main reason engineers abandoned the explanations; their DC1 is an up-front "getting-to-know" step that asks the user's expertise and goals. [arXiv 2611.30894](https://arxiv.org/abs/2611.30894).
 - **Tiered on demand, SAFE (2026-11-11).** Johnson et al.
   ([arXiv 2611.13041](https://arxiv.org/abs/2611.13041), published 2026-11-09T11:40:08Z) open a
   security finding with a one-sentence summary, then what, why, where, and how to fix, and put the
@@ -775,6 +1080,17 @@ reading Matt Pocock's `teach`.*
   changed together, so the gain is the bundle. The domain is security findings. Quiz score stays the
   guard. The grounding result is #11. Evidence: a within-subjects measurement. Not tagged
   `measured-RCT`. See "Changes (2026-11-11 sweep)".
+- **New-to-you APIs (2026-12-03).** SmartLens, an IntelliJ plugin by Etemadi and Robles, attributes
+  pending changes to the agent, the developer, or both, then uses git history
+  ([arXiv 2611.34377](https://arxiv.org/abs/2611.34377)). Learn lists APIs, language features, and
+  annotations the agent used that never appear in the developer's own commits. On 8 OSS repos with
+  agent co-authored commits, agents introduced up to 253 such skills. Concrete signal for what is new
+  to this reader: compute the APIs and idioms in the diff that are absent from the reader's own git
+  history, and open the deep background only for those. Test: on a real agent-written PR in
+  accelerate or limitless, list APIs in the diff absent from `git log --author=<reader> -p`, and
+  check whether those are the spots the reader actually asks about. Evidence: preliminary tool paper,
+  no user study. Medium-low. The familiarity term in the reading order is #8. See "Changes
+  (2026-12-03 sweep)".
 - **Caution from TARS** ([arXiv 2607.15948](https://arxiv.org/html/2607.15948v1)): an in-IDE agent profiles
   expertise and role and adapts explanation depth. Within-subjects, n=18, on Java snippets: 26% faster (mean 224.0s
   vs 304.08s; Mann-Whitney p=0.085, not significant) and no correctness difference (cosine similarity to a
@@ -788,6 +1104,11 @@ reading Matt Pocock's `teach`.*
   exists. White et al. (on #2) do not vary explanation depth, so they are not a source here.
 - **Test:** time on top-of-page for owned vs. unfamiliar areas, with quiz score held constant. Quiz score is the
   guard: a faster top of the page with a lower quiz score fails.
+- **Hierarchical documentation context (2026-11-18).** Notes only. Petrachini, de França, and Araújo
+  vary the function, class, and module hierarchy visible to a model that is writing documentation.
+  In silico. [arXiv 2611.18964](https://arxiv.org/abs/2611.18964). Submitted 13 Nov 2026. The arXiv
+  comment says accepted and presented at SBQS 2026. Weak relevance to the newcomer-versus-owner
+  split. The same pointer is on #3. No design change.
 
 ### 10. Per-repo explanation rules file — `proposed`, cost S, target HR
 - **Idea:** a repo-owned rules file the page must satisfy. Example: a migration must get a deploy note and a
@@ -810,10 +1131,80 @@ reading Matt Pocock's `teach`.*
 - **Test:** on limitless PRs that touch migrations or config, a missing required note fails `build --check`, and a
   present note passes.
 
+### 20. Fold an unedited move into one line — `proposed`, cost S, target HR
+- **Idea:** Detect a block that moved and was not edited, and fold it into one line that links to
+  the destination. A moved function whose body was edited shows the edited lines as real changes.
+  An edited line stays unfolded. Use git's move detection (`git diff --color-moved=zebra` and
+  `--color-moved-ws`), not a tree-sitter pass. #8 keeps the call-graph order and the test reach.
+  This row is only the fold.
+- **Sources:** John Diego, Trail v0.1.0, 2026-11-28.
+  [write-up](https://dev.to/johndiego/ai-writes-code-faster-than-i-can-review-it-so-i-built-trail-4jha),
+  [repo](https://github.com/John-Diego/trail). GitHub API on 2026-12-01: `stargazers_count` 0,
+  `forks_count` 0, created 2026-11-25. The API license field was `NOASSERTION`. The write-up says
+  Apache 2.0 with the Commons Clause. No X post was found for this sweep. On one pull request of
+  29 files and 105 hunks, 273 lines were pure moves, and the walkthrough was 8 chapters. Those
+  figures are the author's. The chapters are #8 and #11. Evidence: `vendor` (solo practitioner).
+- **Why it helps:** A move is a large deletion beside a large addition, and the reader compares
+  them by eye. HR's mechanical tier is path-based, so a relocated block still looks like logic.
+  Folding the unedited move leaves the lines that actually changed.
+- **Why it sits here:** Cost S, because the detector is already in git. The evidence is one author,
+  one pull request, and 0 stars, so the row does not pass #1, #2, #5, #6, #18, or #9. #1 and #2
+  stay first because the other rows are guesses without a measure. #5 and #6 have more sources,
+  and #6 has a measured study. #18 is cost S with a stronger practitioner source. #9 is cost S
+  with a measured result already on the row and with stronger vendor engagement. #10 is the
+  nearest cost-S peer: one low-engagement tool, and a gain that shows up only on some pull
+  requests. DiffNotes had 3 stars when it was cited. This repo has 0, so #20 sits under #10.
+  It sits above #11. #11 checks that a claim has a line. This row takes unedited moved lines out
+  of the reading, which is a smaller build (a git diff flag) and a direct saving on a refactor.
+  #11 still applies on every page. This row applies when a block moved and was not edited. That
+  narrower case is why it stays under #10, and why it is its own row rather than a reason to
+  rebuild #8 first. #8 stays cost M, above this row, for the call graph and the test reach.
+  Existing headings keep their numbers. #19 is the heading on open PR #35 and is not on `main`.
+  The section is placed at this boundary, which is also the rank.
+- **Test:** On a real refactor pull request in accelerate or limitless, run
+  `git diff --color-moved=zebra` and `git diff --color-moved-ws`. Count the lines the page folds.
+  An edited line that gets folded fails the test. The 273-line figure above is Trail's, from one
+  pull request, and was not re-measured here.
+- **Status:** `proposed`.
+
 ### 11. Grounded claims footer, and diagram steps that open the code — `proposed`, cost S–M, target HR
 - **Idea:** on the explanation, show a footer that counts claims tied to a specific place in the code and claims
   that are not ("N grounded · M ungrounded"). Each diagram step opens the real `path:line`: the code at the
   explained commit, and what this pull request changed there. A step that does not resolve fails `build --check`.
+  **explain-diff-html (2026-12-01).** Malav Shah, 2026-12-01. The repo is already a shipped peer,
+  at 19 stars in the table below. GitHub API on 2026-12-01: `stargazers_count` 20, `forks_count` 9,
+  MIT. The table row is unchanged. Open PRs edit it.
+  [write-up](https://dev.to/malav2110/i-built-an-ai-tool-that-explains-pull-requests-the-hard-part-was-making-it-checkable-2fc1),
+  [repo](https://github.com/malav2110/explain-diff-html). The first validator used grep, sed, and
+  awk. It passed every sample. Pages built to break it then produced false passes and false fails.
+  The replacement parses the HTML into a tree and queries the elements. The regression suite has
+  one deliberately broken page per check: a short commit hash, a Markdown link without `?plain=1`,
+  and a quiz that names an option by position. Each broken page fails only its own check, and one
+  clean page passes all. Every `file:line` reference links to GitHub at the full commit hash,
+  because a branch link drifts. A Markdown file needs `?plain=1` so the line anchor hits the source
+  view. The link builder strips credentials (`x-access-token`) from the git remote and links only
+  to github.com. Before that fix, 34 references across eight sample pages linked nowhere. When a
+  page says it could not verify something, it names the public artifact (a pull request number, a
+  branch, or a commit). It does not publish an unresolved question about a person's credit. The
+  bundled validator also failed to load when a project's `package.json` said `"type": "commonjs"`.
+  The fix gave the bundle its own module setting and a test that runs it inside a CommonJS project.
+  The blind quiz-taker is #1. The six-run word counts are #2. Beginner and familiar levels are #9.
+  Evidence: `practitioner`.
+  **show-me (2026-12-01).** Read from the skill file. The smallest view that answers the question:
+  pseudocode, a call tree, a component tree with state and the owning file, a shallow file tree,
+  Mermaid, or a diff sketch. The sketch marks `+` and `-` on a component, a file, a call, or a
+  branch of state, and the surrounding structure stays visible. The skill also says to write one
+  HTML file when the point is a visual layout or is too dense for Mermaid, and to use one or a few
+  of these views rather than all of them. The text forms are the cheap alternative to a rendered
+  diagram on this row and on #7. Warp's post, which recommends the skill, is #7.
+  [SKILL.md](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md),
+  [blog](https://www.humanlayer.com/blog/show-me-skill). Evidence: `vendor`.
+  **Trail, hunk coverage (2026-12-01).** Every hunk is in exactly one chapter. A hunk the model did
+  not place gets a chapter of its own, so the walkthrough can reorder the change and still show
+  every hunk. The chapter order and the 8-chapter pull request are #8. The fold is #20. Open PR #47
+  records Diff Broker's rule that every hunk must be covered. That sentence is not on `main`. Trail
+  is a second source for the same coverage job, with the extra constraint that the hunk has one
+  chapter. Evidence: `vendor`. See "Changes (2026-12-01 sweep)".
   **Theseus** writes an explicit Unknown into the change list. The homepage demo is "6 changes · 1
   unknown", and one entry is "Unknown: does the production Worker have the new secret bound?" The
   guides page says anything the check cannot confirm is flagged as an unknown
@@ -825,6 +1216,12 @@ reading Matt Pocock's `teach`.*
   are new or changed in this pull request. Trace and Walk, numbering the steps to an ending and stepping through
   them, are optional controls on that diagram. Teaching the change before the findings is already shipped. This
   item does not redo it.
+  **diagram-design (2026-11-25).** MIT skill for Claude Code, Codex, Cursor, and others
+  ([repo](https://github.com/cathrynlavery/diagram-design),
+  [site](https://diagramdesign.dev/)). One self-contained HTML+SVG file, 52 diagram types, and it
+  can redraw Mermaid, draw.io, Excalidraw, and PlantUML. GitHub showed 72,340 stars on 2026-11-25.
+  Evidence: `vendor` + `engagement` (stars). A possible renderer instead of Mermaid. Test whether
+  sequence and architecture output stays linkable to `path:line`. See "Changes (2026-11-25 sweep)".
   **Co-Review inferred and unknown (2026-11-11).** The audit guide on #3 links each claim to code and
   tags a claim the agent could not verify as inferred or unknown
   ([workflows](https://sdsvn.github.io/co-review/docs/guides/workflows/)). Evidence: `vendor`. 9 stars.
@@ -836,11 +1233,26 @@ reading Matt Pocock's `teach`.*
   0.93 to 7.09, p=.069). Correct proposals were 19 percent and 41 percent. The abstract prints the
   2.6 figure as the odds of a correct remediation. Evidence: within-subjects, security findings. Not
   tagged `measured-RCT`. The domain and that p-value keep the item where it is.
+  **Archify change diagrams (2026-11-26).** The same skill as #7. Each view is one merged
+  superset of before and after. Elements are marked added, modified, or removed. Removed
+  elements are drawn as ghosts in place, and the layout does not move. The reference says
+  "The code is the authority; the diagrams show what changed, where, and with what
+  neighbours. They never grade the change." Diagrams can be attached to a GitHub pull
+  request or a GitLab merge request. The CLI runs deterministic layout-verification gates.
+  Stars and the X post are on #7. Evidence: `vendor`. See "Changes (2026-11-26 sweep)".
 - **Sources:** aictrl's explanation card, which keeps reviewer notes last and counts grounded against ungrounded
   claims ([blog, 2026-10-22](https://aictrl.dev/blog/understand-a-pull-request-before-you-review-it),
   [docs](https://aictrl.dev/docs/pr-explanations)). Evidence: `vendor`.
   **PR Lens** opens the diff from a step in an animated architecture or data-flow diagram
   ([site](https://prlens.dev/)). The star count and the posts are on #7. Evidence: `vendor`.
+  **Glimpse, the model picks the view (2026-12-03).** The same tool as #7. The agent writes a short
+  view spec naming components and data sources. Local analyzers compute the data, and a browser
+  viewer renders dependency maps, churn-versus-complexity hotspots, working-tree diffs with blast
+  radius, and guided file views ([repo](https://github.com/svailla4/glimpse)). The model picks the
+  view. Deterministic code computes the data. The model never hand-draws the diagram or relays the
+  data, so diagram facts cannot be hallucinated.
+  Source-available (FSL-1.1-ALv2). Self-described as early, macOS and Chromium only. First-party
+  claims only. Evidence: `vendor`, unverified, low. See "Changes (2026-12-03 sweep)".
   **Graphify** tags each edge `EXTRACTED` or `INFERRED`, and the hosted wiki has a "How we know" panel that
   links a claim to the source files it was written from. The wiki is rebuilt with each index
   ([post, 2026-10-14](https://graphify.com/blog/auto-generated-codebase-wiki)). GitHub API at
@@ -858,6 +1270,11 @@ reading Matt Pocock's `teach`.*
 - **Why it sits here:** the footer and the step links apply to every page, and both sit on checks HR already runs.
   The evidence is still vendor material (aictrl's docs, PR Lens, and Graphify's edge labels and "How we know"
   panel), so it stays under #6 through #10 and above the split advisor (#12).
+- **Caution, diagrams beside the code (2026-11-24).** Catalan et al., section 4.3, the paper on
+  #5. Fewer participants wanted visualizations for the source code (8.3%) than for the prose
+  parts (19.4%). "Adding it (visualizations) to code would just be bloat". Diagrams should sit
+  beside the code, not replace it. Evidence: paper (qualitative, n=36, no controlled task
+  measure).
 - **Test:** on 5 PRs, the footer counts match a hand count of claims, and every diagram step opens a line
   `build --check` can resolve. A step with no line fails the check.
 - **Code Tour diagram (2026-11-16).** Secondhand, from the same demo as #9. A diagram, "How the
@@ -868,6 +1285,25 @@ reading Matt Pocock's `teach`.*
   of the shipped reading order and of grouping. Those table rows are unchanged. Wattenberger's prompt
   on #14 asks for diagrams from several perspectives. Evidence: `vendor` for the post. The UI lines
   are secondhand.
+- **Pinned snippets, ship-signal (2026-11-18).** [Pull request #3](https://github.com/SuchintK/ship-signal/pull/3),
+  merged 2026-11-18T10:49:42Z, adds `scripts/walkthrough.py` with `snippet`, `refresh`, and `check`
+  for offline pull-request walkthrough HTML. Snippets are read from committed git blobs and pinned
+  to their source SHA. `refresh` shows a diff before it writes. It refuses ambiguous or changed
+  snippet boundaries unless unique anchors resolve them. `check` validates exact excerpts, captions,
+  source and base ancestry, links, and anchors, and the pull request says that check runs in CI. It
+  validates 31 source excerpts and 84 links across pull requests #1 and #2.
+  [post](https://x.com/smirf_05/status/2123003554109833495) credits @mattpocockuk's `/retro` skill
+  (2 likes; not re-counted). Evidence: `practitioner`, plus weak `engagement`. **Our own idea:**
+  HR's `build --check` could verify that every code block matches the blob at its recorded SHA.
+
+- **Diff Broker verifier (2026-11-30).** "A separate verifier pass must support every claim in the
+  walkthrough and the quiz, and every hunk must be covered." "A model that retypes code can invent
+  it. Walkthroughs should pull snippets from the source with tools, so the code you read is the
+  code in the pull request." [site](https://diff.broker/). Rationale, pointers only: Geoffrey
+  Litt, "Understanding is the new bottleneck"; Margaret-Anne Storey, "Cognitive debt" (the page
+  also names Simon Willison on cognitive debt); Andy Matuschak, "Why books don't work" (the page
+  also names Quantum Country). This sweep does not summarize those pieces. #19 is not a heading on
+  `main`. Evidence: `vendor`. The quiz is #1. See "Changes (2026-11-30 sweep)".
 
 ### 12. Split and size advisor — `proposed`, cost S–M, target HR
 - **Idea:** when the concerns show more than one independent cluster, or the estimated reading time is more than one
@@ -879,6 +1315,10 @@ reading Matt Pocock's `teach`.*
   [site](https://www.dyff.sh/), which did not load on 2026-11-02). The README does not describe a 34-file PR grouped
   into 4-5 dependency-order stages, so that claim stays unchecked. Not enough to move this item. The symbol-search
   half is noted on #7. Evidence for Dyff: `vendor`.
+  **Archify materiality (2026-11-26).** The same skill as #7. Preflight computes materiality
+  from changed files, changed lines, and path classes, and only offers diagrams for a
+  material diff. A small schema or migration change still qualifies. Stars are on #7. Evidence:
+  `vendor`. A size gate for those diagrams. See "Changes (2026-11-26 sweep)".
   **gavel (2026-11-16).** The same tool as #5 groups a large change by purpose. Each part has its own
   tab and its own brief. A refactor can come before the behavior that depends on it. That is this
   advisor's split, ordered by purpose. Stars and the write-up are on #5. Evidence: `vendor`. The
@@ -894,6 +1334,11 @@ reading Matt Pocock's `teach`.*
   test their skills ([SKILL.md](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md)). For a repo, the community is the code's owners. Onboarding
   skills check the same thing (`git shortlog -sn --since="1 year ago"` "who knows the code",
   [claudeskills.page](https://claudeskills.page/skills/workflow/codebase-onboarding/)). Evidence: `practitioner`.
+  **Git-history familiarity (2026-12-03).** SmartLens estimates how much of a file the developer
+  wrote, from that developer's own commits
+  ([arXiv 2611.34377](https://arxiv.org/abs/2611.34377)). The same git-history familiarity data.
+  Evidence: preliminary tool paper, no user study. Medium-low. Learn is on #9. The reading-order
+  term is on #8. See "Changes (2026-12-03 sweep)".
 - **Note:** HR's privacy rules already say signals name contributors, so check before sharing (`HR/SKILL.md`
   "Security and privacy").
 - **Test:** for 10 pages, ask Matt whether the named people are the ones he would ask.
@@ -948,6 +1393,62 @@ header, the notes list, and the ranked item bodies are unchanged. Notes:
   survey n=2,590 at a large company. The bullet is in the hand-off list.
 - Rank: unchanged. Vendor and engagement evidence does not move rows above measured ones.
 
+## Changes (2026-11-18 sweep)
+
+This section sits after the 2026-11-17 changelog and before the second `## A. Ranked`.
+Code-understanding sweep pull requests #13, #17, #19, #21, #23, #25, #27, and #29 are merged.
+Open pull requests are code-review sweeps and do not edit this file. Rank unchanged. No new
+numbered item. Notes:
+[`notes/sweep-2026-11-18.md`](notes/sweep-2026-11-18.md).
+
+- #3 teach-code, and #1 quiz. [rederive](https://github.com/EricJujianZou/rederive),
+  [site](https://ericzou.dev/rederive/). MIT. `npx skills add EricJujianZou/rederive`. Created
+  2026-10-19. GitHub API on 2026-11-18: 1,046 stars. The site badge showed 1,025★. It states the
+  problem a part of the code solves, adds constraints one at a time, and names the pattern only
+  once you reach the design (a middleware chain, in the FAQ). The map is 5 to 10 problems in build
+  order (`.rederive/map.md`). Stuck hints narrow the approaches. The struggle log is
+  `.rederive/log.md`, and `.rederive/` is in the local git exclude. The background agent reads the
+  code, the imports, and the commits where the design changed. The FAQ says it reads diffs and
+  does not trust commit messages. X counts as read from the X API on 2026-11-18 ~13:35 UTC, not
+  re-counted:
+  [vintcessun](https://x.com/vintcessun/status/2121869821575078201) 21 likes, 13 bookmarks,
+  21 replies;
+  [fngly343149](https://x.com/fngly343149/status/2122540806925844634) 4 likes.
+  Evidence: `practitioner` + `engagement` (stars). No outcome data. On #3, a possible derive mode:
+  problems in build order, constraint-by-constraint hints, and the struggle log as the learner
+  profile. **Our own idea** for the test: run `/rederive` and teach-code v1 on the same area of
+  accelerate, then compare how well the reader can explain the design a day later. On #1, the
+  open-ended generative counterpart to the multiple-choice questions.
+- #1 quiz. Code Bearings, Michael Pellegrin, 4 November 2026.
+  [post](https://mdpellegrin.com/blog/2026-11-04-code-bearings/). A local browser viewer for a
+  prepared quiz about a repository or a committed change. Questions are about relationships and
+  behavior. Source excerpts, with filenames and original line numbers, stay hidden until the
+  reveal. An "I'm not sure" option. One person can share the browser during a team call.
+  Evidence: `practitioner`. Support for reveal-gated source evidence and the "I'm not sure" option.
+- #11 grounded claims. [ship-signal pull request #3](https://github.com/SuchintK/ship-signal/pull/3),
+  merged 2026-11-18T10:49:42Z. `scripts/walkthrough.py` has `snippet`, `refresh`, and `check` for
+  offline walkthrough HTML. Snippets come from committed git blobs and are pinned to their source
+  SHA. `refresh` shows a diff before it writes, and refuses ambiguous or changed boundaries unless
+  unique anchors resolve them. `check` validates exact excerpts, captions, source and base
+  ancestry, links, and anchors, in CI. The pull request says 31 source excerpts and 84 links
+  across pull requests #1 and #2.
+  [post](https://x.com/smirf_05/status/2123003554109833495) credits Matt Pocock's `/retro` skill
+  (2 likes, weak; not re-counted). Evidence: `practitioner`. **Our own idea:** HR's `build --check`
+  could verify that every code block matches the blob at its recorded SHA.
+- #5 decision log. Nevo, Raz, and Yorav,
+  [arXiv 2511.03549](https://arxiv.org/abs/2511.03549), v1 on 5 Nov 2025. Ground LLM explanations
+  in pull request descriptions, issues and discussions, and commit messages. Extract, explain,
+  validate. A tool and an MCP server. A small user study. Research support for drawing the "why"
+  from those artifacts when there is no agent session. Not cited in these notes before this pass.
+- #9 and #3, notes only. Petrachini, de França, and Araújo,
+  [arXiv 2611.18964](https://arxiv.org/abs/2611.18964), v1 on 13 Nov 2026. In silico. Varies the
+  function, class, and module hierarchy the model sees when it writes documentation. The arXiv
+  comment says SBQS 2026. Weak relevance to #9 and to #3's background. No design change.
+- #2, notes only. [Dan Vega](https://x.com/therealdanvega/status/2122774329951768813): 93 likes,
+  9 bookmarks, not re-counted. "if I can't explain the diff, or don't have verifications and gates
+  I trust. I don't merge it," on "comprehension debt." Evidence: `engagement`.
+- Rank: unchanged. No new numbered item.
+
 ## A. Ranked
 
 ### 14. Explain the core change from two or three angles — `proposed`, cost S, target HR + #3
@@ -983,6 +1484,73 @@ header, the notes list, and the ranked item bodies are unchanged. Notes:
   against the current human-review page, on one real accelerate or limitless pull request, and score
   both with the #1 quiz.
 
+### 19. Attention and risk as two axes, with a five-minute path and a per-section unproven list — `proposed`, cost S, target HR
+- **Idea:** On each section (a concern, or a focus stop), store two fields that stay separate.
+  Attention is how hard to look: `skim`, `review`, or `scrutinize`. Risk is how bad if that
+  section is wrong: `low`, `medium`, or `high`. A section can be important to follow and still
+  low risk, or short and high risk. Do not fold them into one importance score, and do not
+  build the five-minute path by risk alone. Name a critical path of two or three sections for
+  a reader who has five minutes. That path can include a high-attention, low-risk section when
+  the rest of the page does not make sense without it. `focus` stays the longer list, three to
+  six stops. The critical path is the first cut of it, chosen with both axes. Add one visible
+  line for the author's own certainty (`low`, `medium`, or `high`), separate from the held-back
+  `risk.why`. On each section, an unproven list of what the author did not verify: two bullets
+  at most, visible with the section. A blank list is allowed. This item does not add a proof
+  tree. That stays on #11. It does not add a session dump. That stays on #5.
+- **What human-review already does:** `files[].review` is `careful` or `skim`, per file.
+  `careful` means "logic, security, data, or contracts" (`HR/SKILL.md` "The fields that carry
+  the most weight"). That mixes "read this carefully" with "this is the dangerous kind of
+  change". There is no `scrutinize`, and there is no per-section risk beside the file tier.
+  `risk` is one level for the whole page. `focus` is three to six stops, "riskiest or most
+  consequential" first, and `concerns` is the full order. A reader who stops after two stops
+  is already using the top of `focus`. It is not a named five-minute list, and it is ordered
+  by one mixed score. `notExamined` is one list for the page, shown only after every file has
+  been viewed. `tests.doesNotCover` is the test gaps, always visible, and it is not a
+  per-section list of what the author left unchecked. #11 counts claims that are not tied to
+  a line. It does not ask, per section, what the author did not verify. Open PR #33 adds
+  Qodo's read-closely versus skim on #8. That is one axis. It is not this split.
+- **Sources:** Garden, "Proof-carrying review"
+  ([concepts](https://docs.gardenscm.ai/concepts/walkthroughs/),
+  [reference](https://docs.gardenscm.ai/reference/walkthrough/)). No date on either page.
+  The concepts page: "important to understand" and "dangerous if wrong" are not the same
+  property. `attention` is `skim`, `review`, or `scrutinize`. `risk` is `low`, `medium`, or
+  `high`. "A subtle-but-reversible block and an obvious-but-irreversible one need different
+  handling from a reviewer, and collapsing them into one "importance" score loses exactly the
+  distinction that routes attention well." `confidence` and `critical_path` are "the author's
+  own certainty, and the two or three blocks to read if you only have five minutes." The
+  schema comment on `critical_path` is "5 minutes? read these". The concepts heading is
+  "`unproven` is the most valuable field". "An honest gap list beats any amount of prose".
+  The reference says "`unproven` is the highest-value field", "bullets only, 2 maximum", and
+  "A blank `unproven` is honest; a padded one trains reviewers to skip the field." Evidence:
+  `vendor`. No outcome data. The brief's X search for gardenscm.ai / "garden pr explain"
+  returned 0 posts. This session's `search_posts_all` and `get_posts_counts_recent` returned
+  `client-forbidden` (the token lacks `developer.billing.write`). The 0 was not re-counted.
+  The proof tree, the unaccounted-for hunks, and "not a session dump" are on #11, #18, and
+  #5, in "Changes (2026-11-20 sweep)". They are not this item.
+- **Why it helps:** A reviewer with five minutes currently gets one risk label and a focus
+  list sorted by "riskiest or most consequential". That sends them to danger and can skip the
+  section the rest of the page depends on. A gap list at the end of the page arrives after
+  they have already read the section as if it were checked.
+- **Why it sits here:** Cost S. The fields sit on `focus`, `files.review`, `risk`, and
+  `notExamined`, which already exist. The only evidence is one vendor's docs, and the X
+  search supplied for this sweep was not re-counted, so this does not pass #1 through #14.
+  #14 has a measured result, even one that did not clear a multiple-comparison correction.
+  This page has no outcome data, so it sits below #14. It sits above #15 because #15 is
+  cost M and gated to an algorithmic core, and this is a small addition on every page. No
+  other row moves. The heading is 19, so #1 through #18 keep their numbers. Open PRs #31
+  and #33 cite those numbers.
+- **Test:** On [MattFlower/agentic-dev-research#29](https://github.com/MattFlower/agentic-dev-research/pull/29)
+  (merged; the 2026-11-17 sweep), run human-review as it ships, then fill attention, risk, a
+  two-or-three section critical path, the author's certainty, and a per-section unproven list
+  by hand from the same diff. A search for `repo:MattFlower/accelerate is:pr` on 2026-11-20
+  returned `total_count` 0, so there is no merged accelerate pull request to use. #29 changes
+  research notes, so it is a weak case for "dangerous if wrong". Ask whether any section is
+  important to follow and not dangerous, or dangerous and not the section to read first. The
+  test fails if that section cannot be said with the two fields, or if a line that would have
+  gone in `notExamined` cannot be placed on the section it belongs to. **Our own idea.** If
+  #29 has no such section, run the same comparison on the next merged pull request that
+  changes code.
+
 ### 15. Interactive or animated explainer for the algorithmic core — `proposed`, cost M, target HR (gated)
 - **Idea:** for a change whose core is an algorithm or state machine, allow one `interactive` block (a sandboxed
   inline script, still no network) that steps through it. A second modality, not limited to algorithms: a narrated
@@ -1009,6 +1577,22 @@ header, the notes list, and the ranked item bodies are unchanged. Notes:
   **PR Lens** animates architecture and data flow inside the pull request, and a step opens the diff
   ([site](https://prlens.dev/)). Stars and posts are on #7. Findings are handed off. Evidence: `vendor`.
   perspica's Learn figure, when the model draws one, is the concept-lesson case of this block. See #1 and #3.
+  **1904, screen on the PR (2026-11-26).** "Pull requests from your agents now show what
+  changed on screen" (2026-11-14)
+  ([news](https://1904.ai/news/pr-shows-the-screen)). For a UI change, the pull request gets
+  a "Visual changes" comment with up to four screenshots the agent took while checking its
+  work. Only screenshots of the exact submitted files qualify. Stale ones are dropped, and
+  the comment says so when none match. Each caption names the page, the view, and the
+  commit. Submitting again updates the same comment. For a bigger change, captioned scenes
+  tied to steps of a UI check become a silent video of at most 45 seconds, recorded only
+  when checks pass on the submitted commit. Evidence: `vendor`. The commit pin is #17. See
+  "Changes (2026-11-26 sweep)".
+  **RunThru (2026-11-26).** Comment `/runthru` on a pull request. An agent uses the feature
+  on the preview and films a narrated walkthrough with captions and chapters. Narration is
+  written only from what is on screen
+  ([hunted.space](https://hunted.space/product/runthru), featured 2026-11-10, 63 upvotes,
+  Product of the Day #39 when read). A peer of Flyovers (2026-11-25 sweep, open PR #41).
+  Evidence: `vendor`. See "Changes (2026-11-26 sweep)".
   **Anatomy (2026-11-11).** A skill that explains an idea by inventing a physical machine whose working
   is the concept. The README's example is a cache key as a pin-tumbler lock. The quick-start prompt is
   a token-bucket rate limiter. The figure is an interactive isometric SVG, with WebGL for effects lines
@@ -1021,8 +1605,32 @@ header, the notes list, and the ranked item bodies are unchanged. Notes:
   Evidence: `vendor` + `engagement`. The README says Anatomy invents the object, so the metaphor is
   not taken from the repository's code and can mislead. A use in HR stays gated, the figure stays tied
   to the real code, and the quiz (#1) is the guard. Not a new row.
+  **video-explainer (2026-12-02).** Peter Yang's open-source skill turns "any topic, doc, codebase, or URL"
+  into a one-minute 1080p explainer in Motion, Illustrated, or 3D style, with voiceover and captions
+  ([repo](https://github.com/petergyang/video-explainer); GitHub API 2026-12-02: 737 stars, 82 forks, MIT,
+  created 2026-11-15). Launch post, 2026-11-25 ([X](https://x.com/petergyang/status/2125609241264456150)), X
+  API 2026-12-02: 1,388 likes, 2,014 bookmarks, 140 reposts, 91 replies, 12 quotes, 79,365 impressions. Three
+  parts carry over to the narrated modality here. A browser review page lets you pause on a frame and pin a
+  comment to it on a scene timeline before the next draft. A written checklist
+  ([eval.md](https://github.com/petergyang/video-explainer/blob/main/skills/video-explainer/eval.md)) asks
+  whether every claim, number, quote, and step was verified against the user's files or primary sources, and
+  whether one concrete example is traced end to end. A `qa.py` pass runs 10 automated checks, and a second
+  agent sends back frames that look like a slide deck or clip art. One part does not carry over: the default
+  audience is "general," with "zero file paths, variable names, error codes, or unexplained acronyms." A video
+  about a change needs the opposite: every scene tied to a `path:line` (#11). Evidence: `vendor` +
+  `engagement`. Not a new row. The gate on this item stays.
 - **Test:** only on PRs tagged algorithmic. Compare quiz and time with and without the block. The narrated
   modality is a separate pass: on 3 PRs, does the reader still open the page for a line the voice mentioned?
+- **Flyovers (2026-11-25).** [Flyovers](https://flyovers.dev/) turns a pull request into an
+  interactive video walkthrough in chapters you can jump to: Components, Deployment, Sequence,
+  State machine, Implementation care, Code walkthrough, Impact (example PR "Add rate limiting to
+  checkout", 7 chapters). Evidence: `vendor`. Narrated video conflicts with the preference for
+  skimmable, code-linked text. Worth testing only as this gated view. Re-render on new commits
+  is #17. See "Changes (2026-11-25 sweep)".
+- **Narrated explainer videos (2026-11-25).** @tonkotsuboy_com built a Claude Code skill that
+  makes narrated explainer videos to digest large pull requests and unfamiliar projects
+  ([post](https://x.com/tonkotsuboy_com/status/2125579370777747775), 3 likes, 4 bookmarks).
+  Evidence: `practitioner`. See "Changes (2026-11-25 sweep)".
 
 ### 16. Attach the page to every limitless PR — `proposed`, cost M, target limitless
 - **Idea:** limitless's deliver stage runs human-review's `collect`/`build` and attaches `review.html` (or a link) to
@@ -1052,6 +1660,11 @@ header, the notes list, and the ranked item bodies are unchanged. Notes:
   requested change would affect behavior, given the developer's intent and the repository before the
   change. This item is the delta of the review page since the reader last looked. The paper does not
   move it. Evidence: `measured-obs` (agents).
+- **1904, commit pin (2026-11-26).** The same product as #15. A screenshot stays only when
+  it shows the exact files submitted. Stale pictures are dropped, and the comment says so
+  when none match. The caption names the commit. The silent video is recorded only when
+  checks pass on the submitted commit. Evidence: `vendor`. This item stays the interdiff of
+  hunks and notes since the last page. See "Changes (2026-11-26 sweep)".
 - **Sources:** `our own idea`. A related review-quality idea is the code-review backlog's C3 "re-review only the fix
   diff".
   **Atlas Review** stores which walkthrough steps the reader marked read, in localStorage, per review.
@@ -1059,11 +1672,116 @@ header, the notes list, and the ranked item bodies are unchanged. Notes:
   large review. This item remains the interdiff of hunks and notes since the last page. See #6 for the
   repo. Evidence: `vendor`.
 - **Test:** count re-read minutes on the second round across 5 feedback loops.
+- **Flyovers, re-render (2026-11-25).** The same product as #15 re-renders the walkthrough on new
+  commits, so it does not drift from the branch. Evidence: `vendor`. See "Changes (2026-11-25 sweep)".
 - **CodeLens cache (2026-11-11).** Parses and descriptions are stored by content hash, so a later
   review pays for content that changed. The explore page also lists what is new or changed since the
   last look, from the snapshot's commit id. The per-change risk pass is not cached yet, and a cached
   "why" can go stale when only callers change. The README is on #7. Evidence: `vendor`. This item
   stays the interdiff of hunks and notes since the last page.
+- **Diff Broker, since you looked (2026-11-30).** The same page as #1.
+  [site](https://diff.broker/). "Only what changed since you looked." "A NEW! sticker marks a card
+  whose code changed after you last looked. Open it and see only the files and lines that moved. A
+  rebase that changes nothing stays quiet, and your agent can explain the change in plain words."
+  The re-quiz, only about what changed, and whether the score is of the current version, are #1.
+  Evidence: `vendor`. See "Changes (2026-11-30 sweep)".
+
+## Changes (2026-11-20 sweep)
+
+This section sits after #17 and before the shipped table. The new item, #19, sits between #14
+and #15. Open PR #31 inserts its changelog after the 2026-11-17 section and before the second
+`## A. Ranked`, and appends to #1, #2, #3, #5, #9, and #11. Open PR #33 inserts its changelog
+before the 2026-11-17 heading, appends to #1, #2, #5, #8, #9, #11, #12, and #16, and appends
+at the end of the hand-off list. Those hunks do not include the lines around ### 15, the end
+of #17, or the Level Up hand-off bullet. Item bodies #1 through #18 are unchanged. The
+findings are here. Notes:
+[`notes/sweep-2026-11-20.md`](notes/sweep-2026-11-20.md).
+
+- #19, new. Attention (`skim` / `review` / `scrutinize`) and risk (`low` / `medium` / `high`)
+  on each section, a critical path of two or three sections "if you only have five minutes",
+  the author's certainty, and a per-section `unproven` list. Garden,
+  [concepts](https://docs.gardenscm.ai/concepts/walkthroughs/) and
+  [reference](https://docs.gardenscm.ai/reference/walkthrough/). No date on either page.
+  Evidence: `vendor`. No outcome data. The brief's X search for gardenscm.ai / "garden pr
+  explain" returned 0 posts. This session's X calls returned `client-forbidden`. The 0 was
+  not re-counted. Human-review has one page-level risk, a file tier of careful or skim, a
+  focus list of three to six, and one held-back `notExamined`. Open PR #33's Qodo reading
+  plan is one axis (close attention versus skim) on #8. It is not this split. Cost S. Placed
+  below #14 and above #15. No other row moves. The test is on merged pull request #29.
+  Accelerate has no pull requests (`total_count` 0 on 2026-11-20).
+- #11 Grounded claims. Garden: a block's claim is established by its own proof plus the
+  claims of its children, and each proof entry is exactly one kind (`test`, `command`,
+  `attachment`, `pointer`, `external`, or `note`). "Garden does not verify proofs". A
+  `pointer` can be any code, in the diff or not. Proofline's walkthrough puts cited code
+  beside each step, and "illustrations are labeled as illustrations and are not checked
+  against the code"
+  ([post](https://proofline.sh/blog/faster-reviews-and-walkthroughs/), 10 Nov 2026). newpr's
+  stated density is "3–6 line anchors per paragraph"
+  ([page](https://jiwonme.github.io/newpr/)). Author check's "claims unsupported by the
+  implementation" is the other half of that Proofline line. The omitted-behavior half is
+  #18. Evidence: `vendor`. The item body is unchanged.
+- #18 Intent map. Garden shows the hunks no block covers as an "unaccounted for" list. "An
+  uncovered hunk is a signal that the author judged it didn't need explaining". Proofline's
+  Author check "highlights behavior omitted from the description or claims unsupported by
+  the implementation." The omitted behavior is this item. Evidence: `vendor`. The item body
+  is unchanged.
+- #8 Lines to read. Garden's sibling order "is the reading order — it is never re-sorted."
+  `layout` is `top-down`, `bottom-up`, or `sandwich`. That is an author-chosen order. The
+  shipped `focus` and `concerns` already are. The page does not describe a semantic diff or
+  a call-graph walk, so this item does not gain a design change. AR Labs' Comprehend guide
+  is a fixed order (overview, runtime flow, architecture placement, five to nine reading
+  chunks with margin notes, a file map, invariants), "Flow order, not file order"
+  ([page](https://arlabs.tech/engineering/understanding-agent-written-code), Rev 2026-11-13).
+  A pointer only. Evidence: `vendor` for Garden, `practitioner` for AR Labs. The item body
+  is unchanged.
+- #5 Decision log. Garden: "This is deliberately not a session dump." The walkthrough is
+  frozen at merge as "a permanent record of why this was done and what was verified".
+  AR Labs writes the walkthrough during the build, "one entry per step, recording what
+  changed and why, in the order it happened", "because a walkthrough reconstructed
+  afterwards from the diff loses the why." Evidence: `vendor` and `practitioner`. The item
+  body is unchanged.
+- #6 "Ask about this". Proofline: "choose Ask about this, or select specific lines and
+  choose Ask about lines." An answer that "cites code and leaves nothing unsettled" is
+  saved under "Answered questions for other organization members." Evidence: `vendor`. The
+  item body is unchanged.
+- #17 "Since you last looked". Proofline: after a later push, "the answer stays under steps
+  whose code did not change, while Changed markers identify rewritten steps. The earlier
+  walkthrough remains available for comparison." Garden keys "I have seen these hunks" by a
+  content hash of the covered lines, so a re-blocked walkthrough does not force a re-read
+  of lines already seen. Evidence: `vendor`. The item body is unchanged.
+- #12 Split and size advisor. newpr "analyzes file dependencies, groups changes by concern,
+  and creates a chain of small, focused PRs — each building on the last." "Topological sort
+  ensures each PR builds cleanly on its parent." It "Publishes as connected draft PRs on
+  GitHub." `$ bunx newpr --web`. It "Auto-detects Claude, OpenCode, or Codex". The page
+  also prints "10k+ Lines handled per PR" and "<2min Full analysis". Those are the page's
+  figures. No study. Not an outcome. Evidence: `vendor`. #12 still proposes the split. It
+  does not open the pull requests. The item body is unchanged. The brief's X search found
+  no posts. This session did not re-count.
+- #1 Quiz. AR Labs' Comprehend "can finish with a short self-check quiz. It is run on demand
+  by a person who wants to understand, never as a gate." The page's rule is "Explain, then
+  ask." The ask-before-reveal slice already on this item is the other order. That slice
+  stays. Evidence: `practitioner`. The worked example is labeled illustrative. The item
+  body is unchanged.
+- #3 `teach-code`. The same page's Code Tutor writes a guide before the person writes code
+  ("purpose, current structure, dependents, likely pitfalls and a suggested order of
+  work"), edits nothing in that phase, then tutors while "the person writes every line."
+  The page attributes the first phase to Geoffrey Litt's essay "Code like a surgeon" and
+  links it. This pass did not read the essay. The Walkthrough skill is a linear codebase
+  tour whose excerpts "are pulled from the real files by a command, using Simon Willison's
+  Showboat tool." Showboat is already on #4 and on the shipped table. Evidence:
+  `practitioner`. The item body is unchanged. Open PR #31's rederive note is a different
+  tutor and is not copied.
+- #7 Blast radius. Comprehend "adds a C4 diagram showing only what moved" when the change
+  altered the structure. Proofline: "walkthrough steps can show consumers in related
+  repositories". Same organization and GitHub installation, and only when every reader of
+  the pull request can read that repository. A pointer. No design change. The item body is
+  unchanged.
+- Hand-off: Proofline's Maintainability and quality review, same post as the walkthrough.
+  Off by default. The bullet is in the hand-off list. The 9× figure on that post is review
+  runtime ("From November 4 to November 9, daily median review time fell from 31 minutes
+  to 3.6 minutes"). It is not a comprehension result, and it is not on a ranked item.
+- Rank: one new row, #19, between #14 and #15. Nothing else moves. Status of #1–#18 stays
+  `proposed`.
 
 ---
 
@@ -1132,6 +1850,49 @@ list. The other sweep changelogs sit with the draft history, lower in this file.
   where it is. Moving that section would cut text open PRs #19 and #21 insert into. TARS, already on
   #9, was null on correctness. Nothing else moves. No new row. The tone pad widens #9 and stays cost S.
 
+## Changes (2026-11-24 sweep)
+
+This section sits after the 2026-11-16 changelog and before Hand off. Open PR #31 inserts its
+changelog after the 2026-11-17 section and before the second `## A. Ranked`, and appends to #1,
+#2, #3, #5, #9, and #11. Open PR #33 inserts its changelog before the 2026-11-17 heading, and
+appends to #1, #2, #5, #8, #9, #11, #12, and #16. Open PR #35 inserts item #19 between #14 and
+#15, and its changelog after #17 and before the shipped table. Open PR #37 inserts its changelog
+between the shipped table and this 2026-11-16 section, and edits the reading-order cell. The #5
+paper sits inside Sources, after Tracybot and before "The earlier report". The inline peer sits
+after the Theseus paragraph on #5. The #9 line sits after the level-check bullet and before SAFE.
+The #11 caution sits between "Why it sits here" and "Test". Those lines are in none of the four
+diffs. The shipped table is unchanged. A trial merge with each of the four applied cleanly.
+Rank unchanged. No new numbered item. Notes:
+[`notes/sweep-2026-11-24.md`](notes/sweep-2026-11-24.md).
+
+- #5 Decision log. Catalan et al., "Useful but Unwieldy: How Software Engineers Perceive the
+  Design of Chain-of-Thought Explanations in Coding Agents"
+  ([arXiv 2611.30894](https://arxiv.org/abs/2611.30894); Samsung R&D Philippines / Hanyang /
+  UC Berkeley). Survey of 36, and semi-structured interviews, on chain-of-thought messages in
+  Cline. Valued for transparency, scrutability, and trust. Too verbose, mismatched to expertise,
+  and "detached" ("the agent monologue-ing, like it's talking to itself"). Engineers mostly skip
+  them and "re-attach" only when they suspect an error, then scan the reasoning for the cause.
+  They asked for "visual links of answers back to the chain of thought" and "grouping of relevant
+  contexts and reasoning". The authors propose visible links from the chain of thought to the
+  agent's output, building on Callisto. Takeaway: keep decisions short and collapsed by default,
+  link each decision to the exact hunk it explains, and make the log the place to jump when a
+  reader distrusts a hunk. Evidence: paper (qualitative, n=36, no controlled task measure). The
+  method's interview count is 4. See the note.
+- #9. One line. The same paper. Expertise mismatch was a main reason engineers abandoned the
+  explanations. DC1 is an up-front "getting-to-know" step that asks expertise and goals.
+- #11. Section 4.3 of the same paper. Fewer participants wanted visualizations for the source
+  code (8.3%) than for the prose parts (19.4%). "Adding it (visualizations) to code would just
+  be bloat". Diagrams should sit beside the code, not replace it. Filed here, not on #15. The
+  interactive block already says it does not replace the page.
+- Shipped reading order and grouping. [inline.dev Walkthroughs](https://inline.dev/docs/walkthrough.html).
+  2–6 ordered layers, file ranges, and Mermaid diagrams; a visual recap with before/after
+  wireframes and data-model and endpoint cards for UI and API changes; an "Ask inline" chat
+  scoped to the diff. Off by default. Two passes by a fast model. The diff is frozen into a
+  shareable link. Evidence: `vendor`. The bullet sits beside Theseus on #5, which already calls
+  that change list a peer of these rows. The table cells are unchanged. Open PR #37 edits the
+  reading-order cell.
+- Rank: unchanged. No new numbered item.
+
 ## Hand off to Code Review Research Bot (review quality and bug finding, out of scope here)
 
 - **Co-Review findings, verdict, and GitHub post (2026-11-11).** Proposed findings, a submit verdict, and an optional post of that review to GitHub. The audit guide, the check question, and coverage stay on #3, #1, and #2. [workflows](https://sdsvn.github.io/co-review/docs/guides/workflows/).
@@ -1184,6 +1945,14 @@ list. The other sweep changelogs sit with the draft history, lower in this file.
   stewardship and PR size. Review quality, for the code-review backlog. Not a way for a person to
   understand a change
   ([arXiv 2611.18939](https://arxiv.org/abs/2611.18939)).
+- **Proofline Maintainability and quality review (2026-11-20).** The 10 Nov 2026 post. It
+  examines unnecessary complexity, implicit assumptions, duplicated responsibilities, and
+  verification gaps introduced or worsened by a change. For each simplification candidate,
+  the review must explain a concrete maintenance cost, cite the source, and suggest a
+  smaller alternative. "Style preferences and unsupported concerns are excluded". The
+  feature is off by default. Review quality. The walkthrough,
+  Author check, Ask about this, and the Changed markers stay on #11, #18, #6, and #17.
+  [post](https://proofline.sh/blog/faster-reviews-and-walkthroughs/).
 - **CodeRabbit, code explainability for AI-generated PRs** (Brandon Gubitosa, 2026-08-13): check intent against the
   diff, read a walkthrough, trace blast radius, then read adversarially. The guide cites a 470-PR report for higher
   issue rates in AI-authored pull requests (10.83 issues per PR versus 6.45, readability more than 3×, logic and
@@ -1195,6 +1964,20 @@ list. The other sweep changelogs sit with the draft history, lower in this file.
 - **Trail of Bits Review Walkthrough, findings half.** Each step can list bugs, security, validation, API design, or
   performance, with a severity, anchored to a diff line
   ([page](https://trailofbits.com/skills/review-walkthrough/)). The HTML walkthrough is a shipped peer.
+- **Warp merge-risk, the score (2026-12-01).** Ben Holmes, 2026-11-29. A low, medium, or high
+  merge risk from alignment, impact, verification, rollback cost, and error detection. The blog
+  says impact and verification weigh the most. The skill keeps the numerical score out of the
+  write-up. Review triage, for the code-review backlog. Impact, the recovery steps, error
+  detection, and the show-me visuals stay on #7 and #11.
+  [blog](https://www.warp.dev/blog/agent-risk-assessment-code-review),
+  [skill](https://github.com/warpdotdev/common-skills/blob/main/.agents/skills/merge-risk/SKILL.md).
+  [X](https://x.com/BHolmesDev/status/2127067108588618169): 250 likes, 419 bookmarks, 38 replies,
+  17 reposts, 18,187 impressions (supplied 2026-12-01, not re-counted here).
+- **Trail, review actions (2026-12-01).** Find problems on a selection, posting notes to GitHub as
+  one review, and Edit mode, which lets Claude Code change files in Trail's checkout of the pull
+  request. Explain in read-only Ask mode is #6. The fold is #20. Chapters are #8 and #11. Viewed
+  marks are #17.
+  [write-up](https://dev.to/johndiego/ai-writes-code-faster-than-i-can-review-it-so-i-built-trail-4jha).
 - **f-labs html-code-review.** Severity-coded findings in the HTML artifact
   ([skill](https://github.com/f-labs-io/agent-html-skills/blob/main/plugins/html-skills/skills/html-code-review/SKILL.md)).
   The explainer half is a shipped peer.
@@ -1210,6 +1993,11 @@ list. The other sweep changelogs sit with the draft history, lower in this file.
   evidence bundle (scenarios, what happened, screenshots, and what it could not cover) before a person opens the
   diff ([X](https://x.com/ClipboardEng/status/2117624478213537983): 1 like, 116 impressions, X API 2026-11-05).
   Those results are the post's. They were not re-measured here.
+- **Warp, skip review when the effect is obvious (2026-12-03).** A software-factory post lets the
+  agent skip adversarial code review when a change's full effect is obvious on sight (copy tweaks,
+  flag flips, config), plus a security-check stage that escalates to human review
+  ([X](https://x.com/BHolmesDev/status/2128230520068915221): 368 likes, 708 bookmarks, supplied with
+  this sweep, not re-counted). Review policy. Not a way to understand a change.
 - **Atlas Review, findings and verdict** (Loomtide, launch post 2026-11-10). Structured findings with file
   paths, severity, and suggested fixes. The app labels open high-severity findings as blocking approval.
   The marketing page says Atlas does not configure GitHub required checks or branch protection, and that
@@ -1220,6 +2008,10 @@ list. The other sweep changelogs sit with the draft history, lower in this file.
   [repo](https://github.com/Loomtide/atlas-review) (0 stars, GitHub API 2026-11-10T13:24:25Z).
   [X](https://x.com/avinashpdy/status/2119996488168231062): 3 likes, 0 bookmarks, 4 replies, 170 views,
   fxtwitter at that same clock read. X API `get_posts_by_id` returned `client-not-enrolled`.
+- **Tufano et al., AI-generated code issues (2026-11-25).** "AI-Generated Code Issues: A Taxonomy
+  from Repository Histories, AI Conversations, and Developer Interviews." 87 issue types from 914
+  commits, 299 AI conversations, and 20 interviews. Review quality, out of scope here.
+  [arXiv 2611.32676](https://arxiv.org/abs/2611.32676).
 - **IronBee Code Review**: same launch post as Code Wiki. The post's note_tweet claims 67.4 F2 and 75.3 Recall
   on the Martian Code Review Benchmark ([X](https://x.com/serkan_ozal/status/2117633673461674225)).
 - **Repowise v0.60 PR bot.** A reply on a review thread becomes a decision that later reviews apply, and the
@@ -1232,6 +2024,72 @@ list. The other sweep changelogs sit with the draft history, lower in this file.
 - **Old #3 slice explainer, old #10 repo onboarding course, old #14 learner profile → #3 `teach-code`** (2026-11-01).
   They are the same skill at three sizes: one lesson, a course, and the state that connects them. `teach` shows the
   state layer is what makes a multi-session course work (mission, learning records, zone of proximal development).
+
+## Changes (2026-12-01 sweep)
+
+This section sits after Merged and before the 2026-11-10 changelog. The lines around that boundary
+are in none of the open code-understanding diffs #31, #33, #35, #37, #39, #41, #43, #45, and #47.
+Each of those that adds a changelog uses a different `##` boundary. #45 adds no changelog section.
+A trial merge of this branch with each of the nine applied cleanly on 2026-12-01 and was not kept.
+The draft header, the notes list, and the shipped table are unchanged. Open PRs edit them. Notes:
+[`notes/sweep-2026-12-01.md`](notes/sweep-2026-12-01.md).
+
+- #11 Grounded claims, and the HR build checks. explain-diff-html, Malav Shah, 2026-12-01.
+  [write-up](https://dev.to/malav2110/i-built-an-ai-tool-that-explains-pull-requests-the-hard-part-was-making-it-checkable-2fc1),
+  [repo](https://github.com/malav2110/explain-diff-html). GitHub API on 2026-12-01: 20 stars, 9
+  forks, MIT. The shipped row still says 19 stars. That row was left unchanged. A check has to be
+  shown to fail: the first grep/sed/awk validator passed every sample, adversarial pages exposed
+  false passes and false fails, and the replacement parses the HTML into a tree. One broken page
+  per check (short commit hash, Markdown link without `?plain=1`, quiz option named by position),
+  each failing only its own check, plus one clean page. `file:line` links use the full commit
+  hash, Markdown uses `?plain=1`, and the builder strips `x-access-token` and links only to
+  github.com. 34 references across eight sample pages were unlinked before that. An unverified
+  claim names the pull request, branch, or commit. Unresolved questions about a person's credit
+  stay off the page. The bundle also has to load when the host project is CommonJS. Evidence:
+  `practitioner`. show-me, read from
+  [SKILL.md](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md),
+  is the text-diagram set on this row: call trees, component trees, shallow file trees,
+  pseudocode, Mermaid, and `+`/`-` sketches that keep the surrounding structure. Evidence:
+  `vendor`. Trail's rule that every hunk is in exactly one chapter, with a chapter of its own for
+  anything unplaced, is a second source for hunk coverage. Diff Broker's "every hunk must be
+  covered" is on open PR #47 and is not copied onto this branch. Evidence: `vendor`.
+- #1 Quiz. The same write-up's blind quiz-taker, in progress: a second model sees the page without
+  the answers. A miss means the explanation has a gap. An easy pass means the page gave the answer
+  away. Evidence: `practitioner`. Cost unchanged.
+- #2 Measure it. Six runs of one pull request produced 2,245 to 2,552 words, so one before/after
+  pair cannot judge a prompt change. Also "should not trigger" evals (fix a test, review a pull
+  request). The counts are the author's. Evidence: `practitioner`. The item stays the measurement
+  row. Cost unchanged.
+- #9 Two-depth. The same author is working on beginner and familiar levels, still in progress.
+  Evidence: `practitioner`. TARS stays the measured result on this row. The row does not move.
+- #5 Decision log. The credit rule above: a decision entry is the author's sourced why, and the
+  page does not carry an unresolved question about someone's credit. Evidence: `practitioner`.
+- #7 Blast radius. Warp's understanding half: a compact visual of what the change is wired into,
+  impact including sensitive paths, a step-by-step rollback (two-way door or one-way door), and
+  whether monitoring would catch a break. The "if this breaks" block is this note, not a new row.
+  #10 keeps the fail-closed migration rollback. Evidence: `vendor` + `engagement`. X counts, as
+  supplied for 2026-12-01 and not re-counted: 250 likes, 419 bookmarks, 38 replies, 17 reposts,
+  18,187 impressions.
+  [blog](https://www.warp.dev/blog/agent-risk-assessment-code-review),
+  [post](https://x.com/BHolmesDev/status/2127067108588618169).
+- #8 Lines to read. Trail's chapter order (data shapes, core, callers, tests, mechanical last) and
+  the 8 chapters on the 29-file, 105-hunk pull request. Evidence: `vendor`. The row stays cost M.
+- #20 Fold an unedited move. New row, cost S, target HR, status `proposed`. Confirmed absent on
+  `main`: searches for `moved`, `relocat`, and `move-only` do not name a move-detection item. #8's
+  idea already says "Collapse moves" inside a cost-M tree-sitter diff. The nine open pull requests
+  were searched too. Their "moved" hits are diagrams of what moved, or an interdiff of lines that
+  moved, not a pure-move fold. Trail, 0 stars, created 2026-11-25. The author's one pull request
+  had 273 lines that only moved. Test: `git diff --color-moved=zebra` and `--color-moved-ws` on a
+  real refactor in accelerate or limitless. An edited line that folds fails. Evidence: `vendor`.
+- #6 Ask. Trail's Explain: Claude Code reads the repo at the head of the change, read-only Ask
+  mode. Evidence: `vendor`.
+- #17 Interdiff. Trail keys a Viewed mark to the hunk's content, so progress survives a new commit
+  and only a hunk whose content changed comes back. The item body is unchanged. Open PRs #33, #35,
+  #41, #43, and #47 insert on that item. Evidence: `vendor`. Cost unchanged.
+- Hand-off: Warp's low/medium/high score, and Trail's Find problems, GitHub post, and Edit mode.
+- Rank: existing rows stay in their order. Nothing moved up or down. #20 is the new row, placed
+  after #10 and before #11. The reason is in that item. A 0-star write-up does not pass a measured
+  row or a better-sourced cost-S row. #19 stays on open PR #35 and is not a heading on this branch.
 
 ## Changes (2026-11-10 sweep)
 
@@ -1324,6 +2182,29 @@ Notes: [`notes/sweep-2026-11-13.md`](notes/sweep-2026-11-13.md).
   ([post](https://cline.bot/blog/cline-v3-39-explain-changes)).
 - Hand-off: nothing new for review quality. PR Explainer's findings half is already handed off.
 
+## Changes (2026-12-02 sweep)
+
+Notes: [`notes/sweep-2026-12-02.md`](notes/sweep-2026-12-02.md).
+
+- #1 Quiz. Explanation Gate, arXiv 2602.20206: randomized, N=78 novices, teach-back judged on a SOLO rubric
+  before AI code could be applied. AI-off maintenance failure 77% unrestricted vs 39% gated, median 14.2
+  minutes added. Evidence: `measured-RCT` (novice sample). Proposes an optional "explain it back" box after
+  the pass, scored against the `path:line` fact checklist, result in the export, no gate. Quiz cost unchanged;
+  the box is S–M.
+- #15 Animated explainer. Peter Yang's video-explainer: frame-pinned review comments, an eval checklist that
+  asks for claims verified against the user's files, 10 automated QA checks, and a second agent that rejects
+  slide-like frames. Its default "general" audience strips file paths, which a change video cannot do.
+  Evidence: `vendor` + `engagement` (1,388 likes, 2,014 bookmarks, 79,365 impressions, X API 2026-12-02).
+- #9 Two-depth. Chris Graffagnino's explain-diff: summary, teach-me, and expert modes, chosen by the reader.
+  Evidence: `vendor` (28 stars).
+- #5 Decision log. arXiv 2612.01940: decisions are the human contribution and agents leave traces of them;
+  identifying them automatically is an open question. Evidence: position paper.
+- Hand-off to Code Review Research Bot (not ranked here): arXiv 2612.01434 (Treude, review by exception),
+  arXiv 2612.01914 (code slop in long-horizon agents), arXiv 2612.00544 (effort opacity in review of
+  AI-assisted work).
+- Rank: no row moves and no new row. The Explanation Gate strengthens #1, which is already first. #19 stays on
+  open PR #35 and #20 on open PR #49; neither is a heading on this branch.
+
 ## Changes in draft 3 (2026-11-02)
 
 - #1 and #2: (Im)Paired Programming added as supporting `measured-RCT` evidence. #2's test adds an "extend it
@@ -1343,6 +2224,44 @@ Notes: [`notes/sweep-2026-11-13.md`](notes/sweep-2026-11-13.md).
 - "Who to ask" is now #11. The old #9–#13 are now #10–#11 and #13–#15.
 - Shipped reading-order notes: Replicas Review guided tour.
 - Hand-off: the XAI trust study ([arXiv 2607.24601](https://arxiv.org/abs/2607.24601)).
+
+## Changes (2026-12-03 sweep)
+
+This section sits before the 2026-11-12 changelog. The 2026-12-02 sweep inserts before draft 3, and
+the 2026-12-01 sweep inserts before the 2026-11-10 changelog. Source lines were appended after
+anchors those branches do not use. Notes:
+[`notes/sweep-2026-12-03.md`](notes/sweep-2026-12-03.md).
+
+- #9 Two-depth. SmartLens Learn view, [arXiv 2611.34377](https://arxiv.org/abs/2611.34377): APIs,
+  language features, and annotations the agent used that never appear in the developer's own commits
+  (up to 253 on 8 OSS repos with agent co-authored commits). Open the deep background only for APIs
+  and idioms in the diff that are absent from the reader's own git history. Test on a real
+  agent-written PR in accelerate or limitless. Evidence: preliminary tool paper, no user study.
+  Medium-low.
+- #8 Lines to read. The same paper ranks pending changes with
+  `p = 100*(0.5*origin + 0.3*size + 0.2*(1 - familiarity))`. The familiarity term is the reader's
+  prior authorship of the file. The authors call the formula their own heuristic, and cite that
+  reviewers find more defects in the files they see first. Unvalidated. Same evidence.
+- #13 Who to ask. The same git-history familiarity data. Same evidence.
+- In the notes, not a new row: SmartLens Risk hotspots are files that change often, are mostly
+  AI-written, and the developer barely knows. That score predicted later bug fixes as well as or
+  better than plain churn, and the authors say part of that gain is recency. Attribution got 8 of 12
+  scripted IDE scenarios right.
+- #1 Quiz. Qiao, Haque, and Hundhausen, [arXiv 2609.33712](https://arxiv.org/abs/2609.33712): separate
+  rubrics for explaining the process and explaining the solution. Test pass rate and understanding
+  agreed for 8 of 10 and split for 2. Passing tests is not evidence of understanding. Keep the two
+  question types apart. Evidence: low (n=10, descriptive). The authors say the patterns do not
+  generalize.
+- #11 Grounded diagrams and #7 blast radius. Glimpse
+  ([repo](https://github.com/svailla4/glimpse)): the agent writes a short view spec naming components
+  and data sources; local analyzers compute the data; a browser viewer renders it. The model never
+  hand-draws the diagram or relays the data. Evidence: `vendor`, unverified, low.
+- Hand-off to Code Review Research Bot (not ranked here): Warp's software-factory post
+  ([X](https://x.com/BHolmesDev/status/2128230520068915221), 368 likes, 708 bookmarks, supplied with
+  this sweep) lets the agent skip adversarial code review when a change's full effect is obvious on
+  sight (copy tweaks, flag flips, config), plus a security-check stage that escalates to human
+  review.
+- Rank: no row moves and no new row.
 
 ## Changes (2026-11-12 sweep)
 
@@ -1487,6 +2406,51 @@ the commands.
   codebase-memory-mcp, Floorplan, IronBee, PR Lens, DiffNotes, perspica, or Qodo.
 - Notes: [`notes/sweep-2026-11-06.md`](notes/sweep-2026-11-06.md).
 
+## Changes (2026-11-30 sweep)
+
+This section sits after the draft 6 changelog and before `## Rejected`. The lines around that
+heading match on open PRs #31, #33, #35, #37, #39, #41, #43, and #45. The seven that add a
+changelog each use a different `##` boundary. #45 adds no changelog section. The draft header and
+the notes list under it are unchanged. There is no `RESEARCH.md` in this repo. Notes:
+[`notes/2026-11-30.md`](notes/2026-11-30.md).
+
+- #1 Comprehension quiz. [Diff Broker](https://diff.broker/) opens a pull request card as "a lesson,
+  not a wall of diff": what the author says, the background, the intuition, a walkthrough with the
+  mechanical edits set aside, the full diff, the discussion, and a short quiz. "First-try scoring,
+  pass at 80%. The card shows whether you understood the current version, and when the pull request
+  moves on, it asks again only about what changed." Companion gem
+  [diffbroker](https://rubygems.org/gems/diffbroker) 0.17.2 (November 16, 2026; RubyGems on
+  2026-11-30: 4,207 total downloads, 216 for this version). Evidence: `vendor`. **Our own idea:**
+  when the page is rebuilt after feedback, re-quiz only on the interdiff, and show whether the
+  reader's understanding is of the current version. The rank stays with the measured quiz results.
+- #17 "Since you last looked". The same page: "Only what changed since you looked." A NEW! sticker,
+  only the files and lines that moved, and "A rebase that changes nothing stays quiet." The re-quiz
+  on what changed is #1. Evidence: `vendor`.
+- #11 Grounded claims. "A separate verifier pass must support every claim in the walkthrough and
+  the quiz, and every hunk must be covered." "Walkthroughs should pull snippets from the source
+  with tools" (the page also says a model that retypes code can invent it). Rationale, pointers
+  only: Geoffrey Litt, "Understanding is the new bottleneck"; Margaret-Anne Storey, "Cognitive
+  debt"; Andy Matuschak, "Why books don't work". The page also names Simon Willison beside Storey
+  and Quantum Country beside Matuschak. #19 is not a heading on `main`. Evidence: `vendor`.
+- #6 "Ask about this". Select a line, a comment, or a paragraph. The agent's quote includes the
+  file and lines, or the comment. Claude Code or Codex, in a separate worktree. Evidence: `vendor`.
+- #3 `teach-code`. [Intraview](https://www.intraview.ai/) (VS Code) stores agent-generated tours as
+  JSON in the repo, "detects drift when the underlying code changes and prompts you to update", and
+  CMD+H captures path, lines, and snippet. [CodeTours](https://codetours.ai/) turns a Git URL or a
+  pull request into an 8–15 step browser tour. Three panels: step list, code, narration. The
+  example steps include a background worker the 8–15 sentence does not name. Both are
+  corroboration. Not a new row. Evidence: `vendor`.
+- #7 Blast radius. [Nodeway](https://nodeway.app/), a local app, maps functions, routes, tables,
+  imports, and calls with the TypeScript compiler and tree-sitter for thirteen more languages. The
+  page says "87 seconds for Twenty's 29,645 files" and that every pull request "opens with what to
+  read first and everything it reaches." The same page's table lists that repo at 1m 27s, measured
+  16 Nov 2026 on a MacBook Pro (M1 Pro, 16 GB), cold runs, test files left out. The 87 s figure is
+  vendor-reported. Evidence: `vendor`.
+- #15 Narrated explainer. The item body is unchanged. One low-signal pointer is in the notes: an X
+  post, evidence weak. X API search for the weekend was forbidden, so the "quiet weekend" claim is
+  unverified. See the note.
+- Rank: unchanged. Vendor evidence does not move a row above a measured one. No new numbered item.
+
 ## Rejected
 
 - **mind-expander** ([repo](https://github.com/mbbill/mind-expander), 103 stars per the GitHub API on 2026-11-05).
@@ -1499,6 +2463,62 @@ the commands.
   [X](https://x.com/arsene_btc/status/2117723494762844600). Rejected because it draws a logo-rich stack diagram
   from a one-sentence description, not from reading the repo. README candy, not code understanding of existing
   structure.
+
+## Changes (2026-11-26 sweep)
+
+This section sits after Rejected and before the 2026-11-09 changelog. Open PR #31 inserts its
+changelog after the 2026-11-17 section and before the second `## A. Ranked`, appends to the ends of
+#1, #2, #3, #5, #9, and #11, and adds a notes pointer after the 2026-11-13 sweep line. Open PR #33
+inserts its changelog before the 2026-11-17 heading, appends inside #1 (after Risk, before Quiz
+shape), #2, #5, #8 (after code-walkthrough), #9, #11 (after Test, before Code Tour), #12, and #16,
+and appends at the end of the hand-off list. Open PR #35 inserts item #19 between #14 and #15, its
+changelog after #17 and before the shipped table, and a hand-off bullet after the Level Up bullet.
+Open PR #37 inserts its changelog between the shipped table and the 2026-11-16 changelog, appends
+to #3, #6, and #11 (after Graphify, before Why it helps), and edits the reading-order cell. Open
+PR #39 inserts its changelog after the 2026-11-16 section and before Hand off, and appends to #5,
+#9, and #11 (between Why it sits here and Test). Open PR #41 inserts its changelog at the end of
+the file, after the 2026-11-09 section, a pointer after the 2026-11-12 sweep line, and appends
+inside #1 (after the 2026-11-13 output-prediction paragraph), #8 (after Test, before
+code-walkthrough), #11 (in the Idea bullet, after "This item does not redo it."), #15 (after
+Test), #17 (after Test, before the CodeLens cache bullet), and the hand-off list (after Atlas
+Review, before IronBee).
+
+The 2026-11-26 pointer sits after the "How this is ranked" paragraph and before the evidence
+labels. The #7 sentence sits after the Rasoi bullet and before ### 8. The #8 sentence sits at
+the end of Sources, after the structured-reveal paragraph and before Why it helps. The #11
+sentence sits at the end of the Idea bullet, after SAFE and before Sources. The #12 sentence
+sits in Sources, after Dyff and before gavel. The #15 sentences sit in Sources, after the
+perspica Learn line and before Anatomy. The #17 sentence sits after the Idea bullet and before
+Sources. Those lines are in none of the six diffs. The draft header, the notes list that stops
+at the 2026-11-06 note, the shipped table, and the hand-off list are unchanged. A trial merge
+with each of #31, #33, #35, #37, #39, and #41 applied cleanly.
+Rank unchanged. No new numbered item. Notes:
+[`notes/sweep-2026-11-26.md`](notes/sweep-2026-11-26.md).
+
+- #7. [Archify](https://github.com/tt-a1i/archify) `archify-pr`, `vendor` + `engagement` (GitHub
+  API `stargazers_count` 100316 on 2026-11-26). Views follow the change, and unchanged context
+  stops at one hop. v3.3.0 released 2026-11-22. X is weak: 5 likes on the
+  [EthanLinAI](https://x.com/EthanLinAI/status/2125925092970664446) post when read. No measured
+  outcome.
+- #11. The same skill. One merged superset per view, removed elements drawn as ghosts in place,
+  attached to a GitHub pull request or a GitLab merge request. The reference says the diagrams
+  never grade the change. Deterministic layout-verification gates in the CLI. `vendor`.
+- #12. Archify preflight materiality, from changed files, changed lines, and path classes. A
+  small schema or migration change still qualifies. `vendor`.
+- #15. [1904](https://1904.ai/news/pr-shows-the-screen) (2026-11-14), `vendor`. A "Visual
+  changes" comment, up to four screenshots, and a silent video of at most 45 seconds.
+  [RunThru](https://hunted.space/product/runthru), `vendor`, featured 2026-11-10, 63 upvotes,
+  Product of the Day #39 when read. A peer of Flyovers (2026-11-25 sweep).
+- #17. 1904 drops a screenshot that is not of the exact submitted files, and records the video
+  only when checks pass on the submitted commit. `vendor`.
+- #8. LeadDev, "The AI Code Review Report 2026", `survey`, vendor-partnered. 377 engineers and
+  engineering leaders. Key takeaways: 26% "fully understand the AI code they review", and 68%
+  "don't always know which changes need deeper scrutiny". The full report is behind login. A
+  pointer only.
+- Notes only, no item body: [Codiff](https://github.com/nkzw-tech/codiff), OSS,
+  `stargazers_count` 1485 on 2026-11-26. A peer for uncommitted-change walkthroughs. RunThru's
+  pass/fail grade, and the rest of the LeadDev report, stay in the sweep note.
+- Rank: unchanged. No new numbered item.
 
 ## Changes (2026-11-09 sweep)
 
@@ -1529,5 +2549,51 @@ so it can merge with open PR #13, which rewrites that header for the 2026-11-06 
   job is a rule on the decision log plus a lesson stop. A new number would shift the items PR #13 cites.
 - Left off the ranked list: Kiln's codebase-onboard line (0 likes, 25 views on the same mirror read).
   Already covered by the onboarding skills on #3.
+
+## Changes (2026-11-25 sweep)
+
+This section sits at the end of the file, after the 2026-11-09 changelog. Open PR #31 inserts its
+changelog after the 2026-11-17 section and before the second `## A. Ranked`, appends to the ends of
+#1, #2, #3, #5, #9, and #11, and adds a notes pointer after the 2026-11-13 sweep line. Open PR #33
+inserts its changelog before the 2026-11-17 heading, appends inside #1 (after Risk, before Quiz
+shape), #2, #5, #8 (after code-walkthrough), #9, #11 (after Test, before Code Tour), #12, and #16,
+and appends at the end of the hand-off list. Open PR #35 inserts item #19 between #14 and #15, its
+changelog after #17 and before the shipped table, and a hand-off bullet after the Level Up bullet.
+Open PR #37 inserts its changelog between the shipped table and the 2026-11-16 changelog, appends
+to #3, #6, and #11 (after Graphify, before Why it helps), and edits the reading-order cell. Open
+PR #39 inserts its changelog after the 2026-11-16 section and before Hand off, and appends to #5,
+#9, and #11 (between Why it sits here and Test).
+
+The 2026-11-25 pointer sits after the 2026-11-12 sweep line. The #1 sentence sits after the
+2026-11-13 output-prediction paragraph. The #8 sentence sits after Test and before
+code-walkthrough. The #11 sentence sits in the Idea bullet, after "This item does not redo it."
+The #15 sentences sit after Test. The #17 sentence sits after Test and before the CodeLens cache
+bullet. The hand-off line sits after the Atlas Review bullet and before IronBee. Those lines are
+in none of the five diffs. The shipped table, the draft header, and the notes list are unchanged.
+A trial merge with each of #31, #33, #35, #37, and #39 applied cleanly.
+Rank unchanged. No new numbered item. Notes:
+[`notes/sweep-2026-11-25.md`](notes/sweep-2026-11-25.md).
+
+- #15. [Flyovers](https://flyovers.dev/), `vendor`. Chaptered video walkthrough of a pull request
+  (Components, Deployment, Sequence, State machine, Implementation care, Code walkthrough, Impact).
+  Narrated video, so it stays on the gated view. @tonkotsuboy_com's narrated explainer skill,
+  `practitioner` (3 likes, 4 bookmarks).
+- #17. Flyovers re-renders the walkthrough on new commits. `vendor`.
+- #8. Genesis Map test reach
+  ([repo](https://github.com/GenesisAgentInfra/genesis)). `vendor`. Author-reported 38% of
+  untested changes flagged with it vs 8% without, unverified, no methodology seen. The flow map
+  is #7, and that body is unchanged.
+- #1. Kerslake, PRIMM predict-run, Koli Calling '26, published 2026-11-04. `measured-obs`
+  (novice/education). Abstract only. No effect sizes quoted.
+- #11. [diagram-design](https://github.com/cathrynlavery/diagram-design), `vendor` + `engagement`
+  (72,340 GitHub stars on 2026-11-25). Possible renderer instead of Mermaid, if steps stay
+  linkable to `path:line`.
+- Hand-off: Tufano et al., "AI-Generated Code Issues: A Taxonomy from Repository Histories, AI
+  Conversations, and Developer Interviews"
+  ([arXiv 2611.32676](https://arxiv.org/abs/2611.32676)). 87 issue types from 914 commits, 299 AI
+  conversations, and 20 interviews.
+- Notes only, no item body: @moritzplassnig, "The Pull Request Is Dead"; screen-capture pull
+  request walkthroughs. See the note.
+- Rank: unchanged. No new numbered item.
 
 
