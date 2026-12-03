@@ -119,6 +119,15 @@ factory's deliver/review stages.
   the code. Noted here, not a second quiz. See #3 and #15.
   [README](https://github.com/sshah03/perspica),
   [examples](https://sshah03.github.io/perspica/). Evidence: `vendor`. The rest of the tool is #8.
+  **Explain the solution, separate from the process (2026-12-03).** Qiao, Haque, and Hundhausen,
+  *Beyond the Prompt: Linking What Developers Ask, Do, and Understand with Coding Agents*
+  ([arXiv 2609.33712](https://arxiv.org/abs/2609.33712)). Observational, n=10 experienced developers,
+  Copilot's agent, an unfamiliar codebase. Separate rubrics for explaining the process and explaining
+  the solution. Test pass rate and understanding agreed for 8 of 10 and split for 2: one passed most
+  tests but could not explain the solution, and another passed few tests but explained it well. The
+  authors say the patterns are descriptive and do not generalize. Keep "explain the solution"
+  questions separate from "what did the agent do" questions. Passing tests is not evidence of
+  understanding. Evidence: low (n=10, descriptive). See "Changes (2026-12-03 sweep)".
   **Learning Opportunities** (Cat Hicks) offers an optional 10 to 15 minute exercise after architectural work,
   using prediction, generation, and retrieval on the reader's own project
   ([repo](https://github.com/DrCatHicks/learning-opportunities), 2,540 stars per the GitHub API on 2026-11-05).
@@ -613,6 +622,13 @@ reading Matt Pocock's `teach`.*
   ([guide](https://repowise.dev/blog/guides/generate-architecture-diagram-from-github-repo)). That is the same
   trust split as Floorplan: scripts for structure, the model for names. Evidence: `vendor` (author is a party;
   one repo).
+  **Glimpse view spec (2026-12-03).** A Claude Code plugin and a local MCP server. The agent writes a
+  short view spec naming components and data sources. Local analyzers compute the data, and a browser
+  viewer renders it, including a working-tree diff with its blast radius
+  ([repo](https://github.com/svailla4/glimpse)). The model never hand-draws the diagram or relays the
+  data. Source-available (FSL-1.1-ALv2). The project describes itself as early, and as run on macOS
+  with Chromium only. First-party claims only. Evidence: `vendor`, unverified, low. The diagram half
+  is #11. See "Changes (2026-12-03 sweep)".
   **codebase-memory-mcp** is a local knowledge graph for agents, with an optional architecture UI (CBM Lens, open
   beta v0.0.1). GitHub API at 2026-11-03T13:22:10Z: 48,045 stars, created 2026-02-24
   ([repo](https://github.com/DeusData/codebase-memory-mcp)). The star count is large. The job is the map this item
@@ -715,6 +731,13 @@ reading Matt Pocock's `teach`.*
   [vibeleaderboard](https://x.com/vibeleaderboard/status/2117626768110596353): 1 like, 26 impressions (X API,
   2026-11-05). Evidence: `vendor`, plus `engagement` that is tiny. "What you asked for" is cited on #5. Learn is
   cited on #1, #3, and #15.
+  **Familiarity in the file order (2026-12-03).** SmartLens ranks pending changes by review priority
+  `p = 100*(0.5*origin + 0.3*size + 0.2*(1 - familiarity))`
+  ([arXiv 2611.34377](https://arxiv.org/abs/2611.34377)). The authors call the formula their own
+  heuristic, and cite that reviewers find more defects in the files they see first. A familiarity
+  term, the reader's prior authorship of the file, is one input to file order. It is an unvalidated
+  heuristic. Evidence: preliminary tool paper, no user study. Medium-low. Learn is on #9. The same
+  familiarity data is on #13. See "Changes (2026-12-03 sweep)".
   **Structured code reveal** ([arXiv 2609.24616](https://arxiv.org/abs/2609.24616), submitted
   2026-09-21, revised 2026-10-29). A within-subjects eye-tracking study of three Java snippets. 53
   participants were recruited. Gaze analysis used 44. Structured reveal, syntax before the details,
@@ -775,6 +798,17 @@ reading Matt Pocock's `teach`.*
   changed together, so the gain is the bundle. The domain is security findings. Quiz score stays the
   guard. The grounding result is #11. Evidence: a within-subjects measurement. Not tagged
   `measured-RCT`. See "Changes (2026-11-11 sweep)".
+- **New-to-you APIs (2026-12-03).** SmartLens, an IntelliJ plugin by Etemadi and Robles, attributes
+  pending changes to the agent, the developer, or both, then uses git history
+  ([arXiv 2611.34377](https://arxiv.org/abs/2611.34377)). Learn lists APIs, language features, and
+  annotations the agent used that never appear in the developer's own commits. On 8 OSS repos with
+  agent co-authored commits, agents introduced up to 253 such skills. Concrete signal for what is new
+  to this reader: compute the APIs and idioms in the diff that are absent from the reader's own git
+  history, and open the deep background only for those. Test: on a real agent-written PR in
+  accelerate or limitless, list APIs in the diff absent from `git log --author=<reader> -p`, and
+  check whether those are the spots the reader actually asks about. Evidence: preliminary tool paper,
+  no user study. Medium-low. The familiarity term in the reading order is #8. See "Changes
+  (2026-12-03 sweep)".
 - **Caution from TARS** ([arXiv 2607.15948](https://arxiv.org/html/2607.15948v1)): an in-IDE agent profiles
   expertise and role and adapts explanation depth. Within-subjects, n=18, on Java snippets: 26% faster (mean 224.0s
   vs 304.08s; Mann-Whitney p=0.085, not significant) and no correctness difference (cosine similarity to a
@@ -841,6 +875,14 @@ reading Matt Pocock's `teach`.*
   [docs](https://aictrl.dev/docs/pr-explanations)). Evidence: `vendor`.
   **PR Lens** opens the diff from a step in an animated architecture or data-flow diagram
   ([site](https://prlens.dev/)). The star count and the posts are on #7. Evidence: `vendor`.
+  **Glimpse, the model picks the view (2026-12-03).** The same tool as #7. The agent writes a short
+  view spec naming components and data sources. Local analyzers compute the data, and a browser
+  viewer renders dependency maps, churn-versus-complexity hotspots, working-tree diffs with blast
+  radius, and guided file views ([repo](https://github.com/svailla4/glimpse)). The model picks the
+  view. Deterministic code computes the data. The model never hand-draws the diagram or relays the
+  data, so diagram facts cannot be hallucinated.
+  Source-available (FSL-1.1-ALv2). Self-described as early, macOS and Chromium only. First-party
+  claims only. Evidence: `vendor`, unverified, low. See "Changes (2026-12-03 sweep)".
   **Graphify** tags each edge `EXTRACTED` or `INFERRED`, and the hosted wiki has a "How we know" panel that
   links a claim to the source files it was written from. The wiki is rebuilt with each index
   ([post, 2026-10-14](https://graphify.com/blog/auto-generated-codebase-wiki)). GitHub API at
@@ -894,6 +936,11 @@ reading Matt Pocock's `teach`.*
   test their skills ([SKILL.md](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md)). For a repo, the community is the code's owners. Onboarding
   skills check the same thing (`git shortlog -sn --since="1 year ago"` "who knows the code",
   [claudeskills.page](https://claudeskills.page/skills/workflow/codebase-onboarding/)). Evidence: `practitioner`.
+  **Git-history familiarity (2026-12-03).** SmartLens estimates how much of a file the developer
+  wrote, from that developer's own commits
+  ([arXiv 2611.34377](https://arxiv.org/abs/2611.34377)). The same git-history familiarity data.
+  Evidence: preliminary tool paper, no user study. Medium-low. Learn is on #9. The reading-order
+  term is on #8. See "Changes (2026-12-03 sweep)".
 - **Note:** HR's privacy rules already say signals name contributors, so check before sharing (`HR/SKILL.md`
   "Security and privacy").
 - **Test:** for 10 pages, ask Matt whether the named people are the ones he would ask.
@@ -1210,6 +1257,11 @@ list. The other sweep changelogs sit with the draft history, lower in this file.
   evidence bundle (scenarios, what happened, screenshots, and what it could not cover) before a person opens the
   diff ([X](https://x.com/ClipboardEng/status/2117624478213537983): 1 like, 116 impressions, X API 2026-11-05).
   Those results are the post's. They were not re-measured here.
+- **Warp, skip review when the effect is obvious (2026-12-03).** A software-factory post lets the
+  agent skip adversarial code review when a change's full effect is obvious on sight (copy tweaks,
+  flag flips, config), plus a security-check stage that escalates to human review
+  ([X](https://x.com/BHolmesDev/status/2128230520068915221): 368 likes, 708 bookmarks, supplied with
+  this sweep, not re-counted). Review policy. Not a way to understand a change.
 - **Atlas Review, findings and verdict** (Loomtide, launch post 2026-11-10). Structured findings with file
   paths, severity, and suggested fixes. The app labels open high-severity findings as blocking approval.
   The marketing page says Atlas does not configure GitHub required checks or branch protection, and that
@@ -1343,6 +1395,44 @@ Notes: [`notes/sweep-2026-11-13.md`](notes/sweep-2026-11-13.md).
 - "Who to ask" is now #11. The old #9–#13 are now #10–#11 and #13–#15.
 - Shipped reading-order notes: Replicas Review guided tour.
 - Hand-off: the XAI trust study ([arXiv 2607.24601](https://arxiv.org/abs/2607.24601)).
+
+## Changes (2026-12-03 sweep)
+
+This section sits before the 2026-11-12 changelog. The 2026-12-02 sweep inserts before draft 3, and
+the 2026-12-01 sweep inserts before the 2026-11-10 changelog. Source lines were appended after
+anchors those branches do not use. Notes:
+[`notes/sweep-2026-12-03.md`](notes/sweep-2026-12-03.md).
+
+- #9 Two-depth. SmartLens Learn view, [arXiv 2611.34377](https://arxiv.org/abs/2611.34377): APIs,
+  language features, and annotations the agent used that never appear in the developer's own commits
+  (up to 253 on 8 OSS repos with agent co-authored commits). Open the deep background only for APIs
+  and idioms in the diff that are absent from the reader's own git history. Test on a real
+  agent-written PR in accelerate or limitless. Evidence: preliminary tool paper, no user study.
+  Medium-low.
+- #8 Lines to read. The same paper ranks pending changes with
+  `p = 100*(0.5*origin + 0.3*size + 0.2*(1 - familiarity))`. The familiarity term is the reader's
+  prior authorship of the file. The authors call the formula their own heuristic, and cite that
+  reviewers find more defects in the files they see first. Unvalidated. Same evidence.
+- #13 Who to ask. The same git-history familiarity data. Same evidence.
+- In the notes, not a new row: SmartLens Risk hotspots are files that change often, are mostly
+  AI-written, and the developer barely knows. That score predicted later bug fixes as well as or
+  better than plain churn, and the authors say part of that gain is recency. Attribution got 8 of 12
+  scripted IDE scenarios right.
+- #1 Quiz. Qiao, Haque, and Hundhausen, [arXiv 2609.33712](https://arxiv.org/abs/2609.33712): separate
+  rubrics for explaining the process and explaining the solution. Test pass rate and understanding
+  agreed for 8 of 10 and split for 2. Passing tests is not evidence of understanding. Keep the two
+  question types apart. Evidence: low (n=10, descriptive). The authors say the patterns do not
+  generalize.
+- #11 Grounded diagrams and #7 blast radius. Glimpse
+  ([repo](https://github.com/svailla4/glimpse)): the agent writes a short view spec naming components
+  and data sources; local analyzers compute the data; a browser viewer renders it. The model never
+  hand-draws the diagram or relays the data. Evidence: `vendor`, unverified, low.
+- Hand-off to Code Review Research Bot (not ranked here): Warp's software-factory post
+  ([X](https://x.com/BHolmesDev/status/2128230520068915221), 368 likes, 708 bookmarks, supplied with
+  this sweep) lets the agent skip adversarial code review when a change's full effect is obvious on
+  sight (copy tweaks, flag flips, config), plus a security-check stage that escalates to human
+  review.
+- Rank: no row moves and no new row.
 
 ## Changes (2026-11-12 sweep)
 
