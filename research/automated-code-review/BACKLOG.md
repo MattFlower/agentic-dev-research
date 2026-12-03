@@ -50,7 +50,9 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
 - **Idea:** v1 default per [design-v1.md](design-v1.md) §3, prompt from [notes/adversarial-prompt.md](notes/adversarial-prompt.md) (`L/src/pipeline/prompts.ts` l.482/561).
 - **Source:** [Matt] Escapes-dev: arm D 36.2% vs prod 16.9% (+19.4), p50 3.2 min, $0.39; Phase 0 dev +15.8,
   held-out +14.4 (33.0 vs 18.6); pool-gold combined +15.7. External: Bugbot (aggressive agentic prompt),
-  SWR-Bench (aggregation).
+  SWR-Bench (aggregation). [VB] Brokk's parallel same-reviewer passes are external corroboration of
+  multi-sample union and the Terra cost lever, not a new measurement
+  ([post](https://blog.brokk.ai/youre-paying-too-much-for-code-review/), 2026-11-03).
 - **Why:** largest replicated gain of anything tried.
 - **Cost of it:** doubles true held-out clean blocks (4/20 vs 2/20, RESULTS 0b) → must-fix gate (item 4) is
   part of this choice, not optional.
@@ -74,6 +76,9 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   mixed models).
 - **Source:** [Matt] RESULTS 0c: agreement gating replayed at ~0–1% recall because the ±5 merge never records
   agreement — not rejected, blocked on dedupe; Report (Beyond Consensus, CMU witness study).
+- **Note:** CIVER ([2610.36010](https://arxiv.org/abs/2610.36010)) is an external witness-shaped
+  verification idea (targeted repair flips the score; unrelated edits do not). Not a replacement for
+  semantic dedupe. See item 13.
 - **Why:** the only proposal that targets D's false-block cost directly.
 - **Test:** dedupe accuracy vs hand pairs; recall of must-fix tier vs arm D's any-blocker rule; clean must-fix
   rate (target ≤ production's).
@@ -95,6 +100,11 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   (`L/docs/research/14-review-strength.md`); CRBugBench: out-of-diff bugs harder. Cheap and short by design
   (SWE-PRBench: dumped context degrades). One concrete shape is AST impact analysis feeding oracle
   synthesis (ORION, arXiv 2610.35223). Distinct from trace finder (arm E, +1.1/+3.4).
+- **Note:** KG-AST's call-graph/change-radius slice is one cheap shape
+  ([2611.06950](https://arxiv.org/abs/2611.06950)): measured +6 pp exact-find overall (26→32) and
+  +14 pp when the fix stays in touched methods, but **no help** on out-of-diff fixes — so A7 must
+  go beyond callers/callees of changed methods for the hard case. ⚠️ thin (single paper, SZZ, AI
+  judges).
 - **Test:** recall on the out-of-diff subset of escapes-dev.
 - **Result 2026-11-06 (no paid run):** the 13/30 figure does not describe what the union of two still misses.
   Of the 45 escapes-dev defects union D never caught, 3 sit in files outside the diff, 36 sit within 3 lines of
@@ -171,6 +181,36 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
 
 ## C. Post-v1 improvements
 
+*2026-12-03 sweep.*
+
+34. **Answer-lookup guard for public-PR eval runs** — `proposed`, cost S.
+    **Also relevant to limitless** (its evals also replay public PRs).
+    Ranks high in section C. Cost S, and it protects every other eval result: a
+    reviewer that finds the later fix inflates recall on every arm. It sits with
+    the harness (item 1), ahead of C20 and the reviewer changes.
+    - **Idea:** When an eval replays a public diff, scan the trace and the
+      checkout for a lookup of the answer, and score that review zero.
+    - **Source:** [Capy, Frontier Review](https://capy.ai/research/frontier-review)
+      (Bing Yu Yap and Justin Sun; Capy Research; vendor benchmark, December 2026;
+      announcement
+      [status](https://x.com/capydotai/status/2128210896514376031), Dec 2, 2026).
+      Reviewers ran with a repo checkout, git, search and web tools on 60 public
+      merged PRs. Capy scanned every trace for searches or fetches of the upstream
+      PR or the fix commit and scored such reviews zero. Across 100 runs, 106
+      PR-reviews in 35 runs scored zero: 88 for answer lookups, 18 for no
+      submitted review. Opened 2026-12-03. [report.md](report.md) §2.4.
+    - **Why:** Our eval replays real public diffs through Claude Code and Codex,
+      which have web and git access. A reviewer that finds the later fix commit
+      or the PR discussion inflates recall.
+    - **Test:** Add a trace scan to the eval harness (fetched URLs, and gh or git
+      commands that touch the upstream PR number, the fix SHA, or later commits).
+      Also check the checkout contains no commits after the reviewed SHA. Run on
+      the existing gold set, report the lookup rate per arm, and score lookups as
+      zero. Bar: the harness flags a planted lookup in a seeded trace; report the
+      rate.
+    - **Evidence:** moderate for the risk (one vendor's measured rate, 88 lookups
+      over ~6,000 PR-reviews). The exact harness check is **our own idea**.
+
 *2026-11-16 sweep.*
 
 20. **Privacy slice + explicit privacy intent in the security lens (PrivacyPR)** — `proposed`,
@@ -206,6 +246,19 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
    fields — `proposed`, S. [Matt] Notes e2.
 2. **Other-vendor sample as an extra union finder** (comment channel only) — `proposed`, S, modest:
    Sol 30.6% → ∪ Opus any-severity 39.8% (~+5–9), clean 2/8 unchanged (RESULTS 0c). Opus alone is rejected.
+   - **Evidence note (2026-12-03 sweep), not a new item.** Capy Frontier Review
+     ([page](https://capy.ai/research/frontier-review), December 2026; announcement
+     [status](https://x.com/capydotai/status/2128210896514376031)). Across 561
+     two-model pairs at best effort on 74 known (author-fixed) bugs, 9 of the top
+     10 pairs combine different labs. Cross-lab pairs overlap less than same-lab
+     pairs (mean Jaccard 0.41 vs 0.50). The best single model caught 57/74. Adding
+     a different-lab model reached 66/74 (+9, $3.85/PR). The best same-lab pair
+     reached 65/74 (+8, $1.77/PR). Direction matches limitless's cross-vendor panel
+     (+16 points recall at 3.5× false blocks). It conflicts with that finding in
+     spirit only on cost, not direction. Caveats: vendor benchmark, one shared
+     prompt, no code execution, coverage counted on known bugs only, no
+     false-block cost reported for pairs. **Also relevant to limitless.**
+     [report.md](report.md) §2.2.
 3. **Re-review only the fix diff on re-runs** — `proposed`, S. Beko: redundant re-reviews, PR closure +42%. ⚠️
    Devin Review 2.0 ([post](https://devin.ai/blog/devin-review-2), 2026-11-05) now re-reviews only the
    changed parts, on by default, with a per-PR spend limit. Cognition reports 82% lower per-PR cost
@@ -290,6 +343,39 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
       quality-review is a post-implement gate in an agent loop.
     - **Test:** On escapes-dev, independent adversarial×2 vs same-session self-review after implement;
       blocking recall + clean must-fix (and resolve-rate if used in a factory loop).
+
+13. **Causal / intervention check for must-fix** — ranks above item 12 (must-fix gate, not orchestration).
+    - **Idea:** Causal / intervention-style verification of candidate findings: keep a finding for the
+      must-fix tier only if a targeted repair would flip its score and unrelated edits would not.
+      Prototype as a prompt+edit check first; treat the trained ~9M-param CIVER stack as a later option
+      if the prompt shape wins.
+    - **Source:** CIVER [arXiv 2610.36010](https://arxiv.org/abs/2610.36010). [report.md](report.md) §2.2.
+    - **Why:** Closest external shape to Option B / A4 witness gating that is not reproduce-or-drop
+      (already rejected). Downstream evidence that true reviews help and false reviews hurt.
+    - **Test:** On escapes-dev (or a small hand set), compare must-fix clean-block rate and blocking
+      recall for adversarial×2 alone vs adversarial×2 + intervention check (prompted targeted-repair
+      flip). Do not contaminate escapes-heldout. If building the trained modules, treat as a separate
+      M–L experiment.
+    - **Cost:** S for prompt prototype; M–L for trained modules
+    - **Status:** `proposed` ⚠️ not prompt-only; trained verifier; new SWE-Review-Bench dependency
+    - **Related prior (not a separate item):** OpenCodeReview
+      [2608.09290](https://arxiv.org/abs/2608.09290) — asymmetric reflector sees only the diff; claims
+      up to 2.17× SEM-F1 vs Claude Code on AACR at 5–15× fewer tokens. ⚠️ thin; 2026-08 preprint;
+      SEM-F1 ≠ known-defect recall.
+
+12. **Optional commit-risk prefilter** — low expected gain for the skill itself (orchestration); below item 13.
+    - **Idea:** Optional commit-risk prefilter before invoking `quality-review` (or the factory review
+      stage): spend review budget on the riskiest fraction of changes using cheap git features, not as a
+      finder inside the skill.
+    - **Source:** KG-AST [arXiv 2611.06950](https://arxiv.org/abs/2611.06950).
+    - **Why:** Factory cost lever; riskiest 20% covers ~49–64% of bug-introducing commits. Does not
+      raise per-review recall; decides *when* to run the skill.
+    - **Test:** On a time-split of escapes / merged PRs, compare recall of bugs among reviewed commits
+      vs reviewing all / biggest-diff-first at the same review budget; report coverage@budget with
+      Wilson/bootstrap. Do not contaminate escapes-heldout.
+    - **Cost:** M (needs historical labels)
+    - **Status:** `proposed` ⚠️ thin evidence
+    - **Flag:** **also relevant to limitless** (Option A / review-stage cost)
 
 ---
 
