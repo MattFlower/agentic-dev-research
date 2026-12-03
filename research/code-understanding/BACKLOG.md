@@ -136,6 +136,11 @@ factory's deliver/review stages.
   [BabaKhaliid](https://x.com/BabaKhaliid/status/2119430173972107301) likes 0, views 9;
   [Khaled865412521](https://x.com/Khaled865412521/status/2119711655726576089) likes 0, views 26.
   Evidence: `vendor`, plus `engagement` that is tiny. No study.
+  **Blind quiz-taker (2026-12-01).** explain-diff-html, still in progress. A second model receives
+  the page with the quiz answers removed. If it cannot answer, the explanation has a gap. If the
+  page gives the answer away, the question is weak. That is a cheap automatic check on quiz
+  quality, beside the shuffle and the equal-length warning. The write-up and the star count are
+  on #11. Evidence: `practitioner`. See "Changes (2026-12-01 sweep)".
   **perspica's Learn tab** is a smaller quiz on the concepts behind one change. It is one to three questions, or the
   words "nothing to learn" when the change needs no background. The lessons are model-written and checked against
   the code. Noted here, not a second quiz. See #3 and #15.
@@ -205,6 +210,15 @@ factory's deliver/review stages.
   ([agent contract](https://sdsvn.github.io/co-review/docs/reference/agent-contract/)). That is a
   reading signal, next to the quiz. It is not itself a comprehension score. Evidence: `vendor`. The
   guide is #3. See "Changes (2026-11-11 sweep)".
+  **Run-to-run variance (2026-12-01).** explain-diff-html ran the same pull request six times and
+  got pages of 2,245 to 2,552 words. One page before a prompt change and one page after it cannot
+  separate the edit from that spread. The write-up judges a change on several checks at once:
+  whether the page got shorter, whether it still covers the important behavior, whether the
+  background runs longer than the walkthrough, and whether the quiz tests understanding or only a
+  sentence the page already showed. Regenerating nine samples made six shorter and three longer,
+  and the longer ones covered more of the core change. The same evals include requests that should
+  not trigger the explainer, such as fixing a failing test or reviewing a pull request. The word
+  counts are the author's. Evidence: `practitioner`. See "Changes (2026-12-01 sweep)".
   Supporting evidence for the second measure below: (Im)Paired Programming found that a completion metric missed the
   harm, and an "extend the code without the agent" task showed it
   ([arXiv 2607.26375](https://arxiv.org/abs/2607.26375)). Evidence for that result: `measured-RCT` (student sample).
@@ -500,6 +514,10 @@ reading Matt Pocock's `teach`.*
   the idea (rank the diff's decisions, flag an ADR or the #10 rules file, ask the human) is
   `our own idea`, adapted from that skill. The article on #1 also says to have the agent list the
   decisions it made, then quiz yourself. That list is the agent's. The entry stored here is the author's.
+  **Credit questions stay off the page (2026-12-01).** explain-diff-html's publish rule, stated on
+  #11: when a page cannot verify something it names the public artifact, and it does not publish an
+  unresolved question about a person's credit. A decision entry here is the author's why, with a
+  source. Evidence: `practitioner`.
   **Tracybot** maps each agent-written line to a Tasklet: up to five preceding prompts that changed no
   files, the build prompt, and the replies. OpenCode is read through its SDK. Claude Code and Codex
   are recorded through hooks. Snapshots
@@ -550,6 +568,11 @@ reading Matt Pocock's `teach`.*
   prompts that changed no files, the build prompt, and the replies, plus earlier Tasklets for that line.
   The paper's table sets that unit beside a whole session and beside one prompt. The stars, the sample,
   and the paper are on #5. Evidence: `vendor`. Ask stays one button. The unit is this design point.
+  **Trail, Explain (2026-12-01).** Select code and press Explain. Claude Code reads the repository
+  at the head of the change and answers in read-only Ask mode, with links back to the lines. The
+  write-up is [Trail v0.1.0](https://dev.to/johndiego/ai-writes-code-faster-than-i-can-review-it-so-i-built-trail-4jha).
+  Stars are on #20. Find problems, posting the notes as a GitHub review, and Edit mode are handed
+  off. Evidence: `vendor`.
 - **Why it helps:** a static page can't answer the reader's own question, and that is usually the one that blocks
   understanding. The cost is small because the feedback loop already exists (`HR/SKILL.md` "When feedback comes back").
 - **Test:** count the questions per review and how many answers turned into page edits. Also check whether question
@@ -727,6 +750,24 @@ reading Matt Pocock's `teach`.*
   condition as the Graphify posts: parent 131 likes, 215 bookmarks, 9620 impressions, 9 replies, 9 reposts;
   follow-up 12 likes, 32 bookmarks, 1248 impressions. The post links are on #3. Evidence: `engagement` +
   `practitioner`.
+- **Warp, what it is wired into (2026-12-01).** Ben Holmes, 2026-11-29. The goal in the post is to
+  feel confident in a pull request without opening the files-changed tab. The description carries a
+  compact visual: component boundaries and state for a UI change, the path from the request to its
+  side effects for a backend change, and the file tree for a refactor. Impact names the blast
+  radius and the sensitive paths. The blog's examples are auth, permissions, and database schemas.
+  The skill's list is auth, permissions, payments, PII, secrets, data migrations, dependency bumps,
+  and infra or config. Rollback is a step-by-step recovery plan: a two-way door (revert a commit or
+  flip a feature flag) or a one-way door (the blog's example is a destructive schema change; the
+  skill says destructive actions and hard-to-reverse decisions). Error detection says whether a
+  break shows up in monitoring and logs, or stays swallowed until a user reports it. A short "if
+  this breaks" block on the page is this note. #10 still fails the build when a migration is
+  missing its rollback note. The low/medium/high score is in the hand-off list. The text diagrams
+  the post recommends are show-me, on #11.
+  [blog](https://www.warp.dev/blog/agent-risk-assessment-code-review),
+  [merge-risk](https://github.com/warpdotdev/common-skills/blob/main/.agents/skills/merge-risk/SKILL.md).
+  [X](https://x.com/BHolmesDev/status/2127067108588618169): 250 likes, 419 bookmarks, 38 replies,
+  17 reposts, 18,187 impressions. Those counts were supplied for this sweep, read 2026-12-01, and
+  were not re-counted here. Evidence: `vendor` + `engagement`.
 - **Why it helps:** HR's blast radius is honest but text-only, covers 5 languages, and says "mentioned", never
   "called" (`HR/SKILL.md` "Blast radius"). A resolved graph answers "what else does this touch" faster.
 - **Test:** on 5 PRs, compare the grep and graph outputs by hand: false mentions removed, real callers missed. Time to
@@ -751,6 +792,13 @@ reading Matt Pocock's `teach`.*
   [homepage](https://sshah03.github.io/perspica/). pmndrs/react-three-fiber#4008 is "152 of 545".
   apache/spark#59118 is "87 of 633", and that card also says tests reach 30 of the 31 changed functions.
   jhy/jsoup#2618 says tests reach all 20 changed functions. pallets/flask#5818 is one of the twelve examples.
+  **Trail chapters (2026-12-01).** John Diego, Trail v0.1.0, 2026-11-28. Chapters follow the logic:
+  data shapes, the core change, its callers, the tests, and the mechanical edits last. On one
+  pull request of 29 files and 105 hunks, the walkthrough was 8 chapters. Every hunk sits in
+  exactly one chapter. That coverage rule is #11. The pure-move fold on that same pull request,
+  273 lines, is #20 at cost S. This row stays the call-graph order and the test reach, at cost M.
+  [write-up](https://dev.to/johndiego/ai-writes-code-faster-than-i-can-review-it-so-i-built-trail-4jha).
+  Stars are on #20. Evidence: `vendor`.
   **CodeLens, what reaches the change (2026-11-11).** The README on #7 also lists which routes, CLIs,
   and jobs reach a change, and the queue starts from a suggested place to read. Callers and external
   systems are on #7. The cache is on #17. Evidence: `vendor`. 1 star at 2026-11-11T13:20:30Z.
@@ -822,6 +870,10 @@ reading Matt Pocock's `teach`.*
   [vqv.me](https://vqv.me/s/qp7zi/). Evidence: `vendor` + `engagement`. This is the strongest vendor
   evidence on this item so far. **Our own idea:** widen the two fixed depths to that two-axis
   re-render, still cost S. The pad sits beside the git-signal collapse. Quiz score stays the guard.
+  **Beginner and familiar levels (2026-12-01).** explain-diff-html is working on separate beginner
+  and familiar pages, still in progress. A reader new to the code needs the concepts. A reader who
+  maintains it does not need a long introduction to an API they already know. The write-up and the
+  stars are on #11. Evidence: `practitioner`. Quiz score stays the guard. This row stays here.
 - **Add a level check, the gap `teach` users report most:** "There is no assessment step… It never did grilling to
   establish my starting point" (`teach` docs, [common questions](https://github.com/mattpocock/skills/blob/main/docs/productivity/teach.md); request
   [#725](https://github.com/mattpocock/skills/issues/725)). Collapse or open the deep background from (a) the git
@@ -883,10 +935,80 @@ reading Matt Pocock's `teach`.*
 - **Test:** on limitless PRs that touch migrations or config, a missing required note fails `build --check`, and a
   present note passes.
 
+### 20. Fold an unedited move into one line — `proposed`, cost S, target HR
+- **Idea:** Detect a block that moved and was not edited, and fold it into one line that links to
+  the destination. A moved function whose body was edited shows the edited lines as real changes.
+  An edited line stays unfolded. Use git's move detection (`git diff --color-moved=zebra` and
+  `--color-moved-ws`), not a tree-sitter pass. #8 keeps the call-graph order and the test reach.
+  This row is only the fold.
+- **Sources:** John Diego, Trail v0.1.0, 2026-11-28.
+  [write-up](https://dev.to/johndiego/ai-writes-code-faster-than-i-can-review-it-so-i-built-trail-4jha),
+  [repo](https://github.com/John-Diego/trail). GitHub API on 2026-12-01: `stargazers_count` 0,
+  `forks_count` 0, created 2026-11-25. The API license field was `NOASSERTION`. The write-up says
+  Apache 2.0 with the Commons Clause. No X post was found for this sweep. On one pull request of
+  29 files and 105 hunks, 273 lines were pure moves, and the walkthrough was 8 chapters. Those
+  figures are the author's. The chapters are #8 and #11. Evidence: `vendor` (solo practitioner).
+- **Why it helps:** A move is a large deletion beside a large addition, and the reader compares
+  them by eye. HR's mechanical tier is path-based, so a relocated block still looks like logic.
+  Folding the unedited move leaves the lines that actually changed.
+- **Why it sits here:** Cost S, because the detector is already in git. The evidence is one author,
+  one pull request, and 0 stars, so the row does not pass #1, #2, #5, #6, #18, or #9. #1 and #2
+  stay first because the other rows are guesses without a measure. #5 and #6 have more sources,
+  and #6 has a measured study. #18 is cost S with a stronger practitioner source. #9 is cost S
+  with a measured result already on the row and with stronger vendor engagement. #10 is the
+  nearest cost-S peer: one low-engagement tool, and a gain that shows up only on some pull
+  requests. DiffNotes had 3 stars when it was cited. This repo has 0, so #20 sits under #10.
+  It sits above #11. #11 checks that a claim has a line. This row takes unedited moved lines out
+  of the reading, which is a smaller build (a git diff flag) and a direct saving on a refactor.
+  #11 still applies on every page. This row applies when a block moved and was not edited. That
+  narrower case is why it stays under #10, and why it is its own row rather than a reason to
+  rebuild #8 first. #8 stays cost M, above this row, for the call graph and the test reach.
+  Existing headings keep their numbers. #19 is the heading on open PR #35 and is not on `main`.
+  The section is placed at this boundary, which is also the rank.
+- **Test:** On a real refactor pull request in accelerate or limitless, run
+  `git diff --color-moved=zebra` and `git diff --color-moved-ws`. Count the lines the page folds.
+  An edited line that gets folded fails the test. The 273-line figure above is Trail's, from one
+  pull request, and was not re-measured here.
+- **Status:** `proposed`.
+
 ### 11. Grounded claims footer, and diagram steps that open the code — `proposed`, cost S–M, target HR
 - **Idea:** on the explanation, show a footer that counts claims tied to a specific place in the code and claims
   that are not ("N grounded · M ungrounded"). Each diagram step opens the real `path:line`: the code at the
   explained commit, and what this pull request changed there. A step that does not resolve fails `build --check`.
+  **explain-diff-html (2026-12-01).** Malav Shah, 2026-12-01. The repo is already a shipped peer,
+  at 19 stars in the table below. GitHub API on 2026-12-01: `stargazers_count` 20, `forks_count` 9,
+  MIT. The table row is unchanged. Open PRs edit it.
+  [write-up](https://dev.to/malav2110/i-built-an-ai-tool-that-explains-pull-requests-the-hard-part-was-making-it-checkable-2fc1),
+  [repo](https://github.com/malav2110/explain-diff-html). The first validator used grep, sed, and
+  awk. It passed every sample. Pages built to break it then produced false passes and false fails.
+  The replacement parses the HTML into a tree and queries the elements. The regression suite has
+  one deliberately broken page per check: a short commit hash, a Markdown link without `?plain=1`,
+  and a quiz that names an option by position. Each broken page fails only its own check, and one
+  clean page passes all. Every `file:line` reference links to GitHub at the full commit hash,
+  because a branch link drifts. A Markdown file needs `?plain=1` so the line anchor hits the source
+  view. The link builder strips credentials (`x-access-token`) from the git remote and links only
+  to github.com. Before that fix, 34 references across eight sample pages linked nowhere. When a
+  page says it could not verify something, it names the public artifact (a pull request number, a
+  branch, or a commit). It does not publish an unresolved question about a person's credit. The
+  bundled validator also failed to load when a project's `package.json` said `"type": "commonjs"`.
+  The fix gave the bundle its own module setting and a test that runs it inside a CommonJS project.
+  The blind quiz-taker is #1. The six-run word counts are #2. Beginner and familiar levels are #9.
+  Evidence: `practitioner`.
+  **show-me (2026-12-01).** Read from the skill file. The smallest view that answers the question:
+  pseudocode, a call tree, a component tree with state and the owning file, a shallow file tree,
+  Mermaid, or a diff sketch. The sketch marks `+` and `-` on a component, a file, a call, or a
+  branch of state, and the surrounding structure stays visible. The skill also says to write one
+  HTML file when the point is a visual layout or is too dense for Mermaid, and to use one or a few
+  of these views rather than all of them. The text forms are the cheap alternative to a rendered
+  diagram on this row and on #7. Warp's post, which recommends the skill, is #7.
+  [SKILL.md](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md),
+  [blog](https://www.humanlayer.com/blog/show-me-skill). Evidence: `vendor`.
+  **Trail, hunk coverage (2026-12-01).** Every hunk is in exactly one chapter. A hunk the model did
+  not place gets a chapter of its own, so the walkthrough can reorder the change and still show
+  every hunk. The chapter order and the 8-chapter pull request are #8. The fold is #20. Open PR #47
+  records Diff Broker's rule that every hunk must be covered. That sentence is not on `main`. Trail
+  is a second source for the same coverage job, with the extra constraint that the hunk has one
+  chapter. Evidence: `vendor`. See "Changes (2026-12-01 sweep)".
   **Theseus** writes an explicit Unknown into the change list. The homepage demo is "6 changes · 1
   unknown", and one entry is "Unknown: does the production Worker have the new secret bound?" The
   guides page says anything the check cannot confirm is flagged as an unknown
@@ -1295,6 +1417,20 @@ list. The other sweep changelogs sit with the draft history, lower in this file.
 - **Trail of Bits Review Walkthrough, findings half.** Each step can list bugs, security, validation, API design, or
   performance, with a severity, anchored to a diff line
   ([page](https://trailofbits.com/skills/review-walkthrough/)). The HTML walkthrough is a shipped peer.
+- **Warp merge-risk, the score (2026-12-01).** Ben Holmes, 2026-11-29. A low, medium, or high
+  merge risk from alignment, impact, verification, rollback cost, and error detection. The blog
+  says impact and verification weigh the most. The skill keeps the numerical score out of the
+  write-up. Review triage, for the code-review backlog. Impact, the recovery steps, error
+  detection, and the show-me visuals stay on #7 and #11.
+  [blog](https://www.warp.dev/blog/agent-risk-assessment-code-review),
+  [skill](https://github.com/warpdotdev/common-skills/blob/main/.agents/skills/merge-risk/SKILL.md).
+  [X](https://x.com/BHolmesDev/status/2127067108588618169): 250 likes, 419 bookmarks, 38 replies,
+  17 reposts, 18,187 impressions (supplied 2026-12-01, not re-counted here).
+- **Trail, review actions (2026-12-01).** Find problems on a selection, posting notes to GitHub as
+  one review, and Edit mode, which lets Claude Code change files in Trail's checkout of the pull
+  request. Explain in read-only Ask mode is #6. The fold is #20. Chapters are #8 and #11. Viewed
+  marks are #17.
+  [write-up](https://dev.to/johndiego/ai-writes-code-faster-than-i-can-review-it-so-i-built-trail-4jha).
 - **f-labs html-code-review.** Severity-coded findings in the HTML artifact
   ([skill](https://github.com/f-labs-io/agent-html-skills/blob/main/plugins/html-skills/skills/html-code-review/SKILL.md)).
   The explainer half is a shipped peer.
@@ -1337,6 +1473,72 @@ list. The other sweep changelogs sit with the draft history, lower in this file.
 - **Old #3 slice explainer, old #10 repo onboarding course, old #14 learner profile → #3 `teach-code`** (2026-11-01).
   They are the same skill at three sizes: one lesson, a course, and the state that connects them. `teach` shows the
   state layer is what makes a multi-session course work (mission, learning records, zone of proximal development).
+
+## Changes (2026-12-01 sweep)
+
+This section sits after Merged and before the 2026-11-10 changelog. The lines around that boundary
+are in none of the open code-understanding diffs #31, #33, #35, #37, #39, #41, #43, #45, and #47.
+Each of those that adds a changelog uses a different `##` boundary. #45 adds no changelog section.
+A trial merge of this branch with each of the nine applied cleanly on 2026-12-01 and was not kept.
+The draft header, the notes list, and the shipped table are unchanged. Open PRs edit them. Notes:
+[`notes/sweep-2026-12-01.md`](notes/sweep-2026-12-01.md).
+
+- #11 Grounded claims, and the HR build checks. explain-diff-html, Malav Shah, 2026-12-01.
+  [write-up](https://dev.to/malav2110/i-built-an-ai-tool-that-explains-pull-requests-the-hard-part-was-making-it-checkable-2fc1),
+  [repo](https://github.com/malav2110/explain-diff-html). GitHub API on 2026-12-01: 20 stars, 9
+  forks, MIT. The shipped row still says 19 stars. That row was left unchanged. A check has to be
+  shown to fail: the first grep/sed/awk validator passed every sample, adversarial pages exposed
+  false passes and false fails, and the replacement parses the HTML into a tree. One broken page
+  per check (short commit hash, Markdown link without `?plain=1`, quiz option named by position),
+  each failing only its own check, plus one clean page. `file:line` links use the full commit
+  hash, Markdown uses `?plain=1`, and the builder strips `x-access-token` and links only to
+  github.com. 34 references across eight sample pages were unlinked before that. An unverified
+  claim names the pull request, branch, or commit. Unresolved questions about a person's credit
+  stay off the page. The bundle also has to load when the host project is CommonJS. Evidence:
+  `practitioner`. show-me, read from
+  [SKILL.md](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md),
+  is the text-diagram set on this row: call trees, component trees, shallow file trees,
+  pseudocode, Mermaid, and `+`/`-` sketches that keep the surrounding structure. Evidence:
+  `vendor`. Trail's rule that every hunk is in exactly one chapter, with a chapter of its own for
+  anything unplaced, is a second source for hunk coverage. Diff Broker's "every hunk must be
+  covered" is on open PR #47 and is not copied onto this branch. Evidence: `vendor`.
+- #1 Quiz. The same write-up's blind quiz-taker, in progress: a second model sees the page without
+  the answers. A miss means the explanation has a gap. An easy pass means the page gave the answer
+  away. Evidence: `practitioner`. Cost unchanged.
+- #2 Measure it. Six runs of one pull request produced 2,245 to 2,552 words, so one before/after
+  pair cannot judge a prompt change. Also "should not trigger" evals (fix a test, review a pull
+  request). The counts are the author's. Evidence: `practitioner`. The item stays the measurement
+  row. Cost unchanged.
+- #9 Two-depth. The same author is working on beginner and familiar levels, still in progress.
+  Evidence: `practitioner`. TARS stays the measured result on this row. The row does not move.
+- #5 Decision log. The credit rule above: a decision entry is the author's sourced why, and the
+  page does not carry an unresolved question about someone's credit. Evidence: `practitioner`.
+- #7 Blast radius. Warp's understanding half: a compact visual of what the change is wired into,
+  impact including sensitive paths, a step-by-step rollback (two-way door or one-way door), and
+  whether monitoring would catch a break. The "if this breaks" block is this note, not a new row.
+  #10 keeps the fail-closed migration rollback. Evidence: `vendor` + `engagement`. X counts, as
+  supplied for 2026-12-01 and not re-counted: 250 likes, 419 bookmarks, 38 replies, 17 reposts,
+  18,187 impressions.
+  [blog](https://www.warp.dev/blog/agent-risk-assessment-code-review),
+  [post](https://x.com/BHolmesDev/status/2127067108588618169).
+- #8 Lines to read. Trail's chapter order (data shapes, core, callers, tests, mechanical last) and
+  the 8 chapters on the 29-file, 105-hunk pull request. Evidence: `vendor`. The row stays cost M.
+- #20 Fold an unedited move. New row, cost S, target HR, status `proposed`. Confirmed absent on
+  `main`: searches for `moved`, `relocat`, and `move-only` do not name a move-detection item. #8's
+  idea already says "Collapse moves" inside a cost-M tree-sitter diff. The nine open pull requests
+  were searched too. Their "moved" hits are diagrams of what moved, or an interdiff of lines that
+  moved, not a pure-move fold. Trail, 0 stars, created 2026-11-25. The author's one pull request
+  had 273 lines that only moved. Test: `git diff --color-moved=zebra` and `--color-moved-ws` on a
+  real refactor in accelerate or limitless. An edited line that folds fails. Evidence: `vendor`.
+- #6 Ask. Trail's Explain: Claude Code reads the repo at the head of the change, read-only Ask
+  mode. Evidence: `vendor`.
+- #17 Interdiff. Trail keys a Viewed mark to the hunk's content, so progress survives a new commit
+  and only a hunk whose content changed comes back. The item body is unchanged. Open PRs #33, #35,
+  #41, #43, and #47 insert on that item. Evidence: `vendor`. Cost unchanged.
+- Hand-off: Warp's low/medium/high score, and Trail's Find problems, GitHub post, and Edit mode.
+- Rank: existing rows stay in their order. Nothing moved up or down. #20 is the new row, placed
+  after #10 and before #11. The reason is in that item. A 0-star write-up does not pass a measured
+  row or a better-sourced cost-S row. #19 stays on open PR #35 and is not a heading on this branch.
 
 ## Changes (2026-11-10 sweep)
 
