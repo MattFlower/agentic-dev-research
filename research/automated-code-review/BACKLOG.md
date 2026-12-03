@@ -68,6 +68,12 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   (one-sided 95% lower bound +5.3), 2/18 clean false blocks. In production (49 reviews) p50 went from 63 s to
   77 s and median cost about doubled; request-changes rate held at about 30%.
 - **Test:** accelerate eval in both runtimes.
+- **2026-12-01 sweep:** GitHub's same-model 1 − (1 − p)^n framing matches this union of two, and they
+  report diminishing returns after 3 runs
+  ([post](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)).
+  That matches the rejection of a third same-model sample in section B (union of three). Item 9
+  rejected a different third sample, the trust-boundary pass.
+
 - **Note:** C30 runs low / medium / high on the v1 eval before this "high effort" default freezes
   ([report.md](report.md) §2.4).
 
@@ -572,6 +578,17 @@ is unchanged.
    fields — `proposed`, S. [Matt] Notes e2.
 2. **Other-vendor sample as an extra union finder** (comment channel only) — `proposed`, S, modest:
    Sol 30.6% → ∪ Opus any-severity 39.8% (~+5–9), clean 2/8 unchanged (RESULTS 0c). Opus alone is rejected.
+   - **Evidence note (2026-12-01 sweep), not a new item.** First large-scale vendor data at matched
+     cost for a mixed-vendor union finder. On ReviewBench, at $3 per PR, GPT-6.1 Sol (high) plus
+     Claude Opus 5.5 (high) raised critical bugs found from 61.3% to 66.2% (+4.9 pts) over the best
+     single-model repeated-run option at that price
+     ([post](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/),
+     2026-11-30). Same-model reruns plateau after 3: some bugs stay hard for a given model.
+     **Our own idea:** compare at matched cost "Sol ×2 union" vs "Sol + other-vendor union" on the
+     escapes set, not just "add a third sample". Evidence: moderate (vendor post; one offline
+     benchmark number, plus online recall that is pooled gold). Also helps limitless (its reviewer
+     uses a 2× same-model union). [report.md](report.md) §2.2.
+
    **Evidence note (2026-11-30), not a new item.** A practitioner ran CodeRabbit, Sentry Seer,
    Greptile and Cursor BugBot, default configs, on one team's PHP/React SaaS repo
    ([post](https://dev.to/_vjk/best-ai-code-reviewer-in-2026-we-ran-4-in-parallel-for-3-weeks-146-prs-679-findings-1c0f),
@@ -1068,6 +1085,11 @@ Each with the evidence so it isn't retried without new reason.
 
 - **Majority vote across samples** — kills recall; validators accept nearly everything and consensus
   worsens it (Report: Bugbot dropped its voting pipeline; Beyond Consensus TNR 19.2%). [Plan Don'ts]
+  *2026-12-01 sweep:* GitHub ships voting only in its cheapest tier (Lite) and says agentic
+  aggregation gave higher-quality findings, with no numbers for that comparison
+  ([post](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)).
+  Consistent with this rejection. Status unchanged.
+
   *2026-11-23 sweep.* RTLReviewBench ([arXiv 2611.21678](https://arxiv.org/abs/2611.21678))
   corroborates the rejection: sampling and majority voting over samples did not help, and a
   cross-provider 3-model vote only matched the best single model (97.4%).

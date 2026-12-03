@@ -4,6 +4,8 @@
 
 *Sweep 2026-11-02: ultrareview description (§2.6), ORION, Macroscope Terra note. Eval-baseline arm rejected 2026-11-06.*
 
+*Sweep 2026-12-01: GitHub Copilot multi-reviewer post (§2.2), explain-and-fix replication (§2.4). Opened 2026-12-01.*
+
 *Sweep 2026-11-30: ChainVul root-cause-chain gold (§2.4), four-reviewer overlap (§2.2), Sensor on Martian (§2.4), link ranking off-scope (§4). Opened 2026-11-30.*
 
 *Sweep 2026-11-27: unneeded edits in agent patches (§2.5). Opened 2026-11-27.*
@@ -26,7 +28,7 @@
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), and the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), and the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -274,6 +276,32 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   ([post](https://x.com/_alphashark_/status/2097274562077508040)); another requires a failing test
   before a bug claim ([post](https://x.com/terminalxw/status/2097213279240413198)). Anecdotes;
   note the second conflicts with Matt's "no reproduce-or-drop" finding.
+- *2026-12-01 sweep.* **GitHub Copilot code review**
+  [post](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)
+  (Alejandro Carderera de Diego and Timothée Defoin, 2026-11-30) **[VB]**: run the same reviewer
+  n times independently and P(at least one finds the bug) = 1 − (1 − p)^n. At p = 0.6 that is
+  84% at 2 runs and 94% at 3. Same-model reruns show diminishing returns after the third run,
+  because some bugs stay hard for a given model. On ReviewBench, at $3 per PR, combining
+  GPT-6.1 Sol (high) and Claude Opus 5.5 (high) raised critical bugs found from 61.3% to 66.2%
+  (+4.9 pts) over the best single-model repeated-run option at that price. Two combine
+  strategies. Voting dedupes and drops findings below a vote threshold; it is cheap, and the
+  threshold varies per PR (worked example: 1 keeps a false positive, 2 removes it, 3 drops a
+  real bug). Agentic aggregation has an agent reconcile the findings, check each one (in the
+  example it reads an unchanged file and drops the false positive), and filter low-severity
+  nits. "Agentic aggregation costs more and, in our experiments, produced higher-quality
+  findings." No numbers for that comparison. Tiers: Lite is 4× GPT-5.6 Luna plus voting;
+  Balanced is 3× GPT-6.1 Sol with agentic aggregation by GPT-6 Astra; Max is 4× Sol + 2× Opus
+  5.5 + 2× Astra, aggregated by Sol. Online experiments used to design the tiers: 1.4M PRs
+  (16 Sep–7 Oct), including external, for Lite and Balanced; 30K internal reviews at GitHub
+  and Microsoft (2–7 Oct) for Max. Max is about 12 min at the median and 20 min at the 90th
+  percentile; Lite and Balanced about 4 min. Max leaves about 2 findings per review, against
+  about 1.1–1.2 for Lite and Balanced. Target cost rises roughly 6× from tier to tier. The
+  post's online-results chart gives precision 69/75/73% and recall 57/61/67%
+  (Lite/Balanced/Max). ⚠️ Vendor post. No confidence intervals. Online recall is estimated by
+  comparing against issues other agents or humans found (pooled gold; §1.2). Severity labels,
+  and the addressed/ignored labels, are assigned by an agent. Evidence note on C2, not a new
+  item. Also helps limitless: its reviewer uses a 2× same-model union.
+
 - *2026-11-30 sweep.* ⚠️ **[X]** *Best AI Code Reviewer in 2026? We Ran 4 in Parallel for 3 Weeks
   (146 PRs, 679 Findings)*
   [dev.to](https://dev.to/_vjk/best-ai-code-reviewer-in-2026-we-ran-4-in-parallel-for-3-weeks-146-prs-679-findings-1c0f)
@@ -650,6 +678,25 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   SecBench.js [repo](https://github.com/cristianstaicu/SecBench.js), Greptile benchmarks
   [page](https://www.greptile.com/benchmarks), agentpatterns review [page](https://agentpatterns.ai/verification/open-code-review-benchmarks/),
   SZZ evaluation (Rosa et al.) [2102.03300](https://arxiv.org/abs/2102.03300).
+- *2026-12-01 sweep.* **What Do Explanations and Fixes Add to LLM Code Review? A Replication
+  on Audited Benchmarks** [arXiv 2611.39209](https://arxiv.org/abs/2611.39209) (Sabry E.
+  Farrag, University of East London; 2026-11-29) **[arXiv]**: six models on short Python and
+  Java programs (HumanEval, MBPP, QuixBugs, and Java translations). Asking for an explanation
+  and a fix raised false rejection of correct code by 5.4 percentage points over a verdict
+  only (95% CI 4.0 to 6.7), and that interval includes the 5-point bar set in advance. The
+  paper says the increase was smaller than in the original study: under the original scoring,
+  these reviewers rejected 20.3% of programs labelled correct, against the authors' average of
+  60.7% from the original results. With adjudicated labels, false rejection was 3.7% for a
+  verdict only and 5.9% for explain-and-fix (paired +2.2 pts, 95% CI 1.1 to 3.2; post hoc).
+  Fixes for correctly rejected buggy code passed the task's tests in 93.1% of those reviews.
+  The audit found the original MBPP verification code never called the assertions, and
+  counterexamples exposed defects in 79 audited canonical programs that had passed the label
+  audit; the search concentrated on programs a reviewer had rejected. Relevance: label errors
+  in benchmarks, which supports adjudicating labels by running the code (the Rubric's
+  reproduction field; [design-v1.md](design-v1.md) §7). A small, thin signal that asking the
+  reviewer for a fix modestly raises false alarms. ⚠️ Toy programs, not PR diffs. Evidence is
+  thin. Report-only, no backlog item.
+
 - *2026-11-30 sweep.* **ChainVul**, *A Root-Cause-Chain-Based Vulnerability Benchmark for Precise
   LLM and Agent Assessment* [arXiv 2611.37035](https://arxiv.org/abs/2611.37035)
   ([HTML](https://arxiv.org/html/2611.37035); Sun et al.; Institute of Software, Chinese Academy
