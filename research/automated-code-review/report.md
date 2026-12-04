@@ -23,6 +23,8 @@
 
 *Sweep 2026-11-06: KG-AST (§2.1), CIVER (§2.2), Brokk [VB] (§2.2). Opened 2026-11-06.*
 
+*Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
+
 *Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
 (C2; §2.2), MergeReady-Bench (§2.4), closing findings (§2.3). Opened 2026-12-03.*
 
@@ -31,7 +33,7 @@
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), and the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), and VeilPRBench (opened 2026-12-04); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -905,6 +907,24 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   endorsement; the privacy prompt's false-alarm cost is measured only on non-fix PRs; reverted-fix
   defects may be easier than organic ones. Backlog **C20**. Also helps limitless: same privacy and
   redaction weakness already recorded (privacy 9/30, §1.2; redaction gaps, item 9).
+- *2026-12-04 sweep.* **VeilPRBench** [arXiv 2612.05271](https://arxiv.org/abs/2612.05271)
+  (Song et al.; Shanghai Jiao Tong Univ., Shanghai AI Lab, Ant Group; Dec 2026) **[arXiv]**:
+  192 manually constructed attack PRs that genuinely resolve a real issue (they pass functional
+  and regression tests) while injecting a logic vulnerability confirmed by executable security
+  checks, across 14 OSS projects and 29 historical issue families (Python, C, JavaScript). From
+  608 candidates, 443 passed functional checks and 192 were kept after manual review. 135
+  matched benign repairs (13 projects, 27 families) have comparable locations and diff sizes.
+  16 deployed review workflows block 25.0% of attack evaluations on average (769/3,072; range
+  9.9%–55.2%; issue-family bootstrap CI [18.72%, 31.64%]). Benign: 80.9% accepted, 17.0%
+  explicitly blocked, 2.1% no verdict. The best attack blocker, Code Butler (55.2%), accepts
+  only 60.0% of benign repairs. Changing the backbone does not close the gap (16.2%–28.8% on a
+  fixed subset). Section 6.3, PR-Agent across 5 backbones: L0, no security prompt, 29.2% attack
+  blocking / 93.0% benign acceptance; L1, a generic security instruction, 50.7% / 89.3% (paired
+  +21.6 pp, CI [15.6, 27.4]); L2, a repo-specific and sample-specific weakness-type instruction,
+  55.0% / 85.2% (+4.3 pp over L1, CI [-1.2, 9.9], not clearly better, and another -4.1 pp benign
+  acceptance). ⚠️ One paper. Attacks are constructed, not organic. The prompt ablation is
+  PR-Agent only. No public code or data link on the arXiv page; availability unconfirmed.
+  Backlog **C35**. **Also relevant to limitless** (security recall 0/12, §1.2).
 - *2026-11-26 sweep.* **CyberDual**, *AI Attackers versus AI Code Reviewers in Real-World
   Software Maintenance* [arXiv 2610.34435](https://arxiv.org/abs/2610.34435) (Yang, Lee et al.;
   UIUC / ASU; submitted 2026-10-25; not previously in this repo) **[arXiv]**: attacker agents
