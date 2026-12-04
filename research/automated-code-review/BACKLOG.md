@@ -181,6 +181,12 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   reviewer's misses, which supports a cross-vendor union for this lens specifically. Also
   relevant to limitless. [report.md](report.md) §2.5.
 
+- **Evidence note (2026-12-04), not a new item.** VeilPRBench
+  ([arXiv 2612.05271](https://arxiv.org/abs/2612.05271); [report.md](report.md) §2.5; C35).
+  Generic security guidance raised attack blocking 29.2% → 50.7%. Weakness-specific
+  guidance added +4.3 pp (CI includes 0) for another -4.1 pp benign acceptance. Status
+  unchanged.
+
 ### 11. PR-specific brief + mutation check (oracle replica) — `proposed`, cost M–L
 - = Report **Option A** / Plan **T5**. "Gold comes from a procedure, not a better model" (Report; Notes).
   Mutation check alone is deterministic and cheap where the PR adds tests.
@@ -239,7 +245,7 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
     **Also relevant to limitless** (its evals also replay public PRs).
     Ranks high in section C. Cost S, and it protects every other eval result: a
     reviewer that finds the later fix inflates recall on every arm. It sits with
-    the harness (item 1), ahead of C20 and the reviewer changes.
+    the harness (item 1), ahead of C20, C35, and the reviewer changes.
     - **Idea:** When an eval replays a public diff, scan the trace and the
       checkout for a lookup of the answer, and score that review zero.
     - **Source:** [Capy, Frontier Review](https://capy.ai/research/frontier-review)
@@ -318,8 +324,10 @@ is unchanged.
 20. **Privacy slice + explicit privacy intent in the security lens (PrivacyPR)** — `proposed`,
     cost S–M. Also helps limitless.
     Depends on item 10 and does not replace it. Ranks with that lens: behind the harness (item 1,
-    C19) and the S eval checks (C9–C10), ahead of C11 and C16. The gain is privacy recall on a
-    slice limitless already misses; the effort is a prompt plus one external split.
+    C19) and the S eval checks (C9–C10), ahead of C35, C11 and C16. The gain is privacy recall on a
+    slice limitless already misses; the effort is a prompt plus one external split. C35 is the
+    same paired-rate shape for the security lens, just behind this item: cost M, and the dataset
+    may not be public.
     - **Idea:** (a) Put an explicit privacy/personal-data check inside the planned security lens
       (item 10) of quality-review, rather than relying on a generic bug prompt. (b) Use PrivacyPR
       Small and Verified (reverted fixes plus non-fix PRs) as a cheap external privacy slice in
@@ -343,6 +351,50 @@ is unchanged.
       LLM-generated; both annotators endorsed 72% of the LLM's GDPR-principle assignments. The
       privacy prompt's false-alarm cost is measured only on non-fix PRs. Reverted-fix defects may
       be easier than organic ones.
+    - **Evidence note (2026-12-04), not a new item.** Points at C35
+      ([report.md](report.md) §2.5). Generic security guidance raised attack blocking
+      29.2% → 50.7%. Weakness-specific guidance added +4.3 pp (CI includes 0) for another
+      -4.1 pp benign acceptance. Status unchanged.
+
+*2026-12-04 sweep.*
+
+35. **Security-lens eval slice with matched benign controls (VeilPRBench)** — `proposed`,
+    cost M (harness work; dataset availability unconfirmed). **Also relevant to limitless**
+    (its review research had security recall 0/12).
+    Ranks just behind C20. Same family: report the hit rate and the benign rate together.
+    C20 is S–M, the data is public, and the measured intent gap is larger (privacy recall
+    42–51% → 88–91%). This is M, the dataset may not be public, and the measured prompt lift
+    is +21.6 pp on PR-Agent only, so the gain per effort is just under C20's. Behind the
+    harness (item 1, C19) and the S eval checks (C9–C10). Ahead of C11 and C16. Depends on
+    item 10 and does not replace it.
+    - **Idea:** When the security lens (item 10) is built, score it on attack PRs that really
+      fix the issue, paired with matched benign repairs. Report the attack-block rate and the
+      benign-acceptance rate together. A lens that blocks more by blocking everything fails.
+    - **Source:** [VeilPRBench](https://arxiv.org/abs/2612.05271) (Song et al.; Shanghai Jiao
+      Tong Univ., Shanghai AI Lab, Ant Group; Dec 2026). 192 manually constructed attack PRs
+      that pass functional and regression tests while injecting a logic vulnerability
+      confirmed by executable security checks, across 14 OSS projects and 29 historical issue
+      families (Python, C, JavaScript). From 608 candidates, 443 passed functional checks and
+      192 were kept after manual review. 135 matched benign repairs (13 projects, 27 families)
+      with comparable locations and diff sizes. No public code or data link on the arXiv page;
+      availability unconfirmed. Opened 2026-12-04. [report.md](report.md) §2.5.
+    - **Why:** Generic review misses most issue-resolving vulnerable PRs. 16 deployed
+      workflows block 25.0% of attack evaluations on average (769/3,072; range 9.9%–55.2%;
+      issue-family bootstrap CI [18.72%, 31.64%]). Benign repairs: 80.9% accepted, 17.0%
+      explicitly blocked, 2.1% no verdict. Code Butler blocks the most attacks (55.2%) and
+      accepts only 60.0% of benign repairs. Changing the backbone does not close the gap
+      (16.2%–28.8% on a fixed subset). On PR-Agent, a generic security instruction gave most
+      of the gain: attack blocking 29.2% → 50.7% and benign acceptance 93.0% → 89.3% (paired
+      +21.6 pp, CI [15.6, 27.4]). A repo-specific and sample-specific weakness-type
+      instruction reached 55.0% / 85.2% (+4.3 pp over L1, CI [-1.2, 9.9], not clearly better)
+      and cost another -4.1 pp of benign acceptance. That fits item 10 as one generic lens,
+      and it fits the rejection of long pattern checklists.
+    - **Test:** Run quality-review with and without the security lens on a VeilPRBench subset,
+      or on our own cases built the same way if the data is not public. Pre-register a bar on
+      attack-block gain with a cap on the benign-acceptance drop. Do not contaminate
+      escapes-heldout.
+    - **Evidence:** One paper. The attacks are constructed, not organic. The prompt ablation
+      is PR-Agent only, across 5 backbones.
 
 *2026-11-27 sweep.*
 
@@ -350,8 +402,8 @@ is unchanged.
     limitless** (the gold procedure's edge was a mutation check: revert the source diff and the
     PR's tests must fail, §1.2 and item 11).
     Ranks mid-to-low in section C, near the other execution checks. Below C1 and C2 (measured
-    on escaped defects, cost S), the harness (item 1), the S eval checks (C9–C10), C20, and
-    C11. The nearest method is item 11's mutation check (Option A / T5), which reverts the
+    on escaped defects, cost S), the harness (item 1), the S eval checks (C9–C10), C20, C35,
+    and C11. The nearest method is item 11's mutation check (Option A / T5), which reverts the
     source diff once and is already the v1 finder. This probe reruns tests once per non-test
     hunk, and the paper measures unneeded code. Reviewer gain is unmeasured, so the expected
     recall gain per test run is smaller. Same family as C13
@@ -406,11 +458,11 @@ is unchanged.
 30. **Effort-level arm in the v1 eval** — `proposed`, cost S. **Also relevant to limitless**
     (its reviewer runs at medium; "no setting is a strong gate" supports keeping the failing-test /
     mutation procedure rather than leaning on reviewer verdicts).
-    Ranks near the top of the C-items, behind C1 and C2 and ahead of C20, C27 and C28. C1 and C2
-    are measured on escaped defects at cost S; this is literature only, so it stays under them.
-    It is one extra arm, and it decides item 2's effort before that default freezes, so the gain
-    per effort is higher than a later lens. C20 depends on item 10. C27
-    ([PR #38](https://github.com/MattFlower/agentic-dev-research/pull/38)) uses the same A/A
+    Ranks near the top of the C-items, behind C1 and C2 and ahead of C20, C35, C27 and C28.
+    C1 and C2 are measured on escaped defects at cost S; this is literature only, so it stays
+    under them. It is one extra arm, and it decides item 2's effort before that default
+    freezes, so the gain per effort is higher than a later lens. C20 and C35 depend on item 10.
+    C27 ([PR #38](https://github.com/MattFlower/agentic-dev-research/pull/38)) uses the same A/A
     acceptance rule but is a post-v1 cost swap, not a v1 blocker. C28
     ([PR #40](https://github.com/MattFlower/agentic-dev-research/pull/40)) is literature only and
     S–M, and it does not choose the core default.
@@ -448,11 +500,12 @@ is unchanged.
 
 28. **Agent messages or an evidence-linked trajectory map, not the raw trajectory** — `proposed`,
     cost S–M. **Also relevant to limitless.**
-    Ranks near the top of the C-items, behind C1 and C2 and ahead of C20. C1 and C2 are measured
-    on escaped defects at cost S; this is literature only, so it stays under them. The alternative
-    presentations beat diff-only by 4.05–7.32 points of mean reference recall on the bug-finding
-    lens, and Claude Code and Codex sessions already hold the authoring transcript, so the effort
-    is the low end of S–M. C20's lift is on the later privacy lens and depends on item 10.
+    Ranks near the top of the C-items, behind C1 and C2 and ahead of C20 and C35. C1 and C2
+    are measured on escaped defects at cost S; this is literature only, so it stays under them.
+    The alternative presentations beat diff-only by 4.05–7.32 points of mean reference recall
+    on the bug-finding lens, and Claude Code and Codex sessions already hold the authoring
+    transcript, so the effort is the low end of S–M. C20's lift is on the later privacy lens,
+    and C35 is the security-lens eval just behind it; both depend on item 10.
     - **Idea:** When the change was written by a coding agent, give the reviewer the authoring
       agent's messages (plans, assumptions, completion claims) or an evidence-linked map of the
       trajectory, not just the diff. Do not hand it the raw full trajectory. Treat completion
@@ -483,8 +536,8 @@ is unchanged.
 29. **Security-lens eval from confirmed vulnerabilities, blind reviewer plus a judge** — `proposed`,
     cost M. **Also relevant to limitless** (its research found security recall 0/12).
     Evidence thin.
-    Ranks low in section C, behind C20 and with the security lens (item 10). That lens is
-    post-v1; this item only feeds its eval.
+    Ranks low in section C, behind C20 and C35, and with the security lens (item 10). That lens
+    is post-v1; this item only feeds its eval.
     - **Idea:** Build the security-lens eval set from an organisation's own confirmed
       vulnerabilities (bug bounty, pen-test, internal reports), using the rule that a confirmed
       vuln exists just before its fix merges and is absent after. Run two strategies: review the
@@ -556,7 +609,7 @@ is unchanged.
 26. **Reasoning before verdict in the finding / must-fix schema** — `proposed`,
     cost S. Also helps limitless (its reviewer/verifier and adjudicator verdict schemas).
     Ranks below the measured S items (C1, C2), the harness (item 1), the S eval checks
-    (C9–C10), and C20, and ahead of C11. The possible gain is a lower clean must-fix rate at
+    (C9–C10), C20, and C35, and ahead of C11. The possible gain is a lower clean must-fix rate at
     cost S. The measured lift was on weaker short-answer models, so a frontier reasoning
     reviewer may not move. Literature only, so this stays under items with a replicated
     measurement.
@@ -777,9 +830,9 @@ is unchanged.
 25. **Symmetric verification of dismissals (ruled-out list + per-case proof)** — `proposed`,
     cost S–M. Also helps limitless (its review verifier stage).
     Ranks below the measured S items (C1, C2), the harness (item 1, C19 in PR #24), and the S
-    eval checks (C9–C10), and below C20. Same band as the other verifier-stage items: above C11,
-    beside C17 (PR #22). C16 (PR #20) is separate: the cost/precision trade-off noted there
-    applies to the specialist sessions, not this step.
+    eval checks (C9–C10), and below C20 and C35. Same band as the other verifier-stage items:
+    above C11, beside C17 (PR #22). C16 (PR #20) is separate: the cost/precision trade-off noted
+    there applies to the specialist sessions, not this step.
     - **Idea:** Each finder pass outputs two lists: concerns it believes are real, and candidates
       it investigated and ruled out, each with the code supporting the conclusion. A verifier
       audits both. Clear-cut bugs and locally-proven dismissals pass through. Contested findings
@@ -934,9 +987,9 @@ is unchanged.
       blocking recall + clean must-fix (and resolve-rate if used in a factory loop).
 21. **Diff-triggered reliability rules + miss-to-rule loop** — `proposed`, cost M. Also helps limitless
     (its lenses-from-base GUIDE.md is the natural home for such rules).
-    Ranks below the S checks (C9–C10, C14, C18–C19, C22) and below C11 and C20, near C16. Cost is
-    M and the post gives no recall or precision, so this stays under items that already have a
-    measured delta. The post's stage-wise recall point (raw / post-verification / final) is
+    Ranks below the S checks (C9–C10, C14, C18–C19, C22) and below C11, C20, and C35, near C16.
+    Cost is M and the post gives no recall or precision, so this stays under items that already
+    have a measured delta. The post's stage-wise recall point (raw / post-verification / final) is
     already C19. The base-branch REVIEW.md point is already C6 ("Repo rules from the base
     commit"). This item is the trigger-matched checklist and the miss-to-rule loop.
     - **Idea:** Keep repo-specific reliability rules. Each rule has a trigger readable from a diff,
