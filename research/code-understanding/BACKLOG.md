@@ -731,6 +731,18 @@ reading Matt Pocock's `teach`.*
   [arXiv 2511.03549](https://arxiv.org/abs/2511.03549), v1 on 5 Nov 2025. A search of these notes
   found no earlier cite. Evidence: the paper's user study. Research support for drawing the "why"
   from those artifacts when there is no agent session.
+- **TraceMetis (2026-12-04).** [arXiv 2612.05953](https://arxiv.org/abs/2612.05953) rebuilds a goal
+  tree from unmodified agent logs (Claude Code, Codex, Cursor, and others). Each action is attached to
+  the goal it served. Each goal says what it set out to do and what it produced. The viewer marks only
+  exceptions, such as failures, and links every statement to the raw actions. Revisions are checked
+  with code. Blind pairwise study: 14 agent users, 142 of their own sessions, 78.7% of trees judged
+  helpful, 86.8% for sessions longer than 450 actions. Lesson for this item: group the decision log by
+  goal, show only exceptions (failed attempts, a changed approach, caveats), and link each line to the
+  session step. See "Changes (2026-12-04 sweep)".
+- **Estes et al. (2026-12-04).** [arXiv 2611.40622](https://arxiv.org/abs/2611.40622) (NC State,
+  position paper, no user study). Short trajectory summaries for pull-request readers. Every item is
+  traceable to trajectory steps. Separate what the agent claims from what its recorded tool outputs
+  show, and whether a check was the project's own test or a script the agent wrote.
 
 ### 6. "Ask about this" from any line or block, answered in the agent session — `proposed`, cost S, target HR
 - **Idea:** next to **Comment**, add **Ask** (a question tagged `?`). The feedback export puts questions first. The
@@ -1011,6 +1023,44 @@ reading Matt Pocock's `teach`.*
   X: [@EthanLinAI](https://x.com/EthanLinAI/status/2125925092970664446), 5 likes when read.
   Evidence: `vendor` + `engagement` (stars). No measured outcome. Diagram rules are #11. The
   materiality gate is #12. See "Changes (2026-11-26 sweep)".
+- Behavior before and after, per entry point rather than per file, is #21.
+
+### 21. Behavior before/after per entry point — `proposed`, cost M (S–M for a v1), target HR
+- **Idea:** List every entry point the change touches, beside the file hunks. A surface is an HTTP
+  route, an RPC, a job, a CLI command, or a UI screen. For each surface, show the behavior before and
+  after as short plain-language steps. Each step cites `file:line` at the base commit and at the head.
+  Every changed handler maps to a listed surface. Entry points that were added or removed are listed. A
+  surface the agent could not trace is a gap, not a guess. Mark each step verified or inferred. Verified
+  means a separate pass checked that the cited lines support the step. Inferred carries the reason. A
+  citation that is only a test does not count as verified.
+- **Sources:** Flowmaps pull-request previews, `vendor`, unverified
+  ([previews](https://docs.flowmaps.ai/pull-requests/previews.md)). A preview compares each flow the
+  pull request touches at the base and at the head. It reports steps added, removed, changed, or moved,
+  endings that change, and calls to vendors and services that start or stop. Three checks: every touched
+  flow was previewed (or which were not, and why), every changed handler has a flow, and endpoints added
+  or removed. Verified means the cited lines were checked and support the step. Inferred means they do
+  not, and the step says why. Where the code could not be followed, the preview leaves a gap instead of
+  guessing. A step that cites only tests is not marked Verified
+  ([accuracy](https://docs.flowmaps.ai/trust/accuracy.md)). The 2 December 2026 changelog describes the
+  flow page as an editor, with an Overview of its verification, every ending, and its gaps
+  ([changelog](https://docs.flowmaps.ai/changelog)). Launch post
+  ([X](https://x.com/flowmapsai/status/2128520699224432916)): 0 likes on fxtwitter, 2026-12-04.
+  **Practitioner.** [@enekes_abel](https://x.com/enekes_abel/status/2128508707067560246) (1 like, same
+  read): "I also have the agent list every surface the change touches (UI, API, CLI...) and show before
+  and after on each. Decisions it made on your behalf show up there as behavior changes, even when
+  they're easy to miss in the diff". Evidence: weak (`vendor` + one `practitioner`). The surface list
+  for human-review, and the before/after steps, are our synthesis. See "Changes (2026-12-04 sweep)".
+- **Why it helps:** Readers think in behavior, not files. A decision the agent made on the reader's
+  behalf shows up as a behavior change, and that change is easy to miss in a diff.
+- **Why it sits here:** Cost M, the same band as #7. A v1 that lists the surfaces and writes the
+  before/after steps is S–M. The evidence is weak, so this stays under #1 through #6 and #18, which
+  already sit above the structural map. #7 says what the change is wired into. This row says what each
+  entry point does before and after, so it sits directly under #7. #8 stays next and still orders the
+  lines inside the diff. No other row moves. The heading is 21, so #1 through #20 keep their numbers.
+- **Test:** On a real merged pull request in MattFlower/accelerate or limitless that changes at least
+  one handler or command, have the agent produce the surface list and the before/after steps. Check by
+  hand that every changed handler is covered and that every cited line supports its step. Time a reader
+  answering "what behavior changed?" with the section and without it.
 
 ### 8. Semantic "lines to read", call-graph order, and test reach — `proposed`, cost M, target HR
 - **Idea:** before the model's prose, and beside it, run a local tree-sitter semantic diff. Collapse moves,
@@ -1186,6 +1236,12 @@ reading Matt Pocock's `teach`.*
   The file sets review depth per path (deep, structural, shallow, collapsed, skip). That is a cousin of
   this item's explanation rules, aimed at how hard a path is reviewed. 0 stars on 2026-11-10. The rest of
   the tool is on #6. Evidence: `vendor`.
+- **Enji Guard (2026-12-04).** Cognitive Debt audit
+  ([X](https://x.com/pu3an0v/status/2128823335354069320), 2 likes; `vendor`, unverified). The thread audits docs,
+  code, tests, and pull-request history for whether product rules and the reasons behind them are
+  written down and match the code, then the agent saves the rule and the reason next to the docs and
+  adds a test. The opener was read on 2026-12-04. The audit steps are the account of the thread
+  supplied with this sweep. Low signal. Notes only. See "Changes (2026-12-04 sweep)".
 - **Why it helps:** HR already checks that claims match the diff. A rule makes a missing deploy or rollback note a
   build failure on the changes that need one.
 - **Why it sits here:** effort is S because `build --check` already exists. The gain shows up on the PRs a rule
@@ -1372,6 +1428,7 @@ reading Matt Pocock's `teach`.*
   also names Simon Willison on cognitive debt); Andy Matuschak, "Why books don't work" (the page
   also names Quantum Country). This sweep does not summarize those pieces. #19 is not a heading on
   `main`. Evidence: `vendor`. The quiz is #1. See "Changes (2026-11-30 sweep)".
+- Before and after per entry point, with each step citing the base and the head, is #21.
 
 ### 12. Split and size advisor — `proposed`, cost S–M, target HR
 - **Idea:** when the concerns show more than one independent cluster, or the estimated reading time is more than one
@@ -1679,6 +1736,13 @@ numbered item. Notes:
   `client-forbidden` (the token lacks `developer.billing.write`). The 0 was not re-counted.
   The proof tree, the unaccounted-for hunks, and "not a session dump" are on #11, #18, and
   #5, in "Changes (2026-11-20 sweep)". They are not this item.
+- **Walkthrough skill (2026-12-04).** [@o_kwasniewski](https://x.com/o_kwasniewski/status/2128492364553494715)
+  is building a pull-request walkthrough that "highlights me the most important parts I need to check",
+  rendering Pierre diffs as HTML in T3 Code (34 likes, 11 bookmarks, fxtwitter 2026-12-04).
+  [@shikheronline](https://x.com/shikheronline/status/2128550637118058891): "the agent writes 40 files
+  and i need to know which 3 to read" (0 likes).
+  [@przytrzask](https://x.com/przytrzask/status/2128512436764332226): "I use guided review from
+  @plannotator" (1 like). Signal: moderate practitioner interest. See "Changes (2026-12-04 sweep)".
 - **Why it helps:** A reviewer with five minutes currently gets one risk label and a focus
   list sorted by "riskiest or most consequential". That sends them to danger and can skip the
   section the rest of the page depends on. A gap list at the end of the page arrives after
@@ -2441,6 +2505,44 @@ Notes: [`notes/sweep-2026-12-02.md`](notes/sweep-2026-12-02.md).
 - "Who to ask" is now #11. The old #9–#13 are now #10–#11 and #13–#15.
 - Shipped reading-order notes: Replicas Review guided tour.
 - Hand-off: the XAI trust study ([arXiv 2607.24601](https://arxiv.org/abs/2607.24601)).
+
+## Changes (2026-12-04 sweep)
+
+This section sits before the 2026-12-03 changelog. Source lines were appended at the end of #5, #7,
+#10, #11, and #19. Notes:
+[`notes/sweep-2026-12-04.md`](notes/sweep-2026-12-04.md).
+
+- New #21 "Behavior before/after per entry point", `proposed`, cost M (S–M for a v1), target HR.
+  Ranked directly after #7. List every entry point the change touches and show plain-language behavior
+  before and after, each step citing `file:line` at base and head. Coverage checks, and verified versus
+  inferred, with a gap where a surface could not be traced. Test-only citations do not count as
+  verified. Flowmaps pull-request previews, `vendor`, unverified
+  ([previews](https://docs.flowmaps.ai/pull-requests/previews.md),
+  [accuracy](https://docs.flowmaps.ai/trust/accuracy.md),
+  [changelog](https://docs.flowmaps.ai/changelog), 2 December 2026, flow page as an editor, Overview of
+  verification, endings, and gaps). Launch post
+  ([X](https://x.com/flowmapsai/status/2128520699224432916), 0 likes). Practitioner reply
+  ([X](https://x.com/enekes_abel/status/2128508707067560246), 1 like). Evidence: weak (`vendor` + one
+  `practitioner`). The human-review shape is our synthesis. #7 and #11 each cross-link in one line.
+- #5 Decision log. TraceMetis, [arXiv 2612.05953](https://arxiv.org/abs/2612.05953): a goal tree from
+  unmodified agent logs; 14 agent users, 142 of their own sessions; 78.7% of trees judged helpful,
+  86.8% for sessions longer than 450 actions. Lesson: group by goal, show only exceptions, link each
+  line to the session step. Estes et al., [arXiv 2611.40622](https://arxiv.org/abs/2611.40622) (NC
+  State, position paper, no user study): short trajectory summaries, every item traceable to trajectory
+  steps, the agent's claims separate from recorded tool outputs, and a project's own test separate from
+  a script the agent wrote. No re-rank.
+- #19 Five-minute path. [@o_kwasniewski](https://x.com/o_kwasniewski/status/2128492364553494715) (34
+  likes, 11 bookmarks) is building a walkthrough that highlights what to check, rendering Pierre diffs
+  as HTML in T3 Code. Reply
+  ([X](https://x.com/shikheronline/status/2128550637118058891), 0 likes): "the agent writes 40 files and
+  i need to know which 3 to read". Another reply names Plannotator's guided review
+  ([X](https://x.com/przytrzask/status/2128512436764332226), 1 like). Signal: moderate practitioner
+  interest. No re-rank.
+- #10 Rules file, notes only. Enji Guard Cognitive Debt audit
+  ([X](https://x.com/pu3an0v/status/2128823335354069320), 2 likes, `vendor`, unverified): product rules
+  and the reasons behind them, checked against docs, code, tests, and pull-request history, then saved
+  beside the docs with a test. Low signal. No re-rank.
+- Rank: new #21 directly after #7. No other row moves.
 
 ## Changes (2026-12-03 sweep)
 
