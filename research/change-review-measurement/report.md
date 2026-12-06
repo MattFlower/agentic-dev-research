@@ -198,9 +198,35 @@ judged by two readers as before:
 - Six genuine findings were held back: five to Ask first and one as older. Two of the five are the
   two required defects of one case, both asked about because the request states an intent.
 - The Fix list is uneven: 14 to 16 findings on three cases, none or one on five.
-- 25 judgement calls still reach Fix. This remains the open problem.
+- 25 judgement calls still reach Fix (next section).
 
 Data: `~/tempest/change-review-eval/arms/checked/`, judgements merged into `labels.json`.
+
+### The judgement calls that reach Fix (2026-12-06)
+
+Reading the judges' reasons for those 25: about 11 rest on **one reading of the request** where
+another is defensible (the request leaves the UI to a later part; "one notification for the
+repository" against one per failing check), and about 14 are **true but hardly worth doing** (a
+millisecond window that loses a log line, old and new versions running together, a diagnostic
+missing from an error). Reviewers had labelled most of them "normal use".
+
+Two further questions of fact were put to Claude about each of the 82 findings under Fix:
+
+- **Is it a defect only under one reading of the request?** (quote the passage, state the other
+  reading). Asked alone, in the wording now built in, it sends 28 to Ask first: 17 judgement calls,
+  1 non-defect, 1 split and 9 genuine (7 minor, 2 major, one a recorded defect). Fix becomes 54
+  findings, 45 genuine (**83%**), 8 judgement calls. It is noisy: a first run with both questions in
+  one prompt moved 15 (12 judgement calls, 3 genuine; Fix 76% genuine), and the two runs agreed on
+  67 of 82.
+- **Does the program do something wrong or is only a message affected, and does it need a rare
+  condition?** This does not separate them. Withholding "rare" removes 28 genuine findings for 19
+  judgement calls; withholding "diagnostic only" removes 14 for 10. Rejected. Likelihood and cost
+  are not what distinguishes a judgement call from a small real defect, at least as a checker
+  reports them.
+
+So the first question is built in as a second pass over what would otherwise be fixed; an open
+reading goes to Ask first with the passage and the other reading. The "hardly worth doing" half of
+the judgement calls is still open.
 
 ## Open
 
