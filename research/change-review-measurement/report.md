@@ -178,6 +178,30 @@ check hands off 143, of which 95 are genuine (66%, from 51%), removes all 7 olde
 
 The data is in `~/tempest/change-review-eval/intent/`.
 
+### Built in, on fresh runs (2026-12-06)
+
+The check was then built into Change Review (Fix / Ask first / withheld, the cap of five removed when
+the check answers) and the 17 cases were reviewed again. Every finding the check saw (125) was
+judged by two readers as before:
+
+| Where the check put it | Findings | Genuine | Judgement calls | Older than the change | Not a defect | Judges split |
+|---|---|---|---|---|---|---|
+| Fix | 82 | 54 (66%) | 25 | 0 | 1 | 2 |
+| Ask first | 20 | 5 | 12 | 0 | 2 | 1 |
+| Withheld: behaved so before | 21 | 1 | 16 | 4 | 0 | 0 |
+| Withheld: not confirmed | 2 | 0 | 0 | 1 | 1 | 0 |
+
+- Without the check, 60 of these 125 were genuine (48%). The Fix list is 66% genuine, the same as
+  the offline figure over all findings and below the 75% for the capped list, because the cap is gone.
+- Nothing older than the change reached Fix, and one non-defect did.
+- Of the 54 genuine findings under Fix, 42 are minor, 7 major, 4 are recorded defects and 1 a nit.
+- Six genuine findings were held back: five to Ask first and one as older. Two of the five are the
+  two required defects of one case, both asked about because the request states an intent.
+- The Fix list is uneven: 14 to 16 findings on three cases, none or one on five.
+- 25 judgement calls still reach Fix. This remains the open problem.
+
+Data: `~/tempest/change-review-eval/arms/checked/`, judgements merged into `labels.json`.
+
 ## Open
 
 - The intent check lifts the fix list to 66% to 75% genuine. The rest are judgement calls with no
