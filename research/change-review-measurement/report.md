@@ -139,11 +139,49 @@ findings:
 mostly "this is documented as intended" and "this was there before", which is the check this goal
 asks for. It is not yet good enough: 19 of the 51 it keeps are still not fix-worthy.
 
+## The intent check (2026-12-06)
+
+Built on that goal. A checker takes each finding and answers three questions from the code: does it
+hold for the stated input; did this change cause it, or does `main` behave the same; and is there a
+**stated** intent: a comment, a test that asserts the very behaviour, the repository's docs or rules,
+or the request. It must quote what it finds with file and line; its own view that the behaviour is
+reasonable does not count. Then: **fix** (holds, caused by the change, no stated intent against it),
+**ask** (holds, caused by the change, and something written says it is deliberate: the quote goes to
+the owner) or **drop**.
+
+Run over all 211 findings the Claude + Codex arm reported, scored against the two-judge verdicts
+("genuine" = real and caused by the change):
+
+| Findings shown by that arm (77) | Handed off to fix | Genuine | Judgement calls | Older than the change | Not a defect |
+|---|---|---|---|---|---|
+| No check | 77 | 43 (56%) | 29 | 1 | 2 |
+| Claude checks | 48 | 36 (75%) | 10 | 0 | 0 |
+| Codex checks | 62 | 38 (61%) | 20 | 1 | 1 |
+
+Over all 211 (shown and withheld; 107 genuine, 88 judgement calls, 7 older, 4 not defects), Claude's
+check hands off 143, of which 95 are genuine (66%, from 51%), removes all 7 older ones and 46 of the
+88 judgement calls.
+
+- **Cost:** 12 of 107 genuine findings held back. Nine went to "ask" with a quote, and those are the
+  cases where the request or a comment states an intent the finding says is wrong (one is a recorded
+  blocker: the request asserts something about a confined agent that the code shows to be false).
+  Three were dropped as older than the change. Of the 8 required defects that arm reported, 5 go to
+  fix, 3 to ask, none is dropped.
+- **Requiring a quote is what makes it safe.** The checker never marked a genuine finding as not
+  holding; it could only withhold on something written.
+- **Codex finds, Claude checks.** Codex as checker marked 167 of 199 as fix and found a stated intent
+  for 22. The roles are the reverse of finding.
+- **What it cannot catch:** 42 judgement calls still reach the fix list. For 19 the judges themselves
+  split between "small defect" and "judgement call". For 23 both judges called it a judgement call
+  and nothing written states the intent (hardening against an unlikely setup, test hermeticity):
+  there is no quote to find. "Is this worth doing at all" is a different question from intent.
+
+The data is in `~/tempest/change-review-eval/intent/`.
+
 ## Open
 
-- Whether a list built for an agent to fix (real, caused by the change, not against stated intent,
-  with the intent quoted where there is one) can be made reliable enough to hand over unread. Nothing
-  measured here was designed for that goal.
+- The intent check lifts the fix list to 66% to 75% genuine. The rest are judgement calls with no
+  written intent to find; nothing measured here addresses those.
 - How much fixing a review's findings grows a change: not measured. It needs the fix applied and the
   diff compared, round over round.
 - Whether Claude's thin focused-pass output is a property of the model as deployed. A direct test
