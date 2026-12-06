@@ -28,6 +28,8 @@ same rule as the code-review backlog's "fix the eval first".
 
 *2026-11-26 sweep: [`notes/sweep-2026-11-26.md`](notes/sweep-2026-11-26.md).*
 
+*2026-12-06 Tempest implementation & field notes: [`notes/tempest-pr-review-field-notes-2026-12-06.md`](notes/tempest-pr-review-field-notes-2026-12-06.md).*
+
 **Evidence labels.** `measured-RCT` (randomized or controlled study) · `measured-obs` (observational or field data) ·
 `practitioner` (someone describes their own use) · `vendor` (launch post or docs) · `engagement` (X numbers only, as
 returned by the X API on the date written next to the number: 2026-11-01 in draft 2, 2026-11-02 in draft 3,
@@ -36,7 +38,7 @@ returned by the X API on the date written next to the number: 2026-11-01 in draf
 
 **Statuses.** `proposed` · `testing` · `shipped` (in human-review, path cited) · `rejected` (with the reason).
 
-**Targets.** `HR` = extend human-review · `new skill` = a new human-facing skill in accelerate · `limitless` = the
+**Targets.** `HR` = extend human-review · `tempest` = Tempest PR Review (native Rust + GPUI workbench) · `new skill` = a new human-facing skill in accelerate · `limitless` = the
 factory's deliver/review stages.
 
 ---
@@ -2023,6 +2025,16 @@ findings are here. Notes:
 | "What I need from you" + tests cover / don't cover | `HR/SKILL.md` `ask`, `tests` | Earlier report #6. Item 8 names which changed tests reach which changed functions, with the call path. |
 | Precision check on every claim | `HR/SKILL.md` "Precision check" | Earlier report #7. Item 11 adds a visible count of claims that could not be tied to code. |
 | Comment, verdict, and **Copy feedback for the agent** loop | `HR/README.md`; `HR/assets/app.js` | Like hunk-review-changes / constellagent "submit to agent". |
+
+## Shipped in Tempest PR Review (2026-12-06)
+
+Tempest 3 (`MattFlower/tempest-rs`, PRs #34 and #37, v0.31.0–v0.34.0) implemented a native desktop PR Comprehension Workbench carrying ~14 of the ranked items above (`#1`, `#2`, `#6`, `#7`, `#8`, `#9`, `#11`, `#12`, `#13`, `#17`, `#18`, `#19`, `#20`, plus partial `#4` and `#5`). Full mapping (`#1`–`#21`) and practitioner lessons from real dogfooding are in [`notes/tempest-pr-review-field-notes-2026-12-06.md`](notes/tempest-pr-review-field-notes-2026-12-06.md).
+
+Key additions surfaced by shipping (`practitioner` / `our own idea`, candidates to backport to `HR`):
+- **Pre-comprehension triage gates (sidebar + header + `Ready only` filter):** CI checks rollup, mergeability/conflicts with base, reviewer approvals/changes-requested, and **waiting-for-review aging** measured from the latest `REVIEW_REQUESTED` / `READY_FOR_REVIEW` event (`<24h` neutral, `1–3d` yellow, `≥3d` red). Also gates opt-in background guide pre-building so tokens are never spent on drafts, failing CI, conflicts, or already-approved PRs.
+- **Role-based diff breakdown (`Implementation / Tests / Documentation / Generated / Total`):** Extends `#8` beyond mechanical/move folding by defaulting headline diff size to **Implementation** (one-click alternating with **Total**) and making each category a live file filter in Changes.
+- **Stay-in-flow review loop:** Inline Mermaid diagram rasterization (offscreen WebKit → Retina PNG with in-place Expand/Compact) instead of kicking the reviewer to a separate browser tab, plus persistent header **Submit Review** bar with persisted, batched GitHub pending inline comments (`POST /repos/.../pulls/.../reviews`).
+- **Structurally distinct depth tiers (`#9`):** Keep `Brief` / `Standard` / `Deep` visibly distinct even without local git familiarity (`Deep` adds Subsystem Context + inline Chapter Roadmap).
 
 ## Changes (2026-11-23 sweep)
 
