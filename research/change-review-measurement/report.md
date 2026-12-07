@@ -278,6 +278,28 @@ growth the owner worries about.
 - The replay also moved 7 findings from Fix to "written intent" with no change to that question:
   run-to-run variation in the checker is of that size.
 
+### Ordering Ask first (2026-12-06)
+
+Ask first held 80 findings over 17 reviews, 20 of them genuine, including 6 of the required defects.
+Nothing in the report separated those from the rest: 77 of 80 were "major" by the reviewers'
+consequence table, and reviewer count, focused or general, stated intent or open reading all split
+evenly. The judges' severity did: every required defect there was major or blocker, 11 of the 13
+other genuine ones minor.
+
+The checker (Claude) was asked, of those 80 only, what the worst realistic outcome is if the code is
+left: serious (leak, lost data, money or irreversible action, a safety check passed, work silently
+skipped) or limited; and how it is reached (ordinary, unusual, deliberate).
+
+| Called | Findings | Required defects | Other genuine, major | Other genuine, minor | Judgement calls | Older | Not a defect | Split |
+|---|---|---|---|---|---|---|---|---|
+| Serious | 24 | 4 of 6 | 2 | 2 | 8 | 2 | 6 | 0 |
+| Limited | 56 | 2 of 6 | 0 | 9 | 39 | 1 | 3 | 1 |
+
+- Serious is 30% of the list and holds 6 of the 8 findings that matter most. As an ordering it is
+  worth having; as a filter it would lose two required defects, so it only orders.
+- Reach separated nothing and is not used.
+- Built in: serious findings come first under Ask first and say why. One sample, one checker run.
+
 ## Open
 
 - The intent check lifts the fix list to 66% to 75% genuine. The rest are judgement calls with no
