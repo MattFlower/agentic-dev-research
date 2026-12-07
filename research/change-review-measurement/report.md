@@ -228,6 +228,56 @@ So the first question is built in as a second pass over what would otherwise be 
 reading goes to Ask first with the passage and the other reading. The "hardly worth doing" half of
 the judgement calls is still open.
 
+### The focused pass built in, with both checks, on fresh runs (2026-12-06)
+
+Change Review now runs Codex's focused pass beside the two reviewers and sends everything through
+the check and the reading question. The 17 cases were reviewed again and all 247 checked findings
+judged by two readers:
+
+| Where it ended | Findings | Genuine | Judgement calls | Older | Not a defect | Split |
+|---|---|---|---|---|---|---|
+| Fix | 116 | 76 (66%) | 34 | 1 | 4 | 1 |
+| Ask first: written intent | 35 | 8 | 18 | 1 | 8 | 0 |
+| Ask first: open reading | 45 | 12 | 29 | 2 | 1 | 1 |
+| Withheld: behaved so before | 46 | 7 | 29 | 5 | 5 | 0 |
+| Withheld: not confirmed | 5 | 0 | 2 | 0 | 3 | 0 |
+
+- **Reach:** findings matching 13 of the 16 required defects now get to the check (5 in the run
+  without the focused pass). Seven of those 13 come only from the focused pass.
+- **But only 5 of the 16 are under Fix.** Five more are under Ask first and three are withheld.
+- **The three withheld are one mistake.** Each is a new output path that carries a value past a
+  filter, and the checker answered "the code behaved this way before" because the weak filter, or
+  other paths with the same hole, already existed. The path is new; the leak through it is the
+  change's. The `cause` question as worded does not separate "the helper is old" from "this route
+  to the problem is old".
+- **The Fix list is no cleaner:** 66% genuine, as in the run before. The reading question took 45
+  findings out, 12 of them genuine; without it Fix would have been about 55% genuine in this run.
+  The 83% from the replay did not carry over to fresh runs.
+- Focused findings do about as well as general ones under Fix (63% against 67% genuine).
+- The lists are long: 121 under Fix and 80 under Ask first over 17 reviews; 23 and 15 on the
+  largest change.
+
+Data: `~/tempest/change-review-eval/arms/focused-built/`.
+
+### A new route to an old weakness (2026-12-06)
+
+The three withheld required defects, and four of the five findings the judges called genuinely older,
+have the same shape: the change adds a new way to reach code that was already weak. Limitless's review
+counts that as the change's defect; independent judges call it pre-existing. No wording of "did the
+change cause it" can satisfy both, and fixing one means changing older code, which is the surface
+growth the owner worries about.
+
+- Telling the checker that a new route counts as the change's: of the 46 findings withheld as older,
+  17 went to Fix (4 genuine, 9 judgement calls, **4 older**) and two required defects came back.
+  Rejected: it lets fixes spread.
+- A three-way answer (the change wrote it / older code reached by a new route / behaved so before),
+  with the middle one sent to Ask first: nothing older reaches Fix; 16 findings move to Ask first
+  (4 genuine, two of them required; 9 judgement calls; 2 older; 1 not a defect); Fix is 100 findings,
+  71% genuine. One required defect moved from Fix to Ask first and one from withheld to Ask first;
+  two stay withheld because older paths already emit the same text. Chosen by the owner and built in.
+- The replay also moved 7 findings from Fix to "written intent" with no change to that question:
+  run-to-run variation in the checker is of that size.
+
 ## Open
 
 - The intent check lifts the fix list to 66% to 75% genuine. The rest are judgement calls with no
