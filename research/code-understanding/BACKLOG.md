@@ -1063,6 +1063,12 @@ reading Matt Pocock's `teach`.*
   one handler or command, have the agent produce the surface list and the before/after steps. Check by
   hand that every changed handler is covered and that every cited line supports its step. Time a reader
   answering "what behavior changed?" with the section and without it.
+- **Codex Capture, on screen (2026-12-08).** The same plugin as #15. A before-and-after
+  screenshot pair, and the same clicks on the base and on the head, is the UI-screen version
+  of these before/after steps. Tie the capture to the head SHA. The help article and the
+  plugin page do not document that binding. A capture that is not pinned to the head SHA is
+  stale or unverified, the same as an inferred step. Evidence: `vendor`. Counts and the test
+  are on #15. See "Changes (2026-12-08 sweep)".
 
 ### 8. Semantic "lines to read", call-graph order, and test reach — `proposed`, cost M, target HR
 - **Idea:** before the model's prose, and beside it, run a local tree-sitter semantic diff. Collapse moves,
@@ -1845,6 +1851,47 @@ numbered item. Notes:
   checkout", 7 chapters). Evidence: `vendor`. Narrated video conflicts with the preference for
   skimmable, code-linked text. Worth testing only as this gated view. Re-render on new commits
   is #17. See "Changes (2026-11-25 sweep)".
+- **Codex Capture (2026-12-08).** OpenAI plugin, launched 2026-12-07 20:27 UTC
+  ([X](https://x.com/OpenAIDevs/status/2130036423755780118)). fxtwitter at 2026-12-08T13:34:38Z:
+  5,144 likes, 303 reposts, 345 quotes, 284 replies, 2,502 bookmarks, 396,139 views. X API
+  `get_posts_by_id` returned `client-forbidden`. Evidence: `vendor` (first-party) + strong
+  `engagement`. The largest engagement recorded for the video-walkthrough lane on this item.
+  The next largest X count here is video-explainer: 1,388 likes and 79,365 impressions (X API,
+  2026-12-02). The post says a pull request can come with a video walkthrough. Codex records
+  the app or project in action and edits the footage.
+  [Help](https://help.openai.com/en/articles/20001731-capturing-screenshots-and-videos-in-codex):
+  one screenshot, a before-and-after pair for a layout change, or a short video of an
+  interaction. The help example of a video includes captions. Codex has to open the running
+  app. After a pull request with a visible change, Codex may offer a capture. A Capture banner
+  in Code Review starts a local conversation and can put the video on the pull request. Review
+  the local file first, crop or mask sensitive details, then ask Codex to attach it to the
+  GitHub pull request or the GitLab merge request. Preferences, when shown: ask before
+  recording, opt in to automatic recording for eligible changes, or stop offers. An Enterprise
+  admin must enable plugin access before install.
+  [Plugin page](https://chatgpt.com/plugins/plugin_connector_1p_278dbe8efe8881918f033811c3d6c37f):
+  developer OpenAI, version 0.2.2. **Our own idea:** a Codex run of human-review can hand the
+  video and screenshot part of this item to Capture, instead of a recorder we build. That
+  lowers the cost of a v1 for UI-visible changes in Codex. Claude Code still needs its own
+  path. The heading cost stays M. If Capture holds up, the cost for the Codex target drops.
+  The before-and-after pair, and the same clicks on the base and the head, are #21. A capture
+  not pinned to the head SHA is stale or unverified, like an inferred step. The help article
+  and the plugin page do not document a binding between a recording and a commit.
+  [@LLMERDOTCOM](https://x.com/LLMERDOTCOM/status/2130048854360031696) (1 like, same read):
+  the same clicks, once on main and once on the branch.
+  [@Sagarvd01](https://x.com/Sagarvd01/status/2130036898261614597) (0 likes): "does the
+  recording get pinned to the commit sha?"
+  [@lukas_undefined](https://x.com/lukas_undefined/status/2130041949260267964) (1 like):
+  approval requests that timed out, two restarts, and about five minutes for a five-second
+  video of clicking the login button. The same post says the crop, zoom, timing, and
+  annotation were flawless. One report, not a rate.
+  [@hugomag](https://x.com/hugomag/status/2130248260283462096) (0 likes): "one short clip per
+  flow, not one long tour. ~20 seconds per change is about the attention budget". Weak. A
+  reply to @pggalaviz. Secondary write-up, unverified past those posts:
+  [developerscodex.com](https://developerscodex.com/codex-capture/) (Dec 8). **Test:** on a
+  real UI pull request in a repo Matt owns, run human-review in Codex and ask @Capture for a
+  base-versus-head pair per touched screen. Time it. See whether a reader answers "what
+  changed for the user" faster than from the walkthrough text alone. See "Changes (2026-12-08
+  sweep)".
 - **Narrated explainer videos (2026-11-25).** @tonkotsuboy_com built a Claude Code skill that
   makes narrated explainer videos to digest large pull requests and unfamiliar projects
   ([post](https://x.com/tonkotsuboy_com/status/2125579370777747775), 3 likes, 4 bookmarks).
@@ -2555,6 +2602,59 @@ This section sits before the 2026-12-03 changelog. Source lines were appended at
   and the reasons behind them, checked against docs, code, tests, and pull-request history, then saved
   beside the docs with a test. Low signal. No re-rank.
 - Rank: new #21 directly after #7. No other row moves.
+
+## Changes (2026-12-08 sweep)
+
+This section sits after the 2026-12-04 changelog and before the 2026-12-03 changelog. Open PR
+#58 inserts its 2026-12-07 changelog immediately before the 2026-12-04 heading, and appends on
+#15 after the 2026-11-25 narrated-video bullet. This sweep's #15 line is after the Flyovers
+bullet, which that pull request does not touch. #21's body is not in that diff. There is no
+`RESEARCH.md`. The draft header is unchanged. Notes:
+[`notes/sweep-2026-12-08.md`](notes/sweep-2026-12-08.md).
+
+- #15 Narrated and video walkthrough. OpenAI Codex Capture, launched 2026-12-07 20:27 UTC
+  ([X](https://x.com/OpenAIDevs/status/2130036423755780118)). fxtwitter at 2026-12-08T13:34:38Z:
+  5,144 likes, 303 reposts, 345 quotes, 284 replies, 2,502 bookmarks, 396,139 views. X API
+  `get_posts_by_id` returned `client-forbidden`. Evidence: `vendor` (first-party) + strong
+  `engagement`. Largest engagement recorded for the video-walkthrough lane on #15. Next largest
+  X count on the item is video-explainer, 1,388 likes and 79,365 impressions.
+  [Help](https://help.openai.com/en/articles/20001731-capturing-screenshots-and-videos-in-codex):
+  one screenshot, a before-and-after pair, or a short video. Codex opens the running app. It
+  may offer a capture after a pull request with a visible change. A Capture banner in Code
+  Review can attach the video. Review the local file, mask sensitive details, then attach it
+  to a GitHub pull request or a GitLab merge request. Preferences: ask before recording, opt
+  in for eligible changes, or stop offers. An Enterprise admin must enable plugin access.
+  [Plugin page](https://chatgpt.com/plugins/plugin_connector_1p_278dbe8efe8881918f033811c3d6c37f),
+  version 0.2.2. Our synthesis: a Codex human-review run can hand the video and screenshot
+  part to Capture instead of a recorder we build. That lowers the cost of a v1 for UI-visible
+  changes in Codex. Claude Code still needs its own path. Cost and rank unchanged. If Capture
+  holds up, #15's cost for the Codex target drops.
+- Launch replies, same fxtwitter read. [@LLMERDOTCOM](https://x.com/LLMERDOTCOM/status/2130048854360031696)
+  (1 like): the same clicks on main and on the branch.
+  [@Sagarvd01](https://x.com/Sagarvd01/status/2130036898261614597) (0 likes): is the recording
+  pinned to the commit SHA? The help article and the plugin page do not document that binding.
+  [@lukas_undefined](https://x.com/lukas_undefined/status/2130041949260267964) (1 like):
+  approval timeouts, two restarts, about five minutes for a five-second login-button video.
+  [@hugomag](https://x.com/hugomag/status/2130248260283462096) (0 likes, weak): one short clip
+  per flow, about 20 seconds per change.
+  [developerscodex.com/codex-capture](https://developerscodex.com/codex-capture/) (Dec 8) is a
+  secondary write-up. Claims in it that this sweep did not check against a primary page stay
+  unverified.
+- #21, cross-reference only. The before-and-after screenshot pair, plus the same clicks on the
+  base and the head tied to the head SHA, is the UI-surface version of the before/after steps.
+  A capture not pinned to the head SHA is stale or unverified, like an inferred step. No re-rank.
+- Test, not run. On a real UI pull request in a repo Matt owns, run human-review in Codex, ask
+  @Capture for a base-versus-head pair per touched screen, time it, and see whether a reader
+  answers "what changed for the user" faster from the captures than from the walkthrough text
+  alone.
+- Notes only. No item change. Maxime Najim, "Software engineering must learn from mathematics",
+  LeadDev, 2026-12-07
+  ([article](https://leaddev.com/ai/software-engineering-must-learn-from-mathematics)).
+  Understanding debt builds even when the code is clean and every test passes. Recommends
+  executable specifications, property-based tests, and stated business invariants. The piece
+  re-quotes the LeadDev AI Code Review Report 2026 figure already on #8 (26% fully understand
+  the AI code they review). Not added again.
+- Rank: unchanged. No new row.
 
 ## Changes (2026-12-03 sweep)
 
