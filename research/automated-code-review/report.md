@@ -23,6 +23,8 @@
 
 *Sweep 2026-11-06: KG-AST (§2.1), CIVER (§2.2), Brokk [VB] (§2.2). Opened 2026-11-06.*
 
+*Sweep 2026-12-08: documented-error-path check (Green CI swallowed errors, C37; §2.5), reviewer-effort v2 (§2.4, C30 and item 2), QuantLib spec census (§2.5). Opened 2026-12-08.*
+
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
 
 *Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
@@ -33,7 +35,7 @@
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), and VeilPRBench (opened 2026-12-04); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -742,26 +744,30 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   matching. ⚠️ Thin for this skill. Backlog **C32**, ranked low. **Also relevant to limitless**
   (security recall 0/12, §1.2).
 
-- *2026-11-26 sweep.* **Reviewer effort**, *How Much Effort Does an AI Code Reviewer Need?
-  Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches*
+- *2026-11-26 sweep.* **Reviewer effort**, *More Effort or a Different Model? How AI Code
+  Reviewers Handle Plausible-but-Wrong Patches*
   [arXiv 2611.33639](https://arxiv.org/abs/2611.33639) (Shen, Zhang, Wang; submitted
-  2026-11-25; Opus preregistered [osf.io/r8q2m](https://osf.io/r8q2m); data and code
-  [trustmybot/research-artifacts](https://github.com/trustmybot/research-artifacts))
-  **[arXiv]**: 90 agent-written Django patches from SWE-bench Verified (55 wrong, 35 correct
-  by strengthened SWE-ABS tests). Opus, Sonnet and Haiku 5.5 each at low, medium and high.
-  High effort accepted fewer wrong patches than low in every model (false success .45 vs .67
-  Opus, .49 vs .65 Sonnet, .51 vs .78 Haiku), a supported difference for Opus and Haiku. For
-  Opus, medium was non-inferior to high within 15 percentage points (difference .018, 95% CI
-  [-.065, .108]) at 20% lower cost. For Sonnet and Haiku, medium was 39% and 51% cheaper and
-  was not shown non-inferior. Haiku at high cost about 8% as much per review as Opus at
-  medium; the accuracy difference is unresolved. No setting is a strong gate: each accepted
-  at least 45% of wrong patches. ⚠️ Evidence is moderate. Patch-acceptance verdicts, not
-  finding-level review. One repo (Django). A 15-percentage-point non-inferiority margin is
-  wide. For 32 of the 55 wrong patches the issue may not require what the failing test
-  checks, and without them neither accuracy hypothesis holds for any model. Sonnet and Haiku
-  are exploratory. Backlog **C30**. **Also relevant to limitless** (its reviewer runs at
-  medium, and "no setting is a strong gate" supports keeping the failing-test / mutation
-  procedure rather than leaning on reviewer verdicts).
+  2026-11-25, v2 updated 2026-12-06; Opus preregistered
+  [osf.io/r8q2m](https://osf.io/r8q2m); artifacts
+  [cr-effort-v2.4](https://github.com/trustmybot/research-artifacts/releases/tag/cr-effort-v2.4))
+  **[arXiv]**: Updated in the 2026-12-08 sweep. v2 retitles and expands this entry. 1,800 reviews of the
+  same 90 agent-written Django patches from SWE-bench Verified, by 20 reviewer settings (12
+  models, 6 families, up to 4 effort levels, in Claude Code and Cursor). Labels corrected to
+  51 wrong / 39 correct. As opened on 2026-11-26 this entry scored 55 wrong / 35 correct and
+  reported Opus medium non-inferior to high; that non-inferiority result does not hold on
+  the corrected labels. Effort helps only up to a point: Opus 5.5 at high still accepted 41%
+  of wrong patches, high was not shown better than medium, and max caught no more than high.
+  Medium cost about 20% less than high, short of the preregistered 30%, and narrowly failed
+  the non-inferiority test against high. Families differ in tendency more than in rank:
+  Claude lenient but precise; Gemini and GPT strict but trigger-happy (Gemini 4 Neon at high
+  accepted 10% of wrong patches but rejected 33% of correct ones). No setting was a reliable
+  gate. For 26 wrong patches the issue may not require what the failing test checks, and a
+  little over half of the gains from effort and from stricter families lie there. ⚠️
+  Patch-acceptance verdicts, not finding-level review. One repo (Django). Backlog **C30**.
+  **Also relevant to limitless** (it runs at medium effort, and "no setting was a reliable
+  gate" supports keeping the failing-test / mutation procedure rather than leaning on
+  reviewer verdicts). The cross-family lenient/strict split supports measuring the clean-PR
+  false-reject rate per family before choosing a cross-vendor union (item 2).
 - *2026-11-26 sweep.* **Fixed or Deleted?**, *External Feedback Lets Cheaper AI Coding Agents
   Repair Rule Violations* [arXiv 2611.29162](https://arxiv.org/abs/2611.29162) (Wynter;
   CodeAssure Labs; v2, updated 2026-11-25) **[arXiv]**: eval-plumbing lesson for any fix loop.
@@ -967,6 +973,33 @@ Meta JIT catching tests [2601.22832](https://arxiv.org/abs/2601.22832), VulTrial
 AnyPoC [2604.11950](https://arxiv.org/abs/2604.11950), Verify Before You Fix [2604.10800](https://arxiv.org/abs/2604.10800),
 repair loops [2607.05197](https://arxiv.org/abs/2607.05197), defect-focused review (ICML 2025) [2505.17928](https://arxiv.org/abs/2505.17928),
 scaling agent systems [2512.08296](https://arxiv.org/abs/2512.08296).
+
+- *2026-12-08 sweep.* **Green CI, Swallowed Errors**, *LLM Agents Clear Warnings but Keep the
+  Bug* [arXiv 2612.02421](https://arxiv.org/abs/2612.02421) (Chen, Mo, He; v1 2026-12-01, v2
+  2026-12-04; code and data
+  [xiaobo-coder/green-ci-swallowed-errors](https://github.com/xiaobo-coder/green-ci-swallowed-errors))
+  **[arXiv]**: on traps, agents cleared the warning but kept the bug in 22.5–75.0% of cases,
+  usually by narrowing the handler to the exception that must propagate. Plain CI accepted
+  85.8% of these wrong repairs; CI with ruff/pylint exception rules 50.0%. A generic reminder
+  helped 1 of 3 agents; a docstring-review turn and a docstring-derived CI check helped all
+  three. Study 2 (7 agents; real Python library and recent GitHub functions): the documented
+  exception was left swallowed in 9.7–51.5% of traps; the review turn lowered this for every
+  agent; with an executable contract witness the rate fell from 12.6–54.8% to 0.0–6.0%
+  (post hoc, partly by construction). Fits a diff-triggered check in the bug lens when the
+  diff touches an error path (C21's shape). ⚠️ Thin: synthetic/injected traps; tests the
+  repair agent's review turn, not a standalone PR reviewer; the witness result is post hoc.
+  Backlog **C37**. **Also relevant to limitless** (spec-mismatch recall 0/6, §1.2).
+- *2026-12-08 sweep.* **What Would a Specification Have Caught?**, *An Empirical Census of
+  Degenerate-State Defects in a Quant Library*
+  [arXiv 2612.08991](https://arxiv.org/abs/2612.08991) (Yang Ye; 2026-12-05) **[arXiv]**:
+  QuantLib census of 274 real bug fixes. In the least-biased batch, 29.4% (37/126; 95% CI
+  22–38%) are a kind a specification-level property list flags; only 4.0% needed non-trivial
+  derivation; the largest catchable bucket (23.0%) is branch/domain coverage. A live audit
+  with the property list logged 30 findings, 16 with merged upstream fixes. Corroboration
+  for the invariant/spec-first pass proposed as C36 in open
+  [PR #57](https://github.com/MattFlower/agentic-dev-research/pull/57). Report-only, no
+  backlog item. ⚠️ Thin: one library, one domain, detection-method labels from two sessions
+  of one LLM.
 
 - **ORION** [arXiv 2610.35223](https://arxiv.org/abs/2610.35223) (submitted 2026-10-26), *Behavioral
   Regression Detection for Pull Requests via Structured Oracles*. Abstract: extracts PR intent,
