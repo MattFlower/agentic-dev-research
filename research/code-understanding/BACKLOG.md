@@ -290,6 +290,18 @@ factory's deliver/review stages.
   couple of "guess what happens next" steps in the line-by-line run. That is the same
   predict-then-run move as the PRIMM note above. legibify, on #19, has a quiz that turns into
   flashcards. Evidence: `vendor`, unverified. See "Changes (2026-12-07 sweep)".
+- **Productive Friction, predict then run (2026-12-09).** Michael Hilton, Jonathan Bell, and
+  Austin Henley, 2026-12-03
+  ([essay](https://thelastsoftwareengineer.substack.com/p/productive-friction-keep-learning)).
+  Six patterns: Weigh the Alternatives; Predict, Then Run; Explain the Solution; Trust, But
+  Verify; Examine Supporting Evidence; Prototype and Compare. AI narrows Norman's gulf of
+  execution and widens the gulf of evaluation. "Predict, Then Run": before the agent runs,
+  write what done looks like and which parts of the system the change should touch, then
+  compare that with what was built. On this page, that is an optional predict step next to
+  the quiz and the explain-back box, before the diff is revealed. "Explain the Solution"
+  supports the explain-back box. Evidence: `practitioner` (educator essay, classroom
+  anecdotes, no controlled numbers). Alternatives are #5. Links in the answer are #11. See
+  "Changes (2026-12-09 sweep)".
 
 ### 2. Measure it: time per file and stop, reveal events, quiz score in the export — `proposed`, cost S, target HR
 - **Idea:** add timestamps per `focus` stop and per file, the reveal time, and quiz answers to the **Copy feedback**
@@ -585,6 +597,9 @@ reading Matt Pocock's `teach`.*
   existing repo works from one question, not only a diff. The README says a fresh agent made
   `examples/puck-undo.html` from one question. Evidence: `vendor`, unverified. See "Changes
   (2026-12-07 sweep)".
+- **drawio-skill, diagrams from code (2026-12-09).** [@Ldataengineer](https://x.com/Ldataengineer/status/2130630650814165096)
+  (6 likes when checked) on regenerating repo architecture diagrams from the code on every
+  commit. Low evidence. Notes only. The same note is on #7. See "Changes (2026-12-09 sweep)".
 
 ### 4. Worked example with real values ("intuition with toy data") — `proposed`, cost M, target HR + item 3
 - **Idea:** an `example` block that traces one concrete input through the changed path: input → each stop (file:line)
@@ -761,6 +776,12 @@ reading Matt Pocock's `teach`.*
   position paper, no user study). Short trajectory summaries for pull-request readers. Every item is
   traceable to trajectory steps. Separate what the agent claims from what its recorded tool outputs
   show, and whether a check was the project's own test or a script the agent wrote.
+- **Productive Friction, weigh the alternatives (2026-12-09).** The same essay as #1. "Weigh
+  the Alternatives": before code is written, the agent lists goals, non-goals, and 2–3
+  alternatives, including no change. The essay ties those choices to Margaret-Anne Storey's
+  intent debt. On this item, the decision log should show the alternatives that were
+  rejected. Evidence: `practitioner` (educator essay, classroom anecdotes, no controlled
+  numbers). See "Changes (2026-12-09 sweep)".
 
 ### 6. "Ask about this" from any line or block, answered in the agent session — `proposed`, cost S, target HR
 - **Idea:** next to **Comment**, add **Ask** (a question tagged `?`). The feedback export puts questions first. The
@@ -898,6 +919,20 @@ reading Matt Pocock's `teach`.*
   simplify tests", 2024-10-09). Check that this file is listed as unexplained, and that a crop file is
   not. A file flagged unexplained when a quote does explain it fails the test. A quote the author did
   not write must be rejected.
+- **PR Atlas, ideas first (2026-12-09).** Mykola Sedletskyi, DEV, 2026-12-08
+  ([post](https://dev.to/icevita/ai-writes-300-file-prs-now-heres-how-to-still-read-them-38ce),
+  [repo](https://github.com/icevita/pr-atlas),
+  [demo](https://icevita.github.io/pr-atlas/demo/)).
+  Chrome extension and a local helper. Apache-2.0. GitHub API at 2026-12-09T13:35:58Z:
+  1 star, 0 forks, created 2026-12-03. It asks the user's own AI CLI (Claude Code; Codex and
+  Copilot CLI are beta) to split a pull request into 1 to 7 ideas. Ideas-first grouping is
+  the same shape as this item. The cap is 1 to 7. Clicking a spot scrolls GitHub's own diff.
+  It does not review or comment. The CLI runs read-only in a private clone cache, and hooks
+  committed in the pull request are not loaded. Code-flow order is #8. Lines to check are
+  #19. Mechanical noise is #20. The CI comment is #16. Evidence: single-author launch, weak
+  (`vendor`). **Test, not run.** On one large real pull request, run PR Atlas and
+  human-review and compare the idea split and the reading order. See "Changes (2026-12-09
+  sweep)".
 
 ### 7. Structural blast radius and "what it's wired into" map — `proposed`, cost M, target HR
 - **Idea:** replace or extend HR's `git grep -w` blast radius with a tree-sitter import/call graph that is 1 hop from
@@ -1065,6 +1100,15 @@ reading Matt Pocock's `teach`.*
   touches and how the calls between them changed. A click names the file, and the reader can drill
   down. Parts the task asks for that the code does not have yet are #18. Evidence: `practitioner`,
   unverified. See "Changes (2026-12-07 sweep)".
+- **drawio-skill, diagrams from code (2026-12-09).** The same post as #3
+  ([X](https://x.com/Ldataengineer/status/2130630650814165096), 6 likes when checked).
+  Regenerating repo architecture diagrams from the code on every commit. Low evidence.
+  Notes only.
+- **A drawn map is a claim (2026-12-09).** [@Phantomstone2](https://x.com/Phantomstone2/status/2130533751801496059)
+  (5 likes when checked): "A codebase map the agent draws is a claim about the dependency
+  graph, not a copy of it... generate the map from" real imports. Compute the edges from
+  the code. The model only labels them. Low evidence. The same note is on #11. See "Changes
+  (2026-12-09 sweep)".
 
 ### 21. Behavior before/after per entry point — `proposed`, cost M (S–M for a v1), target HR
 - **Idea:** List every entry point the change touches, beside the file hunks. A surface is an HTTP
@@ -1182,6 +1226,10 @@ reading Matt Pocock's `teach`.*
 - **Reading plan, Qodo (2026-11-19).** The same work package as #5. A reading plan says what
   needs close attention, what can be skimmed, and why. Evidence: `vendor`. No outcome data. See
   "Changes (2026-11-19 sweep)".
+- **PR Atlas, code-flow order (2026-12-09).** The same tool as #18. Within each idea, files
+  follow code flow: entry point, then handler, then storage, then test, not alphabetical.
+  Evidence: single-author launch, weak (`vendor`). The 1 to 7 cap and the comparison test
+  are on #18. See "Changes (2026-12-09 sweep)".
 
 ### 9. Two-depth background (newcomer vs. owner) — `proposed`, cost S, target HR
 - **Idea:** split `background` into a *deep background* (collapsed when the git signals say the reader has history in
@@ -1343,6 +1391,10 @@ reading Matt Pocock's `teach`.*
   An edited line that gets folded fails the test. The 273-line figure above is Trail's, from one
   pull request, and was not re-measured here.
 - **Status:** `proposed`.
+- **PR Atlas, mechanical noise (2026-12-09).** The same tool as #18. Lockfiles, renames,
+  generated code, and the same one-line edit across many files are grouped so they can be
+  skimmed together. That group sits beside this item's pure-move fold. Evidence:
+  single-author launch, weak (`vendor`). See "Changes (2026-12-09 sweep)".
 
 ### 11. Grounded claims footer, and diagram steps that open the code — `proposed`, cost S–M, target HR
 - **Idea:** on the explanation, show a footer that counts claims tied to a specific place in the code and claims
@@ -1493,6 +1545,15 @@ reading Matt Pocock's `teach`.*
   reports 0 errors and 0 warnings. That is the same pattern as the Glimpse note above: the model
   writes a spec, and a deterministic check renders it. Evidence: `vendor`, unverified. See "Changes
   (2026-12-07 sweep)".
+- **Productive Friction, follow the links (2026-12-09).** The same essay as #1. "Examine
+  Supporting Evidence": an answer must link to its source, and the reader follows the links.
+  The essay's example anchors each claim to a file and a line. Supports the grounded-claims
+  footer. Evidence: `practitioner` (educator essay, classroom anecdotes, no controlled
+  numbers). See "Changes (2026-12-09 sweep)".
+- **A drawn map is a claim (2026-12-09).** The same post as #7
+  ([X](https://x.com/Phantomstone2/status/2130533751801496059), 5 likes when checked).
+  Compute the edges from real imports. The model only labels them. Low evidence. See
+  "Changes (2026-12-09 sweep)".
 
 ### 12. Split and size advisor — `proposed`, cost S–M, target HR
 - **Idea:** when the concerns show more than one independent cluster, or the estimated reading time is more than one
@@ -1848,6 +1909,9 @@ numbered item. Notes:
   gone in `notExamined` cannot be placed on the section it belongs to. **Our own idea.** If
   #29 has no such section, run the same comparison on the next merged pull request that
   changes code.
+- **PR Atlas, lines to check (2026-12-09).** The same tool as #18. Before a file is read, it
+  lists the exact lines to check. Evidence: single-author launch, weak (`vendor`). See
+  "Changes (2026-12-09 sweep)".
 
 ### 15. Interactive or animated explainer for the algorithmic core — `proposed`, cost M, target HR (gated)
 - **Idea:** for a change whose core is an algorithm or state machine, allow one `interactive` block (a sandboxed
@@ -1991,6 +2055,10 @@ numbered item. Notes:
   gathers every PR the agent created in a session, across repositories, and opens one work package
   on the builder's machine: merge order, and where the PRs interact. Evidence: `vendor`. No
   outcome data. See "Changes (2026-11-19 sweep)".
+- **PR Atlas, one comment (2026-12-09).** The same tool as #18. An optional GitHub Action or
+  GitLab CI job posts the guide as one pull-request comment, so teammates only need the
+  extension. A pattern for attaching the page to every limitless pull request. Evidence:
+  single-author launch, weak (`vendor`). See "Changes (2026-12-09 sweep)".
 
 ### 17. "Since you last looked" interdiff — `proposed`, cost M, target HR
 - **Theseus daily digest (2026-11-13).** The homepage says a daily digest highlights the important
@@ -2788,6 +2856,64 @@ bullet, which that pull request does not touch. #21's body is not in that diff. 
   executable specifications, property-based tests, and stated business invariants. The piece
   re-quotes the LeadDev AI Code Review Report 2026 figure already on #8 (26% fully understand
   the AI code they review). Not added again.
+- Rank: unchanged. No new row.
+
+## Changes (2026-12-09 sweep)
+
+This section sits after the 2026-12-08 changelog and before the 2026-12-03 changelog. Open PR
+#61 is a code-review sweep and edits `research/automated-code-review/` only. Source lines were
+appended on #1, #3, #5, #7, #8, #11, #16, #18, #19, and #20. There is no `RESEARCH.md`. The
+draft header is unchanged. Notes:
+[`notes/sweep-2026-12-09.md`](notes/sweep-2026-12-09.md).
+
+- #18 Intent map. PR Atlas, Mykola Sedletskyi, DEV, 2026-12-08
+  ([post](https://dev.to/icevita/ai-writes-300-file-prs-now-heres-how-to-still-read-them-38ce),
+  [repo](https://github.com/icevita/pr-atlas),
+  [demo](https://icevita.github.io/pr-atlas/demo/)). Chrome extension and a local helper.
+  Apache-2.0. GitHub API at 2026-12-09T13:35:58Z: 1 star, 0 forks, created 2026-12-03. It asks
+  the user's own AI CLI (Claude Code; Codex and Copilot CLI are beta) to split a pull request
+  into 1 to 7 ideas. Ideas-first grouping is the same shape as this item. The cap is 1 to 7.
+  Clicking a spot scrolls GitHub's own diff. It does not review or comment. The CLI runs
+  read-only in a private clone cache. Hooks committed in the pull request are not loaded.
+  Evidence: single-author launch, weak (`vendor`). No re-rank.
+- #8 Lines to read. The same tool orders each idea's files by code flow: entry point, then
+  handler, then storage, then test, not alphabetical.
+- #19 Five-minute path. The same tool lists the exact lines to check in a file before it is
+  read.
+- #20 Fold a move. The same tool groups mechanical noise to skim together: lockfiles, renames,
+  generated code, and the same one-line edit across many files. That group sits beside the
+  pure-move fold.
+- #16 Attach the page. An optional GitHub Action or GitLab CI job posts the guide as one
+  pull-request comment, so teammates only need the extension. A pattern for attaching the page
+  to every limitless pull request.
+- Test, not run, for #18 and #8. Run PR Atlas and human-review on the same large real pull
+  request and compare the idea split and the reading order.
+- #1 Quiz. Michael Hilton, Jonathan Bell, and Austin Henley, "Productive Friction: Keep
+  Learning When Agents Write the Code", 2026-12-03
+  ([essay](https://thelastsoftwareengineer.substack.com/p/productive-friction-keep-learning)).
+  Six patterns: Weigh the Alternatives; Predict, Then Run; Explain the Solution; Trust, But
+  Verify; Examine Supporting Evidence; Prototype and Compare. AI narrows Norman's gulf of
+  execution and widens the gulf of evaluation. Evidence: `practitioner` (educator essay,
+  classroom anecdotes, no controlled numbers). "Predict, Then Run": before the agent runs, the
+  reader writes what done looks like and which parts of the system the change should touch,
+  then compares. On this item, that is an optional predict step next to the quiz and the
+  explain-back box, before the diff is revealed. "Explain the Solution" supports the
+  explain-back box.
+- #5 Decision log. The same essay, "Weigh the Alternatives": the agent lists goals, non-goals,
+  and 2–3 alternatives, including no change. The essay ties those choices to Storey's intent
+  debt. The decision log should show the rejected alternatives.
+- #11 Grounded claims. The same essay, "Examine Supporting Evidence": an answer must link to
+  its source, and the reader follows the links. Supports the grounded-claims footer.
+- Notes only, low evidence. [@Ldataengineer](https://x.com/Ldataengineer/status/2130630650814165096)
+  (6 likes when checked) on regenerating repo architecture diagrams from code on every commit.
+  Under #3 and #7.
+- Notes only, low evidence. [@Phantomstone2](https://x.com/Phantomstone2/status/2130533751801496059)
+  (5 likes when checked): "A codebase map the agent draws is a claim about the dependency
+  graph, not a copy of it... generate the map from" real imports. Supports #11 and #7: compute
+  the edges from the code, and let the model only label them.
+- Checked, already filed. arXiv 2611.24216 (Comprehension Gap), PR Explainer (prexplainer),
+  Archify, and Scrimba Explain are already in the backlog. The X sweep for 2026-12-08 and
+  2026-12-09 was otherwise noise.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-12-03 sweep)
