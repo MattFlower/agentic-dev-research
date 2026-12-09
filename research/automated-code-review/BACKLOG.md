@@ -76,6 +76,17 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
 
 - **Note:** C30 runs low / medium / high on the v1 eval before this "high effort" default freezes
   ([report.md](report.md) §2.4).
+- **Evidence note (2026-12-08), not a new item.** v2 of
+  [arXiv 2611.33639](https://arxiv.org/abs/2611.33639) (updated 2026-12-06;
+  [report.md](report.md) §2.4; C30). Effort helps only up to a point, and no setting was a
+  reliable gate: Opus 5.5 at high still accepted 41% of wrong patches; high was not shown
+  better than medium; max caught no more than high; medium cost about 20% less than high,
+  short of the preregistered 30%, and narrowly failed non-inferiority against high. Families
+  differ in tendency more than in rank. Claude is lenient but precise; Gemini and GPT are
+  strict but trigger-happy (Gemini 4 Neon at high accepted 10% of wrong patches but rejected
+  33% of correct ones). That split supports measuring the clean-PR false-reject rate per
+  family before choosing a cross-vendor union. **Also relevant to limitless** (it runs at
+  medium effort).
 
 ### 3. Rule-guided severity (consequence × trigger → deterministic mapping) — `proposed`, cost S
 - **Idea:** finder emits `consequence` + `trigger` + scenario; script maps to severity using the Rubric line
@@ -461,6 +472,42 @@ is unchanged.
       requiring each undischarged claim to become an executed input or a
       concrete code citation, not more prompt text.
 
+*2026-12-08 sweep.*
+
+37. **Documented-error-path check in the bug lens** — `proposed`, cost S.
+    **Also relevant to limitless** (spec-mismatch recall 0/6, [report.md](report.md) §1.2).
+    Ranks low-to-mid in section C, with C21. Cost is S and the check fires from the diff,
+    and the paper's review turn helped every agent measured. Constructed traps, and a
+    repair-agent turn rather than a standalone PR reviewer, keep the expected gain per
+    effort in this band: behind the harness (item 1), the S eval checks (C9–C10), and the
+    measured reviewer changes (C1, C2, C20, C35).
+    - **Idea:** A diff-triggered check in the bug lens. When a diff narrows, adds, or
+      rewrites an exception handler (or otherwise touches an error path), check that errors
+      the docstring or contract says must propagate still propagate. Flag "warning cleared,
+      documented error swallowed" as a finding. Same shape as C21: the trigger is readable
+      from the diff, and only that check runs.
+    - **Source:** [arXiv 2612.02421](https://arxiv.org/abs/2612.02421) (*Green CI, Swallowed
+      Errors: LLM Agents Clear Warnings but Keep the Bug*; Chen, Mo, He; v1 2026-12-01, v2
+      2026-12-04; code and data
+      [xiaobo-coder/green-ci-swallowed-errors](https://github.com/xiaobo-coder/green-ci-swallowed-errors)).
+      Opened 2026-12-08. [report.md](report.md) §2.5.
+    - **Why:** A cheap, specific review turn, with evidence it works across agents, aimed at
+      a defect class green CI misses.
+    - **Test:** Seed the paper's released traps (or equivalent handler-narrowing mutations)
+      into eval diffs. Compare quality-review with and without the check on recall of
+      swallowed-error defects, and on the clean must-fix rate (false alarms) on
+      non-error-path diffs. Do not contaminate escapes-heldout.
+    - **Evidence:** On traps, agents cleared the warning but kept the bug in 22.5–75.0% of
+      cases, usually by narrowing the handler to the exception that must propagate. Plain CI
+      accepted 85.8% of these wrong repairs; CI with ruff/pylint exception rules 50.0%. A
+      generic reminder helped 1 of 3 agents; a docstring-review turn and a docstring-derived
+      CI check helped all three. Study 2 (7 agents; real Python library and recent GitHub
+      functions): the documented exception was left swallowed in 9.7–51.5% of traps; the
+      review turn lowered this for every agent; with an executable contract witness the rate
+      fell from 12.6–54.8% to 0.0–6.0% (post hoc, partly by construction).
+    - **Caveats:** ⚠️ Thin. Synthetic/injected traps. Tests the repair agent's review turn,
+      not a standalone PR reviewer. The witness result is post hoc.
+
 *2026-11-27 sweep.*
 
 31. **Unneeded-edit check for agent-written PRs** — `proposed`, cost M. **Also relevant to
@@ -534,15 +581,16 @@ is unchanged.
     - **Idea:** Run the core reviewer at low, medium and high reasoning effort on the same eval
       PRs before freezing the default. Ship medium only if it stays within the A/A noise floor of
       high, the same acceptance rule as C27 and item 1's noise floor.
-    - **Source:** [arXiv 2611.33639](https://arxiv.org/abs/2611.33639) (*How Much Effort Does an
-      AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches*;
-      Shen, Zhang, Wang; submitted 2026-11-25; Opus preregistered
-      [osf.io/r8q2m](https://osf.io/r8q2m); data and code
-      [trustmybot/research-artifacts](https://github.com/trustmybot/research-artifacts)).
+    - **Source:** [arXiv 2611.33639](https://arxiv.org/abs/2611.33639) (*More Effort or a
+      Different Model? How AI Code Reviewers Handle Plausible-but-Wrong Patches*; Shen, Zhang,
+      Wang; submitted 2026-11-25, v2 updated 2026-12-06; Opus preregistered
+      [osf.io/r8q2m](https://osf.io/r8q2m); artifacts
+      [cr-effort-v2.4](https://github.com/trustmybot/research-artifacts/releases/tag/cr-effort-v2.4)).
       Opened 2026-11-26. [report.md](report.md) §2.4.
     - **Why:** Item 2 currently says "high effort" for accelerate while limitless runs at medium.
-      This is the first controlled evidence on that knob. Low is clearly worse. Medium versus
-      high is unresolved per model, so measure it rather than assume it.
+      This is the first controlled evidence on that knob. Low is clearly worse. On v2's
+      corrected labels, medium narrowly failed non-inferiority against high, so measure that
+      arm here rather than assume medium matches high.
     - **Test:** Three arms on the v1 eval set, 3 trials per PR (item 1 variance). Compare blocking
       recall and clean must-fix rate. Accept the cheaper level only when it stays within the A/A
       noise floor of high. That is C27's rule (a swap is accepted only when its findings differ
@@ -560,6 +608,22 @@ is unchanged.
       repo (Django); a 15-percentage-point non-inferiority margin is wide; for 32 of the 55 wrong
       patches the issue may not require what the failing test checks, and without them neither
       accuracy hypothesis holds for any model. Sonnet and Haiku are exploratory.
+    - **Evidence note (2026-12-08), not a new item.** v2 of the same paper (updated
+      2026-12-06; [report.md](report.md) §2.4) revises the medium-vs-high claim in the
+      evidence above (that bullet is the 2026-11-26 scoring). 1,800 reviews of the same 90
+      patches, 20 reviewer settings (12 models, 6 families, up to 4 effort levels, Claude
+      Code and Cursor); labels corrected to 51 wrong / 39 correct. Effort helps only up to
+      a point: Opus 5.5 at high still accepted 41% of wrong patches; high was not shown
+      better than medium; max caught no more than high. Medium cost about 20% less than
+      high, short of the preregistered 30%, and
+      narrowly failed the non-inferiority test against high. Families differ in tendency
+      more than in rank: Claude lenient but precise; Gemini and GPT strict but
+      trigger-happy (Gemini 4 Neon at high accepted 10% of wrong patches but rejected 33%
+      of correct ones). No setting was a reliable gate. For 26 wrong patches the issue may
+      not require what the failing test checks, and a little over half of the gains from
+      effort and from stricter families lie there. The lenient/strict split supports
+      measuring the clean-PR false-reject rate per family before choosing a cross-vendor
+      union (item 2). **Also relevant to limitless** (it runs at medium effort).
 
 *2026-11-25 sweep.*
 
