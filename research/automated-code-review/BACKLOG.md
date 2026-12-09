@@ -207,6 +207,10 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   (an issue-level LLM-as-a-Judge for raising issues; RRSJ for the patch), Python only, no
   mutation arm tested. **Also relevant to limitless** (its mutation check).
   [report.md](report.md) §2.5.
+- **Evidence note (2026-12-07 sweep), not a new item.** C36
+  ([report.md](report.md) §2.5): the informed-vs-blind gap supports supplying
+  invariants in the brief (the post says 20–21 of 21 were found when the invariant
+  was provided, and blind is the hard part).
 
 ---
 
@@ -395,6 +399,67 @@ is unchanged.
       escapes-heldout.
     - **Evidence:** One paper. The attacks are constructed, not organic. The prompt ablation
       is PR-Agent only, across 5 backbones.
+
+*2026-12-07 sweep.*
+
+36. **Invariant-first / informal-proof pass for the bug lens** — `proposed`,
+    cost M. **Also relevant to limitless** (spec-mismatch 0/6 and the 9/30
+    misses that needed execution, [report.md](report.md) §1.2).
+    Ranks near item 11 and behind the harness items (item 1, C19, and the S
+    eval checks C9–C10): cost M and literature only, and most of the measured
+    lift is the invariant being handed in, so expected gain per effort sits
+    with the brief rather than ahead of the eval.
+    - **Idea:** On the bug lens, first write down the invariants and requirements
+      the change must preserve (from the PR description, the linked issue, the
+      tests, and the callers) as checkable claims. Then try to discharge each
+      claim against the code. Every claim that cannot be discharged becomes a
+      concrete failing input that is run, or a finding that cites the code.
+    - **Source:** Anthropic Frontier Red Team, *Finding logic bugs without
+      general-purpose bug oracles* (Fleischer, Matrosov, Carlini, Nasr; Dec 2,
+      2026)
+      ([post](https://www.anthropic.com/research/finding-logic-bugs)).
+      Opened 2026-12-07. [report.md](report.md) §2.5.
+    - **Why:** The bottleneck is inferring the invariant, not testing it. The
+      post says 20–21 of 21 logic bugs were found when the invariant was
+      provided; blind (forming the hypothesis about intent) is the hard part.
+      Same shape as item 11 (a PR-specific brief with requirements as checkable
+      claims) and as limitless's misses: spec-mismatch recall 0/6, and 9/30
+      misses that needed execution ([report.md](report.md) §1.2).
+    - **Test:** A/B on the item-1 eval harness: baseline bug lens vs baseline
+      plus this pass, same PRs, 3 trials per PR (per the item-1 variance
+      evidence). Measure recall on the spec-mismatch and logic slices, the
+      clean-PR false-block rate, and tokens/cost. Also an informed arm where
+      the brief supplies the invariant, to size how much of any gap is
+      hypothesis formation. That arm overlaps item 11. Do not contaminate
+      escapes-heldout.
+    - **Evidence:** 21 historical logic bugs (SQLite 9, zstd 3, brotli 1,
+      image-png 8), disclosed 2016–2026. The model gets unpatched source only
+      and must submit an input whose behavior differs between the unpatched and
+      patched versions. 3 runs per bug, up to 1,000 inputs per run, no feedback
+      during the run. Four techniques with Claude Mythos 5: LLM-written assert
+      oracles for fuzzing, LLM-driven symbolic execution, agentic code review
+      (source access, and it can run test inputs), and informal correctness
+      proofs (a natural-language proof doc; every claim that cannot be
+      discharged from the code is turned into a concrete input and submitted).
+      Agentic review and informal proofs clearly beat the other two. Fuzzing
+      and symbolic execution found zero blind. Informed symbolic execution
+      found 13, but those came from the LLM's own source review while writing
+      harnesses; the engine only confirmed two. A fuzzing variant with control
+      over seeds and harnesses found 15 informed, all from the LLM spotting the
+      bug. Secondary coverage of the post's Figure 1
+      ([Unite.AI](https://www.unite.ai/anthropic-finds-agentic-code-review-beats-fuzzing-on-logic-bug-tests/))
+      reports Mythos 5 blind: agentic review 11/21, informal proofs 8/21;
+      informed: proofs 21, agentic review 20, symbolic execution 13, fuzzing 1.
+      Blind agentic review by model: Sonnet 4.5 1, Opus 4.5 5, newer Opus 9–13,
+      Mythos 11–15. Of 9 bugs no model remembered, 4.5-gen and Sonnet 5
+      rediscover 0–1, Opus 5 and later 2–5 (memorization control).
+    - **Caveats:** Whole-codebase bug hunting on 4 C/Rust projects, not diff
+      review. Execution-graded PoCs. Anthropic models only. Vendor-run.
+      Historical bugs. The caller + deleted-invariant tracing prompt already in
+      this file (table B, V3: 30.6%, clean 7/32, Notes e7; `proposed`, low
+      priority) did not pay off as a prompt alone, so this pass differs by
+      requiring each undischarged claim to become an executed input or a
+      concrete code citation, not more prompt text.
 
 *2026-11-27 sweep.*
 
