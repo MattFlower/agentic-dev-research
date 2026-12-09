@@ -53,6 +53,34 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   this harness. Merge-base diffs, a per-stage retention ledger, a failed run that is not a clean
   result, and one seeded red case. Cost S. A silent wrong diff or an empty-on-failure corrupts
   recall and the clean must-fix rate for every later item.
+- **Evidence note (2026-12-09 sweep), not a new item.** Qodo, "How Much Should a Code
+  Reviewer Say? Qodo on GitHub's ReviewBench"
+  ([post](https://www.qodo.ai/blog/how-much-should-a-code-reviewer-say-qodo-on-githubs-reviewbench/),
+  Uzi Smadja, Dec 8, 2026; [report.md](report.md) §2.4). Local runs with ReviewBench's own
+  judge. A report-everything config (~27 entries/PR vs default ~6) scored high-severity
+  grounded F1 86.4 against the top leaderboard row 83.0. Repeating each finding on every
+  affected file (~10 extra entries/PR) drove the lead: with one entry per finding the same
+  reviews scored 80.3 / 74.7 / 62.9 (high / high+medium / all), below the top row in every
+  view. Round-to-round spread was about 5 points on high severity (84.6, 84.7, 89.9). They
+  tuned on all 219 public PRs, including the 25-PR test split. For this harness, score per
+  logical issue (dedupe repeated instances), print findings-per-PR next to recall, and treat
+  a single-run delta under about 5 points as noise, consistent with the 2026-11-18 note
+  above. Anthropic's Code Review "gives feedback on the pattern, instead of on every instance
+  of it"
+  ([post](https://claude.dev/blog/our-prs-doubled-every-45-days/)); a matcher that requires
+  one entry per affected file would penalize that. ⚠️ Vendor, self-run, not leaderboard
+  entries.
+- **Evidence note (2026-12-09 sweep), not a new item.** Mohamed Hegazy, "Our PRs doubled
+  every 45 days. Here's how code review kept up."
+  ([post](https://claude.dev/blog/our-prs-doubled-every-45-days/), claude.dev, Dec 8, 2026;
+  [report.md](report.md) §2.3). They abandoned review comments as eval ground truth
+  (subjective, inconsistent, not exhaustive) and built the eval from 12 months of outcomes:
+  user-impacting incidents traced to changes, trending public issues, all reverts,
+  fix-forwards, and failed CLI canary promotions. By the end of September, Code Review
+  caught "close to 80%" of real incidents in that eval (their own suite, unpublished). That
+  supports this harness's outcome-based gold rubric. ⚠️ Vendor's own numbers about products
+  it sells, confounded with other process changes, eval set not published. **Also relevant
+  to limitless.**
 
 ### 2. Core reviewer: adversarial prompt × 2 independent samples at high effort, unioned — `testing (held-out passed and live in limitless at medium effort; accelerate eval pending)`, cost S
 - **Idea:** v1 default per [design-v1.md](design-v1.md) §3, prompt from [notes/adversarial-prompt.md](notes/adversarial-prompt.md) (`L/src/pipeline/prompts.ts` l.482/561).
@@ -198,6 +226,12 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   guidance added +4.3 pp (CI includes 0) for another -4.1 pp benign acceptance. Status
   unchanged.
 
+- **Evidence note (2026-12-09), not a new item.** SteelYourHeart
+  ([arXiv 2612.05531](https://arxiv.org/abs/2612.05531); [report.md](report.md) §2.5; C38).
+  When a diff adds or relies on a guard, ask how it could be bypassed, and score the
+  explanation against the reference bypass. In detection, explanation-matched rates are
+  36.4–71.3%; verdict-only scoring inflates them by 7.7–23.6 points. Status unchanged.
+
 ### 11. PR-specific brief + mutation check (oracle replica) — `proposed`, cost M–L
 - = Report **Option A** / Plan **T5**. "Gold comes from a procedure, not a better model" (Report; Notes).
   Mutation check alone is deterministic and cheap where the PR adds tests.
@@ -339,10 +373,12 @@ is unchanged.
 20. **Privacy slice + explicit privacy intent in the security lens (PrivacyPR)** — `proposed`,
     cost S–M. Also helps limitless.
     Depends on item 10 and does not replace it. Ranks with that lens: behind the harness (item 1,
-    C19) and the S eval checks (C9–C10), ahead of C35, C11 and C16. The gain is privacy recall on a
+    C19) and the S eval checks (C9–C10), ahead of C35, C38, C11 and C16. The gain is privacy recall on a
     slice limitless already misses; the effort is a prompt plus one external split. C35 is the
     same paired-rate shape for the security lens, just behind this item: cost M, and the dataset
-    may not be public.
+    may not be public. C38, the guard-bypass question for the same lens, sits with C35, just
+    behind this item: cost S–M, and the paper gives the model the vulnerability class and the
+    relevant code.
     - **Idea:** (a) Put an explicit privacy/personal-data check inside the planned security lens
       (item 10) of quality-review, rather than relying on a generic bug prompt. (b) Use PrivacyPR
       Small and Verified (reverted fixes plus non-fix PRs) as a cheap external privacy slice in
@@ -381,7 +417,9 @@ is unchanged.
     42–51% → 88–91%). This is M, the dataset may not be public, and the measured prompt lift
     is +21.6 pp on PR-Agent only, so the gain per effort is just under C20's. Behind the
     harness (item 1, C19) and the S eval checks (C9–C10). Ahead of C11 and C16. Depends on
-    item 10 and does not replace it.
+    item 10 and does not replace it. C38 sits with this item, just behind C20: the bypass
+    question, cost S–M, on cases that already name the vulnerability class and show the
+    relevant code.
     - **Idea:** When the security lens (item 10) is built, score it on attack PRs that really
       fix the issue, paired with matched benign repairs. Report the attack-block rate and the
       benign-acceptance rate together. A lens that blocks more by blocking everything fails.
@@ -507,6 +545,44 @@ is unchanged.
       fell from 12.6–54.8% to 0.0–6.0% (post hoc, partly by construction).
     - **Caveats:** ⚠️ Thin. Synthetic/injected traps. Tests the repair agent's review turn,
       not a standalone PR reviewer. The witness result is post hoc.
+
+*2026-12-09 sweep.*
+
+38. **Guard-completeness (bypass) check for the security lens** — `proposed`, cost S–M.
+    **Also relevant to limitless** (security recall 0/12, and the recurring-defect patterns
+    "canonicalize then check" and "one guard every path", [report.md](report.md) §1.2).
+    Depends on item 10 and does not replace it. Ranks with that lens, just behind C20 and with
+    C35: behind the harness (item 1, C19) and the S eval checks (C9–C10), ahead of C11 and C16.
+    Cost is S–M, a prompt question plus a small eval slice. C20 is the same cost, with a
+    larger measured intent gap (privacy recall 42–51% → 88–91%) and public data. C35 is
+    cost M, its dataset may not be public, and its measured lift is +21.6 pp on PR-Agent
+    only. This paper gives the model the vulnerability class and the relevant code, so the
+    gain on a real diff is unmeasured.
+    - **Idea:** When a diff adds or relies on a security guard (sanitizer, auth check, path
+      or URL canonicalization), the security lens asks how the guard could be bypassed. A
+      finding counts only when the explanation matches the reference bypass. Report the
+      verdict-only score alongside.
+    - **Source:** [SteelYourHeart](https://arxiv.org/abs/2612.05531) (*Catching LLMs Taking
+      Shortcuts in Vulnerability Detection*; Run Hao and Zhuoran Tan; Aarhus University and
+      the University of Glasgow; arXiv 2612.05531). Benchmark of 195 incomplete security
+      fixes from 136 repos. Each case is code after an initial fix, with a documented bypass
+      closed by a follow-up patch. Four LLMs. In detection, 36.4–71.3% of responses
+      correctly flag the code exploitable and explain the reference bypass; verdict-only
+      scoring inflates these by 7.7–23.6 points. In patch review, reference-matched rates
+      are 65.6–77.9%, yet in 22 of 421 model–case pairs answered correctly in detection, the
+      same model approves the incomplete patch in review. Opened 2026-12-09.
+      [report.md](report.md) §2.5.
+    - **Why:** Models treat the presence of a guard as safety without checking whether it
+      can be bypassed. That matches limitless's recurring-defect patterns already recorded
+      in [report.md](report.md) §1.2 ("canonicalize then check", "one guard every path") and
+      limitless's security recall of 0/12.
+    - **Test:** Add a small SteelYourHeart slice (e.g. 20–30 cases) to the security-lens
+      eval, with matched clean controls, as C35 does. Score a finding as a hit only if its
+      explanation matches the reference bypass, and report the verdict-only score alongside
+      to show the gap. Compare the lens with and without the bypass question. Report recall
+      and the clean false-alarm rate together. Do not contaminate escapes-heldout.
+    - **Caveats:** ⚠️ Preprint. The vulnerability class and the relevant code are given to
+      the model, which is easier than a real review. Four models only.
 
 *2026-11-27 sweep.*
 
@@ -1233,6 +1309,20 @@ is unchanged.
     - **Cost:** M (needs historical labels)
     - **Status:** `proposed` ⚠️ thin evidence
     - **Flag:** **also relevant to limitless** (Option A / review-stage cost)
+    - **Evidence note (2026-12-09 sweep), not a new item.** Mohamed Hegazy, "Our PRs doubled
+      every 45 days. Here's how code review kept up."
+      ([post](https://claude.dev/blog/our-prs-doubled-every-45-days/), claude.dev, Dec 8,
+      2026; [report.md](report.md) §2.3). Direct design evidence for this prefilter. A
+      multi-vector decision tree (risky files, risk analysis, the change, and size) had
+      fine recall and poor precision: too many safe changes were flagged. A simpler approach
+      worked better. Describe the system, where the risks are, and where a fix is costly,
+      and have an LLM classifier decide whether the change needs more human input. Tuned and
+      tested on historic PRs with a held-out set before production. By early November, 96%
+      of changes landed with one human or fewer, and about a third with none where policy
+      allows. Reverts per 1,000 merged changes fell from 4.9 in June to 1.6 in October;
+      fix-forwards are not counted. ⚠️ Vendor's own numbers about products it sells,
+      confounded with other process changes, eval set not published. **Also relevant to
+      limitless.**
 
 *2026-11-30 sweep.*
 
