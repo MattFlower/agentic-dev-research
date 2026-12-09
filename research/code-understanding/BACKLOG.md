@@ -286,6 +286,10 @@ factory's deliver/review stages.
   understanding is of the current version. The "since you looked" sticker is #17. The verifier is
   #11. Ask-on-a-selection is #6. The rank stays with the measured quiz results above. See "Changes
   (2026-11-30 sweep)".
+- **code-slowmo predict-next, and legibify flashcards (2026-12-07).** code-slowmo, on #9, puts a
+  couple of "guess what happens next" steps in the line-by-line run. That is the same
+  predict-then-run move as the PRIMM note above. legibify, on #19, has a quiz that turns into
+  flashcards. Evidence: `vendor`, unverified. See "Changes (2026-12-07 sweep)".
 
 ### 2. Measure it: time per file and stop, reveal events, quiz score in the export — `proposed`, cost S, target HR
 - **Idea:** add timestamps per `focus` stop and per file, the reveal time, and quiz answers to the **Copy feedback**
@@ -577,6 +581,10 @@ reading Matt Pocock's `teach`.*
   Overview, Entry point, Request handler, Data model, Background worker, Build & run, and Where to
   extend. [site](https://codetours.ai/). Evidence: `vendor`. Corroboration. Not a second course.
   See "Changes (2026-11-30 sweep)".
+- **code-slowmo, one question about a repo (2026-12-07).** The same skill as #9. It explains how an
+  existing repo works from one question, not only a diff. The README says a fresh agent made
+  `examples/puck-undo.html` from one question. Evidence: `vendor`, unverified. See "Changes
+  (2026-12-07 sweep)".
 
 ### 4. Worked example with real values ("intuition with toy data") — `proposed`, cost M, target HR + item 3
 - **Idea:** an `example` block that traces one concrete input through the changed path: input → each stop (file:line)
@@ -597,6 +605,14 @@ reading Matt Pocock's `teach`.*
   ([arXiv 2611.15575](https://arxiv.org/abs/2611.15575)). Evidence: `measured-obs` (pilot, small).
   **Our own idea:** the example should include at least one predicted output, checked against the
   code or a run. The captured command on this item is that check. Counts are on #1.
+  **Corgi sample values, and code-slowmo's run (2026-12-07).** The Corgi post on #18 says the diff
+  shows sample values next to changed lines, "the way a debugger would." It does not say those values
+  were captured by a command. code-slowmo, on #9, shows a line-by-line run of real code with changing
+  values highlighted. Example pages on the Puck editor:
+  [examples/puck-drop.html](https://github.com/precious112/code-slowmo/blob/main/examples/puck-drop.html)
+  and
+  [examples/puck-undo.html](https://github.com/precious112/code-slowmo/blob/main/examples/puck-undo.html).
+  The state diagram is #15. Evidence: `vendor`, unverified. See "Changes (2026-12-07 sweep)".
 - **Why it helps:** diffs and prose are abstract. One traced example makes the behavior change visible, and it fits
   HR's "code on the page comes from git" honesty rule if the values are captured too.
 - **Test:** on 5 behavior-changing PRs, compare quiz score and time with and without the block (alternate PRs). Check
@@ -809,6 +825,9 @@ reading Matt Pocock's `teach`.*
   [site](https://diff.broker/). The gem says asking from a PR card "creates a worktree and runs
   your own agent there" ([diffbroker](https://rubygems.org/gems/diffbroker)). Evidence: `vendor`.
   The quiz and the sticker are #1 and #17. See "Changes (2026-11-30 sweep)".
+- **Corgi, ask the map (2026-12-07).** The same post as #18. Ask the map a question about a card, a
+  layer, or selected lines. The answer highlights the cards and edges and links evidence by
+  `file:line`. Evidence: `practitioner`, unverified. See "Changes (2026-12-07 sweep)".
 
 ### 18. Intent map and unexplained files — `proposed`, cost S, target HR
 - **Idea:** Quote, verbatim, each thing the author says the pull request does. Take the words from a spec,
@@ -845,6 +864,22 @@ reading Matt Pocock's `teach`.*
   0 forks, created 2026-11-01, MIT. Show HN
   [item](https://news.ycombinator.com/item?id=50429817), 2026-11-09T18:51:12Z, 4 points, no comments.
   Evidence: `vendor`.
+- **Corgi, missing from the task (2026-12-07).** Saef Taher, posted 2026-12-05
+  ([DEV](https://dev.to/saefty/corgi-reviewing-agent-written-pull-requests-by-their-architecture-locally-in-herdr-3li5),
+  [repo](https://github.com/saefty/herdr-corgi)). GitHub API at 2026-12-07T13:34:23Z: 10 stars, 2 forks,
+  MIT, created 2026-11-10. Demo pull request
+  [saefty/corgi-demo#2](https://github.com/saefty/corgi-demo/pull/2). Practitioner tool, self-reported,
+  no user study in the post. No X engagement was supplied with this sweep. Before the lines, the post
+  says a review should answer what the change is for, which components it touches, what the task asks
+  for that the code does not have yet, and which edits the task does not mention. The architecture map
+  marks parts the task asks for that are missing. Today's item lists changed files that no author quote
+  explains. That missing-from-the-task mark is the new side. The post's own context, not evidence here:
+  it cites Chen and Stratton, a Harvard working paper on 655 companies, and says that 12 months after
+  adopting coding agents, pull requests opened were up 35.7% and the time from review request to merge
+  was up 56.1%. This sweep did not open that paper. Self-reported cost on the demo pull request with
+  Sonnet: about $0.80, $0.32 of it the analysis. Layers, sample values, the state diagram, ask-the-map,
+  and the architecture map are #19, #4, #15, #6, and #7. Security and resilience are in the hand-off
+  list. Evidence: `practitioner`, unverified. See "Changes (2026-12-07 sweep)".
 - **Why it helps:** A reviewer can see where the pull request's story and the diff disagree. That is the
   drive-by, and the file the description forgot. #5 records why a choice was made. This item records
   which changed files no stated intent covers.
@@ -1026,6 +1061,10 @@ reading Matt Pocock's `teach`.*
   Evidence: `vendor` + `engagement` (stars). No measured outcome. Diagram rules are #11. The
   materiality gate is #12. See "Changes (2026-11-26 sweep)".
 - Behavior before and after, per entry point rather than per file, is #21.
+- **Corgi architecture map (2026-12-07).** The same post as #18. A map of the components the change
+  touches and how the calls between them changed. A click names the file, and the reader can drill
+  down. Parts the task asks for that the code does not have yet are #18. Evidence: `practitioner`,
+  unverified. See "Changes (2026-12-07 sweep)".
 
 ### 21. Behavior before/after per entry point — `proposed`, cost M (S–M for a v1), target HR
 - **Idea:** List every entry point the change touches, beside the file hunks. A surface is an HTTP
@@ -1224,6 +1263,17 @@ reading Matt Pocock's `teach`.*
   In silico. [arXiv 2611.18964](https://arxiv.org/abs/2611.18964). Submitted 13 Nov 2026. The arXiv
   comment says accepted and presented at SBQS 2026. Weak relevance to the newcomer-versus-owner
   split. The same pointer is on #3. No design change.
+- **code-slowmo, plain-language check (2026-12-07).** precious112,
+  [repo](https://github.com/precious112/code-slowmo). Show HN around 2026-12-01, as supplied. This
+  session did not open a Hacker News item. The sweep brief said 0 stars. GitHub API at
+  2026-12-07T13:34:23Z: `stargazers_count` 33, `forks_count` 2, MIT, created 2026-10-20.
+  Vendor-style self-report, no user study. An agent skill builds one offline HTML explainer: a
+  system map, a step-by-step timeline of one action, a line-by-line run of real code with changing
+  values highlighted, and a couple of "guess what happens next" steps. The build's checker refuses a
+  page with jargon, overlong steps, or unexplained code names. Every code name gets a hover
+  explanation. That checker is a cheap lint for this item's newcomer depth. The predict-next steps
+  are #1. The line-by-line run is #4 and #15. Explaining a repo from one question, not only a diff,
+  is #3. Evidence: `vendor`, unverified. See "Changes (2026-12-07 sweep)".
 
 ### 10. Per-repo explanation rules file — `proposed`, cost S, target HR
 - **Idea:** a repo-owned rules file the page must satisfy. Example: a migration must get a deploy note and a
@@ -1431,6 +1481,12 @@ reading Matt Pocock's `teach`.*
   also names Quantum Country). This sweep does not summarize those pieces. #19 is not a heading on
   `main`. Evidence: `vendor`. The quiz is #1. See "Changes (2026-11-30 sweep)".
 - Before and after per entry point, with each step citing the base and the head, is #21.
+- **legibify, claims then a checked render (2026-12-07).** The same skill as #19. Every claim traces
+  to `file:line`. Observations stay apart from hypotheses. The explainer ends with what still needs
+  verification. The agent writes a JSON model, and `build.mjs` does not build it unless validation
+  reports 0 errors and 0 warnings. That is the same pattern as the Glimpse note above: the model
+  writes a spec, and a deterministic check renders it. Evidence: `vendor`, unverified. See "Changes
+  (2026-12-07 sweep)".
 
 ### 12. Split and size advisor — `proposed`, cost S–M, target HR
 - **Idea:** when the concerns show more than one independent cluster, or the estimated reading time is more than one
@@ -1745,6 +1801,24 @@ numbered item. Notes:
   and i need to know which 3 to read" (0 likes).
   [@przytrzask](https://x.com/przytrzask/status/2128512436764332226): "I use guided review from
   @plannotator" (1 like). Signal: moderate practitioner interest. See "Changes (2026-12-04 sweep)".
+- **Corgi layers (2026-12-07).** The same post as #18. The diff is grouped into layers by intent
+  (data model, API, consumer), ordered by risk or by reading order. Each layer says how closely to
+  read it. Files are ticked as viewed. Evidence: `practitioner`, unverified.
+- **legibify, verdict first (2026-12-07).** [G10hdz/legibify](https://github.com/G10hdz/legibify).
+  The sweep brief said 0 stars. GitHub API at 2026-12-07T13:34:23Z: `stargazers_count` 7,
+  `forks_count` 0, Apache-2.0, created 2026-10-10. Self-report, no user study. The answer is layered,
+  and the reader stops at the first layer that is enough. The first layer is a 3-line verdict: what,
+  why, and the biggest risk. Then a `file:line` walkthrough in execution order in controlled English,
+  blast radius (new, modified, deleted, context), one offline interactive HTML file with a quiz that
+  turns into flashcards, and an optional narrated video. The verdict-first stop is this item's
+  five-minute path. The agent writes a JSON model. `build.mjs` does not build it unless validation
+  reports 0 errors and 0 warnings. `check.mjs` opens the page in a real browser on desktop and on a
+  phone and fails if an arrow crosses a card or the console shows an error. The README credits
+  [Karpathy's post](https://x.com/karpathy/status/2105819303471976479) (2026-10-02) as the origin of
+  the layering: clear prose, then diagrams, then interactive HTML, then video. A search of this
+  backlog and `notes/` found no earlier cite. No engagement numbers are added. ASD-STE100 is credited
+  separately, for the controlled language. Grounding and the checked render are #11. The quiz that
+  becomes flashcards is #1. Evidence: `vendor`, unverified. See "Changes (2026-12-07 sweep)".
 - **Why it helps:** A reviewer with five minutes currently gets one risk label and a focus
   list sorted by "riskiest or most consequential". That sends them to danger and can skip the
   section the rest of the page depends on. A gap list at the end of the page arrives after
@@ -1849,6 +1923,10 @@ numbered item. Notes:
   makes narrated explainer videos to digest large pull requests and unfamiliar projects
   ([post](https://x.com/tonkotsuboy_com/status/2125579370777747775), 3 likes, 4 bookmarks).
   Evidence: `practitioner`. See "Changes (2026-11-25 sweep)".
+- **Corgi state diagram (2026-12-07).** The same post as #18. When a pull request changes how a
+  status moves, the analysis draws the state diagram. code-slowmo's line-by-line run with values,
+  and the Puck example pages, are #4. Evidence: `vendor`, unverified. See "Changes (2026-12-07
+  sweep)".
 
 ### 16. Attach the page to every limitless PR — `proposed`, cost M, target limitless
 - **Idea:** limitless's deliver stage runs human-review's `collect`/`build` and attaches `review.html` (or a link) to
@@ -2311,6 +2389,9 @@ Rank unchanged. No new numbered item. Notes:
 - **When Passing Checks Do Not Establish Completion (2026-11-19).** Xueping Gao. Evidence
   interpretation in coding agents, not a person understanding a change.
   [arXiv 2611.22835](https://arxiv.org/abs/2611.22835), published 2026-11-17T14:17:43Z.
+- **Corgi security and resilience (2026-12-07).** Corgi's security page (trust boundaries, where
+  sensitive data goes, who may do what) and resilience page (fault trees, timing axis, sandboxed
+  probes) are review-quality, out of scope here. The post is on #18.
 
 ## Merged
 
@@ -2517,6 +2598,59 @@ Notes: [`notes/sweep-2026-12-02.md`](notes/sweep-2026-12-02.md).
 - "Who to ask" is now #11. The old #9–#13 are now #10–#11 and #13–#15.
 - Shipped reading-order notes: Replicas Review guided tour.
 - Hand-off: the XAI trust study ([arXiv 2607.24601](https://arxiv.org/abs/2607.24601)).
+
+## Changes (2026-12-07 sweep)
+
+This section sits before the 2026-12-04 changelog. Open PR #57 is a code-review sweep and does not
+edit this file. Source lines were appended on #1, #3, #4, #6, #7, #9, #11, #15, #18, and #19. There
+is no `RESEARCH.md`. The draft header is unchanged. Notes:
+[`notes/sweep-2026-12-07.md`](notes/sweep-2026-12-07.md).
+
+- #18 Intent map. Corgi (Saef Taher, DEV, posted 2026-12-05): before the lines, what the change is
+  for, which components it touches, what the task asks for that the code does not have yet, and which
+  edits the task does not mention. The architecture map marks the missing parts. That
+  missing-from-the-task side is new to #18, which lists unexplained edits. Evidence: `practitioner`,
+  unverified. No user study. GitHub API 2026-12-07T13:34:23Z: herdr-corgi 10 stars, 2 forks. No X
+  engagement supplied. The post's claim, not evidence here: Chen and Stratton, a Harvard working
+  paper, 655 companies, 12 months after adopting coding agents, pull requests opened +35.7%,
+  review-request-to-merge time +56.1%. Self-reported cost on the demo pull request with Sonnet:
+  about $0.80, $0.32 of it the analysis.
+- #19 Attention and the five-minute path. Corgi groups the diff into layers by intent (data model,
+  API, consumer), ordered by risk or by reading order. Each layer says how closely to read it. Files
+  are ticked as viewed. legibify stops at the first enough layer and opens with a 3-line verdict
+  (what, why, biggest risk). GitHub API at the same clock read: 7 stars (the brief said 0).
+  Evidence: `vendor`, unverified. No re-rank.
+- #4 and #15. Corgi shows sample values next to changed lines, "the way a debugger would," and draws
+  a state diagram when a status move changes. code-slowmo runs real code line by line with changing
+  values highlighted. Example pages `examples/puck-drop.html` and `examples/puck-undo.html` on the
+  Puck editor. Evidence: `vendor`, unverified.
+- #6 Ask. Corgi: ask the map about a card, a layer, or selected lines. The answer highlights the
+  cards and edges and links evidence by `file:line`.
+- #7 Blast radius. Corgi's architecture map of touched components and how calls between them
+  changed, with click-through to the file and drill-down. Parts the task asks for that are missing
+  are #18.
+- #9 Two-depth. code-slowmo's checker refuses a page with jargon, overlong steps, or unexplained
+  code names, and every code name gets a hover explanation. A cheap lint for the newcomer depth.
+  The brief said 0 stars. GitHub API at the same clock read: 33 stars, 2 forks. Evidence: `vendor`,
+  unverified.
+- #1 Quiz. code-slowmo's "guess what happens next" steps, the same predict-then-run move as the
+  PRIMM note. legibify's quiz turns into flashcards.
+- #3 teach-code. code-slowmo explains an existing repo from one question, not only a diff.
+- #11 Grounded claims. legibify: every claim traces to `file:line`, observations stay apart from
+  hypotheses, and the page ends with what still needs verification. The agent writes a JSON model
+  and `build.mjs` refuses to build on any error or warning. Same pattern as Glimpse. Karpathy's
+  post (2026-10-02) is the origin of the layering, in the notes. No engagement numbers. Not cited
+  here before this sweep.
+- Motivation, notes only. No item change. *Why Johnny Can't Vibe: The Competence Paradox of
+  AI-Assisted Software Development*, [arXiv 2611.36449](https://arxiv.org/abs/2611.36449). Mixed
+  methods: 116 survey respondents, 14 observed developers. Developers delegate generation, keep
+  critical decisions, take on planning and verification work, and sometimes accept AI code they
+  cannot fully verify or explain. Background for why this backlog exists. This file has no
+  Motivation heading. Evidence: `measured-obs`.
+- Hand-off: Corgi's security page (trust boundaries, where sensitive data goes, who may do what)
+  and resilience page (fault trees, timing axis, sandboxed probes). Review quality. Out of scope
+  here.
+- Rank: unchanged. No new row.
 
 ## Changes (2026-12-04 sweep)
 
