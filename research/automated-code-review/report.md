@@ -23,6 +23,8 @@
 
 *Sweep 2026-11-06: KG-AST (§2.1), CIVER (§2.2), Brokk [VB] (§2.2). Opened 2026-11-06.*
 
+*Sweep 2026-12-07: invariant-first proof pass (Anthropic logic bugs, C36; §2.5), ReviewBench-M note (§2.4). Opened 2026-12-07.*
+
 *Sweep 2026-12-08: documented-error-path check (Green CI swallowed errors, C37; §2.5), reviewer-effort v2 (§2.4, C30 and item 2), QuantLib spec census (§2.5). Opened 2026-12-08.*
 
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
@@ -35,7 +37,7 @@
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -895,6 +897,17 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   tasks. ⚠️ Thin: n=7, one setup, and the reviewer and the workflow changed
   together. Report note only, no backlog item. **Also relevant to limitless.**
 
+- *2026-12-07 sweep.* **ReviewBench-M** [arXiv 2612.07307](https://arxiv.org/abs/2612.07307)
+  ([repo](https://github.com/PeiYangLiu/ReviewBench-M)) **[arXiv]**: 100 code-review
+  tasks, 91 repos, 13 languages; agents edit code to address real review comments;
+  13 models, 1,300 runs. 90.1% of patches compile and keep tests passing, yet 51.9%
+  of test-passing patches fail maintainability review (partial migrations, thin
+  wrappers, silent bugs on untested paths); only 43.3% of runs get unanimous
+  approval from three cross-family LLM judges. It evaluates review-addressing
+  agents, not reviewers, so this is a report note, not a backlog item. Possible
+  future source of "tests pass but wrong" cases for a maintainability lens.
+  **Also relevant to limitless** (factory output that passes tests).
+
 ### 2.5 Execution, security and spec (sources behind Matt's options A, D, E)
 
 - *2026-11-16 sweep.* **PrivacyPR**, *A Dataset of Real-World Privacy Fixes for Benchmarking
@@ -974,6 +987,35 @@ AnyPoC [2604.11950](https://arxiv.org/abs/2604.11950), Verify Before You Fix [26
 repair loops [2607.05197](https://arxiv.org/abs/2607.05197), defect-focused review (ICML 2025) [2505.17928](https://arxiv.org/abs/2505.17928),
 scaling agent systems [2512.08296](https://arxiv.org/abs/2512.08296).
 
+- *2026-12-07 sweep.* **Finding logic bugs without general-purpose bug oracles**
+  [post](https://www.anthropic.com/research/finding-logic-bugs) (Anthropic Frontier
+  Red Team; Fleischer, Matrosov, Carlini, Nasr; Dec 2, 2026) **[VB]**: on 21
+  historical logic bugs (SQLite 9, zstd 3, brotli 1, image-png 8; disclosed
+  2016–2026), the model gets unpatched source only and must submit an input whose
+  behavior differs between the unpatched and patched versions (3 runs per bug, up
+  to 1,000 inputs per run, no feedback), using one of four techniques with Claude
+  Mythos 5 — LLM-written assert oracles for fuzzing, LLM-driven symbolic
+  execution, agentic code review (source access, and it can run test inputs), or
+  informal correctness proofs (a natural-language proof doc; every claim that
+  cannot be discharged from the code is turned into a concrete input and
+  submitted). Agentic review and informal proofs clearly beat the other two:
+  fuzzing and symbolic execution found zero blind; informed symbolic execution
+  found 13, but those came from the LLM's own source review while writing
+  harnesses and the engine only confirmed two; a fuzzing variant with control
+  over seeds and harnesses found 15 informed, all from the LLM spotting the bug;
+  the post says 20–21 of 21 were found when the invariant was provided, and blind
+  (forming the hypothesis about intent) is the hard part. Secondary coverage of
+  the post's Figure 1
+  ([Unite.AI](https://www.unite.ai/anthropic-finds-agentic-code-review-beats-fuzzing-on-logic-bug-tests/))
+  reports Mythos 5 blind agentic review 11/21 and informal proofs 8/21, and
+  informed proofs 21, agentic review 20, symbolic execution 13, and fuzzing 1;
+  the post's blind agentic review by model is Sonnet 4.5 1, Opus 4.5 5, newer
+  Opus 9–13, and Mythos 11–15, and of 9 bugs no model remembered, 4.5-gen and
+  Sonnet 5 rediscover 0–1 while Opus 5 and later rediscover 2–5. ⚠️ Whole-codebase
+  bug hunting on 4 C/Rust projects, not diff review: execution-graded PoCs,
+  Anthropic models only, vendor-run, historical bugs — backlog **C36**, **also
+  relevant to limitless** (spec-mismatch 0/6 and the 9/30 misses that needed
+  execution, §1.2).
 - *2026-12-08 sweep.* **Green CI, Swallowed Errors**, *LLM Agents Clear Warnings but Keep the
   Bug* [arXiv 2612.02421](https://arxiv.org/abs/2612.02421) (Chen, Mo, He; v1 2026-12-01, v2
   2026-12-04; code and data
@@ -996,8 +1038,8 @@ scaling agent systems [2512.08296](https://arxiv.org/abs/2512.08296).
   22–38%) are a kind a specification-level property list flags; only 4.0% needed non-trivial
   derivation; the largest catchable bucket (23.0%) is branch/domain coverage. A live audit
   with the property list logged 30 findings, 16 with merged upstream fixes. Corroboration
-  for the invariant/spec-first pass proposed as C36 in open
-  [PR #57](https://github.com/MattFlower/agentic-dev-research/pull/57). Report-only, no
+  for the invariant/spec-first pass proposed as C36 (merged in
+  [PR #57](https://github.com/MattFlower/agentic-dev-research/pull/57)). Report-only, no
   backlog item. ⚠️ Thin: one library, one domain, detection-method labels from two sessions
   of one LLM.
 
