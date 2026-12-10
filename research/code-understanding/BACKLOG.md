@@ -286,6 +286,16 @@ factory's deliver/review stages.
   understanding is of the current version. The "since you looked" sticker is #17. The verifier is
   #11. Ask-on-a-selection is #6. The rank stays with the measured quiz results above. See "Changes
   (2026-11-30 sweep)".
+- **Code Unpacked, quiz (2026-12-10).** sandoche,
+  [agentic-code-unpacked](https://github.com/sandoche/agentic-code-unpacked). GitHub API at
+  2026-12-10T13:35:53Z: 2 stars, 0 forks, MIT, created 2026-11-10T15:26:58Z, homepage
+  [codeunpacked.san.cx](https://codeunpacked.san.cx/). KBlip dates a Reddit launch post by
+  sandoche at 2026-11-21T17:18:23Z and records score 1 and 0 comments. Reddit itself was not
+  re-read
+  ([page](https://kblip.com/products/code-unpacked-turns-a-pull-request-into-a-guided-tEft9Wj)).
+  `/review-quiz` is a comprehension quiz with answers and source references. The README also
+  lists a source-linked tour, a code map, and a stick-figure comic. The reading order is #8.
+  Evidence: `vendor`. See "Changes (2026-12-10 sweep)".
 - **code-slowmo predict-next, and legibify flashcards (2026-12-07).** code-slowmo, on #9, puts a
   couple of "guess what happens next" steps in the line-by-line run. That is the same
   predict-then-run move as the PRIMM note above. legibify, on #19, has a quiz that turns into
@@ -581,6 +591,11 @@ reading Matt Pocock's `teach`.*
   Overview, Entry point, Request handler, Data model, Background worker, Build & run, and Where to
   extend. [site](https://codetours.ai/). Evidence: `vendor`. Corroboration. Not a second course.
   See "Changes (2026-11-30 sweep)".
+- **GitDiagram, a focus brief (2026-12-10).** The same open pull request as #15
+  ([#242](https://github.com/ahmedkhaleel2004/gitdiagram/pull/242)). A film can follow one
+  part of a repository from a plain-text brief of at most 280 characters. That brief is a
+  mission for one area of a repo. Not merged. The director's Truth rules and the star count
+  are on #15. Evidence: `vendor`. See "Changes (2026-12-10 sweep)".
 - **code-slowmo, one question about a repo (2026-12-07).** The same skill as #9. It explains how an
   existing repo works from one question, not only a diff. The README says a fresh agent made
   `examples/puck-undo.html` from one question. Evidence: `vendor`, unverified. See "Changes
@@ -828,6 +843,11 @@ reading Matt Pocock's `teach`.*
 - **Corgi, ask the map (2026-12-07).** The same post as #18. Ask the map a question about a card, a
   layer, or selected lines. The answer highlights the cards and edges and links evidence by
   `file:line`. Evidence: `practitioner`, unverified. See "Changes (2026-12-07 sweep)".
+- **Code Visualizer, ask on a box (2026-12-10).** The same post as #21. Ask on a chart box, a
+  line of code, or any text in the window goes to the coding agent over MCP. The answer is a
+  callout where you pointed. When the answer has steps, Next and Back move to each box or
+  line and pulse it. The agent can also run a guided tour that dims the window and lights
+  one control or line at a time. Evidence: `vendor`. See "Changes (2026-12-10 sweep)".
 
 ### 18. Intent map and unexplained files — `proposed`, cost S, target HR
 - **Idea:** Quote, verbatim, each thing the author says the pull request does. Take the words from a spec,
@@ -1061,6 +1081,12 @@ reading Matt Pocock's `teach`.*
   Evidence: `vendor` + `engagement` (stars). No measured outcome. Diagram rules are #11. The
   materiality gate is #12. See "Changes (2026-11-26 sweep)".
 - Behavior before and after, per entry point rather than per file, is #21.
+- **Code Visualizer, untouched callers (2026-12-10).** The same post as #21. The side panel
+  shows the commit that made the change, the comment it added, and the untouched callers
+  that now run the new code. The graph shows the classes the branch changed and the classes
+  they call, green for new and amber for changed. Selecting an arrow lists every call the
+  branch added along it, grouped by commit, each with its diff. Evidence: `vendor`. See
+  "Changes (2026-12-10 sweep)".
 - **Corgi architecture map (2026-12-07).** The same post as #18. A map of the components the change
   touches and how the calls between them changed. A click names the file, and the reader can drill
   down. Parts the task asks for that the code does not have yet are #18. Evidence: `practitioner`,
@@ -1108,6 +1134,17 @@ reading Matt Pocock's `teach`.*
   plugin page do not document that binding. A capture that is not pinned to the head SHA is
   stale or unverified, the same as an inferred step. Evidence: `vendor`. Counts and the test
   are on #15. See "Changes (2026-12-08 sweep)".
+- **Code Visualizer, flow before and after (2026-12-10).** Shai Almog, Codename One,
+  2026-12-08
+  ([post](https://www.codenameone.com/blog/review-ai-generated-code-visually/)).
+  Built into Codename One. It reads Java with the compiler in that framework, on a branch
+  of a Codename One project. A method whose control flow changed shows its flowchart before
+  and after, next to the diff. Removed steps are red, added ones green, and selecting a box
+  scrolls the code to its line. The summary opens with a sentence naming where most of the
+  change is, then counts of files, lines, methods, and commits, a treemap by module and
+  file, and lines added and removed per commit. Evidence: `vendor`. The highlights rank is
+  #8. Ask is #6. The fingerprint is #17. Callers and the call graph are #7. The compiler,
+  not a model, draws the pictures: #11. See "Changes (2026-12-10 sweep)".
 
 ### 8. Semantic "lines to read", call-graph order, and test reach — `proposed`, cost M, target HR
 - **Idea:** before the model's prose, and beside it, run a local tree-sitter semantic diff. Collapse moves,
@@ -1167,6 +1204,21 @@ reading Matt Pocock's `teach`.*
 - **Test:** on 5–8 real PRs (limitless, plus public PRs like the perspica examples), compare HR's mechanical tags
   with perspica's noise tags by hand. Time the questions "what is the real logic delta?" and "do the tests hit
   the risky functions?" Check false move collapses.
+- **Code Visualizer, rank by control-flow delta (2026-12-10).** The same post as #21. The
+  highlights view walks the methods most worth studying, most important first, with a line
+  saying why, for example "4 steps added, decisions 6 -> 2". The summary also lists the
+  methods with the most new or changed lines. That list is size, not the decision delta.
+  Evidence: `vendor`. **Test, not run.** On a real pull request in accelerate or limitless,
+  compute per-function decision-count deltas (branches and early returns) and check whether
+  ordering by that delta puts the riskiest functions first, against the current human-review
+  order. See "Changes (2026-12-10 sweep)".
+- **Code Unpacked, reading order (2026-12-10).** The same repo as #1. The homepage content
+  in the repo says the walkthrough follows the change in a useful reading order, with
+  focused code excerpts along the way
+  ([homepage-content.md](https://github.com/sandoche/agentic-code-unpacked/blob/main/docs/homepage-content.md)).
+  The walkthrough skill calls the same artifact a source-linked HTML code tour. The shared
+  webhook example on that page is labeled illustrative, not a real pull request. Evidence:
+  `vendor`. See "Changes (2026-12-10 sweep)".
 - **Genesis Map, test reach (2026-11-25).** Local CLI and skill, open source (Apache 2.0 per X
   posts), 0 stars when fetched
   ([repo](https://github.com/GenesisAgentInfra/genesis)). It flags agent changes that are untested
@@ -1487,6 +1539,12 @@ reading Matt Pocock's `teach`.*
   also names Quantum Country). This sweep does not summarize those pieces. #19 is not a heading on
   `main`. Evidence: `vendor`. The quiz is #1. See "Changes (2026-11-30 sweep)".
 - Before and after per entry point, with each step citing the base and the head, is #21.
+- **Code Visualizer, compiler not a model (2026-12-10).** The same post as #21. The post says
+  the pictures do not come from a model. The visualizer reads the Java with the compiler
+  built into Codename One, so the flowcharts, call graphs, and rankings are computed, and
+  they are the same every time the window opens. The agent explains what the tool measured.
+  It cannot invent a call, because it is not the one drawing the graph. Selecting a box
+  scrolls to the line. Evidence: `vendor`. See "Changes (2026-12-10 sweep)".
 - **legibify, claims then a checked render (2026-12-07).** The same skill as #19. Every claim traces
   to `file:line`. Observations stay apart from hypotheses. The explainer ends with what still needs
   verification. The agent writes a JSON model, and `build.mjs` does not build it unless validation
@@ -1974,6 +2032,31 @@ numbered item. Notes:
   status moves, the analysis draws the state diagram. code-slowmo's line-by-line run with values,
   and the Puck example pages, are #4. Evidence: `vendor`, unverified. See "Changes (2026-12-07
   sweep)".
+- **GitDiagram explainer video (2026-12-10).**
+  [ahmedkhaleel2004/gitdiagram](https://github.com/ahmedkhaleel2004/gitdiagram), MIT. GitHub
+  API at 2026-12-10T13:34:12Z: `stargazers_count` 19675, `forks_count` 1491. The README says
+  a narrated video of about a minute: what the project is for and what people do with it,
+  how the main parts fit, and one decision under the hood. Add `/video` to a diagram URL.
+  Making new videos is in early access. Anyone can watch videos that already exist. Remote
+  MCP at `https://gitdiagram.com/mcp`. A Claude Code plugin is in the repo
+  (`.claude-plugin/marketplace.json`). The README's install lines are
+  `claude plugin marketplace add ahmedkhaleel2004/gitdiagram` and
+  `claude plugin install gitdiagram@gitdiagram`. The director prompt on `main` says paths
+  must exist in the tree and code lines must be copied verbatim from the excerpts, and it
+  says to leave lesser features out
+  ([shot-prompt.ts](https://github.com/ahmedkhaleel2004/gitdiagram/blob/main/src/server/explainer/shot-prompt.ts)).
+  Open [pull request #242](https://github.com/ahmedkhaleel2004/gitdiagram/pull/242), not
+  merged, proposes a film that follows one part of a repo from a focus string. The
+  description says a brief longer than 280 characters is refused, not cut, and that those
+  director rules still apply. The focus brief is #3. The Flask omission on #7 (a GitDiagram
+  drawing showed 15 of 24 modules and left out `globals.py` and `helpers.py`) is the same
+  risk for a narrated film.
+  [@fngly343149](https://x.com/fngly343149/status/2130932938233852047), 2026-12-10 07:49 UTC.
+  fxtwitter at 2026-12-10T13:34:12Z: 2 likes, 0 reposts, 3 replies, 1 bookmark, 211 views.
+  That post cites 19,597 stars and 1,485 forks. The API read above is the one filed. X API
+  `get_posts_by_id` returned `client-forbidden`. The HTML of `github.com/trending` that day
+  did not contain the repo name. Evidence: `vendor` + weak `engagement`. No re-rank. See
+  "Changes (2026-12-10 sweep)".
 
 ### 16. Attach the page to every limitless PR — `proposed`, cost M, target limitless
 - **Idea:** limitless's deliver stage runs human-review's `collect`/`build` and attaches `review.html` (or a link) to
@@ -2032,6 +2115,12 @@ numbered item. Notes:
   rebase that changes nothing stays quiet, and your agent can explain the change in plain words."
   The re-quiz, only about what changed, and whether the score is of the current version, are #1.
   Evidence: `vendor`. See "Changes (2026-11-30 sweep)".
+- **Code Visualizer, changed since approval (2026-12-10).** The same post as #21. Approve on
+  a highlight, a method, or a file records it as reviewed. The approval keeps a fingerprint
+  of the code. A later commit that changes an approved method marks it "Changed Since
+  Approval". Unapproved Only leaves out what was already signed off. Any view can be
+  narrowed to a single commit. Evidence: `vendor`. This item stays the interdiff of hunks
+  and notes since the last page. See "Changes (2026-12-10 sweep)".
 
 ## Changes (2026-11-20 sweep)
 
@@ -2439,6 +2528,7 @@ Rank unchanged. No new numbered item. Notes:
 - **Corgi security and resilience (2026-12-07).** Corgi's security page (trust boundaries, where
   sensitive data goes, who may do what) and resilience page (fault trees, timing axis, sandboxed
   probes) are review-quality, out of scope here. The post is on #18.
+- **ClaudeDevs, which PRs still need a human (2026-12-10).** Review policy, not a way to understand a change. The post says they wrote up how they decide which pull requests still need a human review ([X](https://x.com/ClaudeDevs/status/2130803209757458886), [blog](https://claude.dev/blog/our-prs-doubled-every-45-days/)). fxtwitter at 2026-12-10T13:34:12Z: 3,574 likes, 4,091 bookmarks, 199 reposts, 177 replies, 377,605 views. X API `get_posts_by_id` returned `client-forbidden`.
 
 ## Merged
 
@@ -2827,6 +2917,66 @@ anchors those branches do not use. Notes:
   sight (copy tweaks, flag flips, config), plus a security-check stage that escalates to human
   review.
 - Rank: no row moves and no new row.
+
+## Changes (2026-12-10 sweep)
+
+This section sits after the 2026-12-03 changelog and before the 2026-11-12 changelog. Open
+pull request
+[#62](https://github.com/MattFlower/agentic-dev-research/pull/62) inserts its 2026-12-09
+changelog between the 2026-12-08 section and the 2026-12-03 heading, and appends on #1, #3,
+#5, #7, #8, #11, #16, #18, #19, and #20. This sweep does not edit those anchors. Source
+lines were appended on #1, #3, #6, #7, #8, #11, #15, #17, and #21, and one hand-off line was
+appended. There is no `RESEARCH.md`. The draft header is unchanged. Notes:
+[`notes/sweep-2026-12-10.md`](notes/sweep-2026-12-10.md).
+
+- #21 Behavior before and after. Codename One Code Visualizer, Shai Almog, 2026-12-08
+  ([post](https://www.codenameone.com/blog/review-ai-generated-code-visually/)). Built into
+  Codename One. It reads Java with the compiler in that framework. A method whose control
+  flow changed shows its flowchart before and after, next to the diff. Removed steps are
+  red, added ones green, and selecting a box scrolls to the line. The summary opens with a
+  sentence naming where most of the change is, then counts, a treemap by module and file,
+  and lines added and removed per commit. Evidence: `vendor`. No re-rank.
+- #8 Lines to read. The same post's highlights view ranks the methods most worth studying,
+  with a one-line reason, for example "4 steps added, decisions 6 -> 2". The summary's list
+  of methods with the most new or changed lines is size, not that decision delta. Test, not
+  run: on a real accelerate or limitless pull request, order functions by decision-count
+  delta (branches and early returns) and compare that order with the current human-review
+  order.
+- #8, same item. Code Unpacked's homepage content says the walkthrough follows a useful
+  reading order with focused code excerpts. Stars and the quiz are on #1.
+- #6 Ask. Ask on a box, a line, or any text goes to the coding agent over MCP. The answer is
+  a pinned callout. Next and Back step to each box or line. The agent can run a guided tour.
+- #17 Since you last looked. Approve on a highlight, a method, or a file keeps a fingerprint
+  of the code. A later commit marks it "Changed Since Approval". Unapproved Only hides what
+  was signed off. This item stays the interdiff of hunks and notes.
+- #11 Grounded diagrams. The post says the pictures do not come from a model. The compiler
+  computes the flowcharts, call graphs, and rankings. The agent explains what was measured
+  and cannot invent a call, because it does not draw the graph.
+- #7 Blast radius. The side panel names untouched callers that now run the new code. The
+  call graph of changed classes lists every added call on an edge, grouped by commit.
+- #15 Narrated video. GitDiagram, MIT.
+  [repo](https://github.com/ahmedkhaleel2004/gitdiagram). GitHub API at
+  2026-12-10T13:34:12Z: 19,675 stars, 1,491 forks. A narrated video of about a minute, early
+  access for new videos, `/video` on a diagram URL, remote MCP, and a Claude Code plugin in
+  the repo. The director prompt on `main` requires paths that exist and verbatim code, and
+  it says to leave lesser features out. Open
+  [pull request #242](https://github.com/ahmedkhaleel2004/gitdiagram/pull/242) is a focus
+  film from a brief of at most 280 characters. The Flask omission already on #7 (15 of 24
+  modules) is the same risk for a narrated film. One X post,
+  [@fngly343149](https://x.com/fngly343149/status/2130932938233852047), fxtwitter at the same
+  clock: 2 likes, 211 views. It cites 19,597 stars. The API count is the one filed.
+  `github.com/trending` did not list the repo. Evidence: `vendor` + weak `engagement`.
+- #3 `teach-code`. The same open pull request. A focus brief of at most 280 characters is a
+  mission for one area of a repo. Not merged.
+- #1 Quiz. Code Unpacked,
+  [repo](https://github.com/sandoche/agentic-code-unpacked). GitHub API at
+  2026-12-10T13:35:53Z: 2 stars, 0 forks, MIT, created 2026-11-10. `/review-quiz` is a
+  comprehension quiz with answers and source references. KBlip dates the Reddit launch at
+  2026-11-21T17:18:23Z.
+- Hand-off, one line. ClaudeDevs on which pull requests still need a human review
+  ([X](https://x.com/ClaudeDevs/status/2130803209757458886)). fxtwitter at
+  2026-12-10T13:34:12Z: 3,574 likes, 4,091 bookmarks. Review policy. Not ranked here.
+- Rank: unchanged. No new row.
 
 ## Changes (2026-11-12 sweep)
 
