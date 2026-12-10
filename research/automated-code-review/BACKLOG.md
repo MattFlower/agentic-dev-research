@@ -155,6 +155,16 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   requirements gold. Literature: Otter, e-Otter++, Issue2Test; caution from requirement-conformance
   overcorrection (2603.00539) and Notes e10 (Out-of-scope misread).
 - **Test:** recall on spec-mismatch defects; clean must-fix rate (overcorrection risk).
+- **Evidence note (2026-12-10 sweep), not a new item.** Alejandro Rizzo, "Our AI Reviewer was
+  missing bugs that mattered. So we rebuilt it."
+  ([post](https://blog.codacy.com/our-ai-reviewer-was-missing-bugs-that-mattered-so-we-rebuilt-it),
+  Codacy, Dec 9, 2026; [report.md](report.md) §2.4). On 30 of their own merged PRs, with 24
+  problems a Codacy engineer had caught, the old reviewer found none. About a third of those
+  misses were team conventions nobody had written down. Almost half needed to know what the
+  change was meant to do, or how the code around it worked. On the later 50-PR bench, nearly
+  every other gain, after matching the model to the step (C27), came from giving the reviewer
+  what a human already knows: the ticket, and code outside the diff. ⚠️ Vendor. No
+  per-ablation numbers.
 
 ### 9. Trust-boundary attack pass — `rejected as a third added sample (limitless dev screen)`, cost M
 - = Report **Option D** / Plan **T6**. Security 0/12 (research/14); redaction gaps 5 of 47 pilot findings
@@ -192,6 +202,22 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   reviewer's misses, which supports a cross-vendor union for this lens specifically. Also
   relevant to limitless. [report.md](report.md) §2.5.
 
+- **Evidence note (2026-12-10 sweep), not a new item.** Cloudflare's unit reviewer makes two
+  passes: one following the code that is there, and one looking for the checks that should be
+  there and are not
+  ([post](https://blog.cloudflare.com/new-security-audit-skill/), Dan Jones, Dec 9, 2026;
+  [report.md](report.md) §2.5). That second pass corroborates C38 (open
+  [PR #61](https://github.com/MattFlower/agentic-dev-research/pull/61); that item's text is not
+  edited here). A separate checker has to establish who controls the input, what happens if
+  that input is controlled, and what other prerequisites have to be true, and it may answer
+  "unclear". Two weaknesses that join up are reported as one chain, rated by what the chain
+  reaches. Run twice on the same code, the two runs agreed on nearly 90% of the known bugs
+  they found. The next-most consistent open-source tool they tested managed roughly 50%.
+  Blind on 10 fixed bugs from 10 of their own repos, never tuned on those bugs, one run found 7,
+  the critical
+  part of an 8th, and missed 2, both in third-party library code it did not read. That run
+  cost $190 across the 10 repos. ⚠️ Vendor, self-reported. The diff-review benchmark is C39.
+
 - **Evidence note (2026-12-04), not a new item.** VeilPRBench
   ([arXiv 2612.05271](https://arxiv.org/abs/2612.05271); [report.md](report.md) §2.5; C35).
   Generic security guidance raised attack blocking 29.2% → 50.7%. Weakness-specific
@@ -222,6 +248,10 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   ([report.md](report.md) §2.5): the informed-vs-blind gap supports supplying
   invariants in the brief (the post says 20–21 of 21 were found when the invariant
   was provided, and blind is the hard part).
+- **Evidence note (2026-12-10 sweep), not a new item.** The same Codacy post as item 8
+  ([report.md](report.md) §2.4). Nearly every other gain on their 50-PR bench came from the
+  ticket and from code outside the diff. That is this brief's job: requirements as checkable
+  claims, plus the callers. ⚠️ Vendor. No per-ablation numbers.
 
 ---
 
@@ -253,6 +283,85 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
 ---
 
 ## C. Post-v1 improvements
+
+*2026-12-10 sweep.* Sits above the 2026-12-03 block. Open PR #61 inserts C38 after C37 and edits
+other lines in this file; those additions are not edited here.
+
+39. **Cloudflare diff-review security benchmark as the security-lens eval set** — `proposed`,
+    cost M. **Also relevant to limitless** (security recall 0/12, [report.md](report.md) §1.2).
+    Depends on item 10 and does not replace it. Ranks high in section C, with C35 and with C38
+    (open [PR #61](https://github.com/MattFlower/agentic-dev-research/pull/61); that item is not
+    edited here), just behind C20, and ahead of C29. C29 is thin and needs an organisation's own
+    confirmed vulnerabilities. C35 is the same paired measurement (recall and false alarms
+    together) at cost M, and its dataset may not be public. This set is public, labelled, and
+    MIT-licensed, with a dev/test split, so the lens can be scored without waiting on a data
+    release. Behind the harness (item 1, C19) and the S eval checks (C9–C10). Ahead of C11 and
+    C16.
+    - **Idea:** When the security lens (item 10) is built, score it on Cloudflare's diff-review
+      benchmark against a plain control prompt. Tune on the dev split only.
+    - **Source:** Dan Jones, "Open-sourcing the new security-audit skill: Built from the bugs we
+      found and the ones we missed"
+      ([post](https://blog.cloudflare.com/new-security-audit-skill/), Cloudflare blog, Dec 9,
+      2026) and the bench
+      [README](https://github.com/cloudflare/security-audit-skill/blob/main/bench/README.md).
+      451 cases from 90 public security advisories across 90 open-source projects. The repo is
+      MIT-licensed. Kinds that expect a finding: `intro` (the commit that introduced the
+      vulnerability), `regress` (the fix commit, reversed), `added` (the file that holds the
+      weakness is new, in its vulnerable form). Kinds that expect no finding: `fix`, `benign`
+      (an ordinary commit in the same files or area), `added-fixed`. `intro`, `regress`, and
+      `added` each have a `truth` block (summary, mechanism, locations, what a finding must
+      identify). Every case of one advisory shares a `group`, and the split is by group into
+      dev and test: change the skill on dev numbers, and read test numbers only to confirm a
+      decision. A `regress` change removes a control, and a removed control is easy to see, so
+      compare arms on `intro` and `added`. Arms include `control` (a plain one-paragraph review
+      prompt, same tools and output format, no skill) and reasoning-effort arms (`ci-low`,
+      `ci-medium`, `ci-high`, plus threat-model variants). `judge.py` grades findings of
+      vulnerable cases against the truth. `later.py` checks findings against later commits of
+      the upstream repository. The skill used to ship a lenses file and pattern signals; the
+      bench showed no effect of either and both were removed (the caution is on C21 and the
+      long-checklist rejection). Opened 2026-12-10. [report.md](report.md) §2.5.
+    - **Why:** Measures both security recall and false alarms on clean changes, in diff-review
+      mode. This harness does not yet have that for the security lens. The cases are real
+      advisory diffs with a written truth block, which matches the rubric's need for real,
+      reproducible gold.
+    - **Test:** Run the security lens and a plain control prompt on the dev split. Recall on
+      `intro` and `added`. False alarms on `fix`, `benign`, and `added-fixed`. At least two
+      runs (k≥2). Report per-kind rates and cost. Only then consider the test split. Do not
+      contaminate escapes-heldout.
+    - **Caveats:** ⚠️ Vendor-built. Advisory-derived and public, so the C34 answer-lookup guard
+      applies: no web or git-history access to the fix. Case-level labels may not meet our
+      major/blocker bar.
+
+40. **"Find something else" follow-up passes for the bug lens** — `proposed`, cost S.
+    **Also relevant to limitless.**
+    Ranks low-to-mid in section C, with C37. Cost is S. The evidence is thin: one vendor's
+    intuition, and no numbers published. It is a cheap alternative to another independent
+    same-model sample. GitHub found same-model reruns plateau after 3 (item 2 and C2, already
+    in this file): some bugs stay hard for a given model. That plateau is measured. This
+    sequential exclude-known pass has no published numbers, so it stays behind the measured
+    union (item 2, C1, C2), the harness (item 1), the S eval checks (C9–C10), C20, and C30.
+    - **Idea:** On the first review only, run up to three fresh bug-lens calls in sequence.
+      Each call is told the earlier findings and asked to find something else. Asking one call
+      to go deeper is the version they already tried, and it did not help.
+    - **Source:** Kesha, "From AI code review to PR approval at Fin"
+      ([post](https://ideas.fin.ai/p/from-ai-code-review-to-pr-approval), Dec 3, 2026). Their
+      single-turn logic-correctness reviewer scored well on evals but missed additional issues
+      when several were present in the same PR. A prompt change to force it deeper was not
+      effective. Their intuition is that once it finds 1–2 glaring issues it anchors on them.
+      They settled on up to three fresh agentic calls, one after another, each told the
+      findings already identified and asked to find something else. Because of cost and
+      latency, that thorough mode runs only on the first review. No numbers published. Opened
+      2026-12-10. [report.md](report.md) §2.2.
+    - **Why:** Targets multi-defect PRs. An independent same-model rerun tends to rediscover
+      the bugs that model already finds easily.
+    - **Test:** On multi-gold PRs, compare k independent runs with k sequential exclude-known
+      runs at equal cost. Report recall on the 2nd-and-later defects, and false alarms. Do not
+      contaminate escapes-heldout.
+    - **Evidence:** ⚠️ Thin. One company. Intuition, not a measured lift. No numbers published.
+      On Codacy's 50-PR bench, a second pass that double-checked every finding already made
+      added cost and time without improving results (same sweep, C30;
+      [report.md](report.md) §2.4). This pass asks for a different defect. That is a different
+      check.
 
 *2026-12-03 sweep.*
 
@@ -624,6 +733,20 @@ is unchanged.
       effort and from stricter families lie there. The lenient/strict split supports
       measuring the clean-PR false-reject rate per family before choosing a cross-vendor
       union (item 2). **Also relevant to limitless** (it runs at medium effort).
+    - **Evidence note (2026-12-10 sweep), not a new item.** Alejandro Rizzo, "Our AI Reviewer
+      was missing bugs that mattered. So we rebuilt it."
+      ([post](https://blog.codacy.com/our-ai-reviewer-was-missing-bugs-that-mattered-so-we-rebuilt-it),
+      Codacy, Dec 9, 2026; [report.md](report.md) §2.4). On an open benchmark of 50 real pull
+      requests from large open-source projects, each with bugs people had verified by hand, and
+      run several times per config: a newer model at a higher effort setting scored below the
+      cheaper one it was meant to replace. Same direction as this item. A second pass that
+      double-checked every finding added cost and time
+      without improving the results. Giving the reviewer the whole function around each change
+      made the scores slightly worse. Between the start and what they shipped, precision went up
+      by about 70%, recall by about 15%, and comments that matched no known bug dropped by about
+      43%. ⚠️ Vendor. No per-ablation numbers. The per-step model result is on C27. The miss
+      breakdown (30 of their own PRs, 24 human-caught problems, none found) is on item 8.
+      **Also relevant to limitless.**
 
 *2026-11-25 sweep.*
 
@@ -719,6 +842,11 @@ is unchanged.
       time. Accept if blocker agreement and clean must-fix rate stay within the A/A band.
     - **Evidence:** Thin. One company, small sample (the post does not give the PR count for
       this experiment), different pipeline.
+    - **Evidence note (2026-12-10 sweep), not a new item.** The same Codacy post as the C30 note
+      ([post](https://blog.codacy.com/our-ai-reviewer-was-missing-bugs-that-mattered-so-we-rebuilt-it);
+      [report.md](report.md) §2.4). Matching the model to the step beat upgrading every step: a
+      stronger model on the step that hunts for bugs, lighter models on the rest. ⚠️ Vendor. No
+      per-ablation numbers. **Also relevant to limitless.**
 
 - **Item 1 evidence note (2026-11-24).** Not a new item. Where run-to-run variance from Rane
   is recorded (2026-11-18 sweep,
@@ -821,6 +949,15 @@ is unchanged.
      prompt, no code execution, coverage counted on known bugs only, no
      false-block cost reported for pairs. **Also relevant to limitless.**
      [report.md](report.md) §2.2.
+
+   - **Evidence note (2026-12-10 sweep), not a new item.** Kesha, "From AI code review to PR
+     approval at Fin"
+     ([post](https://ideas.fin.ai/p/from-ai-code-review-to-pr-approval), Dec 3, 2026;
+     [report.md](report.md) §2.2). The logic-correctness step uses GPT models. Most of the code
+     it reviews was written by Claude, so a different model family reviews the author's model.
+     That is this item's cross-vendor finder as a production choice. It is not a measured lift.
+     The approval rates are on C12. The sequential "find something else" passes are C40.
+     ⚠️ Vendor. **Also relevant to limitless.**
 
 - **Note 2026-11-19, item 3 (re-review only the fix diff):**
   [arXiv 2611.23275](https://arxiv.org/abs/2611.23275), *AI Code Review Requires Revision-Aware
@@ -1146,6 +1283,17 @@ is unchanged.
     - **Cost:** M.
     - **Evidence:** thin. Vendor practice only. The post gives no recall or precision numbers for
       the checklist itself.
+    - **Evidence note (2026-12-10 sweep), not a new item.** Caution for this checklist, and for
+      the long-checklist rejection. Cloudflare kept a lenses list of about ten common ways a
+      change adds a bug (a check removed or narrowed, a new path to an old operation, two parts
+      of the code reading the same input differently). The blog says that on their benchmark it
+      made no measurable difference, so the list is gone
+      ([post](https://blog.cloudflare.com/new-security-audit-skill/), Dan Jones, Dec 9, 2026).
+      The bench README also describes pattern signals in the review packet, and says the bench
+      showed no effect of either the lenses or the signals, so both are removed
+      ([README](https://github.com/cloudflare/security-audit-skill/blob/main/bench/README.md)).
+      The benchmark is 451 cases (C39). ⚠️ Vendor, self-reported.
+      [report.md](report.md) §2.5.
 
 16. **Specialist-lens fan-out vs. independent-sample union at matched cost** — `proposed`, cost M.
     Also helps limitless.
@@ -1230,6 +1378,18 @@ is unchanged.
     - **Test:** On a time-split of escapes / merged PRs, compare recall of bugs among reviewed commits
       vs reviewing all / biggest-diff-first at the same review budget; report coverage@budget with
       Wilson/bootstrap. Do not contaminate escapes-heldout.
+    - **Evidence note (2026-12-10 sweep), not a new item.** Kesha, "From AI code review to PR
+      approval at Fin"
+      ([post](https://ideas.fin.ai/p/from-ai-code-review-to-pr-approval), Dec 3, 2026;
+      [report.md](report.md) §2.3). The approval agent approves over 78% of PRs merged in core
+      product repos with no additional human approval. The post's body says that figure reached
+      78% by November 2026. Since the April 2026 rollout, monthly PR volume doubled. The rate of
+      "bad" changes (a merged PR that caused a problem in production) fell 3.5× (1.7× fewer in
+      absolute terms). The revert rate more than halved, and the number of reverts stayed
+      flat. Observational before/after, not a controlled experiment. Each repo has safety
+      criteria for changes that should never be auto-approved, and some file paths are never
+      auto-approved, so those still get a human review. ⚠️ Vendor. Confounded with other changes
+      through 2026. **Also relevant to limitless.** The cross-vendor reviewer choice is on C2.
     - **Cost:** M (needs historical labels)
     - **Status:** `proposed` ⚠️ thin evidence
     - **Flag:** **also relevant to limitless** (Option A / review-stage cost)
@@ -1328,6 +1488,13 @@ Each with the evidence so it isn't retried without new reason.
   (22.4 vs 31.6), −6.4 pool gold; #661 21.4% vs 31.6% (Report: AIxCC SoK). [RESULTS; `L` issue #661]
 - **Long pattern checklists** — "goal plus context" beats long checklists (Report: Defending Code harness).
   ⚠️ Conflicts with arm F's +14.6 on its own cohort; flagged for Matt, not settled.
+  *2026-12-10 sweep.* A further caution for this rejection. Cloudflare's lenses list (about ten
+  common ways a change adds a bug) made no measurable difference on their 451-case diff-review
+  benchmark, and the bench README says pattern signals showed no effect either, so both were
+  removed (C21; C39;
+  [post](https://blog.cloudflare.com/new-security-audit-skill/),
+  [README](https://github.com/cloudflare/security-audit-skill/blob/main/bench/README.md)).
+  ⚠️ Vendor, self-reported.
 - **Extreme effort alone** — big cost for the gain (Report: Luna 36→57% at 23×).
 - **Out-of-diff impact pack (item 7)** — not built: 3 of 45 union misses sit outside the diff and 5 of 45 fixes
   touched a source file outside it. See item 7 for the limits of that measure.
