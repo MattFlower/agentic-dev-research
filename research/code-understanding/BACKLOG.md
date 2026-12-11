@@ -620,8 +620,8 @@ reading Matt Pocock's `teach`.*
 
 ### 5. Decision log sourced from the agent session — `proposed`, cost S–M, target HR (+ limitless)
 - **Idea:** a visible `decisions` block: what was asked, what was assumed, alternatives tried and dropped, and why.
-  Each entry is tagged by source (*user prompt*, *agent transcript*, *commit message*, *not stated*). HR could read
-  the session transcript when it runs in the same conversation. In limitless, the source is the spec plus the
+  Each entry is tagged by source (*user prompt*, *agent transcript*, *commit message*, *inferred*, *not stated*).
+  HR could read the session transcript when it runs in the same conversation. In limitless, the source is the spec plus the
   implement log. The why in an entry is the author's own words. After the session, rank the decisions
   the diff made, flag any that contradict an ADR or the rules file (#10), and ask the author to explain
   each one. The model may list the facts. The author writes the explanation. That entry can be a stop
@@ -757,6 +757,35 @@ reading Matt Pocock's `teach`.*
   helpful, 86.8% for sessions longer than 450 actions. Lesson for this item: group the decision log by
   goal, show only exceptions (failed attempts, a changed approach, caveats), and link each line to the
   session step. See "Changes (2026-12-04 sweep)".
+- **Tracetoon (2026-12-11).** Skill and CLI. It writes the pull-request description from the
+  agent session logs already on disk. Before any model writes, it builds a deterministic
+  evidence graph in Relate, an embedded graph database written in Rust
+  ([site](https://tracetoon.com/), [repo](https://github.com/Tracetoon/tracetoon),
+  [earlier report](https://tracetoon.ai/evidence-graph.html)). The homepage lists one chain:
+  the request, the agent edit, the hunk, the commit sentence, and the test run. The README
+  diagram links the request to the edit, the edit to the hunk, the hunk to the commit
+  sentence, and the edit to the test or build run, with an edge for whether the hunk was
+  edited after that run. The brief names the function that owns each behavior and marks what
+  is new and what only changed. That join is the shape for this log. The self-reported eval
+  and the receipt rule are on #11. GitHub API at 2026-12-11T13:35:59Z: 5 stars, 1 fork,
+  Apache-2.0, created 2026-10-23. Evidence: `vendor`, self-reported. **Test, not run.** On
+  one real limitless or accelerate branch with a Claude Code session log, run Tracetoon and
+  compare its hunk-to-prompt links with this item's decisions block for the same diff. Count
+  hunks with a traced origin. See "Changes (2026-12-11 sweep)".
+- **wy (2026-12-11).** Fauzan Baig, Rust terminal UI
+  ([DEV](https://dev.to/grandimam/wy-a-rust-terminal-tool-for-understanding-why-ai-generated-code-changed-385n),
+  [repo](https://github.com/grandimam/wy)). It links a diff to saved Codex and Claude Code
+  conversations. The post says to separate recorded justifications, inferred explanations,
+  and choices whose motivation is still unknown: "A convincing explanation generated
+  afterward doesn't establish why the original change happened." The README names the same
+  split. An inferred explanation is "a new model assessment, separate from historical
+  intent." Unknown means "evidence was not captured or cannot establish the claim." The
+  four tags already on this item cover a recorded source and *not stated*. They did not
+  name a later explanation, so this sweep adds *inferred*. The explain-diff note on #9
+  already pointed stated-versus-inferred intent at these source tags. GitHub API at
+  2026-12-11T13:35:59Z: 8 stars, 0 forks, MIT, created 2026-10-08, archived, last push
+  2026-10-15. The DEV page dates the post Oct 9. Evidence: weak (one-person tool, low
+  stars). See "Changes (2026-12-11 sweep)".
 - **Estes et al. (2026-12-04).** [arXiv 2611.40622](https://arxiv.org/abs/2611.40622) (NC State,
   position paper, no user study). Short trajectory summaries for pull-request readers. Every item is
   traceable to trajectory steps. Separate what the agent claims from what its recorded tool outputs
@@ -1154,6 +1183,17 @@ reading Matt Pocock's `teach`.*
   26% "fully understand the AI code they review", and 68% "don't always know which changes
   need deeper scrutiny" (377 engineers and engineering leaders; the full report is behind
   login). Evidence: `survey`, vendor-partnered. A pointer only. See "Changes (2026-11-26 sweep)".
+  **ndrstnd, build-path order (2026-12-11).** Local skill and CLI
+  ([site](https://truizlop.github.io/ndrstnd/),
+  [repo](https://github.com/truizlop/ndrstnd)). Apache-2.0. GitHub API at
+  2026-12-11T13:35:59Z: 88 stars, 3 forks, created 2026-07-08, last push 2026-12-11. It turns
+  a branch diff into one self-contained HTML file. The Timeline view rebuilds the change as
+  a dependency-ordered build path. Each step states its goal, what you now have once it
+  lands, and what it defers. The page says "The history stays honest. The reading order
+  becomes rational." That order is an alternative to this item's call-graph walk. Chapter
+  tags are on #19. Evidence: open-source tool, no user study. **Test, not run.** On one real
+  agent branch, run ndrstnd and human-review. Compare the chapter count with human-review's
+  groups, and check whether every hunk lands in a chapter. See "Changes (2026-12-11 sweep)".
 - **Why it helps:** agent pull requests are often majority mechanical. HR's mechanical tier is path-based, so a
   move or a rename inside a file still looks like logic. The `focus` order is not taken from the call graph.
   "Tests cover / don't cover" does not say which changed test reaches which changed function.
@@ -1444,6 +1484,23 @@ reading Matt Pocock's `teach`.*
   84 impressions. Evidence: `vendor` + `engagement`.
 - **Understand-Anything v2.9.8 (2026-11-23).** Clicking a code-lesson section highlights its
   source lines. The lessons are on #3. Evidence: `vendor`.
+- **Tracetoon, a receipt on every sentence (2026-12-11).** The same tool as #5.
+  "Every sentence has a receipt." Every fact traces back to a hunk and a session line. The
+  model never gets to type "all tests pass". The README says it never says that unless a run
+  showed it, and a run that passed before the last edits is described that way. A fact the
+  logs did not capture is reported as "not captured". Building the graph and the brief is
+  0 tokens, a deterministic step. Vendor self-report, 61 real PRs from 12 repositories:
+  blind picks 72-9 (Claude Code, Opus 5.5) and 111-19 (Codex, Sol 6.1) over the same agent
+  writing alone. A pick counts only when two judges each read both orders and agree.
+  Judge-flagged factual errors per PR: 0.16 vs 0.32 on Opus, and 0.15 vs 0.18 on Sol. The
+  page says those same 61 PRs were used to tune the tool and to evaluate it, with no
+  separate held-out set. On the graph-versus-no-graph table, Codex confirmed errors were
+  0.33 vs 0.16 per PR, and the page says that fails its own error margin. The earlier 5-PR
+  report: the graph beat Tracetoon's own no-graph
+  workflow 18-1 (6 ties) on Claude and 12-1 (12 ties) on Codex, at 59% and 65% of the token
+  cost ([report](https://tracetoon.ai/evidence-graph.html)). Evidence: `vendor`,
+  self-reported. fxtwitter at 2026-12-11T13:35:59Z: 6 likes, 671 views. Low engagement.
+  The #5 test also counts any claim with no receipt. See "Changes (2026-12-11 sweep)".
 - **Why it helps:** the precision check already rejects a claim that does not match the diff. It does not show the
   reader how many claims were left untied. A diagram the reader cannot open at a line cannot be checked.
 - **Why it sits here:** the footer and the step links apply to every page, and both sit on checks HR already runs.
@@ -1825,6 +1882,12 @@ numbered item. Notes:
   backlog and `notes/` found no earlier cite. No engagement numbers are added. ASD-STE100 is credited
   separately, for the controlled language. Grounding and the checked render are #11. The quiz that
   becomes flashcards is #1. Evidence: `vendor`, unverified. See "Changes (2026-12-07 sweep)".
+- **ndrstnd, focus tags (2026-12-11).** The same tool as #8. Story chapters carry focus tags.
+  The page's tags are behavior, security, performance, and refactor. One line says to know
+  in ten seconds where to spend the next ten minutes. The same page paints each chapter in
+  five attention colors, from low to critical, and says those colors show where the risk
+  lives. That is one scale. This item keeps attention and risk as two fields. The comparison
+  test is on #8. Evidence: open-source tool, no user study. See "Changes (2026-12-11 sweep)".
 - **Why it helps:** A reviewer with five minutes currently gets one risk label and a focus
   list sorted by "riskiest or most consequential". That sends them to danger and can skip the
   section the rest of the page depends on. A gap list at the end of the page arrives after
@@ -2736,6 +2799,67 @@ This section sits before the 2026-12-03 changelog. Source lines were appended at
   and the reasons behind them, checked against docs, code, tests, and pull-request history, then saved
   beside the docs with a test. Low signal. No re-rank.
 - Rank: new #21 directly after #7. No other row moves.
+
+## Changes (2026-12-11 sweep)
+
+This section sits after the 2026-12-04 changelog and before the 2026-12-08 changelog. Open
+pull request [#62](https://github.com/MattFlower/agentic-dev-research/pull/62) inserts its
+2026-12-09 changelog after the 2026-12-08 section, and appends on #1, #3, #5, #7, #8, #11,
+#16, #18, #19, and #20. Open pull request
+[#64](https://github.com/MattFlower/agentic-dev-research/pull/64) inserts its 2026-12-10
+changelog after the 2026-12-03 section, and appends on #1, #3, #6, #7, #8, #11, #15, #17,
+and #21. This sweep does not edit those anchors. Source lines were added on #5 (before the
+Estes bullet), #8 (before "Why it helps"), #11 (before "Why it helps"), and #19 (before
+"Why it helps"). #5's tag list gains *inferred*. There is no `RESEARCH.md`. The draft
+header is unchanged. Notes:
+[`notes/sweep-2026-12-11.md`](notes/sweep-2026-12-11.md).
+
+- #5 Decision log. Tracetoon, a skill and CLI
+  ([site](https://tracetoon.com/), [repo](https://github.com/Tracetoon/tracetoon)). It
+  writes the pull-request text from session logs already on disk. Before any model writes,
+  it builds a deterministic evidence graph in Relate (an embedded graph database written in
+  Rust, the successor of cypherlite). The homepage chain is request, agent edit, hunk,
+  commit sentence, test run. The README diagram hangs the test run off the edit. The brief
+  names the function that owns each behavior and marks new against only-changed. GitHub API
+  at 2026-12-11T13:35:59Z: 5 stars, 1 fork, Apache-2.0. Evidence: `vendor`, self-reported.
+  No re-rank.
+- #11 Grounded claims. The same tool. Every sentence has a receipt. "All tests pass" is
+  allowed only when a logged run shows it. A run that passed before the last edits is
+  described that way. Vendor self-report on 61 real PRs: picks 72-9 (Opus 5.5) and 111-19
+  (Sol 6.1) over the agent alone; factual errors per PR 0.16 vs 0.32 on Opus. The page says
+  the same 61 PRs tuned the tool and evaluated it, with no held-out set. On the
+  graph-versus-no-graph table, the page says Codex confirmed errors were 0.33 vs 0.16 per
+  PR. The earlier 5-PR
+  report: 18-1 (6 ties) and 12-1 (12 ties) against its no-graph workflow, at 59% and 65% of
+  the token cost ([report](https://tracetoon.ai/evidence-graph.html)).
+  [@AgenticAIFdn](https://x.com/AgenticAIFdn/status/2131048989076181263), fxtwitter at
+  2026-12-11T13:35:59Z: 6 likes, 671 views. Low engagement. X API `get_posts_by_id` returned
+  `client-forbidden`.
+- #5, same item. wy, a Rust terminal UI
+  ([DEV](https://dev.to/grandimam/wy-a-rust-terminal-tool-for-understanding-why-ai-generated-code-changed-385n),
+  [repo](https://github.com/grandimam/wy)). It separates a recorded justification, an
+  explanation generated afterward, and a choice whose motivation is unknown. The tag list
+  gains *inferred* for the middle case. *not stated* stays the unknown case. GitHub API at
+  the same clock: 8 stars, 0 forks, MIT, archived, last push 2026-10-15. Evidence: weak.
+- #8 Lines to read. ndrstnd
+  ([site](https://truizlop.github.io/ndrstnd/),
+  [repo](https://github.com/truizlop/ndrstnd)). A dependency-ordered build path is an
+  alternative reading order. Each step states its goal, what you now have, and what it
+  defers. GitHub API at the same clock: 88 stars, 3 forks, Apache-2.0, created 2026-07-08,
+  last push 2026-12-11. Evidence: open-source tool, no user study.
+- #19 Five-minute path. The same tool's chapter tags (behavior, security, performance,
+  refactor) are focus areas. A line says to know in ten seconds where to spend the next ten
+  minutes. Its five attention colors are one scale for where the risk lives. This item keeps
+  attention and risk apart.
+- Test, not run. For #5 and #11: run Tracetoon on one real limitless or accelerate branch
+  with a Claude Code session log, compare its hunk-to-prompt links with human-review's
+  decisions block, and count hunks with a traced origin and any claim with no receipt. For
+  #8 and #19: run ndrstnd and human-review on the same real agent branch, compare chapter
+  count with human-review's groups, and check whether every hunk lands in a chapter.
+- The zoom dial on the ndrstnd page was read. It moves one story from a summary down to the
+  raw hunks. It is not an algorithm stepper and not a narrated tour, so it is not filed on
+  #15.
+- Rank: unchanged. No new row.
 
 ## Changes (2026-12-08 sweep)
 
