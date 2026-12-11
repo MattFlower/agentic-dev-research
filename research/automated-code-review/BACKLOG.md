@@ -284,6 +284,60 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
     - **Evidence:** moderate for the risk (one vendor's measured rate, 88 lookups
       over ~6,000 PR-reviews). The exact harness check is **our own idea**.
 
+*2026-12-11 sweep.* Sits with C34. Open PR
+[#61](https://github.com/MattFlower/agentic-dev-research/pull/61) inserts C38 after C37.
+Open PR [#63](https://github.com/MattFlower/agentic-dev-research/pull/63) inserts C39 and
+C40 above the 2026-12-03 block. Those items are not edited here.
+
+41. **Asymmetric audit of external comment-gold keys** — `proposed`, cost S–M.
+    **Also relevant to limitless.**
+    Ranks high in section C, in the eval-integrity band, with C34 (answer-lookup guard).
+    Cost is S–M, and it protects every external-benchmark result: an unaudited
+    comment-gold key punishes a real find and rewards agreeing with wrong gold, so a
+    precision ranking across tools can be wrong. It sits with the harness (item 1). C34
+    stops a reviewer from looking up the later fix; this checks the key those runs are
+    scored against.
+    - **Idea:** Before trusting precision or recall on any external comment-gold benchmark
+      (Martian Code Review Bench is the one we cite), audit the reviewer's unmatched
+      findings and the gold comments it never reported. The rules are asymmetric and blind.
+      A finding is added to the key only if a separate session, given just the code plus a
+      one-sentence description, confirms it independently. A gold comment is removed only
+      if two blind checkers agree; a disagreement keeps the comment. Keep the corrections
+      in our own repo and score both keys side by side. Never edit the upstream benchmark
+      files.
+    - **Source:** Jerrod Blavos, "Evaluating your answer key"
+      ([post](https://www.ode.com/engineering/evaluating-your-answer-key), ode.com
+      engineering, Dec 8, 2026). Martian's 50-PR benchmark, Claude Sonnet as the reviewer
+      and Claude Opus as the judge: 143 findings, 75 matched a golden comment, 68 matched
+      nothing. A few of the 75 matched more than one golden comment, so the benchmark
+      counts 81 matches against 68 misses, which is the 54.4% precision. Recall was 51.3%.
+      He graded the 68 unmatched with help from Claude Opus and Fable: 49 real defects the
+      key leaves out, 9 the same defect as a golden comment that the judge missed, 10
+      noise. Of the 49, 6 failed blind confirmation. Two blind checkers flagged 16 removal
+      candidates and disagreed on 5, which stayed. The audit added 43 defects, removed 10
+      golden comments, and recategorised 1. He did not edit the benchmark files; the
+      corrections live in his repo, and he scores both keys. One wrong golden comment, on
+      a Sentry pull request, says Python `hash()` of a tuple of ints is non-deterministic
+      across processes. It is not: only `str` and `bytes` are seeded. With the reviewer
+      unchanged, precision went from 54.4% to 83.2% and recall from 51.3% to 65.3%.
+      Opened 2026-12-11. [report.md](report.md) §2.4.
+    - **Why:** The rubric already demands real-at-commit gold settled by running the code
+      ([design-v1.md](design-v1.md) §7; the labelling rubric's reproduction field). External
+      comment-gold benchmarks we compare against do not. Unaudited keys punish real finds
+      and reward agreeing with wrong gold, so precision rankings across tools can be wrong.
+      Ties to the Martian Code Review Bench and to C16 (CodeReviewBench, a re-labelled
+      subset of those PRs), and to the label-error notes in [report.md](report.md) §2.4.
+    - **Test:** On the first external-benchmark run, audit unmatched findings with the
+      asymmetric rule. Report the score under both keys. Accept the item if the corrected
+      key changes precision by more than the run-to-run noise floor, or changes the arm
+      ranking.
+    - **Caveats:** ⚠️ Single practitioner, single reviewer config. Grading used LLM help
+      (Claude Opus and Fable). The add-check was a separate Claude session, the same family
+      as the reviewer and the judge. The post does not name a model for the two removal
+      checkers. No separate human adjudication. The author's own reviewer benefits from the correction,
+      and he can no longer compare it with the other tools on the published key. Evidence:
+      thin-to-moderate.
+
 *2026-11-16 sweep.*
 
 *Changes (2026-11-18 sweep).* Sits under this heading. Open sweep PRs edit other lines (item 1's
@@ -732,6 +786,13 @@ is unchanged.
   verdict 77%; Haiku on the rule batches 0.90, 0.50, 74%; Haiku left rules undecided;
   [same post](https://backstage.orus.eu/code-review-at-orus/)). One company, small sample,
   different pipeline.
+- **C27 evidence note (2026-12-11 sweep).** Not a new item. Same
+  [post](https://www.ode.com/engineering/evaluating-your-answer-key) as C41 (Jerrod Blavos,
+  Dec 8, 2026; [report.md](report.md) §2.2). The author capped his reviewer at a mid-tier
+  model. A week of 569 reviews, large and small, had a median cost of 16 cents, against a
+  $5 median earlier when the biggest model ran on risky changes. Cost only. The quality
+  scores in the post come from Claude Sonnet; these costs come from OpenAI models.
+  **Also relevant to limitless.**
 
 *2026-11-23 sweep.*
 
@@ -1200,6 +1261,25 @@ is unchanged.
       current union of two at matched cost. Score blocking recall, clean must-fix, and cost, with the
       same +5 bar as other screens. Do not touch escapes-heldout.
     - **Cost:** S for the coverage measurement, M for the fan-out arm.
+    - **Evidence note (2026-12-11 sweep), not a new item.** Same
+      [post](https://www.ode.com/engineering/evaluating-your-answer-key) as C41 (Jerrod
+      Blavos, Dec 8, 2026; [report.md](report.md) §2.3). On a 36-file Discourse pull request
+      the reviewer missed an obvious SQL injection on 3/3 runs of the full diff and found it
+      on 3/3 runs after the diff was split into 13 pieces. The author says splitting fixed
+      much of the gap from a first full run at 27.8% recall to the later 51.3%. He had also
+      changed effort, the prompt, and how much surrounding code the reviewer read, so that
+      recall gap is confounded. Anecdotal, n=1 PR.
+    - **Evidence note (2026-12-11 sweep), not a new item.** [VB] CodeRabbit v2 review harness
+      ([post](https://www.coderabbit.ai/blog/v2-review-harness-usage-based-pricing-model),
+      Sahil Mohan Bansal, Dec 7, 2026; [report.md](report.md) §2.3). Reviews smaller batches
+      in parallel, then an Investigate stage (research agents return an answer with the
+      exact lines that prove it) and a Reconcile stage (a final agent checks all findings
+      against the whole pull request for issues that show up only across the changes). It
+      also writes Lean and TLA+ proofs to validate findings. Versus their v1: 70% more
+      cross-file bugs, and a 16% relative improvement in recall of major issues. The post
+      publishes no benchmark, dataset, or precision figure. Vendor self-eval, thin. The
+      split-then-reconcile shape is the design note for this item: split for recall, and
+      keep one whole-PR pass for cross-file issues.
 
 13. **Causal / intervention check for must-fix** — ranks above item 12 (must-fix gate, not orchestration).
     - **Idea:** Causal / intervention-style verification of candidate findings: keep a finding for the
