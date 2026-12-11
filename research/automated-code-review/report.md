@@ -25,6 +25,10 @@
 
 *Sweep 2026-12-07: invariant-first proof pass (Anthropic logic bugs, C36; §2.5), ReviewBench-M note (§2.4). Opened 2026-12-07.*
 
+*Sweep 2026-12-11: answer-key audit (ode.com, C41; §2.4), diff-splitting on C15 (ode.com and
+CodeRabbit v2 [VB]; §2.3), mid-tier reviewer cost (ode.com, C27; §2.2), shelf life of LLM
+findings (§2.4). Opened 2026-12-11.*
+
 *Sweep 2026-12-08: documented-error-path check (Green CI swallowed errors, C37; §2.5), reviewer-effort v2 (§2.4, C30 and item 2), QuantLib spec census (§2.5). Opened 2026-12-08.*
 
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
@@ -37,7 +41,7 @@
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -270,6 +274,13 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   precision and is told not to invent new blockers. "No finding is required." Every finding
   must show a concrete situation. The per-stage model swap is backlog **C27**. ⚠️ One company,
   small sample (the post does not give the PR count for that experiment), different pipeline.
+- *2026-12-11 sweep.* **ode.com, mid-tier reviewer cost**, same
+  [post](https://www.ode.com/engineering/evaluating-your-answer-key) as the answer-key audit
+  in §2.4 (Jerrod Blavos, Dec 8, 2026) **[X]**: the author capped his reviewer at a mid-tier
+  model. A week of 569 reviews, large and small, had a median cost of 16 cents, against a $5
+  median earlier when the biggest model ran on risky changes. Cost only. The quality scores
+  in the post come from Claude Sonnet; these costs come from OpenAI models. Evidence note on
+  C27, not a new item. **Also relevant to limitless.**
 - **Teamscale**, "Nine Months In: Learning to Scale Code Review" [post](https://teamscale.com/blog/learning-to-scale-code-review)
   (Sven Amann, Nov 20, 2026) **[VB]** **[X]**: five review agents (general, plus correctness,
   performance, security, and test quality). A separate agent tries to refute each comment, then
@@ -519,6 +530,26 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   figures are image-only (`imgs/benchmark-en.png`). ⚠️ Vendor self-benchmark, no independent
   replication. Backlog **C15**.
 
+- *2026-12-11 sweep.* **ode.com, splitting a large diff**, same
+  [post](https://www.ode.com/engineering/evaluating-your-answer-key) as §2.4 (Jerrod Blavos,
+  Dec 8, 2026) **[X]**: on a 36-file Discourse pull request the reviewer missed an obvious SQL
+  injection on 3/3 runs of the full diff and found it on 3/3 runs after the diff was split
+  into 13 pieces. The author says splitting fixed much of the gap from a first full run at
+  27.8% recall to the later 51.3%. He had also turned up effort, loosened the prompt, and
+  changed how much surrounding code the reviewer read, so that gap is confounded. Anecdotal,
+  n=1 PR. Evidence note on C15, not a new item.
+- *2026-12-11 sweep.* **CodeRabbit v2 review harness**
+  [post](https://www.coderabbit.ai/blog/v2-review-harness-usage-based-pricing-model)
+  (Sahil Mohan Bansal, Dec 7, 2026) **[VB]**: reviews smaller batches in parallel, then adds
+  an Investigate stage (research agents return an answer with the exact lines that prove it)
+  and a Reconcile stage (a final agent checks every finding against the whole pull request,
+  for issues that appear only across the changes). The review also writes Lean and TLA+
+  proofs to validate findings. Versus their v1 harness: 70% more cross-file bugs, and a 16%
+  relative improvement in recall of major issues. No benchmark, dataset, or precision figure
+  in the post. ⚠️ Vendor self-eval, thin. The split-then-reconcile shape is the design note
+  for C15: split for recall, and keep one whole-PR pass for cross-file issues. Evidence note
+  on C15, not a new item.
+
 - **Devin Review 2.0** [blog](https://devin.ai/blog/devin-review-2) (Cognition, 2026-11-05) [VB]:
   a re-run now reviews only the parts of the PR that changed, on by default, and a per-PR spend
   limit is configurable. Cognition reports 82% lower per-PR cost since August, a typical review at
@@ -617,6 +648,28 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   [post](https://sensor.dev/blog/martian-benchmark) (2026-11-21) **[VB]**: vendor claim of
   116/158, the mean of three self-run thorough-mode runs (118, 112, 119), vs
   Martian-published results for the other reviewers. Vendor, self-scored. Report-only.
+
+- *2026-12-11 sweep.* **Evaluating your answer key**
+  [post](https://www.ode.com/engineering/evaluating-your-answer-key) (Jerrod Blavos, ode.com
+  engineering, Dec 8, 2026) **[X]**: an audit of the Martian Code Review Bench above. Claude
+  Sonnet reviewed and Claude Opus judged. 143 findings: 75 matched a golden comment and 68
+  matched nothing. A few of the 75 matched more than one golden comment, so the benchmark
+  counts 81 matches against 68 misses, which is the 54.4% precision. Recall was 51.3%. Of
+  the 68 unmatched, graded with help from Claude Opus and Fable: 49 real defects missing
+  from the key, 9 the same defect as a golden comment the judge missed, 10 noise. A finding
+  is added only if a separate Claude session, given the code and one sentence and not the
+  author's argument, confirms it; 6 of the 49 failed. A golden comment is removed only if
+  two blind checkers agree; they flagged 16 and disagreed on 5, which stayed. The audit
+  added 43 defects, removed 10 golden comments, and recategorised 1. He did not edit the
+  benchmark files. The corrections live in his repo, and both keys are scored. One wrong
+  golden comment, on a Sentry pull request, says Python `hash()` of a tuple of ints is
+  non-deterministic across processes. It is not: only `str` and `bytes` are seeded. With
+  the reviewer unchanged, precision went from 54.4% to 83.2% and recall from 51.3% to
+  65.3%. ⚠️ Single practitioner, one reviewer config. Grading used Claude Opus and Fable.
+  The add-check was a separate Claude session, the same family as the reviewer and the
+  judge. No separate human adjudication, and the correction raises the author's own
+  score. Evidence thin-to-moderate. Backlog **C41**. **Also relevant to limitless.** The
+  diff-splitting anecdote is on C15 (§2.3) and the mid-tier cost is on C27 (§2.2).
 
 - **CodeReviewBench (Kodus)** [site](https://www.codereviewbench.com/),
   [leaderboard](https://www.codereviewbench.com/leaderboard),
@@ -728,6 +781,19 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   reproduction field; [design-v1.md](design-v1.md) §7). A small, thin signal that asking the
   reviewer for a fix modestly raises false alarms. ⚠️ Toy programs, not PR diffs. Evidence is
   thin. Report-only, no backlog item.
+
+- *2026-12-11 sweep.* **The Shelf Life of LLM Findings**
+  [arXiv 2612.14811](https://arxiv.org/abs/2612.14811) (Owen Queen and James Zou, Stanford)
+  **[arXiv]**: re-evaluated 50 published LLM findings across 20 models released from July
+  2024 through September 2026. Of the 50, 22 (44%) have expired, 17 (34%) have weakened,
+  eight (16%) persist, and three (6%) have strengthened. All nine reasoning findings have
+  expired or weakened. Persistent and strengthened findings are mostly preferences and
+  judgment, including evaluator self-preference (that finding strengthened). Among the 22
+  expired findings, the median time from publication to expiration is 14.7 months.
+  Relevance: backlog evidence measured on older models should be re-tested before it gates
+  a design decision. Evaluator self-preference still showing up, and strengthening, supports
+  the rubric's cross-vendor adjudicators ([design-v1.md](design-v1.md) §7). Report-only, no
+  backlog item. **Also relevant to limitless.**
 
 - *2026-11-30 sweep.* **ChainVul**, *A Root-Cause-Chain-Based Vulnerability Benchmark for Precise
   LLM and Agent Assessment* [arXiv 2611.37035](https://arxiv.org/abs/2611.37035)
