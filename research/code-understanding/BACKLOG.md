@@ -2808,7 +2808,9 @@ pull request [#62](https://github.com/MattFlower/agentic-dev-research/pull/62) i
 #16, #18, #19, and #20. Open pull request
 [#64](https://github.com/MattFlower/agentic-dev-research/pull/64) inserts its 2026-12-10
 changelog after the 2026-12-03 section, and appends on #1, #3, #6, #7, #8, #11, #15, #17,
-and #21. This sweep does not edit those anchors. Source lines were added on #5 (before the
+and #21. This sweep does not edit those anchors. Trial merges of each branch into this one
+were clean, and a throwaway merge of #62 then #64 was clean. Those merges were aborted.
+Nothing from them is in this branch. Source lines were added on #5 (before the
 Estes bullet), #8 (before "Why it helps"), #11 (before "Why it helps"), and #19 (before
 "Why it helps"). #5's tag list gains *inferred*. There is no `RESEARCH.md`. The draft
 header is unchanged. Notes:
