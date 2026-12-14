@@ -822,6 +822,14 @@ is unchanged.
      false-block cost reported for pairs. **Also relevant to limitless.**
      [report.md](report.md) §2.2.
 
+   - **Evidence note (2026-12-14 sweep), not a new item.** Roblox
+     ([arXiv 2612.17494](https://arxiv.org/abs/2612.17494);
+     [report.md](report.md) §2.4) runs an ensemble of at least two models from different
+     providers on every review. Candidate findings are cross-examined, adjudicated, and
+     verified against the surrounding codebase before they are posted. Every ensemble
+     configuration is evaluated for precision and recall against its latency and cost. No
+     numbers given. Vendor self-report. **Also relevant to limitless.**
+
 - **Note 2026-11-19, item 3 (re-review only the fix diff):**
   [arXiv 2611.23275](https://arxiv.org/abs/2611.23275), *AI Code Review Requires Revision-Aware
   Evidence of Concern Resolution* (Reval). A policy that stopped checking a concern after first
@@ -1077,6 +1085,20 @@ is unchanged.
       count misses where the transcript shows the defect was reasoned about and then dismissed.
       Do not contaminate escapes-heldout.
     - **Cost:** S–M.
+    - **Evidence note (2026-12-14), not a new item.** cnp-review gives every candidate bug an ID,
+      and a script refuses to finish until each ID is reported or ruled out with the exact line
+      that proves it. It also hides any budget from the agent
+      ([HOL](https://hol.org/blog/cnp-review), Dec 12, 2026;
+      [author](https://dev.to/ppandey6/my-review-skill-helped-claude-code-catch-93-of-known-bugs-on-27-prs-up-from-48-2l65),
+      Dec 11, 2026;
+      [repo](https://github.com/poshan0126/cnp-review)).
+      The HOL post says both sides ran Claude Opus 5.5 at medium effort: 13 of 27 known bugs
+      alone, 25 of 27 with the skill, on 27 bug-introducing PRs from 19 open-source projects.
+      The author's dev.to post gives the time as 55 seconds versus about four minutes, with more
+      findings to sort. Failure modes the author saw in transcripts: skipping steps when the diff
+      looked small, rationing when a budget was visible, dropping real bugs as "unlikely", and
+      losing findings while writing the report. ⚠️ Self-reported, n=27, and the author says those
+      PRs were used to develop the skill (dev set = test set). Also helps limitless.
 
 14. **Prompt-injection robustness fixtures in the eval** — `proposed`, cost S. Also helps limitless.
     Ranks with the S eval checks (C9–C10), above C11: it does not raise recall, but it is the guard
@@ -1302,6 +1324,75 @@ is unchanged.
       scores them on its own benchmark. It does not show that history-derived labels meet
       a major/blocker bar. Many accepted findings will be maintainability or design nits,
       so the yield after the rubric may be low.
+
+*2026-12-14 sweep.*
+
+42. **Path-targeted rules as isolated sub-agents, each proven on flag/clean history before it is enabled** — `proposed`, cost M.
+    **Also relevant to limitless** (long pattern checklists are in Rejected).
+    Ranks with C21, near C16, below the S checks (C9–C10, C14, C18–C19, C22) and below C11,
+    C20, and C35. Cost is M. The isolation claim has no ablation, so this stays under items
+    with a measured delta. It tests the mechanism C21 does not: one sub-agent per matching
+    rule, plus a flag/clean gate before a rule is enabled, against the dilution that got long
+    pattern checklists rejected and that showed up when Orus batched rules (C27). Unmeasured,
+    so it does not outrank C21.
+    - **Idea:** Run each matching repo rule as its own isolated sub-agent, scoped by path or
+      glob, alongside the open-ended bug review. Enable a rule only after it flags the
+      historical PRs where it should and stays silent on clean PRs where it must not. Do not
+      pack the rules into one prompt or `AGENTS.md`.
+    - **Source:** Roblox, *Scaling Engineering Judgment at Roblox: Building Safe Autonomy into
+      AI Code Review* (Mehta, Swerdlow, Setayeshfar, Rahn)
+      [arXiv 2612.17494](https://arxiv.org/abs/2612.17494)
+      ([HTML](https://arxiv.org/html/2612.17494); v1 dated 9 Dec 2026, listed 14 Dec 2026),
+      §4.1. Engineers write exemplars that pair the pattern to detect with the reasoning, the
+      production failure mode, examples, and legitimate exceptions, in a global / group / repo
+      hierarchy with path and glob targeting. Every matching exemplar runs as its own isolated
+      parallel sub-agent alongside the open-ended bug review. Packing that guidance into an
+      `AGENTS.md` or a single prompt "breaks down at scale", and isolated execution "ensures
+      that adding new exemplars never degrades accuracy on existing ones". Before rollout, each
+      exemplar is tested in a playground against historical PRs where it should flag and clean
+      PRs where it must stay silent. Opened 2026-12-14. [report.md](report.md) §2.4.
+    - **Why:** Limitless rejected long pattern checklists, and Orus (C27) found cheaper models
+      failed rule batches. Roblox's claim is that isolation, deterministic file targeting, and
+      a per-rule flag/clean gate fix that dilution. This is the architecture for C21's
+      miss-to-rule loop, and it is the checklist caution (arm F vs the Rejected list) stated
+      as a test.
+    - **Test:** Take the C21 / checklist rules. On the eval (bug suite + clean suite), paired,
+      run them batched in one prompt versus one isolated sub-agent per matching rule. Report
+      recall on rule-relevant gold, false positives on clean PRs, and cost. Each rule must
+      pass its own flag/clean cases before it enters the enabled set. Do not contaminate
+      escapes-heldout.
+    - **Evidence:** ⚠️ Vendor self-report. No ablation of isolated versus batched rules. No n
+      or CI for that claim.
+
+43. **Discoverability gate for gold mined from incidents / later fixes** — `proposed`, cost S.
+    **Also relevant to limitless** (`L/evals/review/LABELS.md`).
+    Ranks low-to-mid in section C, with the labelling checks, ahead of C33 and C32. Cost is S,
+    a rubric line on gold mined from later fixes, so the effort is below C33's mining pass (M)
+    and C32's matcher relabel (S–M). The gain is that recall is not scored on bugs a pre-merge
+    reviewer could not see. Process description only, no measured effect, so it stays behind
+    C34 (a measured contamination rate) and behind the harness (item 1) and the S eval checks
+    (C9–C10, C14, C18). Same concern as C41 (answer-key audit, open
+    [PR #65](https://github.com/MattFlower/agentic-dev-research/pull/65)), which is not edited
+    here.
+    - **Idea:** Add an explicit discoverability check to the labelling rubric for any gold
+      mined from later fixes (C33's PR-history mining, C41's answer-key audit, and the rubric's
+      "real at the reviewed commit" rule). A gold defect counts only if it is identifiable from
+      the pre-merge diff, the repo, and linked context, not only from production behaviour.
+    - **Source:** Same Roblox paper, §3
+      ([arXiv 2612.17494](https://arxiv.org/abs/2612.17494);
+      [HTML](https://arxiv.org/html/2612.17494)). The offline suite is more than 600 curated
+      historical PRs: nearly 500 with verified defects, and more than 100 clean changes and
+      edge cases where LLMs false-alarm and domain experts confirmed the code is sound. New
+      cases are mined from incidents, bugs caught later in review, rejected findings, and
+      history. Agents reconstruct the exact revision and source tree at review time. The
+      pipeline "confirms the defect or exception was identifiable from pre-merge code and
+      context alone, without outage hindsight", and engineers validate every label. Opened
+      2026-12-14. [report.md](report.md) §2.4.
+    - **Why:** Keeps recall from being scored against bugs no pre-merge reviewer could see.
+    - **Test:** Apply the gate to the existing and mined gold. Report how many items fail it,
+      and how recall changes per arm with and without them. Do not contaminate
+      escapes-heldout.
+    - **Evidence:** ⚠️ Process description only. No measured effect.
 
 ---
 

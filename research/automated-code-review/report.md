@@ -27,6 +27,8 @@
 
 *Sweep 2026-12-08: documented-error-path check (Green CI swallowed errors, C37; §2.5), reviewer-effort v2 (§2.4, C30 and item 2), QuantLib spec census (§2.5). Opened 2026-12-08.*
 
+*Sweep 2026-12-14: Roblox path-targeted exemplar sub-agents and discoverability gate (C42, C43; §2.4), Kurokawa parallel lenses (§2.2). Opened 2026-12-14.*
+
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
 
 *Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
@@ -37,7 +39,7 @@
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -402,6 +404,24 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   coverage counted on known bugs only, no false-block cost reported for pairs.
   Evidence note on C2, not a new item. Method and the lookup guard are in §2.4.
   **Also relevant to limitless.**
+
+- *2026-12-14 sweep.* **Masahiro Kurokawa**, *We cut AI code review from 60 minutes to 8 by
+  splitting it into seven parallel lenses*
+  ([post](https://dev.to/masahirokurokawa/we-cut-ai-code-review-from-60-minutes-to-8-by-splitting-it-into-seven-parallel-lenses-2g70),
+  dev.to, Dec 12, 2026) **[X]** ⚠️: seven lenses, named for properties to protect (for example
+  "data can be lost"), not for tools, plus an integrator on a different model from the lenses.
+  In series the review took about an hour. Eight at once — seven lenses plus one confirmation
+  review after fixes — took 8 minutes, on the same setup. Measured on real merge requests, the
+  lens closest to the change produced zero findings; two other lenses found the problem. Which
+  lens finds the problem cannot be predicted. If the list has to shrink, merge adjacent lenses;
+  do not delete one. If the parent waits on the reviewers, an interrupt stops all of them and
+  nothing is reported as a failure. A nested review that fails to start disappears with no
+  error. Each lens has to be accounted for by name. Anecdotal. The only
+  counts are 275 merge requests, 1,496 review runs, and 3,355 findings in the most recent 30
+  days. Same caution as the long-checklist rejection (Checklist F tension, §1.2; C21): an angle
+  that looks less relevant is not free to drop. Also C40, the find-something-else passes, in
+  open [PR #63](https://github.com/MattFlower/agentic-dev-research/pull/63); that item is not
+  edited here. No new backlog item.
 
 ### 2.3 Severity, caps and what developers act on
 
@@ -839,7 +859,49 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   ([comment](https://github.com/kodustech/kodus-ai/issues/1821#issuecomment-6319284503)).
   Simultaneously launched specialist calls received no cached input despite a shared cache key
   ([comment](https://github.com/kodustech/kodus-ai/issues/1821#issuecomment-5919802067)).
+  Roblox's prefix-and-warmup response is the next note.
   Backlog **C19**. Also relevant to limitless's review eval and factory review stage.
+
+- *2026-12-14 sweep.* **Roblox**, *Scaling Engineering Judgment at Roblox: Building Safe
+  Autonomy into AI Code Review* (Mehta, Swerdlow, Setayeshfar, Rahn)
+  [arXiv 2612.17494](https://arxiv.org/abs/2612.17494)
+  ([HTML](https://arxiv.org/html/2612.17494); v1 dated 9 Dec 2026, listed 14 Dec 2026 on the
+  cs.SE new listings) **[arXiv]** **[VB]** ⚠️: more than 400,000 pull requests reviewed, and
+  over 30,000 reviews a week. Production precision proxy is acceptance rate, how often
+  engineers act on a finding with a code change, from 24% at launch to 73%. Recall proxy is
+  LGTM alignment: how often a clean sign-off holds up without a later human reviewer, another
+  AI agent, or other automations catching an issue that requires a code change, 91%. Measured
+  by comparing the commit reviewed with the commit that merged and checking whether the
+  concern was addressed, not by thread resolution or upvotes. The offline suite is more than
+  600 curated historical pull requests: nearly 500 with verified defects, and more than 100
+  clean changes and edge cases where LLMs are prone to false alarms and domain experts
+  confirmed the code is sound. New cases are mined from incidents, bugs caught later in
+  review, rejected findings, and history. Agents reconstruct the exact revision and source
+  tree at review time. The pipeline confirms the defect or exception was identifiable from
+  pre-merge code and context alone, without outage hindsight, and engineers validate every
+  label. That discoverability check is backlog **C43**. Exemplars (§4.1) pair the pattern
+  with the reasoning, the production failure mode, examples, and legitimate exceptions, scoped
+  global / group / repo with path and glob targeting. Every matching exemplar runs as its own
+  isolated parallel sub-agent alongside the open-ended bug review, because packing the
+  guidance into an `AGENTS.md` or one prompt "breaks down at scale", and isolation "ensures
+  that adding new exemplars never degrades accuracy on existing ones". Before rollout, each
+  exemplar is tested against historical PRs where it should flag and clean PRs where it must
+  stay silent. That is backlog **C42**. An ensemble of at least two models from different
+  providers runs on every review. Candidates are cross-examined, adjudicated, and verified
+  against the surrounding codebase before posting. Every ensemble configuration is evaluated
+  for precision and recall against latency and cost. No numbers for that comparison. Evidence
+  note on **C2**, not a new item. Autonomous merge, more than 15,000 pull requests, separates
+  correctness from blast radius (reach, severity, recoverability), with deterministic gates
+  outside the model. Relevant to **C12** (risk-based auto-approval,
+  [PR #12](https://github.com/MattFlower/agentic-dev-research/pull/12)). Sending the complete,
+  byte-identical diff as a shared prefix and scoping files in the harness, instead of a
+  different diff slice per sub-agent, raised the share of exemplar input served from cache
+  from 76% to 90% and cut cost per input token by roughly 40%, with review quality held
+  steady. A warmup request writes the shared prefix before fan-out, because parallel calls
+  otherwise race the cache write. That is the Kodus miss above: simultaneously launched
+  specialist calls received no cached input. With the rest of the serving stack, average cost
+  per review fell by more than 86% and median latency improved 3×, as of December 7, 2026.
+  Vendor self-report, no ablations. **Also relevant to limitless.**
 
 - **Patchlight**, *Precision Beats Recall: Why the Cheaper Model Wrote the Better Code Review*
   ([blog](https://patchlight.dev/blog/precision-beats-recall-ai-code-review), 2026-11-08) **[VB]**
