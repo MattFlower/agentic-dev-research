@@ -1,0 +1,88 @@
+17 reviews to run, 2 at a time.
+review-050 #1: reviewed
+review-044 #1: reviewed
+review-053 #1: reviewed
+review-057 #1: reviewed
+review-070 #1: reviewed
+review-073 #1: reviewed
+12 reviews to run, 3 at a time.
+review-080 #1: reviewed
+review-070 #1: reviewed
+review-078 #1: reviewed
+review-093 #1: reviewed
+review-099 #1: failed: Neither reviewer finished: The reviewer's reply has no list of findings.
+review-097 #1: reviewed
+review-111 #1: reviewed
+review-103 #1: reviewed
+review-106 #1: reviewed
+review-116 #1: reviewed
+review-121 #1: reviewed
+review-128 #1: reviewed
+review-044   real  required 1 | under fix 1 shown 1 reported 1 || fix 7 shown 14 (at nothing known 10) withheld 12
+review-050   real  required 2 | under fix 2 shown 2 reported 2 || fix 3 shown 6 (at nothing known 1) withheld 2
+review-053   real  required 2 | under fix 1 shown 2 reported 2 || fix 15 shown 35 (at nothing known 32) withheld 13
+review-057   real  required 1 | under fix 0 shown 1 reported 1 || fix 6 shown 18 (at nothing known 16) withheld 14
+review-070   real  required 2 | under fix 2 shown 2 reported 2 || fix 17 shown 26 (at nothing known 20) withheld 8
+review-073   real  required 1 | under fix 0 shown 1 reported 1 || fix 15 shown 29 (at nothing known 27) withheld 13
+review-078   clean required 0 | under fix 0 shown 0 reported 0 || fix 0 shown 3 (at nothing known 3) withheld 13
+review-080   real  required 1 | under fix 0 shown 1 reported 1 || fix 0 shown 1 (at nothing known 0) withheld 2
+review-093   real  required 1 | under fix 1 shown 1 reported 1 || fix 5 shown 20 (at nothing known 12) withheld 4
+review-097   clean required 0 | under fix 0 shown 0 reported 0 || fix 0 shown 4 (at nothing known 4) withheld 2
+review-103   real  required 2 | under fix 1 shown 2 reported 2 || fix 3 shown 9 (at nothing known 5) withheld 12  (a reviewer did not finish)
+review-106   real  required 2 | under fix 2 shown 2 reported 2 || fix 7 shown 12 (at nothing known 8) withheld 15
+review-111   clean required 0 | under fix 0 shown 0 reported 0 || fix 0 shown 1 (at nothing known 1) withheld 0
+review-116   clean required 0 | under fix 0 shown 0 reported 0 || fix 0 shown 1 (at nothing known 1) withheld 2
+review-121   clean required 0 | under fix 0 shown 0 reported 0 || fix 0 shown 1 (at nothing known 1) withheld 1
+review-128   clean required 0 | under fix 0 shown 0 reported 0 || fix 1 shown 3 (at nothing known 3) withheld 3
+
+4 of 299 findings are matched to recorded defects by what they claim, the rest by where they point.
+Changes with known defects: 10 reviews
+  Required defects under Fix:        10/15 (67%)
+  Required defects shown at all:     15/15 (100%)
+  Required defects reported at all:  15/15 (100%)
+  Shown, at no known defect:         13.1 per review (131 in 10)
+Clean changes: 6 reviews
+  Reviews with anything under Fix:   1/6 (17%)
+  Findings shown:                    2.2 per review (13 in 6)
+  Findings withheld:                 3.5 per review (21 in 6)
+Same severity for the same defect across repeats: n/a
+Findings, by what they turned out to be (37 of the 183 shown are judged):
+                                  Fix     Ask  Withheld
+  Serious defect                   11      17         6
+  Small defect                      2       4         4
+  Real, not from the change         0       0         0
+  Judgement call                    0       3         0
+  Not a defect                      0       0         1
+  Not judged                       66      80       105
+  Under Fix and a defect the change brought:  13/13 (100%) of those under Fix that are judged
+  Under Fix where there is no defect:         0/13 (0%) of those under Fix that are judged
+  Defects the change brought, not under Fix:  31/44 (70%) of those reported
+1 reviews had a reviewer that did not finish; nothing in them was found by both.
+2 reviews to run, 2 at a time.
+review-099 #1: reviewed
+review-103 #1: reviewed
+review-099   real  required 1 | under fix 0 shown 0 reported 0 || fix 1 shown 10 (at nothing known 10) withheld 15
+review-103   real  required 2 | under fix 0 shown 1 reported 1 || fix 4 shown 10 (at nothing known 9) withheld 13
+
+0 of 48 findings are matched to recorded defects by what they claim, the rest by where they point.
+Changes with known defects: 2 reviews
+  Required defects under Fix:        0/3 (0%)
+  Required defects shown at all:     1/3 (33%)
+  Required defects reported at all:  1/3 (33%)
+  Shown, at no known defect:         9.5 per review (19 in 2)
+Clean changes: 0 reviews
+  Reviews with anything under Fix:   n/a
+  Findings shown:                    n/a
+  Findings withheld:                 n/a
+Same severity for the same defect across repeats: n/a
+Findings, by what they turned out to be (1 of the 20 shown are judged):
+                                  Fix     Ask  Withheld
+  Serious defect                    0       1         0
+  Small defect                      0       0         0
+  Real, not from the change         0       0         0
+  Judgement call                    0       0         0
+  Not a defect                      0       0         0
+  Not judged                        5      14        28
+  Under Fix and a defect the change brought:  n/a of those under Fix that are judged
+  Under Fix where there is no defect:         n/a of those under Fix that are judged
+  Defects the change brought, not under Fix:  1/1 (100%) of those reported

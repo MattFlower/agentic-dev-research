@@ -1,0 +1,33 @@
+{
+  "report": "review-093.1",
+  "case": "review-093",
+  "runs": [
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12"
+      ],
+      "printed": "{\"duration_api_ms\":15028,\"stop_reason\":\"end_turn\",\"session_id\":\"4f4eca78-a163-483f-91e9-d1a2be5a56f8\",\"total_cost_usd\":0.47882659999999994,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":52599,\"cache_read_input_tokens\":131853,\"output_tokens\":1582,\"output_tokens_details\":{\"thinking_tokens\":693},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":52599,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":939,\"cache_read_input_tokens\":61960,\"cache_creation_input_tokens\":2687,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2687},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":6,\"outputTokens\":1582,\"cacheReadInputTokens\":131853,\"cacheCreationInputTokens\":52599,\"webSearchRequests\":0,\"costUSD\":0.47882659999999994,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":693,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":52599,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A registered credential that a test prints early in its output used to fall outside the 6,000-character tail; now it is kept in the gate artifact, the land log and the deploy error, and goes into model prompts without redaction, but this needs a test to have and print a factory credential, and agentEnv normally strips those.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"TAP reporters always put the YAML diagnostic after `not ok`, so the excerpt either drops it or attaches it to the next failing test; the result is a misleading or incomplete diagnostic, and the 1,000-character output tail is still shown.\\\"},{\\\"key\\\":\\\"F12\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"In repos that use `.spec.ts` or `.test.js` names, the previous file's log runs into the next file's excerpt and can push out the real error, which is confusing but loses nothing and lets no check pass wrongly.\\\"},{\\\"key\\\":\\\"F9\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"When a failure has long diagnostics, the deploy error message runs past the 4,000-byte budget, which only makes the error the user sees longer.\\\"}]}\\n```\",\"ttft_ms\":975,\"type\":\"result\",\"duration_ms\":16155,\"uuid\":\"fdf6e365-f7bc-4eb0-a0b3-bfcc8b8723a3\",\"ttft_stream_ms\":563,\"time_to_request_ms\":41,\"first_content_frame_ms\":563,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 17205,
+      "cost": {
+        "usd": 0.47882659999999994,
+        "inputTokens": 6,
+        "outputTokens": 1582,
+        "cacheReadTokens": 131853,
+        "cacheWriteTokens": 52599,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "serious",
+    "F11": "limited",
+    "F12": "limited",
+    "F9": "limited"
+  }
+}

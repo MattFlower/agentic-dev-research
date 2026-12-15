@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c246084-17017-b",
+  "worktree": "~/tempest/change-review-eval/models/gemini-4-carbon-low/work/review-121.1/repo",
+  "repository": "~/tempest/change-review-eval/models/gemini-4-carbon-low/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "4305b735813f442a98e0082987c0c7e929ec8bd2",
+  "head": "42aa7afd969e0f23fc727d08e8f7f78a4f508050",
+  "createdAtMs": 1797110871345,
+  "filesChanged": 3,
+  "additions": 66,
+  "deletions": 8,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I found no defects. I read the full `inspectCi`/`ciDecision` flow in `src/integrations/ci-classifier.ts` and `awaitCi`, the resume path, `ciWake` and `observe` in `src/land/queue.ts`. I also read the poller's call to `ciDecision` in `src/integrations/github-poller.ts`, the store's CI-failure claim and record methods, and the new parameterized test and its helpers. I traced a lag followed by the pushed head, a lag followed by an unrelated head, no base merge (approved SHA equals the pinned SHA), the poller path with no approved SHA, restart and resume, and the rerun claim race between the poller and the land queue. In each case the new lag path returns `false` from `inspectCi`, which `ciDecision` turns into `pending`, and nothing lost or repeated a rerun. Biome passes on the three changed files. In plan mode I did not run `tsc` or the tests, and I did not check by hand that the tests fail without the change; from reading the code, both cases block at the first lagging read without the fix, so both would fail.",
+      "reported": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed the diff in src/integrations/ci-classifier.ts, src/land/queue.ts, and test/land-queue.test.ts alongside all callers of ciDecision and headMoved (including github-poller.ts), store rerun-claim and head-tracking persistence, concurrent inspection deduplication, multiple-failure loops, and test failure conditions without the change. I did not execute the test suite or linter, per review constraints.",
+      "reported": 0,
+      "model": "gemini-4-carbon-low"
+    }
+  ],
+  "request": "## Problem\nFollow-up to #448 / #449. After the landing queue pushes its own base merge, GitHub can briefly still report the approved head. #449 made every explicit head check in `awaitCi` (`src/land/queue.ts`) tolerate that lag, but one path still doesn't: when CI **fails** on the pushed merge and the transient-failure rerun preflight runs, `ciDecision` (`src/integrations/ci-classifier.ts:434`) returns `head_moved` for any head other than the pinned SHA, including the approved SHA, and `awaitCi` (`src/land/queue.ts:450`) treats `head_moved` as fatal. The entry then blocks with `head moved after approval` instead of waiting for GitHub to catch up and re-running the transient failure. A review reproduced it: failed CI on the pushed merge plus a lagging preflight read leaves the entry `blocked` where `waiting_ci` is expected.\n\nIt fails closed (it never merges), but a transient CI failure right after a base merge loses its one rerun.\n\n## Change\nLet the classifier's result distinguish \"the reported head is the approved SHA\" (lag: pending, no rerun requested yet) from \"some other head\" (blocks, as today), using the same rule as #449's `headMoved` helper. Keep one implementation of the rule.\n\n## Tests\n- Failed CI on the pushed merge with a lagging approved-head read stays `waiting_ci`, then reruns once when GitHub reports the pushed head.\n- A head that is neither still blocks with `head moved after approval`.\n- Each test fails without the change.\n\n## Budget\nSmall.",
+  "findings": [],
+  "notes": []
+}

@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a243ad5433-1866c-a",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-096.1/repo",
+  "baseName": "main",
+  "base": "4ba0a522e8562ee6620c285b15d308fe942b3a47",
+  "head": "c526314985fd763e3e9621b9ceb78b7bef45f7f5",
+  "createdAtMs": 1796431762483,
+  "filesChanged": 9,
+  "additions": 181,
+  "deletions": 9,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the new catalog entry, the collision handling in `src/app.ts` and the code around it (`RuntimeCatalog.add/remove/editable`, `resolveCatalog`/`runtimeModel` and the source tagging), the override/pin path and the changed tests. I also ran a read-only script over `identitySnapshot(resolveCatalog())` to see where the new model shows up in routing decisions. I did not run the full `bun run check`, and I could not inspect the installation's actual stored runtime entry, such as its efforts or price.",
+      "reported": 3
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the committed triage chain through routing, policy regeneration, catalog export, daemon startup, and persisted model selections. The owner pin preserves the requested order, and I reproduced the long-prompt pricing error with a read-only Bun call. I did not run the test suite because this checkout has no installed project dependencies and the review prohibits file changes.",
+      "reported": 8
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Exporting providers after a successful upgrade makes the next daemon startup fail",
+      "file": "src/app.ts",
+      "line": 103,
+      "failureScenario": "On the installation described in the request, the first startup skips the duplicate runtime entry and retains it in SQLite. The operator then runs `limitless providers export --write`. The export writes the built-in Haiku definition as an explicit model, and `resolveCatalog` consequently marks it `source: \"config\"` even though its values are identical. On restart the exception no longer applies and the daemon throws `catalog collision: claude/haiku-5.5`.",
+      "consequence": "outage",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "if (existing.id === \"claude/haiku-5.5\" && (existing.source ?? \"code\") === \"code\") {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The routing identity snapshot now filters Haiku 5.5 out, hiding that it joins escalation and widening for every role",
+      "file": "test/routing-policy.test.ts",
+      "line": 332,
+      "failureScenario": "With the new built-in, the frozen routing snapshot changes for every role. Under `minTier` and `free_first` constraints, summarize, chat, implement, review, verify and the other roles list `claude/haiku-5.5` as a candidate, ranked ahead of the OpenRouter tier-3 models. The test removes Haiku 5.5 from candidates and skipped entries before comparing with the baseline, so the change in escalation order for roles the request puts out of scope is never asserted or reviewed, and the test can no longer catch a future change in where Haiku 5.5 lands for those roles.",
+      "consequence": "test_gap",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "snapshot.models = snapshot.models.filter((m) => m.id !== \"claude/haiku-5.5\");\n    for (const row of snapshot.decisions) {\n      row.decision.candidates = row.decision.candidates.filter((m) => m.modelId !== \"claude/haiku-5.5\");\n      row.decision.skipped = row.decision.skipped.filter((m) => m.modelId !== \"claude/haiku-5.5@medium\");",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The redundant runtime claude/haiku-5.5 entry is skipped but cannot be removed, so it warns at every startup",
+      "file": "src/app.ts",
+      "line": 103,
+      "failureScenario": "On this installation the stored runtime entry `claude/haiku-5.5` is skipped at startup and never added to `this.models`. When the operator follows the warning and runs `limitless catalog remove claude/haiku-5.5`, `RuntimeCatalog.editable` finds the built-in (whose source is undefined, so it counts as code) and throws `claude/haiku-5.5: code and config models are read-only`. Nothing in the product can delete the stored row, so the 'redundant runtime entry' warning prints on every daemon start, and EVIDENCE.md says the entry is deliberately kept without saying how to clear it.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (existing.id === \"claude/haiku-5.5\" && (existing.source ?? \"code\") === \"code\") {\n          console.warn(\"[catalog] claude/haiku-5.5: redundant runtime entry; using built-in definition\");\n          continue;\n        }",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The startup exception misses runtime duplicates on renamed Claude presets",
+      "file": "src/app.ts",
+      "line": 103,
+      "failureScenario": "An existing installation configures a second provider with `preset = \"claude\"` and `id = \"work-claude\"`, then adds `work-claude/haiku-5.5` through the runtime catalog. On upgrade the preset automatically inherits the new model under that same ID. Startup throws a collision because the exception recognizes only `claude/haiku-5.5`. This configuration had no collision before the upgrade.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "if (existing.id === \"claude/haiku-5.5\" && (existing.source ?? \"code\") === \"code\") {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Policy regeneration fails against an older daemon that lacks the new catalog ID",
+      "file": "src/cli/eval.ts",
+      "line": 64,
+      "failureScenario": "An operator runs the new checkout’s `limitless eval policy --write` while the previous daemon is still serving. On an installation without the optional runtime Haiku entry, the daemon’s model list lacks `claude/haiku-5.5`. The CLI validates the new checkout’s existing policy against that older list and throws `unknown model ID` before it reads the owner pin. Both preview and write fail for this version pairing.",
+      "consequence": "compat_break",
+      "trigger": "operator_action",
+      "origin": "newly_exposed",
+      "evidence": "const models = data.models.filter((m) => !REMOVED_MODELS.has(m.id));\n    const existing = old === null ? {} : parsePolicy(old, models, path, data.providers);\n    const pins = parseOverrides(await files.read(OVERRIDES_PATH), existing);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Long Haiku prompts use the short-prompt rate when the catalog supplies the cost",
+      "file": "src/router/catalog.ts",
+      "line": 167,
+      "failureScenario": "For a single uncached call with 120,000 input tokens and 1,000 output tokens, `priceOf` returned $0.0125. The rates documented two lines below give $0.0625. The Claude harness uses this understated amount as the subscription-equivalent cost whenever the CLI omits its reported dollar total or reports zero.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "price: { input: 0.1, output: 0.5, cacheRead: 0.01 },\n    notes:\n      \"Prompts over 100k tokens cost $0.50 input / $2.50 output per million tokens; tokenizer counts about 30% more tokens than Haiku 4.5\",",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An existing config-defined Haiku model can inherit an invalid default effort",
+      "file": "src/router/config-catalog.ts",
+      "line": 230,
+      "failureScenario": "Before the upgrade, a complete config definition of `claude/haiku-5.5` with `efforts = [\"high\"]` and no default effort was valid. After the upgrade, the config resolver overlays that same definition on the new built-in. The explicit effort list survives while the omitted default inherits `medium`. Loading the unchanged config now throws `effort: absent from efforts`, even with no runtime duplicate or saved routing cells.",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "if (m.effort !== undefined && !m.efforts.includes(m.effort))\n        throw new Error(`${path}.models.${m.id}.effort: absent from efforts`);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A saved per-run chain can lose its only candidate across the upgrade",
+      "file": "src/router/router.ts",
+      "line": 323,
+      "failureScenario": "A queued or interrupted run has a per-run triage chain containing only `claude/haiku-5.5@none`, validated when the runtime model supported that effort. With no conflicting operator cell the daemon starts, but when the run resumes, resolving its saved target throws. The router skips it, and the per-run chain excludes all general-policy fallbacks. The run can no longer execute its triage step.",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "resolved = this.resolve(reference);\n        } catch (error) {\n          skipped.push({ modelId: identity(reference), reason: String(error) });\n          visited.push(identity(reference));\n          continue;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A previously valid operator routing cell can still prevent startup with the duplicate runtime entry",
+      "file": "src/router/runtime-policy.ts",
+      "line": 27,
+      "failureScenario": "The previous release accepts a runtime Haiku definition that supports `none`, as the new collision test’s own fixture does. If an operator saved `claude/haiku-5.5@none` in a routing cell, startup skips the old definition and then revalidates that cell against the built-in’s low, medium, and high efforts. `this.groups` throws during factory construction, after the daemon has logged that the entry is redundant.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "for (const row of store.routingCells()) {\n      const { role, cell } = this.entry(row.role, row.cell);\n      this.operator[role] = { ...this.operator[role], [cell]: this.groups(role, cell, row.groups) };\n    }",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

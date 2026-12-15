@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2443cacb9-8784-f",
+  "worktree": "~/tempest/change-review-eval/arms/raw-codex/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "codex review",
+      "summary": "",
+      "reported": 0
+    }
+  ],
+  "findings": [],
+  "notes": []
+}

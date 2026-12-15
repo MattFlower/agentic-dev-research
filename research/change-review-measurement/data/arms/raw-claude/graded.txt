@@ -1,0 +1,28 @@
+review-044   real  required 1 | must-fix 0 shown 0 reported 0 || must fix 4 shown 4 (at nothing known 4) withheld 4
+review-050   real  required 2 | must-fix 2 shown 2 reported 2 || must fix 3 shown 3 (at nothing known 1) withheld 3
+review-053   real  required 2 | must-fix 0 shown 0 reported 0 || must fix 6 shown 6 (at nothing known 6) withheld 4
+review-057   real  required 1 | must-fix 1 shown 1 reported 1 || must fix 3 shown 3 (at nothing known 2) withheld 3
+review-070   real  required 2 | must-fix 0 shown 0 reported 0 || must fix 5 shown 5 (at nothing known 5) withheld 4
+review-073   real  required 1 | must-fix 0 shown 0 reported 0 || must fix 5 shown 5 (at nothing known 5) withheld 4
+review-078   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 3 shown 3 (at nothing known 3) withheld 3
+review-080   real  required 1 | must-fix 1 shown 1 reported 1 || must fix 1 shown 2 (at nothing known 1) withheld 2
+review-093   real  required 1 | must-fix 1 shown 1 reported 1 || must fix 4 shown 5 (at nothing known 4) withheld 3
+review-097   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 3 shown 3 (at nothing known 3) withheld 2
+review-099   real  required 1 | must-fix 0 shown 0 reported 0 || must fix 5 shown 5 (at nothing known 5) withheld 4
+review-103   real  required 2 | must-fix 0 shown 0 reported 0 || must fix 4 shown 4 (at nothing known 4) withheld 4
+review-106   real  required 2 | must-fix 0 shown 0 reported 0 || must fix 3 shown 4 (at nothing known 4) withheld 3
+review-111   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 0 (at nothing known 0) withheld 2
+review-116   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 2 shown 2 (at nothing known 2) withheld 1
+review-121   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 1 shown 1 (at nothing known 1) withheld 1
+review-128   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 5 (at nothing known 5) withheld 0
+
+Changes with known defects: 11 reviews
+  Required defects under Must fix:   5/16 (31%)
+  Required defects shown at all:     5/16 (31%)
+  Required defects reported at all:  5/16 (31%)
+  Shown, at no known defect:         3.7 per review (41 in 11)
+Clean changes: 6 reviews
+  Reviews with a Must fix:           4/6 (67%)
+  Findings shown:                    2.3 per review (14 in 6)
+  Findings withheld:                 1.5 per review (9 in 6)
+Same severity for the same defect across repeats: n/a

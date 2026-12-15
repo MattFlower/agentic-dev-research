@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a24438f8e3-8784-9",
+  "worktree": "~/tempest/change-review-eval/arms/raw-codex/work/review-093.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "codex review",
+      "summary": "",
+      "reported": 5
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Redact credentials before retaining failure excerpts",
+      "file": "src/gates/failures.ts",
+      "line": 15,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "codex review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Capture TAP diagnostics following the failure row",
+      "file": "src/gates/failures.ts",
+      "line": 17,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "codex review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Reserve excerpt space for the failed test name",
+      "file": "src/gates/failures.ts",
+      "line": 19,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "codex review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F4",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Keep failure excerpts within the deploy error byte budget",
+      "file": "src/cli/service.ts",
+      "line": 481,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "codex review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F5",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Accept failure excerpts in the strict eval case schema",
+      "file": "src/gates/run.ts",
+      "line": 16,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "codex review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    }
+  ],
+  "notes": []
+}

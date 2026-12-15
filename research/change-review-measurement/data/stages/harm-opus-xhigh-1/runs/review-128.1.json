@@ -1,0 +1,27 @@
+{
+  "report": "review-128.1",
+  "case": "review-128",
+  "runs": [
+    {
+      "asked": [
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":28286,\"stop_reason\":\"end_turn\",\"session_id\":\"4dc37f12-e6d5-4eae-88f3-a3aa023d3956\",\"total_cost_usd\":0.5902346,\"usage\":{\"input_tokens\":12,\"cache_creation_input_tokens\":58619,\"cache_read_input_tokens\":325773,\"output_tokens\":2804,\"output_tokens_details\":{\"thinking_tokens\":1626},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":58619,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":699,\"cache_read_input_tokens\":68729,\"cache_creation_input_tokens\":1938,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1938},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":12,\"outputTokens\":2804,\"cacheReadInputTokens\":325773,\"cacheCreationInputTokens\":58619,\"webSearchRequests\":0,\"costUSD\":0.5902346,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1626,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":58619,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"I've read the change and the code paths behind the finding. Here is the rating:\\n\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F2\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It needs the non-default `[github] poll = false`, a land conflict recorded while the PR was a draft, and then the PR marked ready on the same SHA before a restart; the only loss is the automatic conflict round, while the land entry itself still shows as blocked on the conflict in the feed, so the owner sees the PR didn't land and can fix the conflict by hand or request the land again.\\\"}]}\",\"ttft_ms\":1989,\"type\":\"result\",\"duration_ms\":29688,\"uuid\":\"e94166a7-bea5-4f09-bcfe-d58f144a4c08\",\"ttft_stream_ms\":812,\"time_to_request_ms\":40,\"first_content_frame_ms\":812,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 30777,
+      "cost": {
+        "usd": 0.5902346,
+        "inputTokens": 12,
+        "outputTokens": 2804,
+        "cacheReadTokens": 325773,
+        "cacheWriteTokens": 58619,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F2": "limited"
+  }
+}

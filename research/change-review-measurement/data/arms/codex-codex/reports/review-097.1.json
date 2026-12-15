@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2445b101f-120e5-9",
+  "worktree": "~/tempest/change-review-eval/arms/codex-codex/work/review-097.1/repo",
+  "baseName": "main",
+  "base": "b9c9a1c061378d8e981c332d84aebc72a6d9e049",
+  "head": "3797ee3ac6fa52bc7e513bad3ee0b040201ae120",
+  "createdAtMs": 1796443148319,
+  "filesChanged": 3,
+  "additions": 172,
+  "deletions": 11,
+  "reviewers": [
+    {
+      "agent": "Codex 1",
+      "summary": "I traced both log reads through the poller and land queue, including the persisted rerun claim, failure ledger, and feed deduplication. Read-only in-memory probes confirmed that distinct failures can produce the same feed key and that rerun reconciliation can record a security failure in the ordinary ledger. I did not run the file-backed test suite.",
+      "reported": 4
+    },
+    {
+      "agent": "Codex 2",
+      "summary": "I traced log reads through the poller, land queue, rerun reconciliation, and SQLite feed deduplication. Read-only probes with fake GitHub responses and an in-memory store reproduced a dropped failure notification and a missed timeout rerun. I did not run the disk-backed test suite or contact GitHub.",
+      "reported": 4
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Missing-log excerpts persist check output without credential redaction",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 373,
+      "failureScenario": "A failed job has no downloadable log, and its check summary or text includes a registered credential within the excerpt limit. The new fallback copies that text into `log`. When the classifier emits `ci.needs_fix`, it truncates and quotes the text, and the store writes it verbatim into the SQLite feed. Previously this log 404 stopped inspection before the check output could be persisted.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "const body = await read(`actions/jobs/${job.id}/logs`, true, log);\n          excerpt: quote(excerpt.trim().slice(0, 2000)),\n        emit(\"ci.needs_fix\", f, `${pr.url}:${snap.headRefOid}:${f.signature}`, false, log || f.line);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Different failures with missing logs collapse into one feed item",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 94,
+      "failureScenario": "Two workflows on the same PR head have a job named `test` on `ubuntu-latest`. Both logs return 404, but their check summaries report different errors. The synthetic `error:` line comes first, so `ciSignature` selects it for both failures. The ledger and `ci.needs_fix` feed keys collide, and the second diagnostic is silently discarded. If the first job already has a pending rerun, the signature match can also make the classifier skip the second job as though that rerun covered it.",
+      "consequence": "silent_failure",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "return [\"error: Job log unavailable (HTTP 404)\", fallback].join(\"\\n\");\n    lines.find((l) => /timed out after|##\\[error\\]|\\b(?:error|fail(?:ed|ure)?)\\b/i.test(l)) ?? fallback,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Rerun reconciliation records a security failure when its only evidence is in check output",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 286,
+      "failureScenario": "An ordinary timeout with a downloadable log earns a rerun. The second attempt has a generic job and step name, no failure annotations, a 404 log, and a check summary of `error: security tests failed`. Reconciliation passes only the synthetic missing-log line to `unsafeEvidence`, records the second signature in the failure ledger, and emits an excerpt that omits the security failure. The later check inspection sees the summary but skips the already-resolved job. The original-attempt security test added by this change does not exercise that path.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": ": z.string().parse(await read(`actions/jobs/${job.id}/logs`, true));\n      const unsafe = security.test(f.check) || (await unsafeEvidence(Number(checkId[1]), job, log));\n      if (!unsafe) store.recordCiFailure(failure);\n      if (job && resolved.has(job.id)) continue;",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Check summary text can now spend the head’s only rerun",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 373,
+      "failureScenario": "A started job concludes `failure` after an assertion fails. Its check summary quotes expected output containing `Test timeout of 30000ms exceeded.` on its own line. With an empty HTTP 200 log, this job goes to `ci.needs_fix`. With a 404, the summary is appended to the synthetic log and the same quoted line satisfies `timeoutDiagnostic`. The classifier reruns an ordinary failure and consumes the one claim available to all jobs on that head.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "let log = c.output?.text ?? c.output?.summary ?? \"\";\n          const body = await read(`actions/jobs/${job.id}/logs`, true, log);\n          log = body;\n        logLines(log).some((line) => timeoutDiagnostic.test(line));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A populated check text hides a recognized timeout in the summary",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 373,
+      "failureScenario": "A started job concludes `failure`, its log returns 404, its check summary says `Test timeout of 30000ms exceeded.`, and its check text contains other details. Only the text reaches the timeout matcher. I verified that this emits `ci.needs_fix` with zero reruns, although the same summary earns a rerun when the text field is absent. An empty but non-null text field also hides the summary.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "let log = c.output?.text ?? c.output?.summary ?? \"\";\n          const body = await read(`actions/jobs/${job.id}/logs`, true, log);\n        logLines(log).some((line) => timeoutDiagnostic.test(line));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 2"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

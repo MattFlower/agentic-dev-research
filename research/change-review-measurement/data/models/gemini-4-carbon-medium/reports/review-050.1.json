@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26bfa04d5-18479",
+  "worktree": "~/tempest/change-review-eval/models/gemini-4-carbon-medium/work/review-050.1/repo",
+  "repository": "~/tempest/change-review-eval/models/gemini-4-carbon-medium/work/review-050.1/repo",
+  "baseName": "main",
+  "base": "c3f770ba32db7dbfbe356785f3bd165a3318ba73",
+  "head": "f2d77ad4f9478a09951c369008ebcdcceb11d573",
+  "createdAtMs": 1797108531432,
+  "filesChanged": 2,
+  "additions": 59,
+  "deletions": 3,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I traced the new resume-time record step in executeScopedRun against everything that runs git on a worktree when a run resumes. That covered the needs-human early exit at line 173 and the draft deliveries in the catch block, prepare/createWorktree's reuse path, the scheduler's restart requeue and the stage-recovery migration. I also checked trustedEnv/recordWorktree, the seatbelt write roots (which back the request's claim that a confined agent can't delete the record) and the new test. I did not run the test suite because the session was read-only, and I could not see the pre-#323 release's prepare code, so the timing in the second finding is inferred from the current code.",
+      "reported": 2,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed the diff in src/pipeline/engine.ts and test/pipeline.test.ts by tracing all executeRun resume entry points, prepare/createWorktree worktree reuse, needs_human draft delivery recovery, recordWorktree/trustedEnv sidecar validation, and write-confinement boundaries. Because the review environment is read-only and forbids running tests or build commands, bun run check and live test execution could not be run.",
+      "reported": 2,
+      "model": "gemini-4-carbon-medium"
+    }
+  ],
+  "checker": "Claude",
+  "request": "# Resume: record trusted Git paths for worktrees created before #323\n\n## What happened (2026-10-04, deploying #323)\nAfter the restart onto #323, every run whose worktree had been created by the previous release failed on its next git call with `Missing trusted Git paths`:\n- 3 fix runs failed;\n- 1 needs_human run failed at delivery after its work was done.\n\n#323's hardened wrapper (`trustedEnv`, src/git/command.ts) refuses a linked worktree without a `<worktree>.git-paths` record. Only `createWorktree` writes that record, so worktrees made before the upgrade never get one. The same check broke `scripts/land-pr.sh`'s private check in linked worktrees; that is fixed on #316's branch.\n\nThe work wasn't lost: the commits sat in the worktrees and were salvaged by hand.\n\n## Fix\n- When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`). Log that this happened.\n  - An agent confined by #323 can't delete the record, because the record sits outside the writable checkout. So a missing record means the worktree predates the upgrade.\n  - The resumed run gets no less trust than it had before the upgrade.\n- Alternatively, record every existing worktree from a migration step at daemon start.\n\n## Acceptance\n- A run whose worktree has no record is parked, then resumed under the new code. It finishes, with exactly one \"recorded legacy worktree\" log line.\n- A worktree whose record exists but no longer matches still fails closed (\"Unsafe worktree Git administration\").\n\nBudget: ≤ 20 changed source lines plus a test. Low priority: on this machine every affected run has been handled. It matters for the next install that upgrades with runs in flight.\n\nTracking issue: #357.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Record step runs after the needs-human early exit, so a resumed needs-human draft delivery in a pre-upgrade worktree still fails with 'Missing trusted Git paths'",
+      "file": "src/pipeline/engine.ts",
+      "line": 178,
+      "failureScenario": "A run whose worktree was made by the previous release has already reached a needs-human outcome, so ctx.state.needsHumanReason is saved (engine.ts:279/310 in the catch block, or 1568 for an environment-blocked verify). It is then re-queued while its draft-PR delivery is in flight. This can happen through a SIGTERM restart (cancelled() returns 'queued' on shutdown), through the scheduler re-queueing a 'running' run at startup, or when an operator resumes the draft delivery, which the stage-recovery migration expects. Under the new code, executeScopedRun throws NeedsHumanError at line 173, before the new record block at 178-186 ever runs. The catch block then calls deliverVerifiedDraft or deliver(ctx, false). Their first worktreeGit call goes through trustedEnv, finds a linked worktree with no record, and throws 'Missing trusted Git paths'. That error is only logged as a warning ('Could not open draft PR: …'). The run ends needs_human with no draft PR, and its commits have to be salvaged by hand. This is the same class as the needs_human run in the incident. The new test only covers a run parked in the loop phase.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "if (ctx.state.needsHumanReason) throw new NeedsHumanError(ctx.state.needsHumanReason);\n    ctx.state.flow ??= \"build\";\n    await ctx.save();\n    if (ctx.state.flow === \"verify-change\" && ctx.state.phase !== \"prepare\" && !ctx.state.verification)\n      throw new Error(\"Verification state is missing its recorded PR revisions\");\n    const worktree = ctx.state.worktreePath;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The new record block (engine.ts:178-186) comes after the unchanged `if (ctx.state.needsHumanReason) throw new NeedsHumanError(...)` at line 173. A run re-queued with a saved needsHumanReason goes straight to the catch block, and deliverVerifiedDraft or deliver(ctx, false) then reaches worktreeGit → trustedEnv. On a linked worktree with no record that throws 'Missing trusted Git paths', which is only logged as a warning, so the run ends needs_human with no draft PR. Such runs do get resumed: cancelled() re-queues on shutdown, the scheduler re-queues 'running' runs at start, and the stage-recovery migration expects 'an operator resumes its draft delivery'. The request asks to record the worktree whenever a run resumes, and nothing says this path is out of scope.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "unrated",
+        "harmWhy": ""
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Legacy worktree is found only through persisted state.worktreePath, so a run interrupted in prepare before that field was saved still fails",
+      "file": "src/pipeline/engine.ts",
+      "line": 178,
+      "failureScenario": "The previous release's prepare creates paths.work/<runId> with createWorktree, which writes no record in that release. The run is then interrupted (shutdown abort or crash) before worktreePath is persisted: today's prepare first saves it at engine.ts:449, and ctx.stage does not save state on error. The interruption can land during mergeReviewBase, withBaseSnapshot, resetTo/discardChanges or readFileAt. After the upgrade the run resumes in phase 'prepare' with ctx.state.worktreePath undefined, so the new block skips it. prepare() then calls createWorktree, which sees existsSync(path) and immediately runs worktreeGit(['git','rev-parse','HEAD']). trustedEnv throws 'Missing trusted Git paths' and the run fails. The check uses the persisted field instead of the deterministic path join(cfg.paths.work, run.id) that createWorktree reuses.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "const worktree = ctx.state.worktreePath;\n    if (\n      worktree &&\n      lstatSync(join(worktree, \".git\"), { throwIfNoEntry: false })?.isFile() &&\n      !lstatSync(`${resolve(worktree)}.git-paths`, { throwIfNoEntry: false })\n    ) {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The new check only looks at the saved ctx.state.worktreePath. prepare() sets that field at line 398, but for runs that are not review rounds it is first saved at line 449, after resetTo, discardChanges, readFileAt and detectGates. Neither ctx.stage nor cancelled() saves state on error, so a run interrupted in that window resumes in 'prepare' with no path. createWorktree then sees existsSync(work/<runId>) and calls worktreeGit rev-parse, which trustedEnv rejects with 'Missing trusted Git paths'. This assumes the previous release saved the path just as late, which I could not check because that code is not in this history. Nothing written says this case is meant to be excluded.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "unrated",
+        "harmWhy": ""
+      }
+    }
+  ],
+  "notes": []
+}

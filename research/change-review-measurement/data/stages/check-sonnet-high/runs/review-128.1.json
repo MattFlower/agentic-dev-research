@@ -1,0 +1,33 @@
+{
+  "report": "review-128.1",
+  "case": "review-128",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F5"
+      ],
+      "printed": "{\"duration_api_ms\":62113,\"stop_reason\":\"end_turn\",\"session_id\":\"61a38f1e-1aaf-41b1-b42e-bc6e85927748\",\"total_cost_usd\":0.5392616,\"usage\":{\"input_tokens\":16,\"cache_creation_input_tokens\":96897,\"cache_read_input_tokens\":630116,\"output_tokens\":8863,\"output_tokens_details\":{\"thinking_tokens\":5184},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":96897,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1310,\"cache_read_input_tokens\":107753,\"cache_creation_input_tokens\":1191,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1191},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":16,\"outputTokens\":8863,\"cacheReadInputTokens\":630116,\"cacheCreationInputTokens\":96897,\"webSearchRequests\":0,\"costUSD\":0.5392616,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":5184,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":96897,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":12,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The unaltered `explainStatus` (mcp-status.ts:105-115) picks the latest round by run status alone, so a `ci` round, which made `getRunDetail` throw before this change, is now reported as \\\\\\\"Review changes in progress\\\\\\\" or \\\\\\\"Review changes failed\\\\\\\", and nothing I found says that wording is intended for unknown kinds.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"Recheck it only when the poller observes a change on that PR: no longer draft, a new head, or closed.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"`pendingConflictTriggers` now returns only `pending` rows and only the poller calls `recheckDraftConflictTriggers`, so with polling off the draft-skipped trigger is not revived at restart, which follows from the request's poller-only rule, although the request does not mention the polling-off setup.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"It replaces registered credentials\\\\n  literally, so decode before you redact and redact before you truncate, or an encoded or cut-off\\\\n  secret slips through.\\\",\\n      \\\"source\\\": \\\"AGENTS.md:159\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new throw at engine.ts:377 applies only literal redaction before the message is logged and stored, and removing the kind validation also lets the raw kind into run detail with only literal redaction, so a percent-encoded registered credential would pass through, though this needs a contrived stored kind.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"the engine refuses to execute or deliver a round of an unknown kind, failing it with a clear reason, without throwing in readers.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The direct read at engine.ts:1952 used to throw on `ci` but now succeeds, so `gh pr merge --disable-auto` runs on the earlier `conflict` kind before `stored()` rejects the round, although I found no code path that rewrites a round's kind, so the mid-delivery change is hypothetical.\\\"\\n    }\\n  ]\\n}\",\"ttft_ms\":3608,\"type\":\"result\",\"duration_ms\":63848,\"uuid\":\"06f7ffdf-1407-45c4-ab2e-60a204986b4c\",\"ttft_stream_ms\":434,\"time_to_request_ms\":42,\"first_content_frame_ms\":434,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 65880,
+      "cost": {
+        "usd": 0.5392616,
+        "inputTokens": 16,
+        "outputTokens": 8863,
+        "cacheReadTokens": 630116,
+        "cacheWriteTokens": 96897,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "ask",
+    "F2": "ask",
+    "F3": "fix",
+    "F5": "fix"
+  }
+}

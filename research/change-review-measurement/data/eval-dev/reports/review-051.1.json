@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a24379a92e-d86e-1",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-051.1",
+  "baseName": "main",
+  "base": "51236191f3026d3766fcca030e785141169cf5cf",
+  "head": "4d19983bfa02a63c10c50a445f46e3c3fd168914",
+  "createdAtMs": 1796428376366,
+  "filesChanged": 7,
+  "additions": 426,
+  "deletions": 3,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the diff together with src/git/command.ts (trustedEnv and recordWorktree), src/git/repos.ts (createWorktree, withRepoLock, cachePath) and the resume path in src/pipeline/engine.ts. I traced the migration's eligibility rule, the legacy registration and the resume ordering, and checked the migration's cutoff against the date in the request (1791099304000 ms is 2026-10-04 07:35:04 UTC). I could not run `bun run check` or the tests because the session was read-only.",
+      "reported": 4
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced worktree creation, migration, resume, and delivery, and ran the migration against an in-memory SQLite database with completed, interrupted, and retried prepare stages. `bun run check` stopped at lint because Biome is absent, so typechecking and the test suite did not run.",
+      "reported": 12
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Legacy eligibility uses a fixed commit date, so another install that upgrades later still fails with 'Missing trusted Git paths'",
+      "file": "src/db/migrations/20261005T134145-worktree-provenance.sql",
+      "line": 6,
+      "failureScenario": "An install keeps running the release before #323 until some date after 2026-10-04 07:35 UTC, for example November. It then upgrades with a run parked whose prepare stage started in November. That worktree was created by the old code and has no .git-paths record. The migration only marks runs legacy if no prepare stage started at or after 1791099304000, the hard-coded time #323 was committed. This run therefore stays NULL, hasLegacyWorktree returns false, registration is skipped, and the new headSha(worktree) call on resume throws 'Missing trusted Git paths'. This is exactly the failure #357 was meant to fix, and the request names 'the next install that upgrades with runs in flight' as the case that matters. Only this machine's history fits the cutoff.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "UPDATE runs SET worktree_provenance = 'legacy'\nWHERE NOT EXISTS (\n  SELECT 1 FROM stages WHERE run_id = runs.id AND name = 'prepare'\n    AND started_at >= 1791099304000\n)",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "The change is far over the requested budget of ≤ 20 changed source lines",
+      "file": "src/git/legacy.ts",
+      "line": 0,
+      "failureScenario": "The request caps the fix at '≤ 20 changed source lines plus a test'. The change adds a 71-line src/git/legacy.ts, an 18-line migration, 8 lines in store.ts and 12 lines in engine.ts, about 109 source lines before counting tests.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "export async function recordLegacyWorktree(cwd: string, cache: string): Promise<boolean> {\n  return withRepoLock(cache, () => registerLegacyWorktree(cwd, cache));\n}",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A pre-upgrade worktree whose prepare was interrupted before any gate event is never treated as legacy",
+      "file": "src/db/migrations/20261005T134145-worktree-provenance.sql",
+      "line": 13,
+      "failureScenario": "Under the old release, prepare creates the linked worktree, and then the daemon is stopped or crashes before the baseline gate logs a 'gate' event. The stage is left running or failed. The migration needs either a successful prepare that finished before the cutoff or a gate event inside the stage window, so this run is not marked legacy. On resume under the new code, the worktree exists without a record, registration is skipped, and the run fails with 'Missing trusted Git paths'. The request says a linked worktree with no record should be recorded on resume.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "AND ((status = 'succeeded' AND finished_at < 1791099304000)\n      OR EXISTS (SELECT 1 FROM events WHERE run_id = runs.id AND type = 'gate'",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "the reviewers disagree on how much it matters: needs an unusual input or timing"
+    },
+    {
+      "id": "F4",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Legacy local worktrees attached to the source repository cannot be registered",
+      "file": "src/pipeline/engine.ts",
+      "line": 178,
+      "failureScenario": "An older local run has its worktree registered in the source repository, a layout that `createWorktree`, local delivery, and the existing interrupted-legacy-worktree test support. Resume looks exclusively in the factory’s bare cache. That cache can be absent or can exist without the worktree, so a valid checkout fails with `Unsafe worktree Git administration`. The existing test manually installs a sidecar and skips registration.",
+      "consequence": "compat_break",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "const recorded = await recordLegacyWorktree(worktree, cachePath(deps.cfg.paths, ctx.repo));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A crash after the record is written but before the log call means 'recorded legacy worktree' is never logged",
+      "file": "src/pipeline/engine.ts",
+      "line": 180,
+      "failureScenario": "recordLegacyWorktree writes the .git-paths record. The daemon is then killed before markModernWorktree or ctx.log runs. On the next resume the run is still legacy, recordLegacyWorktree finds the record and returns false, and the run is marked modern without logging. The registration then has no 'recorded legacy worktree' line in the run's events, although the acceptance criteria ask for exactly one.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const recorded = await recordLegacyWorktree(worktree, cachePath(deps.cfg.paths, ctx.repo));\n        deps.store.markModernWorktree(runId);\n        if (recorded) ctx.log(`recorded legacy worktree: ${worktree}`);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A later prepare attempt disqualifies an unchanged legacy checkout",
+      "file": "src/db/migrations/20261005T134145-worktree-provenance.sql",
+      "line": 9,
+      "failureScenario": "A pre-cutoff prepare creates the worktree and emits a baseline event, then is interrupted. A later prepare reuses the same directory and fails on #323’s missing-record check. That failed attempt vetoes the earlier evidence even though it never replaced the checkout. The fix still cannot adopt that worktree on resume.",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "WHERE NOT EXISTS (\n  SELECT 1 FROM stages WHERE run_id = runs.id AND name = 'prepare'\n    AND started_at >= 1791099304000",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The administrative config check misses case variants on case-insensitive filesystems",
+      "file": "src/git/legacy.ts",
+      "line": 24,
+      "failureScenario": "On a case-insensitive macOS volume, a legacy admin directory contains `CONFIG.WORKTREE` and the repository enables worktree-specific configuration. Directory enumeration returns the uppercase spelling, which passes this regex and the corresponding resume-time check. Git can still open that same file as `config.worktree`, so registration accepts configuration it intended to exclude.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "assert(!/^config(?:\\.worktree)?$/.test(name), unsafe);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Equivalent backlink paths evade the duplicate-registration check",
+      "file": "src/git/legacy.ts",
+      "line": 38,
+      "failureScenario": "Two admin entries point to the same checkout, but the second backlink uses an equivalent spelling such as an extra `./` component or the macOS `/var` alias for `/private/var`. The raw string comparison counts only one match and publishes the record. This also affects the new duplicate-backlink test on this host, where `tmpdir()` starts with `/var` and its real path starts with `/private/var`.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const pointsTo = (from: string, value: string, target: string) =>\n      value === target || value === relative(from, target);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Whitespace trimming accepts a checkout pointer that Git interprets differently",
+      "file": "src/git/legacy.ts",
+      "line": 63,
+      "failureScenario": "A damaged `.git` file has a leading space before `gitdir:`. Registration trims it and accepts the pointer. The subsequent `headSha` uses the pinned `GIT_DIR`, so that check succeeds too, while ordinary Git discovery in the checkout rejects the gitfile. Registration has certified a checkout that its Git clients cannot use consistently.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const pointer = readFileSync(join(work, \".git\"), \"utf8\").trim();\n    assert(pointer.startsWith(\"gitdir: \") && pointsTo(work, pointer.slice(8), admin), unsafe);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F10",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A partial sidecar write becomes a permanent registration failure",
+      "file": "src/git/legacy.ts",
+      "line": 65,
+      "failureScenario": "If the daemon stops after exclusive creation but before the JSON write completes, the final path contains an empty or partial record. A write error after creation also makes the catch return false because the path exists. On retry, registration skips that file, the caller marks the run recorded, and `headSha` fails parsing the JSON. Subsequent resumes cannot repair it.",
+      "consequence": "data_loss",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "writeFileSync(record, JSON.stringify([work, admin, common]), { flag: \"wx\", mode: 0o600 });\n    return true;\n  } catch (error) {\n    if (lstatSync(record, { throwIfNoEntry: false })) return false;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F11",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Registration reports operational failures as unsafe Git administration",
+      "file": "src/git/legacy.ts",
+      "line": 69,
+      "failureScenario": "A valid legacy checkout is on a read-only filesystem. Sidecar creation fails before a file exists, and the catch replaces the filesystem error message with `Unsafe worktree Git administration`. The pipeline persists that outer message as the run error, directing the operator toward an integrity mismatch instead of the write failure.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "throw new Error(unsafe, { cause: error });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F12",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Already-completed delivery now depends on a working checkout HEAD",
+      "file": "src/pipeline/engine.ts",
+      "line": 182,
+      "failureScenario": "The daemon persists `deliveryComplete` and stops before marking the run succeeded. If the checkout directory remains but its HEAD is unavailable on restart, the new unconditional probe fails before `deliver` can honor the completed checkpoint. The run can be reported failed even though publication already succeeded and finalization previously required no Git operation.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "await headSha(worktree);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

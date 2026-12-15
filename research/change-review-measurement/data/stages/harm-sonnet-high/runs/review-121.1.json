@@ -1,0 +1,27 @@
+{
+  "report": "review-121.1",
+  "case": "review-121",
+  "runs": [
+    {
+      "asked": [
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":9481,\"stop_reason\":\"end_turn\",\"session_id\":\"2da5639f-f3e1-4b48-878f-618d1fe8aef8\",\"total_cost_usd\":0.2534615,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":56956,\"cache_read_input_tokens\":130855,\"output_tokens\":1254,\"output_tokens_details\":{\"thinking_tokens\":721},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":56956,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":592,\"cache_read_input_tokens\":60978,\"cache_creation_input_tokens\":8025,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":8025},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":6,\"outputTokens\":1254,\"cacheReadInputTokens\":130855,\"cacheCreationInputTokens\":56956,\"webSearchRequests\":0,\"costUSD\":0.2534615,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":721,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":56956,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F2\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It takes the PR branch being reset to the approved commit while the land is waiting for CI, and the worst result is a delay of up to the one-hour CI timeout followed by a visible block with the misleading reason \\\\\\\"CI did not finish\\\\\\\", with nothing merged or rerun on the wrong head.\\\"}]}\",\"ttft_ms\":2165,\"type\":\"result\",\"duration_ms\":10621,\"uuid\":\"58308e01-f32a-4ae4-908d-bdac3396b8f7\",\"ttft_stream_ms\":362,\"time_to_request_ms\":42,\"first_content_frame_ms\":362,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 11827,
+      "cost": {
+        "usd": 0.2534615,
+        "inputTokens": 6,
+        "outputTokens": 1254,
+        "cacheReadTokens": 130855,
+        "cacheWriteTokens": 56956,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F2": "limited"
+  }
+}

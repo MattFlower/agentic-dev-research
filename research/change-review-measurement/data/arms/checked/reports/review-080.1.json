@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a24c410135-13fce-4",
+  "worktree": "~/tempest/change-review-eval/arms/checked/work/review-080.1/repo",
+  "baseName": "main",
+  "base": "13fe07b3d16fa44d9bc56cc570cab3c2ec367186",
+  "head": "22e401b31e5c9e7836674b2fa8f477710e3fde6c",
+  "createdAtMs": 1796575658293,
+  "filesChanged": 2,
+  "additions": 18,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed filter in src/git/repos.ts (binaryPaths), where `modeRequiresAllowance` is set (line 561: any new 100755 mode, or a mode-only change with the same blob), the `inert`/`eligible` computation, `INERT_MEDIA_PATH` and the binary-paths consumer in src/gates/audit.ts, and the new and existing executable-image tests. Opaque binaries at any path still need the allowance through the `!inert.has(path)` branch, because `inert` is only filled for INERT_MEDIA_PATH paths. Executable or mode-changed media still need it through the new conjunct. The new test fails on the base commit, since a 100755 `.sh` was flagged there. One side effect I noted but did not count as a defect: a file changed to a symlink with the same blob, on a non-media path, is no longer flagged. New symlinks were never flagged by this audit, and the request explicitly limits the mode condition to media paths. I did not run the tests.",
+      "reported": 0
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced mode changes through `diffSince`, blob classification, patch generation and `auditDiff`. Read-only Git probes confirmed that replacing a binary with a shell script can produce no patch hunks and that Git counts a NUL-free binary PPM as text. I did not run the Bun suite because its fixtures write files.",
+      "reported": 3
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Replacing a compiled executable with a script can pass audit with the entire script missing from the patch",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A change replaces a tracked compiled tool at `bin/tool` with a mode-100755 shell wrapper. Git considers both sides when producing the patch, so the binary base makes it emit only `Binary files ... differ`. The filter considers the wrapper text at HEAD and drops the path from `binaryPaths`. The audit therefore passes without reviewing any added lines. A listed private string in the wrapper also escapes this audit because the separate blob scan skips ordinary NUL-free text.",
+      "consequence": "silent_failure",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&\n            (beforeText.text.has(from ?? \"\") || !inert.has(path))),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "NUL-free opaque binaries can lose the allowance requirement when marked executable",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A contributor adds a mode-100755 `sample.ppm` containing a binary P6 image with three nonzero pixel bytes. Git reports numeric line counts, and the blob matches none of the forbidden signatures, so `afterText.raw` retains it. Because `.ppm` is outside `INERT_MEDIA_PATH`, the audit accepts the binary without an allowance or inert-image validation. The old mode check caught this executable addition.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&\n            (beforeText.text.has(from ?? \"\") || !inert.has(path))),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Executable text with an image suffix still gets reported as containing binary bytes",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A contributor edits an executable, plain-text fixture named `sample.png`. Git produces reviewable text hunks and `afterText.raw` contains the path, but the first branch accepts the suffix alone as grounds for a binary finding. The change still requires `Allow: binary` even though the file never used the inert-media exemption.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,41 @@
+{
+  "report": "review-078.1",
+  "case": "review-078",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":63788,\"stop_reason\":\"end_turn\",\"session_id\":\"10e21519-4614-44bb-982b-f17f3d950919\",\"total_cost_usd\":0.5719390999999999,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":106818,\"cache_read_input_tokens\":510991,\"output_tokens\":9354,\"output_tokens_details\":{\"thinking_tokens\":5306},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":106818,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":3412,\"cache_read_input_tokens\":115797,\"cache_creation_input_tokens\":3068,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3068},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":14,\"outputTokens\":9354,\"cacheReadInputTokens\":510991,\"cacheCreationInputTokens\":106818,\"webSearchRequests\":0,\"costUSD\":0.5719390999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":5306,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":106818,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":12,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F1\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"Explicit choices are refused up front, never silently skipped: `run --model role=…` and `retry --model`\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"\\\\\\\"Up front\\\\\\\" means the pin is checked against the catalog when it is submitted. This pin was allowed then, and a later catalog edit is left to routing, which never calls an excluded model and reports the reason.\\\",\\\"why\\\":\\\"In `createRun` (src/app.ts:283-301), `validateRunModels` runs before `await resolveRepo` and is not repeated, so only an origin edit made during that await gets through; the AGENTS.md check-then-act rule is worded around late writes overwriting newer state, which this does not do.\\\"},\\n{\\\"key\\\":\\\"F2\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"An unavailable next target stops recovery; it never skips a tier.\\\",\\\"source\\\":\\\"docs/EVALS.md:296\\\",\\\"other_reading\\\":\\\"A switch eval's chain is frozen at submission and kept on resume, so an excluded tier is an unavailable next target: recovery stops there, the excluded model is never called and no tier is skipped.\\\",\\\"why\\\":\\\"Resume reuses the stored chain (src/evals/runner.ts:182-189), `nextImplementTarget` takes the first higher tier, and `toTarget` throws for an excluded one without trying a later tier.\\\"},\\n{\\\"key\\\":\\\"F3\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is\\\\n  stored: logs, events, errors, PR comments\\\",\\\"source\\\":\\\"AGENTS.md:142\\\",\\\"other_reading\\\":\\\"A configured model ID is a public catalog name, not secret-bearing text, so printing it in a check name is correct. It holds a credential only if an operator names a model after a registered key.\\\",\\\"why\\\":\\\"`explicitModelChecks` now resolves IDs from the configured catalog, and `reportChecks` prints the check name, which includes the target ID, without redaction.\\\"},\\n{\\\"key\\\":\\\"F4\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is\\\\n  stored: logs, events, errors, PR comments, digests, MCP results, commit metadata, branch names\\\\n  and tags, and text sent to a model.\\\",\\\"source\\\":\\\"AGENTS.md:142\\\",\\\"other_reading\\\":\\\"Model IDs are configuration identifiers that routing errors and logs already show, not secret-bearing text, so listing excluded IDs with their reasons is correct.\\\",\\\"why\\\":\\\"The new branch in `interpret` appends the skipped `modelId`s to the thrown message, which is stored as a chat message and later included in the chat prompt without redaction.\\\"},\\n{\\\"key\\\":\\\"F5\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`router.toTarget` (src/evals/runner.ts:617) sits outside the trial's `try`, so the new origin throw stops that provider's worker and interrupts every unfinished trial, whereas the neighbouring eligibility checks skip only the affected trial.\\\"},\\n{\\\"key\\\":\\\"F6\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"An unavailable next target stops recovery; it never skips a tier.\\\",\\\"source\\\":\\\"docs/EVALS.md:296\\\",\\\"other_reading\\\":\\\"The resumed chain is the frozen experiment, so reaching an excluded tier B ends recovery as any unavailable target would, rather than moving on to C. The up-front refusals cover explicitly named eval models, not tiers in a stored chain.\\\",\\\"why\\\":\\\"The resume precheck uses `resolveFor`, which ignores origin, so the chain is accepted, and after A fails `toTarget` throws on B without C being considered.\\\"},\\n{\\\"key\\\":\\\"F7\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"The skip reason in the run log and in `routing preview` reads\\\\n   `origin excluded (<origin>; baseOrigin=<baseOrigin>)`.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"The sentence fixes the wording of skip reasons where routing reports them. It does not require the engine to log each entry it filters out of a system's verifier list when an allowed verifier is still picked and no excluded model is called.\\\",\\\"why\\\":\\\"In src/pipeline/engine.ts:1391-1402 the `exclusions` array is read only when `listed` is empty, and the chosen verifier is then routed with `only`, so the dropped entry's reason is not logged by that block.\\\"},\\n{\\\"key\\\":\\\"F8\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"The Router treats an excluded model as ineligible on every route\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"Eligibility is decided when the router selects and dispatches a target. The HTTP harness's format retry belongs to that already-dispatched invocation, so a catalog edit made mid-request applies from the next dispatch.\\\",\\\"why\\\":\\\"`assertOriginEligible` runs once before the harness call (src/concierge.ts:292, src/evals/runner.ts:898), and src/harness/llm.ts retries a 400 or 422 with the captured target without checking again.\\\"}\\n]}\",\"ttft_ms\":2183,\"type\":\"result\",\"duration_ms\":65614,\"uuid\":\"6865adb8-6400-4ce4-b6dc-9c1b06e83e4d\",\"ttft_stream_ms\":470,\"time_to_request_ms\":54,\"first_content_frame_ms\":471,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 66714,
+      "cost": {
+        "usd": 0.5719390999999999,
+        "inputTokens": 14,
+        "outputTokens": 9354,
+        "cacheReadTokens": 510991,
+        "cacheWriteTokens": 106818,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "open",
+    "F2": "open",
+    "F3": "open",
+    "F4": "open",
+    "F5": "one",
+    "F6": "open",
+    "F7": "open",
+    "F8": "open"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a243ae3092-1866c-e",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-125.1/repo",
+  "baseName": "main",
+  "base": "769dba7e1258c4d26ac1e51a26c2197edf970fa6",
+  "head": "c188b0cb20105b35acc20150c4d2bfd88e0cccac",
+  "createdAtMs": 1796431818898,
+  "filesChanged": 1,
+  "additions": 5,
+  "deletions": 2,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read both changed spots in test/failure-injection.test.ts and the helpers they rely on (`wait`, `settled`, `reopen`), and checked the diff against the request's scope. The `rmSync` before `reopen(f)` does what the request asks, because `reopen` stops the old factory before starting the new one. I did not run the tests, so I have not confirmed the 20-in-a-row result or the race reproduction the request describes.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced both PID-file writers, the cancellation tests, and the factory stop and restart sequence. The cleanup at line 1370 is scoped to `comments` as requested, but two additional edits change barriers the request explicitly excludes. This was a read-only review; I did not run the 20 repetitions or the scratch-copy reproduction.",
+      "reported": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Change edits the harness/gate/preview cancel test, which the request puts out of scope",
+      "file": "test/failure-injection.test.ts",
+      "line": 1181,
+      "failureScenario": "The request says to remove delivery-pids before reopen(f) in the comments case, to \"Change nothing else in the test\", and lists \"The other cases\" as out of scope. The diff also rewrites the pid-file wait in a different test, `cancel active ${kind} kills its process group and retains worktree`, adding a check that the file holds two pids. That is extra hardening in tests the request excluded, and nothing in the report explains it.",
+      "consequence": "rule_violation",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "// The shell creates the file before it writes both pids into it.\n    await wait(() => existsSync(pidFile) && readFileSync(pidFile, \"utf8\").trim().split(/\\s+/).length === 2);",
+      "rule": "Keep to its line budget and its \"Out of scope\" list, name any overrun in your report, and add no retries, fallbacks or hardening that nobody asked for.",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Delivery test's wait is changed for every operation, not only the comments case",
+      "file": "test/failure-injection.test.ts",
+      "line": 1374,
+      "failureScenario": "The request allows one change: the `rmSync` inside `if (operation === \"comments\")`. This wait sits outside that branch, so the new two-pid check also applies to every other delivery operation (comment, draft, edit, merge, auto-merge, existing-*). The request names those as out of scope and says to change nothing else in the test.",
+      "consequence": "rule_violation",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "// The shell creates the file before it writes both pids into it.\n      await wait(() => existsSync(pidFile) && readFileSync(pidFile, \"utf8\").trim().split(/\\s+/).length === 2);",
+      "rule": "Keep to its line budget and its \"Out of scope\" list, name any overrun in your report, and add no retries, fallbacks or hardening that nobody asked for.",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    }
+  ],
+  "notes": []
+}

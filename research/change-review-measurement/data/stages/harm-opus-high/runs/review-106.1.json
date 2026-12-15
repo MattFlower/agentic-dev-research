@@ -1,0 +1,35 @@
+{
+  "report": "review-106.1",
+  "case": "review-106",
+  "runs": [
+    {
+      "asked": [
+        "F13",
+        "F16",
+        "F17",
+        "F19",
+        "F20"
+      ],
+      "printed": "{\"duration_api_ms\":20963,\"stop_reason\":\"end_turn\",\"session_id\":\"8dddb664-b858-4587-830e-7fdfe39c6374\",\"total_cost_usd\":0.48713500000000004,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":50730,\"cache_read_input_tokens\":193115,\"output_tokens\":2132,\"output_tokens_details\":{\"thinking_tokens\":1036},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":50730,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":892,\"cache_read_input_tokens\":62016,\"cache_creation_input_tokens\":762,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":762},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":8,\"outputTokens\":2132,\"cacheReadInputTokens\":193115,\"cacheCreationInputTokens\":50730,\"webSearchRequests\":0,\"costUSD\":0.48713500000000004,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1036,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":50730,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F16\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"If a gate prints one line of a registered multiline credential on stdout and the next on stderr, the newline that run.ts adds between the streams puts the whole credential back together, unredacted, in stored gate output and events; but that split, ending exactly at the line break with no trailing newline, only happens if someone sets out to do it, and the change's comment says it accepts that gap.\\\"},{\\\"key\\\":\\\"F13\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"Same defect as F16: stdout and stderr are redacted one at a time and then joined with a newline, which can store a split two-line credential whole; it needs a gate that deliberately divides the secret across the two streams, which the code comment explicitly treats as out of reach.\\\"},{\\\"key\\\":\\\"F19\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A cached passing baseline from the previous release would be copied unredacted into new state, artifacts and events, but the cache key includes buildSha, so after a deploy the old entries almost never match, and the copy also needs a passing check that printed a credential.\\\"},{\\\"key\\\":\\\"F17\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Part of a credential can reach HTTP clients or model feedback when an old stored tail starts partway through a credential; that needs an older release's tail cut to land inside a registered value, and the fragment was already stored unredacted before this change.\\\"},{\\\"key\\\":\\\"F20\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"A credential used as a JSON property name would get past the read-time redaction, but gate output is stored as string values, not keys, so this needs someone to craft event or artifact data with the secret as a key.\\\"}]}\\n```\",\"ttft_ms\":1767,\"type\":\"result\",\"duration_ms\":22191,\"uuid\":\"a9c20866-5f72-4696-8868-fdc4a1d5822b\",\"ttft_stream_ms\":706,\"time_to_request_ms\":45,\"first_content_frame_ms\":706,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 23226,
+      "cost": {
+        "usd": 0.487135,
+        "inputTokens": 8,
+        "outputTokens": 2132,
+        "cacheReadTokens": 193115,
+        "cacheWriteTokens": 50730,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F13": "serious",
+    "F16": "serious",
+    "F17": "serious",
+    "F19": "serious",
+    "F20": "serious"
+  }
+}

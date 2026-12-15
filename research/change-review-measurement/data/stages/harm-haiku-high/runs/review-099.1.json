@@ -1,0 +1,35 @@
+{
+  "report": "review-099.1",
+  "case": "review-099",
+  "runs": [
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F21"
+      ],
+      "printed": "{\"duration_api_ms\":30059,\"stop_reason\":\"end_turn\",\"session_id\":\"ac4c573a-0357-4d92-b7c0-20b1b34d73b5\",\"total_cost_usd\":0.01813913,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":64968,\"cache_read_input_tokens\":209673,\"output_tokens\":6096,\"output_tokens_details\":{\"thinking_tokens\":4644},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":64968,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1554,\"cache_read_input_tokens\":71491,\"cache_creation_input_tokens\":5525,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":5525},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":8,\"outputTokens\":6096,\"cacheReadInputTokens\":209673,\"cacheCreationInputTokens\":64968,\"webSearchRequests\":0,\"costUSD\":0.01813913,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":4644,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":64968,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F9\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A deploy smoke check for the config-defined LAN provider is no longer scheduled, so broken inference there can pass deployment, but the check is functional rather than security or safety, the trigger is a one-time migration, and nothing is lost at runtime.\\\"},{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Retrying a historical run that carries a retired model ID is rejected by strict validateRunModels, so the user sees an error and must resubmit the chain by hand, with no data loss or wrong action taken.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"With an ssh_forward provider, the status probe hits the direct LAN address without the key and up/down skip setEnabled, which leaves the provider in the wrong enabled state and the status misleading, but routing falls back and the user can see and fix it.\\\"},{\\\"key\\\":\\\"F12\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Resuming an interrupted mixed-model eval fails with an HTTP 400 when the stored request names a retired model, which blocks the live part of the resume but returns a clear error and loses no completed trial data, since the user can resubmit.\\\"},{\\\"key\\\":\\\"F21\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"If a registered credential string is also a provider or model ID, the unredacted ID reaches every routing and catalog API reader through plain JSON responses, which exposes a secret, though it needs that unusual configuration.\\\"}]}\",\"ttft_ms\":4057,\"type\":\"result\",\"duration_ms\":31302,\"uuid\":\"5217790d-ebd2-44d4-b7be-8030748eb414\",\"ttft_stream_ms\":813,\"time_to_request_ms\":49,\"first_content_frame_ms\":813,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 32470,
+      "cost": {
+        "usd": 0.01813913,
+        "inputTokens": 8,
+        "outputTokens": 6096,
+        "cacheReadTokens": 209673,
+        "cacheWriteTokens": 64968,
+        "models": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "limited",
+    "F11": "limited",
+    "F12": "limited",
+    "F21": "serious",
+    "F9": "limited"
+  }
+}

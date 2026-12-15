@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2444722c0-1b5c-9",
+  "worktree": "~/tempest/change-review-eval/arms/raw-claude/work/review-097.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "claude /code-review",
+      "summary": "",
+      "reported": 5
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "A job log that is only briefly missing is now treated as permanently missing. `read()` returns the \"Job log unavailable\" text for any 404 on `actions/jobs/<id>/logs`, so the same poll goes on to classify the job, claim a rerun or emit `ci.needs_fix`. Before this change the 404 threw and the inspection stayed pending until a later poll. Fix: treat the 404 as unavailable only once it has persisted, for example after the job completed some time ago or across a second poll, and keep the inspection pending otherwise.",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 93,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "When the log returns 404, the security check passes without ever reading the log. Both log reads (lines 286 and 373) swap in placeholder text, and `securityFailure(evidence)` is computed from that text. A security failure that appears only in the log is never seen, so the job is classified as safe. This breaks AGENTS.md, which says \"When isolation, inspection or a check can't be confirmed, refuse with a clear reason, and never fall back silently to an unconfined or unchecked path.\" Fix: when the log is unavailable, count the job as not confirmed safe (unsafe or pending) unless other evidence settles it.",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 286,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F3",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "When the log is missing, the real diagnostic is dropped from the failure signature. The placeholder line `error: Job log unavailable (HTTP 404)` is placed before the check output fallback. `ciSignature` takes the first line containing \"error\", so `line` and `signature` are always the placeholder and never the real failure line from the check output. Fix: put the fallback first and the notice after it (`[fallback, notice].join(\"\\n\")`), or skip the notice when choosing the signature line.",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 94,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "All access-problem reporting is skipped for log 404s, including SSO and IP-allow-list refusals. `accessProblem` checks the `x-github-sso` header and the SSO/IP text before it checks the status. Because the new guard skips every 404 with `optionalLog` set, an SSO or IP block on the logs endpoint creates no doctor episode, and the classifier treats it as an ordinary missing log. Fix: suppress only `reason === \"not_found\"`, and have `read()` take the unavailable path only for that case.",
+      "file": "src/integrations/github-poller.ts",
+      "line": 367,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The new 404 fallback applies to more cases than its comment says. The comment talks about logs missing after a workflow timeout. The code accepts a 404 for any conclusion (`failure`, `action_required`, ...) in both the first-failure path and the rerun path, and the new test exercises a plain `failure`. Fix: either limit the fallback to the timed-out/cancelled conclusions the comment describes, or reword the comment to state the wider rule on purpose.",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 92,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,27 @@
+{
+  "report": "review-121.1",
+  "case": "review-121",
+  "runs": [
+    {
+      "asked": [
+        "F1"
+      ],
+      "printed": "{\"duration_api_ms\":12886,\"stop_reason\":\"end_turn\",\"session_id\":\"c0a6077f-1c8c-4cf3-8c66-4882ccd6c30b\",\"total_cost_usd\":0.470403,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":52090,\"cache_read_input_tokens\":130795,\"output_tokens\":1375,\"output_tokens_details\":{\"thinking_tokens\":691},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":52090,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":959,\"cache_read_input_tokens\":60794,\"cache_creation_input_tokens\":3344,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3344},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":6,\"outputTokens\":1375,\"cacheReadInputTokens\":130795,\"cacheCreationInputTokens\":52090,\"webSearchRequests\":0,\"costUSD\":0.470403,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":691,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":52090,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"Let the classifier's result distinguish \\\\\\\"the reported head is the approved SHA\\\\\\\" (lag: pending, no rerun requested yet) from \\\\\\\"some other head\\\\\\\" (blocks, as today)\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request sets the classifier's result for an approved-head lag to \\\\\\\"pending\\\\\\\", and the new `return false` at ci-classifier.ts:440 does exactly that. It also matches the early return the code already had at line 435 (`if (!ready()) return false;`), which can likewise end the inspection before later checks are classified. On this reading the build failure is reported on the next poll, once GitHub shows the pushed head. The request does not ask that other failures in the same inspection keep being classified while the read lags.\\\",\\n      \\\"why\\\": \\\"In inspectCi, the lag branch (line 440) returns false before the loop reaches later failing checks, so `failed` is set only if `needsFix` already ran for an earlier check, and the result depends on check order. Whether that is a defect depends on reading \\\\\\\"lag: pending\\\\\\\" as the whole inspection's result or as that one failure's state.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1498,\"type\":\"result\",\"duration_ms\":13929,\"uuid\":\"50ebaa97-cd54-495d-9e2e-5aad3769210b\",\"ttft_stream_ms\":610,\"time_to_request_ms\":53,\"first_content_frame_ms\":610,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 15116,
+      "cost": {
+        "usd": 0.470403,
+        "inputTokens": 6,
+        "outputTokens": 1375,
+        "cacheReadTokens": 130795,
+        "cacheWriteTokens": 52090,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "open"
+  }
+}

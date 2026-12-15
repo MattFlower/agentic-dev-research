@@ -1,0 +1,41 @@
+{
+  "report": "review-073.1",
+  "case": "review-073",
+  "runs": [
+    {
+      "asked": [
+        "F25",
+        "F26",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38"
+      ],
+      "printed": "{\"duration_api_ms\":41250,\"stop_reason\":\"end_turn\",\"session_id\":\"4b0a3063-3616-4abb-9f82-d4b8fd310df6\",\"total_cost_usd\":0.6182105999999999,\"usage\":{\"input_tokens\":12,\"cache_creation_input_tokens\":58426,\"cache_read_input_tokens\":321873,\"output_tokens\":4319,\"output_tokens_details\":{\"thinking_tokens\":2450},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":58426,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1089,\"cache_read_input_tokens\":67541,\"cache_creation_input_tokens\":2933,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2933},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":12,\"outputTokens\":4319,\"cacheReadInputTokens\":321873,\"cacheCreationInputTokens\":58426,\"webSearchRequests\":0,\"costUSD\":0.6182105999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2450,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":58426,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"I've read the code for all eight findings; the ratings are below.\\n\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F33\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The `mcp` case in `src/cli/main.ts` starts stdio without `loadConfig`, so the proxy never registers provider credentials. A provider key that ends up in stored run text therefore goes to the agent in full, but the daemon already redacts harness output, so the key has to get in some other way, such as a user typing it into a title.\\\"},{\\\"key\\\":\\\"F36\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"This is the same gap as F33: the stdio proxy's credential registry is empty, so a provider key in a run title or error reaches the agent, while digest on the same machine withholds it. It only happens when a credential has made its way into stored run text.\\\"},{\\\"key\\\":\\\"F34\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"`decoded()` does not undo the JSON `\\\\\\\\/` escape or remove colour codes inside a string. Private text written that way passes both the MCP output filter and the publication check, but it needs a denylist entry containing a slash plus a tool that escapes slashes, or colour codes in the middle of the protected string.\\\"},{\\\"key\\\":\\\"F38\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"`privateOutputData` checks only individual string values, so a numeric denylisted value or a protected string split across separate event-data strings reaches the agent. That needs a numeric denylist entry or a payload that happens to split the string, neither of which the pipeline's normal events produce.\\\"},{\\\"key\\\":\\\"F26\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"With `[github] poll = false` (polling is on by default) status keeps saying PR state is unknown and to await an observation. That is misleading guidance the agent sees and can work around, since review and land still work.\\\"},{\\\"key\\\":\\\"F25\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Only an unreadable `private-strings.txt` (bad permissions, invalid UTF-8, or config inside a repo; a missing file is fine) produces the reduced `{land, openQuestions}` result. That is a visibly incomplete read-only answer, not lost work or leaked text.\\\"},{\\\"key\\\":\\\"F37\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"`GET /api/land?run=` returns land reasons unfiltered only to local callers of the daemon's REST API, which was never privacy-filtered and already returned these rows. The MCP path that uses it filters the reason before output.\\\"},{\\\"key\\\":\\\"F35\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The installer prints the checkout path only to the operator's own terminal, and that path was already printed several times before this change. A credential inside the checkout path is an odd setup.\\\"}]}\",\"ttft_ms\":1898,\"type\":\"result\",\"duration_ms\":42809,\"uuid\":\"f11c0cc2-493b-404f-9c84-40a8fc1e75d1\",\"ttft_stream_ms\":588,\"time_to_request_ms\":73,\"first_content_frame_ms\":588,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 44035,
+      "cost": {
+        "usd": 0.6182105999999999,
+        "inputTokens": 12,
+        "outputTokens": 4319,
+        "cacheReadTokens": 321873,
+        "cacheWriteTokens": 58426,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F25": "limited",
+    "F26": "limited",
+    "F33": "serious",
+    "F34": "serious",
+    "F35": "limited",
+    "F36": "serious",
+    "F37": "limited",
+    "F38": "serious"
+  }
+}

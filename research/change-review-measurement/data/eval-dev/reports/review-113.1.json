@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a243ac400a-1866c-8",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-113.1/repo",
+  "baseName": "main",
+  "base": "d1e2b5aef259e06ee07854647460ff627bcab517",
+  "head": "69b9d59ec10b0a7e2bbdb6f018d3e651d29916cd",
+  "createdAtMs": 1796431691786,
+  "filesChanged": 2,
+  "additions": 9,
+  "deletions": 3,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read scripts/land-pr.sh around the changed lines and every place test/land-pr.test.ts runs the script: the push harness, the log-path test at line 946, and the calls at 224, 851, 908 and 1037. I also searched scripts, src, test and docs for other uses of LAND_PR_LOG. Removing the variable from the environment of `bun install` and of the gated `bun run check` fixes the nested-run case the request describes. The new assertions fail without the script change, because the harness now sets the variable for the outer run and the fake `bun` records it. I did not run the tests.",
+      "reported": 1
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the log redirection, the real gate-slot child process, and the test harnesses that invoke the landing script. The script passes `bash -n`. I did not run the fixture suite because it writes files.",
+      "reported": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Tests that run land-pr.sh without their own LAND_PR_LOG still write their check output into an inherited outer log",
+      "file": "test/land-pr.test.ts",
+      "line": 1037,
+      "failureScenario": "Someone runs the request's own reproduction, `LAND_PR_LOG=<file> bun test test/land-pr.test.ts`, directly instead of through land-pr.sh. Only the push harness (line 615) and the log test (line 948) override the variable. The other invocations (lines 224, 851, 908, 1037) pass `...process.env` through unchanged. Any of them that reaches the check step therefore redirects its fake check output into `<file>` and truncates it, and concurrent tests overwrite each other there. The script change only protects runs nested under land-pr.sh; it does nothing for this case.",
+      "consequence": "nuisance",
+      "trigger": "operator_action",
+      "origin": "pre_existing",
+      "evidence": "...process.env,\n        PATH: `${bin}:${process.env.PATH}`,\n        LIMITLESS_CONFIG_DIR: config,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "was there before this change",
+      "withheldAs": "pre_existing"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Bun can reload LAND_PR_LOG from the worktree’s .env after env removes it",
+      "file": "scripts/land-pr.sh",
+      "line": 74,
+      "failureScenario": "If the operator exports an absolute LAND_PR_LOG path from the landing worktree’s `.env`, the shell opens that path for the outer check. `env -u` removes the variable at process launch, but the gate-slot Bun invocation runs in that worktree with automatic `.env` loading enabled. Its child inherits the restored path, so nested landing tests can truncate the same file while the outer check is writing to it.",
+      "consequence": "data_loss",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "log=\"${LAND_PR_LOG:-${TMPDIR:-/tmp}/land-pr-check.$$.log}\"\nif ! env -u GIT_DIR -u GIT_WORK_TREE -u GIT_COMMON_DIR -u GIT_GRAFT_FILE -u GIT_SHALLOW_FILE -u LAND_PR_LOG bun \"$cli\" gate-slot --name \"land-pr #$pr\" -- bun run check >\"$log\" 2>&1; then",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

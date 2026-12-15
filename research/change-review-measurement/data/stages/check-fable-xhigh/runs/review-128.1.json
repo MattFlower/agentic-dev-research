@@ -1,0 +1,33 @@
+{
+  "report": "review-128.1",
+  "case": "review-128",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F5"
+      ],
+      "printed": "{\"duration_api_ms\":322081,\"stop_reason\":\"end_turn\",\"session_id\":\"96074aaa-eed3-4f72-9d4f-0677290e9286\",\"total_cost_usd\":3.330326,\"usage\":{\"input_tokens\":36,\"cache_creation_input_tokens\":115281,\"cache_read_input_tokens\":1494710,\"output_tokens\":29665,\"output_tokens_details\":{\"thinking_tokens\":24225},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":115281,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1111,\"cache_read_input_tokens\":118967,\"cache_creation_input_tokens\":8362,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":8362},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-fable-5-2\":{\"inputTokens\":36,\"outputTokens\":29665,\"cacheReadInputTokens\":1494710,\"cacheCreationInputTokens\":115281,\"webSearchRequests\":0,\"costUSD\":3.330326,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":24225,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":115281,\"canonicalModel\":\"claude-fable-5-2\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":22,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"`limitless_status` (src/integrations/mcp.ts:278) reads rounds from `getRunDetail` → `reviewRounds` (src/db/store.ts:1694), which threw on a `ci` row before and now returns it, and the unchanged src/integrations/mcp-status.ts:109-115 labels any round \\\\\\\"Review changes …\\\\\\\" by run status alone (its schema never parses `kind`), so the fix would be in older code; test/mcp-proxy.test.ts:366-381 pins the wording only for rounds with no kind.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"Recheck it only when the poller observes a change on that PR: no longer draft, a new head, or closed.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The change narrowed `pendingConflictTriggers` to `state = 'pending'` (src/db/store.ts:1114) and the only requeue, `recheckDraftConflictTriggers`, is called from the poller (src/integrations/github-poller.ts:374), which src/integrations/index.ts:38 never starts with `poll = false`, so startup recovery (src/land/queue.ts:132) no longer sees the draft-skipped trigger that the base query returned; the request asks for poller-only rechecks, so the polling-off case is the author's call.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"an unknown kind is kept as data;\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The new throw at src/pipeline/engine.ts:377 redacts the kind only literally (src/util/proc.ts:661 registers the plain and JSON-escaped forms), so a percent-encoded value reaches the event at :285, the stored error at :345 and the `/api/runs/:id` response via `redactGateData`, none of which decode; but the request keeps the kind as data, nothing in the factory writes a credential into `review_rounds.kind`, and covering the HTTP half means changing the older serializer.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"the engine refuses to execute or deliver a round of an unknown kind, failing it with a clear reason, without throwing in readers.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"src/pipeline/engine.ts:1952 reads `ctx.store.reviewRound` directly, which threw on an unknown kind at base (store.ts:1242 `validateRoundKind`) and no longer does, so `gh pr merge --disable-auto` at :1959 runs on the earlier `conflict` kind before the guarded `stored()` at :1962 refuses the round; the new engine guard misses this one read, and the doc comment at engine.ts:1920 also requires the stored record to match after every await.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":5623,\"type\":\"result\",\"duration_ms\":325050,\"uuid\":\"dea8b6e7-296f-4c53-93d6-e24922afea31\",\"ttft_stream_ms\":2380,\"time_to_request_ms\":52,\"first_content_frame_ms\":2380,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 327375,
+      "cost": {
+        "usd": 3.330326,
+        "inputTokens": 36,
+        "outputTokens": 29665,
+        "cacheReadTokens": 1494710,
+        "cacheWriteTokens": 115281,
+        "models": [
+          "claude-fable-5-2"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "ask",
+    "F2": "ask",
+    "F3": "ask",
+    "F5": "fix"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244628806-120e5-10",
+  "worktree": "~/tempest/change-review-eval/arms/codex-codex/work/review-128.1/repo",
+  "baseName": "main",
+  "base": "a7eaddd36d736fb95e3e6366491cc1d3f6a14355",
+  "head": "5970c6fa279b92d627f61437b6b8721304d87c7d",
+  "createdAtMs": 1796443637766,
+  "filesChanged": 5,
+  "additions": 123,
+  "deletions": 28,
+  "reviewers": [
+    {
+      "agent": "Codex 1",
+      "summary": "I traced unknown round kinds through the store, cap checks, engine resume and delivery paths, and MCP status reporting. I also traced draft deferrals through concurrent lookups and poller restarts, and verified the retry update and query plan with in-memory SQLite. I did not run the repository tests.",
+      "reported": 4
+    },
+    {
+      "agent": "Codex 2",
+      "summary": "I traced unknown round kinds through the store, engine, delivery, and MCP status paths, and draft deferrals through the poller and land queue. I verified the retry race, head comparison, and query plan with in-memory SQLite probes. I did not run the Bun tests because their fixtures write files.",
+      "reported": 5
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "MCP reports an unsupported CI round as a failed review",
+      "file": "src/integrations/mcp-status.ts",
+      "line": 111,
+      "failureScenario": "After rollback, the engine correctly fails a queued ci round. When an operator asks limitless_status about the owning PR, the round list now reaches the MCP reader, but its schema drops kind. If that CI round is the latest, the operator sees “Review changes failed” and guidance about submitting another review verdict, even though the failed work was a CI round.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "if (round && [\"failed\", \"cancelled\"].includes(round.status))\n    return result(\n      `Review changes ${round.status}`,\n      `Inspect review round ${round.runId} with limitless_get_run before submitting another verdict.`,\n    );",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A late lookup failure can undo a confirmed draft deferral",
+      "file": "src/db/store.ts",
+      "line": 1125,
+      "failureScenario": "The land queue and poller can both begin a lookup for the same pending trigger. If one confirms the PR is draft and the other subsequently fails, failConflictLookup still matches the skipped row. It returns the trigger to pending, causing another gh lookup without any PR change. If this was the fifth attempt, it instead replaces the draft reason with the error, so even a later ready observation cannot wake the trigger.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": ".query(`UPDATE conflict_triggers SET attempts = attempts + 1, reason = ?,\n      state = CASE WHEN attempts + 1 >= 5 THEN 'skipped' ELSE 'pending' END,\n      next_attempt_at = CASE WHEN attempts + 1 >= 5 THEN 0 ELSE ? + 60000 * (1 << attempts) END\n      WHERE id = ? AND (state = 'pending' OR (state = 'skipped' AND reason = 'PR is draft'))`)",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "the reviewers disagree on how much it matters: needs an unusual input or timing"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Returning to the trigger’s original head suppresses a requested recheck",
+      "file": "src/db/store.ts",
+      "line": 1107,
+      "failureScenario": "A trigger created at A is deferred as draft. The poller observes draft head B and rechecks it, leaving the original observed_sha at A. If the branch is reset to A while still draft, the poller detects the B-to-A change, but the SQL compares A with the trigger’s original A and wakes zero rows. The requested head-change recheck never runs.",
+      "consequence": "unmet_requirement",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "WHERE pr_url = ? AND state = 'skipped' AND reason = 'PR is draft'\n        AND (? <> 'OPEN' OR ? = 0 OR observed_sha <> ?)`)",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 2"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Every unchanged ready PR adds a full scan of conflict-trigger history",
+      "file": "src/integrations/github-poller.ts",
+      "line": 373,
+      "failureScenario": "For an ordinary open, ready PR, isDraft is false on every poll. Each observation therefore runs the recheck UPDATE even when the PR has no deferred triggers. SQLite scans the unindexed conflict_triggers table for each such PR, so the added synchronous database work grows with both the number of ready PRs and the entire trigger history.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (!same || snap.isDraft === false || snap.state !== \"OPEN\")\n      store.recheckDraftConflictTriggers(pr.url, snap);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A restart can lose the final observation for a deferred trigger",
+      "file": "src/integrations/github-poller.ts",
+      "line": 374,
+      "failureScenario": "The poller commits the MERGED snapshot before waking the deferred trigger. If the daemon exits between those writes, githubTracked excludes the PR on restart because its saved state is MERGED. The startup lookup also excludes the skipped trigger. The row therefore permanently reports 'PR is draft' even though the poller observed the merge. A CLOSED observation has the same failure if the daemon stays down past the seven-day tracking window.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "save(unknown ? (prev?.nudged ?? null) : null);\n    if (!same || snap.isDraft === false || snap.state !== \"OPEN\")\n      store.recheckDraftConflictTriggers(pr.url, snap);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

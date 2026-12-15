@@ -1,0 +1,33 @@
+{
+  "report": "review-093.1",
+  "case": "review-093",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F8",
+        "F13"
+      ],
+      "printed": "{\"duration_api_ms\":33730,\"stop_reason\":\"end_turn\",\"session_id\":\"60972295-c3c2-4f39-913c-b3da9dba315d\",\"total_cost_usd\":0.5396792,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":54997,\"cache_read_input_tokens\":135696,\"output_tokens\":3627,\"output_tokens_details\":{\"thinking_tokens\":2469},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":54997,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1982,\"cache_read_input_tokens\":64592,\"cache_creation_input_tokens\":2453,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2453},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":6,\"outputTokens\":3627,\"cacheReadInputTokens\":135696,\"cacheCreationInputTokens\":54997,\"webSearchRequests\":0,\"costUSD\":0.5396792,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2469,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":54997,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F1\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`FailureExcerpts` keeps the last 39 context lines before each `(fail)` line (it shifts out the oldest), but then cuts the block's characters with `block.slice(0, room)`, which keeps the start. So a long block loses its own `error:`/Expected/Received lines and its closing `(fail)` line. `formatGateOutput` does the same with `failures.slice(0, room)`. That works against the code's own purpose, not against a reading of the request, which only asks for a cap and a note.\\\"},{\\\"key\\\":\\\"F2\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"Every consumer that shows a failed check uses the excerpts before the tail: the land queue log, the deploy gate's error, and `formatGateFeedback` (excerpts first, then a shorter tail, within a similar total size).\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"\\\\\\\"the tail\\\\\\\" can mean whatever tail follows the excerpts, not necessarily the full 6,000-character stored output. Under that reading the land log can reuse the one shared formatter (excerpts, then the last 1,000 characters, at a 9,000 limit), and the land test checks only that the excerpt comes before the tail. The request gives no tail length for the land log.\\\"},{\\\"key\\\":\\\"F8\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"for each bun `(fail)` line and each TAP `not ok` line (ANSI control sequences stripped, as `formatGateFeedback` already does), the lines before it back to the previous test result line or file header\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"The code follows the literal wording: every `(fail)` line is a test result line and gets an excerpt, including the ones in bun's end-of-run summary. That output then counts toward the 10-failure cap like any other, and the request does not ask for summary lines to be skipped or deduplicated.\\\"},{\\\"key\\\":\\\"F13\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"In `formatGateOutput`, `room = limit - 1_000 - OMITTED.length - 3` always sets aside space for the omission note, even though the note is added only when the excerpt is clipped. With a 3,000 limit, an excerpt of 1,940 to about 1,998 characters that would fit with the 1,000-character tail is still cut and marked as left out. The threshold is inconsistent with its own logic; this does not depend on how the request is read.\\\"}]}\",\"ttft_ms\":1861,\"type\":\"result\",\"duration_ms\":34911,\"uuid\":\"59044d91-95d7-41d6-88ac-a7fee2700bfc\",\"ttft_stream_ms\":746,\"time_to_request_ms\":52,\"first_content_frame_ms\":746,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 35889,
+      "cost": {
+        "usd": 0.5396792,
+        "inputTokens": 6,
+        "outputTokens": 3627,
+        "cacheReadTokens": 135696,
+        "cacheWriteTokens": 54997,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F13": "one",
+    "F2": "open",
+    "F8": "open"
+  }
+}

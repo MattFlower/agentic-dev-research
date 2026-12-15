@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2443e02b3-1b5c",
+  "worktree": "~/tempest/change-review-eval/arms/raw-claude/work/review-050.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "claude /code-review",
+      "summary": "",
+      "reported": 6
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "On resume, any linked worktree with no `.git-paths` sidecar is now trusted silently. The check at engine.ts:178-186 calls `recordWorktree`, which records whatever the worktree's `.git` pointer resolves to at that moment. Before this change, `trustedEnv` failed closed with \"Missing trusted Git paths\". docs/ARCHITECTURE.md says \"Pre-existing linked worktrees without a trusted record fail closed and must be recreated\" and that the paths are recorded \"at creation\". Fix: keep failing closed, for example by marking the run needs_human or asking for the worktree to be recreated. If migration is really wanted, check the recorded admin/common dirs against the factory cache (`cachePath`/`worktreeOwner`) before writing the sidecar.",
+      "file": "src/pipeline/engine.ts",
+      "line": 178,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "`recordWorktree` runs plain `sh git rev-parse` in a worktree that agents have already used. This happens with no hardening and no trusted env. The sidecar is meant to be written before any candidate runs (command.ts:33), but here the paths come from Git discovery in a checkout an agent may have changed. Fix: do not derive trust from discovery after the agent has run. Rebuild the expected paths from factory-owned state (the cache path plus `worktrees/<name>`) and check them against the discovered ones.",
+      "file": "src/pipeline/engine.ts",
+      "line": 184,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F3",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "The new 'missing' test case deletes the sidecar of a run whose implementer has already run, then expects the run to succeed. This locks in the unsafe behaviour above as correct. The existing git-integrity test (test/git-integrity.test.ts:2158) asserts that a missing record throws \"Missing trusted Git paths\", so the two tests now encode opposite intents. Fix: expect needs_human or failed for a missing record, or only allow migration for worktrees whose dirs check out against the factory cache.",
+      "file": "test/pipeline.test.ts",
+      "line": 6714,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The migration only runs when `.git` is a regular file. If `.git` is a symlink, the check is skipped and the run then fails later inside `trustedEnv` with a generic \"Missing trusted Git paths\" error. If `recordWorktree` itself fails (for example the admin dir was pruned), the run fails with a raw CommandError from rev-parse. Neither error tells the operator the worktree must be recreated. Fix: catch errors here and throw a NeedsHumanError (or a clear message) saying the legacy worktree must be recreated.",
+      "file": "src/pipeline/engine.ts",
+      "line": 181,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The architecture doc still says pre-existing linked worktrees without a record \"fail closed and must be recreated\" and that records are made \"at creation\". This change contradicts both statements. AGENTS.md says to read docs/ARCHITECTURE.md before structural changes, and this changes a documented security invariant without updating the doc. Fix: either drop the behaviour change or update the doc to describe and justify the resume-time migration.",
+      "file": "docs/ARCHITECTURE.md",
+      "line": 252,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The message \"recorded legacy worktree\" is logged at the default level and starts in lowercase. Nearby resume messages (such as \"Resuming at phase\") use \"warn\". A change to the security trust anchor should stand out in the run's event log. Fix: log at \"warn\" and match the capitalisation used in the surrounding messages.",
+      "file": "src/pipeline/engine.ts",
+      "line": 185,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    }
+  ],
+  "notes": []
+}

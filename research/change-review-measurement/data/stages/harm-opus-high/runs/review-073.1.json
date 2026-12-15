@@ -1,0 +1,41 @@
+{
+  "report": "review-073.1",
+  "case": "review-073",
+  "runs": [
+    {
+      "asked": [
+        "F25",
+        "F26",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38"
+      ],
+      "printed": "{\"duration_api_ms\":19099,\"stop_reason\":\"end_turn\",\"session_id\":\"3cb4b65b-96c7-4582-b737-b5468d921828\",\"total_cost_usd\":0.414702,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":45407,\"cache_read_input_tokens\":66050,\"output_tokens\":1911,\"output_tokens_details\":{\"thinking_tokens\":936},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":45407,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1578,\"cache_read_input_tokens\":54002,\"cache_creation_input_tokens\":3453,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3453},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":1911,\"cacheReadInputTokens\":66050,\"cacheCreationInputTokens\":45407,\"webSearchRequests\":0,\"costUSD\":0.414702,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":936,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":45407,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F33\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The `mcp` command in main.ts starts startStdio without loadConfig, so the proxy has no registered credentials and a provider key in a run title, question or backend error goes to the agent unchanged; this needs a key to end up in run text, which is uncommon.\\\"},{\\\"key\\\":\\\"F36\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"This is the same gap as F33: the stdio process never registers credentials, so a run title holding a provider key reaches the agent through limitless_get_run, while digest on the same machine withholds it; it only happens when the key is in stored run text.\\\"},{\\\"key\\\":\\\"F38\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"privateOutputData only checks string fields and checks each one alone, so a denylisted number or a hostname split across output chunks reaches the agent; this needs event data shaped that way.\\\"},{\\\"key\\\":\\\"F34\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"decoded() does not undo JSON's escaped slash or strip colour codes, so a denylisted endpoint written either way gets past both the MCP filter and the publication check; it only appears in diagnostics that use those encodings.\\\"},{\\\"key\\\":\\\"F37\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"GET /api/land?run= returns land reasons unfiltered, but that is the owner's own REST API, which already returned full rows and was never under the MCP privacy filter, and it needs a private hostname in a blocked-land reason.\\\"},{\\\"key\\\":\\\"F26\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"With the non-default `[github] poll = false`, status keeps saying \\\\\\\"PR state unknown\\\\\\\" and \\\\\\\"Inspect the PR\\\\\\\", which tells the agent what to do, so the cost is confusion and extra checking rather than a silently skipped job.\\\"},{\\\"key\\\":\\\"F25\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Status deliberately drops state and next action only when the privacy policy file cannot be read; the agent gets less detail but no data leaks or is lost, and limitless_get_run is still available.\\\"},{\\\"key\\\":\\\"F35\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The installer only prints the checkout path to the operator's own terminal, it already printed that path several times before this change, and it only matters if a credential is literally part of a directory name.\\\"}]}\",\"ttft_ms\":2172,\"type\":\"result\",\"duration_ms\":20104,\"uuid\":\"3bf0e1c3-ed05-468f-8871-10159272ff5d\",\"ttft_stream_ms\":811,\"time_to_request_ms\":47,\"first_content_frame_ms\":811,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 21929,
+      "cost": {
+        "usd": 0.414702,
+        "inputTokens": 4,
+        "outputTokens": 1911,
+        "cacheReadTokens": 66050,
+        "cacheWriteTokens": 45407,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F25": "limited",
+    "F26": "limited",
+    "F33": "serious",
+    "F34": "serious",
+    "F35": "limited",
+    "F36": "serious",
+    "F37": "limited",
+    "F38": "serious"
+  }
+}

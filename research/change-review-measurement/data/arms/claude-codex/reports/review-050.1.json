@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244a8d135-612e",
+  "worktree": "~/tempest/change-review-eval/arms/claude-codex/work/review-050.1/repo",
+  "baseName": "main",
+  "base": "b821d762ee9740c9b5845e9af9cee958ec884361",
+  "head": "d726e0e0627450f98f3f2eb33f9fabf39b4729f4",
+  "createdAtMs": 1796448244021,
+  "filesChanged": 2,
+  "additions": 59,
+  "deletions": 3,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the new resume hook in executeScopedRun (src/pipeline/engine.ts:166-186). I checked it against recordWorktree and trustedEnv in src/git/command.ts, the createWorktree and removeWorktree record handling in src/git/repos.ts, and the catch-block delivery paths in engine.ts (lines 257-330). The hook runs after the early `needsHumanReason` throw, so a resumed run that already needs a human goes straight to draft delivery, and that delivery still has no trusted-paths record. I did not run the test suite: the session was in read-only plan mode.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced worktree creation, checkpoint recovery, draft delivery, and Git’s validation of the sidecar. The new test covers a parked loop checkpoint, but two other resume paths still reach Git without a record. I attempted `bun run check`, but it stopped at lint because Biome was unavailable, so typechecking and tests did not run.",
+      "reported": 6
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Legacy worktree is recorded only after the early needs-human throw, so a resumed needs-human run still fails at draft delivery with 'Missing trusted Git paths'",
+      "file": "src/pipeline/engine.ts",
+      "line": 178,
+      "failureScenario": "The previous release left a run with `state.needsHumanReason` set, and its worktree has no `.git-paths` record. For example, the daemon stopped while the run was opening its draft PR, so the run is resumed. On restart, executeScopedRun throws `NeedsHumanError` at line 173, before the new recording block at line 178 is reached. The catch block then calls `deliver(ctx, false)`, or `deliverVerifiedDraft` when `verifiedFailure` holds. Both use worktreeGit, and trustedEnv still throws 'Missing trusted Git paths'. The error is only logged as a warning ('Could not open draft PR'), the run ends needs_human without its draft PR, and no 'recorded legacy worktree' line is written. This is the incident case the request names: '1 needs_human run failed at delivery after its work was done'. The new test does not cover it, because it only parks a run in the loop phase.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "if (ctx.state.needsHumanReason) throw new NeedsHumanError(ctx.state.needsHumanReason);\n    ctx.state.flow ??= \"build\";\n    await ctx.save();\n    if (ctx.state.flow === \"verify-change\" && ctx.state.phase !== \"prepare\" && !ctx.state.verification)\n      throw new Error(\"Verification state is missing its recorded PR revisions\");\n    const worktree = ctx.state.worktreePath;\n    if (\n      worktree &&\n      lstatSync(join(worktree, \".git\"), { throwIfNoEntry: false })?.isFile() &&\n      !lstatSync(`${resolve(worktree)}.git-paths`, { throwIfNoEntry: false })\n    ) {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "An interrupted prepare cannot recover a worktree whose path was not checkpointed",
+      "file": "src/git/repos.ts",
+      "line": 301,
+      "failureScenario": "The old daemon creates the linked worktree and stops before prepare persists `ctx.state.worktreePath`. On restart the registration block sees no path. `createWorktree` independently finds the existing directory by run ID and immediately calls hardened Git there. That call fails with `Missing trusted Git paths` before prepare can save the path.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "const head = await worktreeGit([\"git\", \"rev-parse\", \"HEAD\"], { cwd: path });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A restart after successful registration can lose the required log event",
+      "file": "src/pipeline/engine.ts",
+      "line": 185,
+      "failureScenario": "If the daemon stops after the complete sidecar is written but before the event is inserted, the next resume sees the valid record and skips the whole block. The run can finish with zero `recorded legacy worktree` events.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "await recordWorktree(worktree);\n      ctx.log(`recorded legacy worktree: ${worktree}`);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Inherited Git environment variables can permanently misregister a valid legacy checkout",
+      "file": "src/git/command.ts",
+      "line": 36,
+      "failureScenario": "If the restarted daemon inherits `GIT_DIR` pointing to another valid repository, `sh` passes it to `rev-parse`. Registration writes that repository’s directories into the legacy sidecar and logs success. Hardened Git then rejects the unrelated administration directory. Restarting with a clean environment does not recover the run because the incorrect record now exists.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "const r = await sh(cmd, { cwd });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An interrupted sidecar write leaves a legacy run unable to retry migration",
+      "file": "src/git/command.ts",
+      "line": 38,
+      "failureScenario": "Registration creates the final sidecar directly. If the daemon dies after file creation but before the contents are written, or the write fails partway through, an empty or partial file remains. Every subsequent resume skips registration because the file exists, then fails when hardened Git parses it as JSON.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "writeFileSync(`${resolve(cwd)}.git-paths`, JSON.stringify(dirs));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Legacy-worktree detection disagrees with trustedEnv for a dangling-symlink record and a symlinked .git, so those runs still fail",
+      "file": "src/pipeline/engine.ts",
+      "line": 181,
+      "failureScenario": "The new check uses `lstatSync`. trustedEnv uses `existsSync(record)` (which follows symlinks) and `isDirectory() === false`. Case 1: `<worktree>.git-paths` is a dangling symlink. The new check sees an entry and skips recording, then trustedEnv's existsSync returns false and the run fails with 'Missing trusted Git paths'. Case 2: `.git` is a symlink. `lstat().isFile()` is false, so recording is skipped, yet trustedEnv treats the worktree as linked and throws. In both cases the run fails the same way it did before the fix.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "lstatSync(join(worktree, \".git\"), { throwIfNoEntry: false })?.isFile() &&\n      !lstatSync(`${resolve(worktree)}.git-paths`, { throwIfNoEntry: false })",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Migration trusts repository paths supplied by an already-used checkout",
+      "file": "src/pipeline/engine.ts",
+      "line": 184,
+      "failureScenario": "A legacy checkout can have a regular `.git` file and internally consistent administration metadata that selects a different repository as its common directory. `recordWorktree` asks Git in that checkout which directories to trust. It never checks them against the run’s owning repository or its worktree registration. Subsequent backlink checks can therefore pass against the same altered metadata, and factory Git operations can update refs in the wrong repository.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "await recordWorktree(worktree);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

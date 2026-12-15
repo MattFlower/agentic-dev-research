@@ -1,0 +1,37 @@
+{
+  "report": "review-070.1",
+  "case": "review-070",
+  "runs": [
+    {
+      "asked": [
+        "F24",
+        "F25",
+        "F27",
+        "F29",
+        "F30",
+        "F31"
+      ],
+      "printed": "{\"duration_api_ms\":28179,\"stop_reason\":\"end_turn\",\"session_id\":\"069fd1c1-96cb-4575-bfe6-6f55a6b719dc\",\"total_cost_usd\":0.01388557,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":51521,\"cache_read_input_tokens\":66297,\"output_tokens\":5836,\"output_tokens_details\":{\"thinking_tokens\":4743},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":51521,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2632,\"cache_read_input_tokens\":54249,\"cache_creation_input_tokens\":9320,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":9320},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":4,\"outputTokens\":5836,\"cacheReadInputTokens\":66297,\"cacheCreationInputTokens\":51521,\"webSearchRequests\":0,\"costUSD\":0.01388557,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":4743,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":51521,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F25\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The digest prints question and error text unredacted for the GitHub webhook secret and Discord bot token, because loadConfig never registers them, so a secret that appears in a question or error reaches the new agent session at each session start.\\\"},{\\\"key\\\":\\\"F27\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Same registration gap as F25, with a concrete case: a stored question containing GITHUB_WEBHOOK_SECRET is printed in full by the digest even though the setup CLI masks that value.\\\"},{\\\"key\\\":\\\"F31\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A bare numeric run argument falls back to runForPr, which takes the newest matching PR across all repositories, so with two repos each holding an approved open PR #7 the merge queue can land the wrong repository's PR, which cannot be undone.\\\"},{\\\"key\\\":\\\"F29\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The 200-character title cut in the feed trigger happens before digest redaction, so a credential straddling that boundary is only partly present and passes the literal-match redaction, exposing most of the secret to the agent.\\\"},{\\\"key\\\":\\\"F30\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The status tool returns the land reason verbatim, but that reason already came back unredacted from the existing API, and the stated scope of private strings excludes the MCP surface, so it needs a blocked land against a base branch that is itself a private string.\\\"},{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"MCP approvals are recorded as reviewer 'human' and feed text says 'by human', but landing uses the recorded approval whatever its reviewer, so the effect is a misattributed record rather than a bypassed check.\\\"}]}\",\"ttft_ms\":13774,\"type\":\"result\",\"duration_ms\":29171,\"uuid\":\"ca7bdee6-95ee-44ea-818d-a4369c03cff4\",\"ttft_stream_ms\":634,\"time_to_request_ms\":44,\"first_content_frame_ms\":634,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 30234,
+      "cost": {
+        "usd": 0.01388557,
+        "inputTokens": 4,
+        "outputTokens": 5836,
+        "cacheReadTokens": 66297,
+        "cacheWriteTokens": 51521,
+        "models": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F24": "limited",
+    "F25": "serious",
+    "F27": "serious",
+    "F29": "serious",
+    "F30": "limited",
+    "F31": "serious"
+  }
+}

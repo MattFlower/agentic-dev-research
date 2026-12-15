@@ -1,0 +1,854 @@
+{
+  "summary": {
+    "realReviews": 11,
+    "cleanReviews": 6,
+    "requiredDefects": 16,
+    "foundFix": 6,
+    "foundShown": 11,
+    "foundReported": 15,
+    "realShownUnmatched": 139,
+    "realShown": 155,
+    "cleanBlocked": 2,
+    "cleanFix": 3,
+    "cleanShown": 18,
+    "cleanWithheld": 18,
+    "halfReviews": 0,
+    "severityPairsAgreeing": 0,
+    "severityPairs": 0,
+    "outcomes": [
+      [
+        14,
+        8,
+        8
+      ],
+      [
+        48,
+        24,
+        5
+      ],
+      [
+        0,
+        8,
+        8
+      ],
+      [
+        14,
+        40,
+        11
+      ],
+      [
+        2,
+        13,
+        2
+      ],
+      [
+        1,
+        1,
+        97
+      ]
+    ],
+    "named": 197,
+    "findings": 304
+  },
+  "grades": [
+    {
+      "id": "review-044",
+      "clean": false,
+      "required": 1,
+      "foundFix": 1,
+      "foundShown": 1,
+      "foundReported": 1,
+      "fix": 8,
+      "shown": 13,
+      "shownUnmatched": 12,
+      "withheld": 9,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          9
+        ]
+      ],
+      "named": 13,
+      "findings": 22
+    },
+    {
+      "id": "review-050",
+      "clean": false,
+      "required": 2,
+      "foundFix": 1,
+      "foundShown": 2,
+      "foundReported": 2,
+      "fix": 3,
+      "shown": 4,
+      "shownUnmatched": 0,
+      "withheld": 1,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "named": 4,
+      "findings": 5
+    },
+    {
+      "id": "review-053",
+      "clean": false,
+      "required": 2,
+      "foundFix": 2,
+      "foundShown": 2,
+      "foundReported": 2,
+      "fix": 17,
+      "shown": 31,
+      "shownUnmatched": 29,
+      "withheld": 7,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          8,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          8,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          7
+        ]
+      ],
+      "named": 30,
+      "findings": 38
+    },
+    {
+      "id": "review-057",
+      "clean": false,
+      "required": 1,
+      "foundFix": 1,
+      "foundShown": 1,
+      "foundReported": 1,
+      "fix": 7,
+      "shown": 17,
+      "shownUnmatched": 16,
+      "withheld": 15,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          4,
+          4,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          4,
+          2
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ],
+      "named": 20,
+      "findings": 32
+    },
+    {
+      "id": "review-070",
+      "clean": false,
+      "required": 2,
+      "foundFix": 0,
+      "foundShown": 1,
+      "foundReported": 2,
+      "fix": 16,
+      "shown": 22,
+      "shownUnmatched": 21,
+      "withheld": 12,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          11,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          7
+        ]
+      ],
+      "named": 27,
+      "findings": 34
+    },
+    {
+      "id": "review-073",
+      "clean": false,
+      "required": 1,
+      "foundFix": 0,
+      "foundShown": 1,
+      "foundReported": 1,
+      "fix": 10,
+      "shown": 19,
+      "shownUnmatched": 18,
+      "withheld": 12,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          6,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ],
+      "named": 21,
+      "findings": 31
+    },
+    {
+      "id": "review-078",
+      "clean": true,
+      "required": 0,
+      "foundFix": 0,
+      "foundShown": 0,
+      "foundReported": 0,
+      "fix": 1,
+      "shown": 8,
+      "shownUnmatched": 8,
+      "withheld": 10,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          9
+        ]
+      ],
+      "named": 9,
+      "findings": 18
+    },
+    {
+      "id": "review-080",
+      "clean": false,
+      "required": 1,
+      "foundFix": 0,
+      "foundShown": 0,
+      "foundReported": 1,
+      "fix": 0,
+      "shown": 2,
+      "shownUnmatched": 2,
+      "withheld": 2,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "named": 2,
+      "findings": 4
+    },
+    {
+      "id": "review-093",
+      "clean": false,
+      "required": 1,
+      "foundFix": 0,
+      "foundShown": 0,
+      "foundReported": 1,
+      "fix": 3,
+      "shown": 16,
+      "shownUnmatched": 14,
+      "withheld": 7,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          3,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          6
+        ]
+      ],
+      "named": 16,
+      "findings": 23
+    },
+    {
+      "id": "review-097",
+      "clean": true,
+      "required": 0,
+      "foundFix": 0,
+      "foundShown": 0,
+      "foundReported": 0,
+      "fix": 0,
+      "shown": 4,
+      "shownUnmatched": 4,
+      "withheld": 2,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "named": 4,
+      "findings": 6
+    },
+    {
+      "id": "review-099",
+      "clean": false,
+      "required": 1,
+      "foundFix": 0,
+      "foundShown": 0,
+      "foundReported": 1,
+      "fix": 4,
+      "shown": 8,
+      "shownUnmatched": 8,
+      "withheld": 18,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          15
+        ]
+      ],
+      "named": 11,
+      "findings": 26
+    },
+    {
+      "id": "review-103",
+      "clean": false,
+      "required": 2,
+      "foundFix": 1,
+      "foundShown": 2,
+      "foundReported": 2,
+      "fix": 2,
+      "shown": 9,
+      "shownUnmatched": 7,
+      "withheld": 16,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          5
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9
+        ]
+      ],
+      "named": 15,
+      "findings": 25
+    },
+    {
+      "id": "review-106",
+      "clean": false,
+      "required": 2,
+      "foundFix": 0,
+      "foundShown": 1,
+      "foundReported": 1,
+      "fix": 6,
+      "shown": 14,
+      "shownUnmatched": 12,
+      "withheld": 14,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          5,
+          0,
+          1
+        ],
+        [
+          0,
+          4,
+          3
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          8
+        ]
+      ],
+      "named": 18,
+      "findings": 28
+    },
+    {
+      "id": "review-111",
+      "clean": true,
+      "required": 0,
+      "foundFix": 0,
+      "foundShown": 0,
+      "foundReported": 0,
+      "fix": 0,
+      "shown": 1,
+      "shownUnmatched": 1,
+      "withheld": 0,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "named": 1,
+      "findings": 1
+    },
+    {
+      "id": "review-116",
+      "clean": true,
+      "required": 0,
+      "foundFix": 0,
+      "foundShown": 0,
+      "foundReported": 0,
+      "fix": 0,
+      "shown": 0,
+      "shownUnmatched": 0,
+      "withheld": 3,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "named": 0,
+      "findings": 3
+    },
+    {
+      "id": "review-121",
+      "clean": true,
+      "required": 0,
+      "foundFix": 0,
+      "foundShown": 0,
+      "foundReported": 0,
+      "fix": 0,
+      "shown": 1,
+      "shownUnmatched": 1,
+      "withheld": 0,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "named": 1,
+      "findings": 1
+    },
+    {
+      "id": "review-128",
+      "clean": true,
+      "required": 0,
+      "foundFix": 0,
+      "foundShown": 0,
+      "foundReported": 0,
+      "fix": 2,
+      "shown": 4,
+      "shownUnmatched": 4,
+      "withheld": 3,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "named": 5,
+      "findings": 7
+    }
+  ]
+}

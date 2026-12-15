@@ -1,0 +1,95 @@
+{
+  "report": "review-044.1",
+  "case": "review-044",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":79378,\"stop_reason\":\"end_turn\",\"session_id\":\"b7b39d2c-1b00-41f0-b060-0894cb26644a\",\"total_cost_usd\":0.6661646,\"usage\":{\"input_tokens\":20,\"cache_creation_input_tokens\":117298,\"cache_read_input_tokens\":817526,\"output_tokens\":11518,\"output_tokens_details\":{\"thinking_tokens\":6724},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":117298,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":4,\"output_tokens\":2073,\"cache_read_input_tokens\":125868,\"cache_creation_input_tokens\":3477,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3477},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":20,\"outputTokens\":11518,\"cacheReadInputTokens\":817526,\"cacheCreationInputTokens\":117298,\"webSearchRequests\":0,\"costUSD\":0.6661646,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":6724,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":117298,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":17,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F1\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"A slot wait budget is spent once per provider in an invocation, across all its models.\\\",\\\"source\\\":\\\"docs/GUIDE.md:524\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"Every policy or preference write aborts one global revision signal, and `invoke` then clears `busy`, does not count the attempt and recomputes the full wait budget, even for an unrelated cell or an identical PUT.\\\"},{\\\"key\\\":\\\"F2\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"it does not hot-reload the daemon or remove operator overrides.\\\",\\\"source\\\":\\\"docs/GUIDE.md:733\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The change made `Factory.policy` return the router's policy including operator cells, so `data.policy` now has them while the proposed side at `eval.ts:75` is only code plus evals, and the diff shows overrides being replaced.\\\"},{\\\"key\\\":\\\"F3\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`setCell` with null on an unset cell still has `writeRouting` insert a null-to-null history row, then calls `setPolicy` (aborting the revision) and publishes, and no comment or test asserts that no-op behaviour.\\\"},{\\\"key\\\":\\\"F4\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"`target`: a pinned model such as `codex/sol`. Without it, the finder is routed by the review policy.\\\",\\\"source\\\":\\\"docs/GUIDE.md:580\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"Finder and single-verifier targets are passed as `constraints.prefer`, which the new `edited` check discards when the changed review cell omits them, so the pinned model is neither considered as an extra candidate nor moved to the front.\\\"},{\\\"key\\\":\\\"F5\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`--role ''` parses to an empty string, which is falsy in both the unknown-role check and the row filter in `src/cli/routing.ts`, so every cell is printed.\\\"},{\\\"key\\\":\\\"F6\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"A stored `until` of 8640000000000001 passes the future check at load, and the added `toISOString()` (reached only by preview) throws `RangeError`, which the HTTP handler returns as a 400, although such a timestamp is a very unlikely input.\\\"},{\\\"key\\\":\\\"F7\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"if the operator's new cell no longer contains a run's current implementer, its next implement round routes from the new cell instead of staying on the removed model.\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`changedCells` lives only in memory and a reset deletes the row, so after a restart the cell is not marked edited and the saved Luna implementer is added outside the chain and moved to the front.\\\"},{\\\"key\\\":\\\"F8\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"The current implementer stays first in every mode: escalation never falls back to a model\\\\n    // that already failed, even a free one.\\\",\\\"source\\\":\\\"src/router/router.ts:363\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`changedCells` is only ever added to, including at startup for operator cells that differ from the base, so a later escalated implementer or non-default effort outside the cell loses `prefer` and can fall back to the cell's model, and no test asserts that for a target the edit did not remove.\\\"}]}\",\"ttft_ms\":4179,\"type\":\"result\",\"duration_ms\":81374,\"uuid\":\"54e7de68-1e24-46c0-b243-68ec0f140299\",\"ttft_stream_ms\":548,\"time_to_request_ms\":51,\"first_content_frame_ms\":548,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 82545,
+      "cost": {
+        "usd": 0.6661646,
+        "inputTokens": 20,
+        "outputTokens": 11518,
+        "cacheReadTokens": 817526,
+        "cacheWriteTokens": 117298,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F16",
+        "F17"
+      ],
+      "printed": "{\"duration_api_ms\":118360,\"stop_reason\":\"end_turn\",\"session_id\":\"4a637068-bfc7-46b3-a940-aa566b704a16\",\"total_cost_usd\":0.7384634000000001,\"usage\":{\"input_tokens\":20,\"cache_creation_input_tokens\":122520,\"cache_read_input_tokens\":838734,\"output_tokens\":16447,\"output_tokens_details\":{\"thinking_tokens\":11235},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":122520,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2144,\"cache_read_input_tokens\":129833,\"cache_creation_input_tokens\":4734,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4734},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":20,\"outputTokens\":16447,\"cacheReadInputTokens\":838734,\"cacheCreationInputTokens\":122520,\"webSearchRequests\":0,\"costUSD\":0.7384634000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":11235,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":122520,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":18,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F9\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`reset --all` (src/cli/routing.ts, new code) sends one DELETE per cell and then one for `prefer`, and each commits and swaps the live router on its own, so a run can see a partial reset and a later failure leaves it in place; routing-cli.test.ts checks that the DELETEs are sent but says nothing to accept partial state.\\\"},\\n{\\\"key\\\":\\\"F10\\\",\\\"holds\\\":\\\"no\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"drop\\\",\\\"why\\\":\\\"`setCell` does not refresh alerts itself, but the running daemon's scheduler calls `tracker.refreshAlerts()` every 2 seconds (src/scheduler.ts:56,102) and `/api/alerts` calls it on load, so the fallback text is recomputed and republished without waiting for another routing or telemetry event.\\\"},\\n{\\\"key\\\":\\\"F11\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"The **Models** page shows the catalog (tier, vendor, origin, prices, supported efforts) and the\\\\neffective policy.\\\",\\\"source\\\":\\\"docs/GUIDE.md:535\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"Models.tsx fetches the policy only on mount and the unchanged ui/store.ts ignores `routing` messages, so the older page goes stale now that the new edit commands can change the policy while it is open.\\\"},\\n{\\\"key\\\":\\\"F12\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"Changes take effect on the next model call, including ongoing runs.\\\",\\\"source\\\":\\\"docs/GUIDE.md:499\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The unchanged concierge picks its target, waits for a slot on the timeout signal alone and never reads `policyRevision`, so a live edit leaves the queued chat calling the removed model; the request's in-flight requirement speaks of runs, not chats.\\\"},\\n{\\\"key\\\":\\\"F13\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"Reject with a message that names the entry: an unknown or retired id (give the reason)\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The older `resolveTarget` puts the rejected ID in its error and the HTTP handler returns it unredacted, which the new `routing set` command now reaches; naming the bad entry is requested, although nothing says a registered credential should appear unmasked.\\\"},\\n{\\\"key\\\":\\\"F14\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The new code stores the note verbatim in the current row and history, returns it and publishes it over SSE with no redaction; the request's append-only history covers keeping notes, not keeping credentials unmasked, and masking before the write would leave history and publication intact.\\\"},\\n{\\\"key\\\":\\\"F16\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"Changes take effect on the next model call, including ongoing runs.\\\",\\\"source\\\":\\\"docs/GUIDE.md:499\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"This is the same path as F12: `tracker.acquire` in the unchanged src/concierge.ts neither aborts on a policy edit nor re-routes after admission or preflight, so the chat can time out on the old provider or call the removed model.\\\"},\\n{\\\"key\\\":\\\"F17\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"After two failing rounds on one model, the implementer escalates to a\\\\na stronger tier (or to any model not yet tried).\\\",\\\"source\\\":\\\"docs/GUIDE.md:77\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The unchanged engine.ts resets `roundsOnImplementer` only on escalation, so after a live edit moves A to B, B's first failure brings the count to 2; quota or availability fallback could already switch models this way, but the routing edit is a new way to do it.\\\"}\\n]}\",\"ttft_ms\":3906,\"type\":\"result\",\"duration_ms\":120219,\"uuid\":\"271381b9-a805-4edd-a1ea-08fae1586465\",\"ttft_stream_ms\":623,\"time_to_request_ms\":56,\"first_content_frame_ms\":624,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 121376,
+      "cost": {
+        "usd": 0.7384634000000001,
+        "inputTokens": 20,
+        "outputTokens": 16447,
+        "cacheReadTokens": 838734,
+        "cacheWriteTokens": 122520,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F18",
+        "F19"
+      ],
+      "printed": "{\"duration_api_ms\":60631,\"stop_reason\":\"end_turn\",\"session_id\":\"e3f9de4a-ffef-4e1b-aaee-bfac63ce6ebc\",\"total_cost_usd\":0.534375,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":99215,\"cache_read_input_tokens\":527070,\"output_tokens\":8478,\"output_tokens_details\":{\"thinking_tokens\":5539},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":99215,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2207,\"cache_read_input_tokens\":109625,\"cache_creation_input_tokens\":1637,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1637},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":14,\"outputTokens\":8478,\"cacheReadInputTokens\":527070,\"cacheCreationInputTokens\":99215,\"webSearchRequests\":0,\"costUSD\":0.534375,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":5539,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":99215,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":9,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F18\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"`\\\\\\\"free_first\\\\\\\"` tries free local models first for Dependabot runs. `\\\\\\\"policy\\\\\\\"` routes them normally.\\\",\\n      \\\"source\\\": \\\"docs/GUIDE.md:164\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The edit clears the sticky preference (router.ts:260-262), but the billing fallback (router.ts:349-351) still adds `omlx/qwen-flash` and ranks it ahead of paid `codex/sol`, which misses the request's sticky-implementer rule; free-first is documented as deliberate, including free models the policy does not name (GUIDE.md:460-461), so the author has to decide which rule wins.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F19\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"before\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"drop\\\",\\n      \\\"why\\\": \\\"The new preview command does print the stored reason unescaped (routing.ts:57), but `limitless providers` already wrote the same stored `exhaustedReason` raw to the terminal before this change (base src/cli/main.ts:466), and the request does not ask for output sanitising.\\\"\\n    }\\n  ]\\n}\",\"ttft_ms\":2580,\"type\":\"result\",\"duration_ms\":62405,\"uuid\":\"f8a9a611-b7e8-4511-aa97-22fba116765d\",\"ttft_stream_ms\":401,\"time_to_request_ms\":58,\"first_content_frame_ms\":401,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 63526,
+      "cost": {
+        "usd": 0.534375,
+        "inputTokens": 14,
+        "outputTokens": 8478,
+        "cacheReadTokens": 527070,
+        "cacheWriteTokens": 99215,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "fix",
+    "F10": "withheld",
+    "F11": "ask",
+    "F12": "ask",
+    "F13": "ask",
+    "F14": "fix",
+    "F16": "ask",
+    "F17": "ask",
+    "F18": "ask",
+    "F19": "follow_up",
+    "F2": "fix",
+    "F3": "fix",
+    "F4": "fix",
+    "F5": "fix",
+    "F6": "fix",
+    "F7": "fix",
+    "F8": "fix",
+    "F9": "fix"
+  }
+}

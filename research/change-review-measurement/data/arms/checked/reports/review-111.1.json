@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a24c49e151-13fce-a",
+  "worktree": "~/tempest/change-review-eval/arms/checked/work/review-111.1/repo",
+  "baseName": "main",
+  "base": "c4025372f8c1fc444700e46a657a65e72ebbb2cf",
+  "head": "f9e82e593805cf8c1b691572103f6ab061ffc015",
+  "createdAtMs": 1796576239953,
+  "filesChanged": 4,
+  "additions": 22,
+  "deletions": 9,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the new `scratchEnv` helper and every place that calls it: `runConfined` in sandbox.ts, `codex.ts` lines 625 and 822, and `claude.ts` line 359. I also searched the code for any other place that points `TMPDIR` at private scratch (`preview.ts` and `evals/implement.ts`) and checked the new and changed tests in sandbox.test.ts and scratch.test.ts. `TMPPREFIX` is a filename prefix, so `<scratch>/zsh` makes zsh write `<scratch>/zshXXXX` directly in the scratch directory, which already exists and is writable. Codex and Claude both build their environments with `scratchEnv(spec)`, so they get the variable through the same single helper. The preview server still sets `TMPDIR` by hand, but it runs unconfined with `runProcess` rather than inside Seatbelt, and the request didn't name it. I didn't run the Seatbelt or zsh probe test, and I couldn't confirm that the Claude and Codex CLIs pass `TMPPREFIX` through to their shell tools; nothing in the repository filters it out.",
+      "reported": 0
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the scratch environment through confined commands, both agent launchers, and preview startup. The confined-command and agent paths use the shared helper, but preview commands still omit TMPPREFIX. I checked the regression test statically because the current sandbox denied nested Seatbelt execution.",
+      "reported": 2
+    }
+  ],
+  "checker": "Claude",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Preview commands still use zsh’s system temp prefix",
+      "file": "src/pipeline/preview.ts",
+      "line": 174,
+      "failureScenario": "A preview build, seed, or serve command invokes zsh with a here-document. startPreview creates private scratch and sets TMPDIR directly, bypassing scratchEnv. With TMPPREFIX absent from the parent environment, zsh creates its temporary file outside preview scratch. If the system temp directory denies writes, the command fails.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "Object.assign(env, {\n      HOME: scratch,\n      TMPDIR: scratch,\n      TMP: scratch,\n      TEMP: scratch,\n      LIMITLESS_NO_SCHEDULER: \"1\",\n    });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "the check found the code behaved this way before the change",
+      "withheldAs": "pre_existing",
+      "check": {
+        "holds": "yes",
+        "cause": "before",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "`startPreview` in src/pipeline/preview.ts:172-178 does set TMPDIR/TMP/TEMP to scratch directly without TMPPREFIX, but the change did not touch this file. Preview build, seed and serve run through plain `runProcess`/`spawn` of `/bin/sh` with no Seatbelt, so the system temp directory stays writable and the zsh here-doc failure does not occur. The request names only `runConfined` and the Codex/Claude agent environments as the places to fix."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The negative control can reload TMPPREFIX from a login profile",
+      "file": "test/sandbox.test.ts",
+      "line": 116,
+      "failureScenario": "On a Mac with an exported ZDOTDIR and a .zshenv there that sets TMPPREFIX=\"$TMPDIR/zsh\", agentEnv() preserves ZDOTDIR. The negative control unsets TMPPREFIX in the parent shell, then launches zsh -lc, which reads .zshenv and restores the writable prefix. The here-document succeeds and the nonzero-exit assertion fails even though the production fix works.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const command = \"/bin/zsh -lc 'cat <<EOF\\nhere-doc\\nEOF'\";\n  const opts = { command, cwd: work, env: agentEnv() };\n  const fixed = await runConfined(opts);\n  expect(fixed.exitCode).toBe(0);\n  expect(fixed.stdout).toBe(\"here-doc\\n\");\n  const unfixed = await runConfined({ ...opts, command: `unset TMPPREFIX; ${command}` });\n  expect(unfixed.exitCode).not.toBe(0);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

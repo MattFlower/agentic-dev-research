@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a24387d122-d86e-e",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-077.1",
+  "baseName": "main",
+  "base": "25adc5bf61dd978db8ad945d1df4eb0b383bfc32",
+  "head": "4e1045d2e29efd39fb67581e1d574eabe4067b7e",
+  "createdAtMs": 1796429304098,
+  "filesChanged": 33,
+  "additions": 933,
+  "deletions": 104,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the router (`consider`, `toTarget`, `policyTargets`), `RunContext.invoke`'s no-candidate path, the engine's verifier selection, the concierge, the eval `validateRequest` and switch-chain paths, the runtime policy and catalog, the create/retry paths in `app.ts` with their HTTP, CLI and UI callers, and the smoke refactor. Every routing path — cells, free-first, escalation, prefer, only and chains — checks origin before a target is built. The explicit-choice paths check origin before anything is persisted. I did not run the test suite.",
+      "reported": 1
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced target selection through the router, queued chat and eval dispatch, eval resume, panel verification, previews, and deploy smoke checks at commit 4e1045d. I ran `bun run check`, but it stopped at lint because Biome was unavailable, so typechecking and tests did not run.",
+      "reported": 11
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "blocker",
+      "title": "Excluding all native models makes the deploy smoke gate fail",
+      "file": "scripts/smoke.ts",
+      "line": 354,
+      "failureScenario": "With `exclude_origins = [\"US\"]`, the stock Claude and Codex providers have no eligible model. The smoke runner still schedules seven checks per enabled native provider. Each selection throws, the smoke runner converts the exception to a failed row, and `deploy --smoke` fails even when other providers have eligible models and pass. An entirely excluded non-native provider produces a skip instead.",
+      "consequence": "outage",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (models.length && !eligible.length)\n    throw new Error([...new Set(models.map((model) => originExclusion(model, excludeOrigins)))].join(\"; \"));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Run creation can persist an explicitly pinned model that became excluded during repo resolution",
+      "file": "src/app.ts",
+      "line": 298,
+      "failureScenario": "A run pins an allowed runtime model and names a previously unregistered repository. While repository resolution awaits Git or GitHub, a catalog update corrects the pinned model to an excluded origin. Creation persists the run and returns success using the earlier validation. The operator receives a routing failure later instead of the required up-front refusal.",
+      "consequence": "unmet_requirement",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "const repo = await resolveRepo(this.store, req.repo, this.cfg.githubMerge);\n    const run = chat\n      ? this.store.createChatRun(repo, req, chat.conversationId, chat.proposalId)\n      : this.store.createRun(repo, req, verifiedGitHubWebhook);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Resuming an eval accepts an excluded saved switch target and spends a trial before failing",
+      "file": "src/evals/runner.ts",
+      "line": 247,
+      "failureScenario": "An interrupted implement eval has an allowed starting model and a saved higher-tier switch target that is excluded after restart. Resume validates the saved target with `resolveFor`, which checks transport only, and persists the successor with the old switch chain. A trial that needs another round can therefore spend its first round before `nextImplementTarget` throws on the excluded entry. A later allowed tier in the saved chain is never considered.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "this.deps.router.resolveFor(\"implement\", target);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F4",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Mixed verifier rosters discard the exclusion reason before logging or failure",
+      "file": "src/pipeline/engine.ts",
+      "line": 1347,
+      "failureScenario": "A panel lists an excluded independent verifier and an allowed verifier that raised the finding. The nonempty `listed` array discards the collected exclusions, then `pickVerifier` fails solely with `raised a candidate it would check`. If the allowed verifier can run, the call receives only that verifier and its routing log likewise omits the excluded roster member. The required skip reason is visible only when every listed entry is excluded.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (!listed.length && exclusions.length) throw new NoCapacityError(exclusions.join(\"; \"));\n            const identity = ctx.deps.router.checkpointIdentity;\n            const only = pickVerifier(listed, avoidVendors, avoidModels, identity).targetId;\n            return call(request, { ...constraints, only }, undefined).catch(skip);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F5",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "An excluded roster member can suppress an otherwise eligible shadow panel",
+      "file": "src/pipeline/review-shadow.ts",
+      "line": 54,
+      "failureScenario": "A configured shadow roster names an excluded subscription model whose provider has unknown or low quota headroom. Although the policy targets are filtered, the preflight adds the raw finder and verifier targets back to the provider list. It skips the entire panel on that provider's quota, even when every call could use an allowed fallback or listed verifier on another provider.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "const providers = [...policy.map((t) => t.modelId), ...pinned.flatMap((t) => t ?? [])]\n          .map((t) => router.resolve(t).model.provider)\n          .filter((id) => tracker.def(id)?.billing === \"subscription\" && tracker.isEnabled(id));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Run-specific routing preview omits excluded free-first fallbacks",
+      "file": "src/router/runtime-policy.ts",
+      "line": 155,
+      "failureScenario": "For a Dependabot run using free-first routing, an unpinned role can consider free models outside its policy cell. The live router records the origin exclusion for such a model, but `routing preview --run` passes only the pinned chain. It never visits the out-of-cell free model, so the operator cannot see its skip reason in the preview for that run.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "const chain = this.runModels(runId)?.[role as RunRole];\n    return this.router.preview(role as Role, complexity as Complexity, { chain });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Excluded Codex models consume the smoke retry time allowance",
+      "file": "scripts/smoke.ts",
+      "line": 1028,
+      "failureScenario": "Suppose only one of several configured Codex models is eligible and its structured smoke check returns a transient failure. The timeout still reserves 60 seconds per catalog model. When the remaining smoke budget fits a retry of the eligible model but falls below the inflated timeout plus retry delay, the runner reports `no time left to retry` and fails the gate without making the retry.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "? 60_000 * catalog.models.filter((m) => m.provider === id && m.source !== \"runtime\").length +\n              30_000",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "UI retry that changes one role is refused because of an excluded chain inherited on another role",
+      "file": "src/app.ts",
+      "line": 336,
+      "failureScenario": "A run was created with `models: { review: [\"<CN model>\"], implement: [...] }` before `exclude_origins = [\"CN\"]` was configured. The operator opens 'Retry with different models' and changes only the implement chain. `RetryModels` starts from `structuredClone(props.run.models)` and sends the whole map, so `retryRun` gets `models !== undefined` and validates every role with origin checking. The untouched inherited review chain is refused with HTTP 400. The comment says inherited chains are accepted and only replacement pins are refused, but this retry fails until the operator also rewrites the role they did not touch.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "// Inherited chains predate this constraint; only replacement pins are refused up front.\n      models !== undefined,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A queued chat call can dispatch after its model becomes excluded",
+      "file": "src/concierge.ts",
+      "line": 249,
+      "failureScenario": "Chat selects an allowed runtime model and waits for a provider slot. While it waits, an operator corrects the model's origin to an excluded country in Setup. The catalog update invalidates the router revision, but chat waits using only its timeout signal. After preflight it sends the conversation to the previously selected target without rechecking its origin.",
+      "consequence": "bypassable_check",
+      "trigger": "operator_action",
+      "origin": "requested",
+      "evidence": "const decision = router.route(\"chat\", \"small\", { exclude: tried });\n      const candidates = decision.candidates.filter((t) => !busy.has(t.targetId ?? t.modelId));\n      const target = candidates[0];",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F10",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Correcting one queued eval model's origin stops unrelated trials on the same provider",
+      "file": "src/evals/runner.ts",
+      "line": 616,
+      "failureScenario": "An operator corrects a runtime model's ancestry after eval submission but before its queued trial starts. `toTarget` now throws before the trial's error handler. The worker treats that exception as an unexpected provider-wide failure, stops scheduling subsequent trials for other allowed models on that provider, and marks the eval failed.",
+      "consequence": "wrong_result",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "let target = router.toTarget(model, effort ?? null);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F11",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Eval calls keep stale origin approval across preparation and slot waits",
+      "file": "src/evals/runner.ts",
+      "line": 848,
+      "failureScenario": "An eval resolves an allowed runtime target, then waits for a worktree or provider slot. If its catalog origin is corrected to an excluded value during the wait, `toTarget` has already checked the old definition. The post-wait gate checks provider and model availability only. The trial sends its prompt to the now-excluded target. Panel members have the same gap in `sendTo`.",
+      "consequence": "bypassable_check",
+      "trigger": "operator_action",
+      "origin": "requested",
+      "evidence": "const afterWait = gate();\n        if (afterWait) return skip(afterWait);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F12",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A second catalog ID can route to a backend model already marked excluded",
+      "file": "src/router/runtime-catalog.ts",
+      "line": 79,
+      "failureScenario": "Two catalog entries can name the exact same provider and backend model while declaring different origins. Catalog add checks uniqueness only by catalog ID. If one row identifies the backend as CN and the other declares allowed ancestry, the router accepts an explicit pin to the second row and calls the same backend that the first row marks excluded.",
+      "consequence": "bypassable_check",
+      "trigger": "operator_action",
+      "origin": "requested",
+      "evidence": "if (this.models.some((m) => m.id === model.id)) throw new Error(`catalog collision: ${model.id}`);\n    return this.apply(model.id, model, model.notes ?? null);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

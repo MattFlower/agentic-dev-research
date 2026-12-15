@@ -1,0 +1,33 @@
+{
+  "report": "review-093.1",
+  "case": "review-093",
+  "runs": [
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12"
+      ],
+      "printed": "{\"duration_api_ms\":47792,\"stop_reason\":\"end_turn\",\"session_id\":\"46bcbe31-81a0-4950-8d9d-5cc6f3603e36\",\"total_cost_usd\":0.69435,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":63560,\"cache_read_input_tokens\":412170,\"output_tokens\":5169,\"output_tokens_details\":{\"thinking_tokens\":3249},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":63560,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2677,\"cache_read_input_tokens\":73240,\"cache_creation_input_tokens\":2368,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2368},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":14,\"outputTokens\":5169,\"cacheReadInputTokens\":412170,\"cacheCreationInputTokens\":63560,\"webSearchRequests\":0,\"costUSD\":0.69435,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":3249,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":63560,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":8,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The gate output was already stored and sent to models without `redactCredentials`, but the new excerpts now keep a registered credential printed early in test output and put it in the gate artifact, the land log, the deploy error and model prompts; this needs a credential to show up in test output, which is uncommon because `agentEnv` strips factory secrets from gate processes.\\\"},{\\\"key\\\":\\\"F9\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"A deploy whose test gate fails with several failures or long diagnostics routinely gets an error message longer than the 4,000-byte budget, but the only effect is a longer error printed by the CLI; nothing is lost and nothing is wrongly allowed through.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Any failing gate that uses a TAP reporter puts its YAML diagnostics after `not ok`, so the excerpt drops them or attaches them to the next test, which gives the implementer misleading feedback but doesn't hide that the gate failed or change any verdict.\\\"},{\\\"key\\\":\\\"F12\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Leftover lines from the previous file show up in an excerpt only when a repo uses non-`.test.ts` Bun test files and prints output after a file's last result; since the 39-line buffer drops its oldest lines first, the result is mostly a noisier excerpt.\\\"}]}\",\"ttft_ms\":2062,\"type\":\"result\",\"duration_ms\":49403,\"uuid\":\"ef404ec0-7222-49c8-b09d-5e4080e8aad9\",\"ttft_stream_ms\":713,\"time_to_request_ms\":49,\"first_content_frame_ms\":713,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 50531,
+      "cost": {
+        "usd": 0.69435,
+        "inputTokens": 14,
+        "outputTokens": 5169,
+        "cacheReadTokens": 412170,
+        "cacheWriteTokens": 63560,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "serious",
+    "F11": "limited",
+    "F12": "limited",
+    "F9": "limited"
+  }
+}

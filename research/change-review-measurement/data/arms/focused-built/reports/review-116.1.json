@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a24d5d7542-16725-d",
+  "worktree": "~/tempest/change-review-eval/arms/focused-built/work/review-116.1/repo",
+  "baseName": "main",
+  "base": "27b48e09376018137a55bd7b8bedb003d049b7c5",
+  "head": "b02b4f8b88de1190b1707434b1d82fd634a1eab0",
+  "createdAtMs": 1796594300226,
+  "filesChanged": 1,
+  "additions": 11,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the whole diff and the two stop tests in test/land-queue.test.ts, along with the fake check command, the beforeEach and afterEach setup, and the other tests that rely on checks finishing. I traced what happens when stop() interrupts the check, when it waits for the check to finish, and when it returns but leaves the check running. I did not run the tests or check them against a modified stop(), because this session is read-only.",
+      "reported": 1
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the shared gate fixture through queue shutdown, restart, and test teardown. The release file fixes the original race, but the fixture retains the fixed delay, the first stop test adds another timing assumption, and the requested broken-stop case can stall teardown. I did not run the tests or the mutation because both would write files.",
+      "reported": 3
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 0
+  },
+  "checker": "Claude",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "A released gate still waits 300 ms before it can finish",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "The default fixture creates the release file before starting the queue. Even with release already signaled, every successful gate sleeps for 300 ms before checking the file. The three-entry test alone therefore spends at least 900 ms in the fixed sleep the request asked to replace.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "`[gates]\\nchecks = [{ name = \"land\", run = \"echo start >> '${gateLogPath()}'; sleep 0.3; while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'\" }]\\n`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "// Keep the overlap window even when the release file already exists.",
+        "source": "test/land-queue.test.ts:75",
+        "quoteFound": true,
+        "why": "The new fake check still runs `sleep 0.3` before it polls the release file, and `beforeEach` creates that file first, so every released check still spends 300 ms in a fixed sleep; the request asked to replace that sleep ('wait for an explicit release instead of a fixed sleep'), but the author's added comment says the delay was kept on purpose to keep the overlap window that the concurrency tests rely on, so the author should decide.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": ""
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The first stop test still uses a fixed 800 ms sleep to detect a check that survived stop(), so on a loaded runner it can pass when stop() did not interrupt the check",
+      "file": "test/land-queue.test.ts",
+      "line": 688,
+      "failureScenario": "Suppose stop() returns but leaves the check's shell running. The test then creates the release file and waits 800 ms. The surviving shell must still finish the rest of its `sleep 0.3`, notice the release file on a 50 ms poll and append \"end\", all inside those 800 ms. On the loaded Linux runners that caused the original flake, scheduling delays can push that past 800 ms. The assertion `expect(gateLog()).toEqual([\"start\"])` then passes and the regression goes unnoticed. The request asked that \"end\" appear only if stop() failed, and that the test fail when stop() stops interrupting a check. Detection here still depends on wall-clock timing, which is the kind of assumption the change was meant to remove. The test also gains 800 ms of fixed delay on every run.",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "// A check that survived the stop would now finish its 0.3 s sleep and 50 ms poll and log \"end\".\n  writeFileSync(gateReleasePath(), \"\");\n  await Bun.sleep(800);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A non-interrupting stop also stalls test teardown",
+      "file": "test/land-queue.test.ts",
+      "line": 89,
+      "failureScenario": "With the requested mutation that makes stop wait for the running check, both stop tests await stop before creating the release file. The gate therefore cannot finish normally. When the 30-second test timeout fires, afterEach awaits the same worker before restoring PATH, resetting gate slots, closing the store, or deleting the fixture. Teardown can itself time out while the subprocess continues polling under the gate runner's 900-second default timeout.",
+      "consequence": "crash",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "for (const q of queues) await q.stop().catch(() => undefined);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

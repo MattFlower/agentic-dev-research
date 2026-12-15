@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2438106b7-d86e-5",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-056.1",
+  "baseName": "main",
+  "base": "bc9ccf9f23741ea67cb55ad99f732b9f065dcbeb",
+  "head": "85eb47af610889caf65ec813d1c69282220ffa9b",
+  "createdAtMs": 1796428859063,
+  "filesChanged": 25,
+  "additions": 1031,
+  "deletions": 36,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the diff, then the code around it: Factory construction and RuntimePolicy restore, readPolicy/validatePolicy, the router's widening paths, ProviderTracker probe and health, mapFields/modelSchema/resolveCatalog, and smoke's providerAvailability. I followed what happens across restarts, config edits, deletes and PATCH merges. I did not run the test suite.",
+      "reported": 4
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced discovery, catalog mutations, routing, retries, policy restoration, evals, CLI output, and deploy smoke against bc9ccf9f2374. I reproduced the stale model block and the inability to clear a default effort with Bun and in-memory SQLite. A separately installed Biome passed lint, but this checkout lacks local dependencies, so `bun run check` stopped before typechecking or tests.",
+      "reported": 19
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "blocker",
+      "title": "Daemon refuses to start when a stored runtime model's id later appears in config.toml, or its provider is removed",
+      "file": "src/app.ts",
+      "line": 96,
+      "failureScenario": "The operator tries `limitless catalog add omlx/new-local ...`, likes it, and adds the same model to config.toml as `[[providers.models]] id = \"new-local\"`. A code release could also add a built-in model with that id. Or the operator removes a config-defined provider that a runtime model uses. On the next restart, the Factory constructor throws `catalog collision: omlx/new-local` or `unknown provider ...` while loading runtime_models. The daemon never comes up, and the only fix is editing SQLite by hand, because the CLI and API need the daemon.",
+      "consequence": "outage",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "for (const model of this.store.runtimeModels()) {\n      if (this.models.some((m) => m.id === model.id)) throw new Error(`catalog collision: ${model.id}`);\n      if (!this.providerDefs.some((p) => p.id === model.provider))\n        throw new Error(`unknown provider ${model.provider}`);\n      this.models.push(model);\n    }",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Smoke silently drops operator-disabled or absent providers instead of reporting a skip",
+      "file": "scripts/smoke.ts",
+      "line": 917,
+      "failureScenario": "The operator disables omlx or twilight with `limitless providers disable`, or a config change drops typesafe. The deploy smoke check now builds `enabled` from the store override and `continue`s / `return checks` past those providers. Their structured, edit, decisions and catalog checks vanish from the report: no skip line and no failure. Before, a missing provider threw, and a provider without a key got an explicit `skip` from providerAvailability. A broken backend therefore passes deploy smoke unnoticed.",
+      "consequence": "silent_failure",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const provider = catalog.providers.find((p) => p.id === id);\n    if (!provider) continue;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "blocker",
+      "title": "DELETE can invalidate the file-backed policy and prevent the next startup",
+      "file": "src/router/runtime-catalog.ts",
+      "line": 82,
+      "failureScenario": "A runtime model is named in routing/policy.json, for example by `eval policy --write`. If no operator cell names it, DELETE succeeds. The active file-backed cell now contains a missing model, and the next daemon startup fails while validating the policy file. The same restart failure occurs for a runtime ID pinned by a configured production review-panel roster.",
+      "consequence": "outage",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "remove(id: string) {\n    this.editable(id);\n    const cells = this.store\n      .routingCells()\n      .filter((cell) => cell.groups.some((g) => g.split(\"|\").some((ref) => parseTarget(ref).modelId === id)));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "the reviewers disagree on how much it matters: needs someone to step in by hand"
+    },
+    {
+      "id": "F4",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "PATCH cannot clear an optional default effort",
+      "file": "src/router/runtime-catalog.ts",
+      "line": 58,
+      "failureScenario": "After trying the guide's local model with a default effort, the operator wants the bare ID to work for an agent role. Omitting effort retains the old value, and PATCH with `{\"effort\":null}` fails schema validation. I verified the rejection. The operator must remove policy references, delete the model, and recreate it to reach a definition that POST already supports. Optional checkpoint and cache-read price have the same clearing problem.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const model = runtimeModel(\n      {\n        ...old,\n        id: id.slice(old.provider.length + 1),\n        ...patch,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "the reviewers disagree on how much it matters: a cosmetic or diagnostic cost"
+    },
+    {
+      "id": "F5",
+      "tier": "worth_a_look",
+      "severity": "blocker",
+      "title": "PATCH validates only the visible policy layer",
+      "file": "src/router/runtime-catalog.ts",
+      "line": 72,
+      "failureScenario": "A file-backed cell names experiment@high and an operator override hides it. PATCH removes high from the model's supported efforts. Validation succeeds against the merged policy. Resetting the override exposes an invalid target, and restarting fails because readPolicy validates the file before applying overrides. A configured review-panel pin can likewise be invalidated by PATCH.",
+      "consequence": "outage",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "validatePolicy(\n      this.router.getPolicy(),\n      this.models.map((m) => (m.id === id ? model : m)),\n      this.providers,\n    );",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F6",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Deploy smoke truncates the served list from mismatch diagnostics",
+      "file": "scripts/smoke.ts",
+      "line": 306,
+      "failureScenario": "A reachable provider has several stale catalog entries or long backend IDs. catalogChecks puts all missing model descriptions before the served list. The deploy report truncates the entire detail to 240 characters, so it can omit even the `served:` label. The added test checks the internal reason before formatting and misses the actual deploy output.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const detail = (row.reason ?? \"\").replace(/\\s+/g, \" \").trim().slice(0, 240);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F7",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Explicit model smoke checks still resolve against the built-in catalog",
+      "file": "scripts/smoke.ts",
+      "line": 963,
+      "failureScenario": "After adding a native Codex model, run smoke with `--models` naming its explicit effort. The command exits with unknown model ID because this branch returns before loading the effective catalog. For a config-overridden built-in ID it can instead exercise the old backend and report a result for the wrong model.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "const resolved = resolveTarget(reference, (id) => MODELS.find((m) => m.id === id));\n      const provider = PROVIDERS.find((p) => p.id === resolved.model.provider);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F8",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Retry rejects a stored chain containing a deleted model before routing can skip it",
+      "file": "src/app.ts",
+      "line": 284,
+      "failureScenario": "A completed run has a chain containing an experiment followed by a valid fallback. Delete the experiment and retry the run without specifying a replacement chain. retryRun passes the stored chain through createRun's new-request validation, which rejects the entire retry with an unknown-model error. The valid fallback is never reached.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "models: models === undefined ? run.models : models,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F9",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "The requested catalog add command fails without three additional flags",
+      "file": "src/cli/catalog.ts",
+      "line": 33,
+      "failureScenario": "Invoke the CLI form specified in the request with provider/id, --model, --origin, --vendor, and --tier. The client exits with `--base-origin is required`. It also requires --price-input and --price-output, so the requested invocation cannot add even a free local model.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "for (const flag of [\"origin\", \"base-origin\", \"vendor\", \"tier\", \"price-input\", \"price-output\"] as const)\n      if (options[flag] === undefined) throw new Error(`--${flag} is required`);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F10",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The providers CLI reports inconclusive discovery as a successful match",
+      "file": "src/cli/main.ts",
+      "line": 512,
+      "failureScenario": "A provider returns HTTP 200 with malformed model-list JSON. It remains healthy, discovery.served is null, and both computed difference arrays are empty. `limitless providers` prints `none` for both differences next to an OK provider, exactly as it does when every model has been verified.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "console.log(`  served-not-in-catalog: ${p.discovery.servedNotInCatalog.join(\", \") || \"none\"}`);\n          console.log(`  catalog-not-served: ${p.discovery.catalogNotServed.join(\", \") || \"none\"}`);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F11",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Queued chat calls can invoke a model after discovery removes it",
+      "file": "src/concierge.ts",
+      "line": 278,
+      "failureScenario": "Chat selects a served model and waits for its provider slot. While it waits, a probe removes the model but the provider stays healthy. Chat does not observe the routing revision and its preflight checks only the provider. It invokes the stale target and records a chat attempt. The same stale target is retained if the runtime definition is patched or deleted while chat waits.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (!(await tracker.preflight(target.provider))) {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F12",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Policy generation credits a replacement backend with its predecessor's eval results",
+      "file": "src/evals/policy.ts",
+      "line": 141,
+      "failureScenario": "Evaluate backend A, then PATCH its runtime ID to backend B on the same provider with the same effort. Generate a policy using the prior eval. The generator matches the trial to today's catalog by local ID and provider, so it can recommend B using A's passing scores even though B has never been evaluated. The eval execution cache distinguishes backend names, but this policy-generation path does not.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "const baseId = rows[0]?.modelId ?? parseTarget(entry.modelId).modelId;\n        const model = models.find((m) => m.id === baseId);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F13",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Eval trials bypass the discovered-model availability check",
+      "file": "src/evals/runner.ts",
+      "line": 598,
+      "failureScenario": "Submit an uncached eval for a catalog model absent from a healthy provider's current list. The eval runner constructs its target directly and checks provider availability and rejection cooldowns. It never consults notServed, so the trial invokes a known-missing backend. This also applies to the eval's pinned panel targets.",
+      "consequence": "bypassable_check",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "(reason === \"at reserve limit\" ? (tracker.budgetUnavailableReason(to.provider) ?? reason) : reason) ??\n        tracker.modelUnavailableReason(to.modelId)",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F14",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Reordering identical served IDs cancels unrelated routing waits",
+      "file": "src/router/providers.ts",
+      "line": 88,
+      "failureScenario": "A provider returns the same two IDs in the opposite order on consecutive probes. JSON string comparison declares a discovery change and aborts the global routing revision. Waiting calls, including calls to other providers, abandon their queue positions and reacquire despite unchanged eligibility.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const changed = JSON.stringify(this.served.get(id) ?? null) !== JSON.stringify(served);\n    this.served.set(id, served);\n    if (changed) this.discoveryChanged?.();",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F15",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "A corrected backend inherits the rejected backend's 24-hour block",
+      "file": "src/router/providers.ts",
+      "line": 94,
+      "failureScenario": "A provider rejects an experimental backend. The operator patches the same local ID to a valid backend, or deletes and re-adds it. The block is keyed by local ID and survives setModels. I reproduced the replacement being skipped with the old backend's rejection reason. An in-flight rejection from the old backend can also block its replacement after the edit.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "this.models = models;\n    for (const id of this.providers.keys()) this.publish(id);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F16",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The Models page ignores catalog change events",
+      "file": "ui/pages/Models.tsx",
+      "line": 19,
+      "failureScenario": "Keep Models & routing open and add, patch, or remove a model from the CLI. The provider card updates through provider events, but the catalog table was fetched only on mount. The global stream handler ignores catalog events, so the table and the card can disagree until the page is reopened.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "onMount(() => {\n    getModels()\n      .then(setCatalog)",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F17",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Discovered IDs are printed as terminal control data",
+      "file": "src/cli/catalog.ts",
+      "line": 26,
+      "failureScenario": "A configured provider returns a nonempty model ID containing terminal escape sequences or embedded newlines. servedIds accepts the string verbatim and the CLI prints it directly. The provider can alter the displayed terminal output or forge additional status lines when the operator runs catalog list or providers.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "console.log(`${p.provider} served: ${p.served?.join(\", \") ?? \"inconclusive\"}`);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F18",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Overlapping probes can restore an obsolete served list",
+      "file": "src/router/providers.ts",
+      "line": 748,
+      "failureScenario": "A scheduled probe receives headers and is still reading its body when an enable operation starts another probe. If the second probe finishes first, the older body subsequently overwrites its list and gets a newer observation timestamp. Routing can then admit a removed backend and skip the backend that replaced it. Disabling the provider during the body read also fails to prevent the pending probe from writing after discovery was cleared.",
+      "consequence": "wrong_result",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "served = servedIds(await res.json());\n          } catch {\n            /* Reachable, but discovery is inconclusive. */\n          }\n        }\n        this.recordDiscovery(p.def.id, served);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F19",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A runtime model in an operator cell prevents rollback to the previous release",
+      "file": "src/router/runtime-policy.ts",
+      "line": 26,
+      "failureScenario": "Add a runtime model, set triage.default to it, then roll back the daemon. The previous release reads the same routing_cells table and validates every cell at startup against its code/config catalog. It rejects the runtime ID and exits before the operator can reset the cell. The migration test opens the database with SQLite but never exercises the previous release's policy loader.",
+      "consequence": "compat_break",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "this.operator[role] = { ...this.operator[role], [cell]: this.groups(role, cell, row.groups) };",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

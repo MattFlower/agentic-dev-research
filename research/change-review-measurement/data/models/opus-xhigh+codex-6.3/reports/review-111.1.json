@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c7a03b2-14ea-d",
+  "worktree": "~/tempest/change-review-eval/models/opus-xhigh+codex-6.3/work/review-111.1/repo",
+  "repository": "~/tempest/change-review-eval/models/opus-xhigh+codex-6.3/work/review-111.1/repo",
+  "baseName": "main",
+  "base": "fa0c9a440a64c7d65d4d347b0d8d05dedf144599",
+  "head": "03cf1369deb6eac265cd07cefa67b95bb4ea020e",
+  "createdAtMs": 1797116473598,
+  "filesChanged": 4,
+  "additions": 22,
+  "deletions": 9,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the diff and every caller of scratchEnv and runConfined: the Claude and Codex invocation environments, the Codex sandbox probe, gates/run.ts and evals/implement.ts. I also checked each place in src that sets TMPDIR to a private scratch, the Codex reader and editor write profiles, and the new and changed tests. With a read-only zsh probe I confirmed that zsh's default TMPPREFIX is /tmp/zsh whatever TMPDIR is. I did not run the Seatbelt test or a live Claude or Codex CLI, because this session only allows read-only commands, so I could not check whether Claude Code's internal sandbox passes TMPPREFIX through to its Bash tool. The runConfined and agent-invocation paths look correct; the one gap is that the preview server environment still sets TMPDIR to its private scratch without TMPPREFIX.",
+      "reported": 1,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced scratch environment construction through confined commands, both agent adapters, and preview startup, and inspected the new regression tests. The shared helper covers the named harness paths, but preview commands still omit TMPPREFIX. I reviewed the code statically and did not run tests because the review prohibits file modifications.",
+      "reported": 2,
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "checker": "Claude",
+  "request": "## Problem\nInside confinement, every zsh here-document fails with `zsh:1: can't create temp file for here document: operation not permitted`. zsh writes here-document temp files under `TMPPREFIX`, which defaults to `<tmp>`, and confined commands can't write the system temp directories (by design; AGENTS.md says not to hardcode `/tmp`). Agents on this Mac run their shell commands in zsh (`/bin/zsh -lc ...`), so any here-doc they write (`cat <<EOF`, `python3 - <<'PY'`) fails, and they lose turns working around it. The message appears repeatedly in recent runs' event logs (for example run <run-id> on 2026-10-08).\n\nProbe with `runConfined` on 2026-10-08:\n- default: `zsh -lc 'cat <<EOF ...'` → exit 1, the error above;\n- `TMPPREFIX=\"$TMPDIR/zsh\"`, set by `export` inside the command or through the environment → exit 0, the here-doc works (a login shell's profile doesn't override it).\n\n## Change\nWherever the factory points `TMPDIR` at a run's or command's private scratch, also set `TMPPREFIX` to a path inside that same scratch (for example `<scratch>/zsh`): `runConfined` in `src/harness/sandbox.ts` and the environments of the Codex and Claude agent invocations. Use one helper so the two can't drift apart.\n\n## Tests\n- A confined `zsh -lc` here-doc succeeds, and the same command without the fix fails (the probe above, skipped where zsh or Seatbelt is unavailable, using `seatbeltSkip`).\n- The agent environment builders set `TMPPREFIX` inside the scratch they set `TMPDIR` to.\n\n## Budget\nA few lines, plus tests.\n\n## Out of scope\n- Other shells' temp settings.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "follow_up",
+      "severity": "major",
+      "title": "Preview environment points TMPDIR at its private scratch but neither sets TMPPREFIX nor uses the shared scratchEnv helper",
+      "file": "src/pipeline/preview.ts",
+      "line": 174,
+      "failureScenario": "The request says that wherever the factory points TMPDIR at a run's or command's private scratch, TMPPREFIX should also go inside that scratch, set through one helper so the paths can't drift apart. startPreview creates a private scratch with createScratch and sets HOME/TMPDIR/TMP/TEMP to it by hand, and this change leaves that code alone. When a preview build, seed or serve command runs zsh (for example a here-doc in a script it calls), zsh writes its temp files under the default /tmp/zsh prefix instead of the preview's scratch. The preview env now differs from scratchEnv, which is the duplication the request wanted to avoid. Preview commands run unconfined, so /tmp is writable and the here-doc still works; the only effect is that zsh's temp files land outside the private scratch.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "Object.assign(env, {\n      HOME: scratch,\n      TMPDIR: scratch,\n      TMP: scratch,\n      TEMP: scratch,\n      LIMITLESS_NO_SCHEDULER: \"1\",\n    });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, and the code behaved this way before the change",
+      "check": {
+        "holds": "yes",
+        "cause": "before",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The finding is accurate: `startPreview` (src/pipeline/preview.ts:172-178) still sets HOME, TMPDIR, TMP and TEMP to its `createScratch` directory by hand and never sets TMPPREFIX. But this change doesn't touch preview.ts (the diff only edits sandbox.ts, scratch.ts and two tests), so a zsh here-doc in a preview command writes under /tmp exactly as it did before. The preview runs unconfined through `runProcess`/`spawn` of /bin/sh, so nothing fails. The request names two places to fix, `runConfined` and the Codex/Claude agent environments, and its \"one helper so the two can't drift apart\" covers only those two, so it doesn't ask for the preview path to change.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "limited",
+        "harmWhy": "This change doesn't touch preview.ts, and preview commands run unconfined with /tmp writable, so a zsh here-doc still works and its temp file lands in /tmp just as before; this needs a preview build, seed or serve script that runs zsh, and the worst result is an untidy temp location plus env setup that differs from scratchEnv."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The negative zsh probe can pick up a writable TMPPREFIX from user startup files",
+      "file": "test/sandbox.test.ts",
+      "line": 116,
+      "failureScenario": "On a Mac with an exported ZDOTDIR pointing to a user configuration whose .zshenv or .zprofile sets TMPPREFIX=\"$TMPDIR/zsh\", agentEnv preserves ZDOTDIR. The negative probe unsets TMPPREFIX before starting the login shell, so the startup file restores it inside zsh. The supposedly unfixed command succeeds and the test fails even though the implementation works. Redirecting HOME to scratch does not isolate startup files selected through ZDOTDIR.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const command = \"/bin/zsh -lc 'cat <<EOF\\nhere-doc\\nEOF'\";\n  const opts = { command, cwd: work, env: agentEnv() };\n  const fixed = await runConfined(opts);\n  expect(fixed.exitCode).toBe(0);\n  expect(fixed.stdout).toBe(\"here-doc\\n\");\n  const unfixed = await runConfined({ ...opts, command: `unset TMPPREFIX; ${command}` });\n  expect(unfixed.exitCode).not.toBe(0);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

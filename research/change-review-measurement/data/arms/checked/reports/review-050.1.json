@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a24c3a5e19-13fce",
+  "worktree": "~/tempest/change-review-eval/arms/checked/work/review-050.1/repo",
+  "baseName": "main",
+  "base": "c44ada1859564b471a975bf2e1b7e0fc920f3965",
+  "head": "f8de9d6b662cfddfc12a11d010f8de60f58fbf1f",
+  "createdAtMs": 1796575223321,
+  "filesChanged": 2,
+  "additions": 59,
+  "deletions": 3,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the new resume hook in src/pipeline/engine.ts, the recordWorktree/trustedEnv pair in src/git/command.ts, the worktree code in src/git/repos.ts, and the engine's needs_human delivery path that runs after an early throw. The legacy record is written too late in executeScopedRun to cover a resumed run that already carries needsHumanReason, which is the incident's delivery failure. The record also trusts whatever the agent-writable `.git` file points at. I did not run the test suite, and I did not check whether `git rev-parse` can execute anything when it runs through the unhardened `sh` inside an agent-controlled worktree.",
+      "reported": 3
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced scheduler restart, interrupted preparation, normal resume, both draft-delivery paths, and how Git records and checks trusted paths. I also inspected the new restart test. `bun run check` stopped at lint because Biome was unavailable, so typechecking and tests did not run.",
+      "reported": 7
+    }
+  ],
+  "checker": "Claude",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "fix",
+      "severity": "major",
+      "title": "A resumed run that already has needsHumanReason throws before the legacy worktree is recorded, so its draft delivery still fails with 'Missing trusted Git paths'",
+      "file": "src/pipeline/engine.ts",
+      "line": 173,
+      "failureScenario": "Under the previous release, a run hits NeedsHumanError, and the catch path saves needsHumanReason with ctx.save(\"needs-human\"). The daemon is restarted for the upgrade while deliver(ctx, false) or deliverVerifiedDraft is still running, so the run returns \"running\". On restart the new code runs executeScopedRun. Line 173 throws NeedsHumanError(ctx.state.needsHumanReason) before the new block at lines 178-186 records the worktree. The catch block then calls deliver / deliverVerifiedDraft, which reach worktreeGit -> trustedEnv on a linked worktree with no record and throw 'Missing trusted Git paths'. That is only logged as the warning 'Could not open draft PR', and the run ends needs_human without the draft PR that hands the finished work to a human. This is the request's case of '1 needs_human run failed at delivery after its work was done', and it is still not fixed. The new test only covers a fix-loop run.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (ctx.state.needsHumanReason) throw new NeedsHumanError(ctx.state.needsHumanReason);\n    ctx.state.flow ??= \"build\";\n    await ctx.save();\n    if (ctx.state.flow === \"verify-change\" && ctx.state.phase !== \"prepare\" && !ctx.state.verification)\n      throw new Error(\"Verification state is missing its recorded PR revisions\");\n    const worktree = ctx.state.worktreePath;\n    if (\n      worktree &&",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The check at src/pipeline/engine.ts:173 throws NeedsHumanError before the new recording block at lines 178-186 runs. The catch path then calls deliver(ctx, false) or deliverVerifiedDraft, which run git in the worktree that has no record, so trustedEnv throws 'Missing trusted Git paths' (src/git/command.ts:48). That is only logged as 'Could not open draft PR', so the request's '1 needs_human run failed at delivery after its work was done' case is still not handled."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "fix",
+      "severity": "major",
+      "title": "A restart after writing the record can lose the migration log",
+      "file": "src/pipeline/engine.ts",
+      "line": 185,
+      "failureScenario": "The daemon stops after the complete sidecar reaches disk and before the log event is stored. The next resume sees a valid record and finishes normally, but skips the only logging call. The completed migration has zero `recorded legacy worktree` events.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "!lstatSync(`${resolve(worktree)}.git-paths`, { throwIfNoEntry: false })\n    ) {\n      await recordWorktree(worktree);\n      ctx.log(`recorded legacy worktree: ${worktree}`);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "recordWorktree writes the .git-paths file before ctx.log runs (engine.ts:184-185). If the process stops between the two, the next resume finds a record, skips the block, and never logs 'recorded legacy worktree'. Nothing in the comments, docs or request says this crash window is accepted."
+      }
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The legacy record trusts the agent-writable `.git` file, so an admin directory inside the checkout gets permanently trusted",
+      "file": "src/pipeline/engine.ts",
+      "line": 184,
+      "failureScenario": "Before the upgrade, a run's agent was not confined by #323 and rewrote `<worktree>/.git` (a plain file inside the writable checkout) to `gitdir: <worktree>/sub/admin`. It also forged `commondir` and `gitdir` files there. On resume, recordWorktree runs `git rev-parse --git-dir --git-common-dir` through the unhardened `sh` and writes those agent-chosen paths into the sidecar. From then on trustedEnv accepts them, because it never checks that admin/common lie outside the worktree. Under #323 the agent can still write that admin directory (HEAD, index, refs), and every later factory git call (audit, gates, push) trusts it. The sidecar was meant to block exactly this, and nothing reports it. A cheap check, such as rejecting admin/common paths under the worktree or confirming the worktree in the owning cache's `git worktree list`, would close it.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "await recordWorktree(worktree);\n      ctx.log(`recorded legacy worktree: ${worktree}`);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Inherited Git directory overrides can permanently misrecord a healthy worktree",
+      "file": "src/git/command.ts",
+      "line": 36,
+      "failureScenario": "A daemon restarted with `GIT_DIR` pointing to another valid repository runs the migration on a healthy legacy checkout. The discovery subprocess inherits that variable, so it records the other repository's paths. Later validation rejects the record, and restarting with a clean environment does not repair it because the sidecar now exists.",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "const r = await sh(cmd, { cwd });\n    env: opts.env ?? (process.env as Record<string, string>),\n  writeFileSync(`${resolve(cwd)}.git-paths`, JSON.stringify(dirs));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An interrupted sidecar write can prevent every subsequent resume",
+      "file": "src/git/command.ts",
+      "line": 38,
+      "failureScenario": "The daemon stops after the sidecar is created but before its JSON is fully written, or the filesystem runs out of space during the write. On restart the file exists, so migration skips it. `trustedEnv` then fails to parse the empty or partial record, leaving an otherwise intact legacy worktree unusable until the record is repaired.",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "writeFileSync(`${resolve(cwd)}.git-paths`, JSON.stringify(dirs));\n      !lstatSync(`${resolve(worktree)}.git-paths`, { throwIfNoEntry: false })\n  const [work, admin, common] = z.tuple([path, path, path]).parse(JSON.parse(readFileSync(record, \"utf8\")));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The test only covers a fix-loop run, not the needs_human delivery resume from the incident",
+      "file": "test/pipeline.test.ts",
+      "line": 6689,
+      "failureScenario": "The test parks a quick-profile run in the loop phase, deletes or changes the sidecar, and resumes. It never resumes a run whose state already has needsHumanReason, the path that reaches draft delivery through the early throw. That leaves the gap in the first finding untested, even though the request names that failure.",
+      "consequence": "test_gap",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "test.each([\"missing\", \"mismatched\"])(\"legacy worktree resumes with %s record\", async (record) => {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A worktree created before its prepare checkpoint is never registered",
+      "file": "src/pipeline/engine.ts",
+      "line": 178,
+      "failureScenario": "The old daemon creates the linked worktree on disk and stops before persisting `worktreePath`. On restart the migration skips it because the state has no path. `prepare` independently finds the existing directory by run ID, enters the reuse branch, and fails its first `rev-parse HEAD` with `Missing trusted Git paths`.",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "const worktree = ctx.state.worktreePath;\n      worktree &&\n  const path = join(paths.work, runId);\n  if (existsSync(path)) {\n    // Resuming an interrupted run: reuse the worktree as-is.\n    const head = await worktreeGit([\"git\", \"rev-parse\", \"HEAD\"], { cwd: path });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A record installed during Git discovery is overwritten without validation",
+      "file": "src/pipeline/engine.ts",
+      "line": 182,
+      "failureScenario": "An operator restores the trusted sidecar while the migration's `git rev-parse` subprocess is running. The absence check has already passed, and the subsequent write replaces the restored record even if its paths disagree with discovery. The mismatch that should stop the run is erased.",
+      "consequence": "bypassable_check",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "!lstatSync(`${resolve(worktree)}.git-paths`, { throwIfNoEntry: false })\n  const r = await sh(cmd, { cwd });\n  writeFileSync(`${resolve(cwd)}.git-paths`, JSON.stringify(dirs));",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "report": "review-057.1",
+  "case": "review-057",
+  "runs": [
+    {
+      "asked": [
+        "F14",
+        "F17",
+        "F18",
+        "F21",
+        "F23",
+        "F24",
+        "F26"
+      ],
+      "printed": "{\"duration_api_ms\":51035,\"stop_reason\":\"end_turn\",\"session_id\":\"d8441eac-7e6e-4530-b001-d5deaf8db689\",\"total_cost_usd\":0.6241568000000001,\"usage\":{\"input_tokens\":12,\"cache_creation_input_tokens\":57056,\"cache_read_input_tokens\":312104,\"output_tokens\":5262,\"output_tokens_details\":{\"thinking_tokens\":3531},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":57056,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1882,\"cache_read_input_tokens\":66764,\"cache_creation_input_tokens\":2340,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2340},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":12,\"outputTokens\":5262,\"cacheReadInputTokens\":312104,\"cacheCreationInputTokens\":57056,\"webSearchRequests\":0,\"costUSD\":0.6241568000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":3531,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":57056,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"I've read the code behind each finding. Here are the ratings:\\n\\n```json\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F26\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"If a key is pasted into a model's notes, it is returned unredacted by /api/catalog and by every catalog change; the project redacts secrets in output elsewhere, but this needs the user to have put a credential in a free-text field.\\\"},{\\\"key\\\":\\\"F18\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"An echoed bearer token would be stored permanently in served_models and exposed through the provider and catalog APIs and smoke output, but the built-in discovering providers are local oMLX, mtplx and llama.cpp servers, so this needs a provider that deliberately returns its own key as a model id.\\\"},{\\\"key\\\":\\\"F14\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Running the requested command form fails at once with a clear '--base-origin is required' (or price flag) error before any daemon call, so the user only has to add the flags.\\\"},{\\\"key\\\":\\\"F21\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Smoke-testing a newly added runtime claude/codex model with --models throws 'unknown model ID'; the user sees it, nothing is lost, and config additions already failed the same way.\\\"},{\\\"key\\\":\\\"F17\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The built-in discovering providers are local oMLX, mtplx and llama.cpp servers, which return the full list on one page, so this needs a paginating provider added in config, and the dropped model is shown as 'not served by' in routing skips and in the provider card's catalogNotServed.\\\"},{\\\"key\\\":\\\"F23\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"After a runtime PATCH that swaps a model's backend, generated policy evidence can be misattributed, but that is a recommendation the operator reviews, and the code (unchanged by this change) already behaved this way for config edits.\\\"},{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"An eval of a model the server doesn't serve just sends a failing call to a free local server and records a failed trial for a model that really is unavailable; nothing is charged or lost, and the runner already did this before the change.\\\"}]}\\n```\",\"ttft_ms\":2861,\"type\":\"result\",\"duration_ms\":52524,\"uuid\":\"2b11a85f-54c2-4d7c-a845-9a12b6423bce\",\"ttft_stream_ms\":996,\"time_to_request_ms\":44,\"first_content_frame_ms\":997,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 53671,
+      "cost": {
+        "usd": 0.6241568000000001,
+        "inputTokens": 12,
+        "outputTokens": 5262,
+        "cacheReadTokens": 312104,
+        "cacheWriteTokens": 57056,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F14": "limited",
+    "F17": "limited",
+    "F18": "serious",
+    "F21": "limited",
+    "F23": "limited",
+    "F24": "limited",
+    "F26": "serious"
+  }
+}

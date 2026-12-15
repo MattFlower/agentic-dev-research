@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a243ad72a0-1866c-b",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-120.1/repo",
+  "baseName": "main",
+  "base": "e719f7a78051a71ff70ab570becda229713ca5fa",
+  "head": "a87a8124bdbbcf9b404ec954b1960ee9b9ebdb6d",
+  "createdAtMs": 1796431770272,
+  "filesChanged": 1,
+  "additions": 3,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed `wait()` helper in test/failure-injection.test.ts, the 30 s default test timeout (`setDefaultTimeout(30_000)`), `settled()`, and the tests that call `wait()` after other work or more than once (the cancel/pid tests and the gate-restart scenario). I did not run the tests. I could not check the confined timings the request quotes.",
+      "reported": 1
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the shared `wait()` helper through restart, cancellation, and process-cleanup tests and compared its new deadline with the timers those tests use. This was a static review. I did not rerun the confined suite.",
+      "reported": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "With a 25 s barrier, the 30 s test timeout usually fires first, so a stuck run no longer reports \"barrier timed out\"",
+      "file": "test/failure-injection.test.ts",
+      "line": 190,
+      "failureScenario": "Several tests do seconds of work before reaching a barrier, or wait on more than one. Examples: the cancel tests wait for the pid file, then call `settled()`, then wait on each pid; the restart scenario stops a worker, reopens the factory, then waits again. Under confinement the work before a barrier takes about 5–13 s. If the awaited state then never arrives, whether from a real regression or from slowness, Bun's 30 s per-test timeout ends the test before the 25 s barrier runs out. The report becomes a generic test timeout instead of \"barrier timed out\" at the `wait()` call. The abandoned polling loop also keeps running into the next test's teardown. With the old 10 s barrier, the barrier error almost always came first. The request's line that the barrier \"stays under the file's 30 s test timeout\" holds for one wait on its own, not for a test that has already spent time before it.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "setDefaultTimeout(30_000);\n...\n  const end = Date.now() + 25_000;\n  while (!check()) {\n    if (Date.now() > end) throw new Error(\"barrier timed out\");",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The detached-writer cleanup test can pass after the writer exits on its own",
+      "file": "test/failure-injection.test.ts",
+      "line": 597,
+      "failureScenario": "The detached writer ignores SIGTERM but exits on its own after 15 seconds. If cancellation waits for that exit instead of terminating the writer, the PID check after `runProcess()` returns still passes. The retry can then finish within the new 25-second `settled()` budget. The old 10-second barrier failed before the writer's timer could mask the cleanup regression.",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "setTimeout(() => process.exit(), 15000);`,\n      expect(() => process.kill(writerPid ?? 0, 0)).toThrow();",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

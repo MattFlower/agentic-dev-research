@@ -1,0 +1,29 @@
+{
+  "report": "review-128.1",
+  "case": "review-128",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F3"
+      ],
+      "printed": "{\"duration_api_ms\":19019,\"stop_reason\":\"end_turn\",\"session_id\":\"2fc8fa1b-db0d-4e1e-a4cf-51b9bb8c948f\",\"total_cost_usd\":0.493746,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":50269,\"cache_read_input_tokens\":254170,\"output_tokens\":2036,\"output_tokens_details\":{\"thinking_tokens\":683},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":50269,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":743,\"cache_read_input_tokens\":61965,\"cache_creation_input_tokens\":352,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":352},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":10,\"outputTokens\":2036,\"cacheReadInputTokens\":254170,\"cacheCreationInputTokens\":50269,\"webSearchRequests\":0,\"costUSD\":0.493746,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":683,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":50269,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"an unknown kind is kept as data; it counts as in flight for the one-round-per-PR rule while its run isn't terminal; it counts toward neither the review cap nor the conflict cap; the engine refuses to execute or deliver a round of an unknown kind, failing it with a clear reason, without throwing in readers.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request lists exactly what an unknown kind must do: in-flight blocking, no cap counting, and engine refusal. It doesn't ask for status labels for new kinds. mcp-status.ts (not touched by the diff) already labels every round, including `conflict` rounds, as \\\\\\\"Review changes\\\\\\\" based only on run status. Labelling a `ci` round properly belongs to the CI fix rounds work, which is out of scope.\\\",\\n      \\\"why\\\": \\\"I traced mcp-status.ts:91-115. It takes the latest round and picks its label from `round.status` alone, so conflict rounds already got the same \\\\\\\"Review changes\\\\\\\" text. The change only removed the throw that used to stop `ci` rows from being read.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"It replaces registered credentials literally, so decode before you redact and redact before you truncate, or an encoded or cut-off secret slips through.\\\",\\n      \\\"source\\\": \\\"AGENTS.md:159\\\",\\n      \\\"other_reading\\\": \\\"The rule is about text that actually arrives encoded, such as URLs, tool output or escaped payloads. A round kind is a short enum value that the factory's own newer release writes, not text that comes from outside in an encoded form. Under that reading, `redactCredentials(review.kind)` in the engine error already meets the redaction rule, and returning the stored kind as data is what the request asks for (\\\\\\\"kept as data\\\\\\\").\\\",\\n      \\\"why\\\": \\\"engine.ts:376-377 now throws `Unsupported review round kind: ${redactCredentials(review.kind)}` with no percent-decoding first. store.ts no longer validates the kind, so it flows to the HTTP round list unchanged. The defect only holds if the decode-before-redact rule covers factory-written enum columns.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1195,\"type\":\"result\",\"duration_ms\":20339,\"uuid\":\"70d810b1-9f37-4bd3-b2ba-70874d054fcd\",\"ttft_stream_ms\":547,\"time_to_request_ms\":55,\"first_content_frame_ms\":547,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 21419,
+      "cost": {
+        "usd": 0.493746,
+        "inputTokens": 10,
+        "outputTokens": 2036,
+        "cacheReadTokens": 254170,
+        "cacheWriteTokens": 50269,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "open",
+    "F3": "open"
+  }
+}

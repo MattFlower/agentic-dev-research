@@ -1,0 +1,33 @@
+{
+  "report": "review-128.1",
+  "case": "review-128",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F5"
+      ],
+      "printed": "{\"duration_api_ms\":30000,\"stop_reason\":\"end_turn\",\"session_id\":\"b86fdc5f-b4af-4855-b8c0-cd28d8ed689b\",\"total_cost_usd\":0.5664474,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":55992,\"cache_read_input_tokens\":265557,\"output_tokens\":3268,\"output_tokens_details\":{\"thinking_tokens\":1796},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":55992,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":927,\"cache_read_input_tokens\":66937,\"cache_creation_input_tokens\":1103,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1103},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":10,\"outputTokens\":3268,\"cacheReadInputTokens\":265557,\"cacheCreationInputTokens\":55992,\"webSearchRequests\":0,\"costUSD\":0.5664474,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1796,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":55992,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The change no longer validates `reviewRounds` rows, so a `ci` row now reaches the unchanged code in mcp-status.ts:103-111, which picks its text from run status alone; a queued or failed `ci` round is therefore reported as \\\\\\\"Review changes in progress\\\\\\\" or \\\\\\\"Review changes failed\\\\\\\" (before the change, the read threw).\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"Recheck it only when the poller observes a change on that PR: no longer draft, a new head, or closed.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"`pendingConflictTriggers` no longer returns skipped 'PR is draft' rows, and the only caller that resets them is the poller (github-poller.ts:373), which index.ts:38 does not start when `githubPoll` is off; so with polling off, startup `processConflictTriggers` never looks at a draft deferral again, as the request specified.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"It replaces registered credentials literally, so decode before you redact and redact before you truncate, or an encoded or cut-off secret slips through.\\\",\\n      \\\"source\\\": \\\"AGENTS.md (Privacy section)\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The error the change adds at engine.ts:377 runs only the literal `redactCredentials` on the stored kind, so a percent-encoded credential passes through into the logged message (line 285) and the persisted run error (line 345); the input is contrived, and the HTTP part of the finding is an older serializer reached on a new path.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"holds\\\": \\\"no\\\",\\n      \\\"cause\\\": \\\"before\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"drop\\\",\\n      \\\"why\\\": \\\"The code never changes a stored round's kind: review_rounds rows are written only by the INSERT at store.ts:1219 and the only UPDATE sets delivered_sha (store.ts:1270), so a conflict round cannot become `ci` during delivery.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":887,\"type\":\"result\",\"duration_ms\":31382,\"uuid\":\"733836bf-7e3d-4aa8-8309-3c66c5bebce8\",\"ttft_stream_ms\":498,\"time_to_request_ms\":54,\"first_content_frame_ms\":498,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 32774,
+      "cost": {
+        "usd": 0.5664474,
+        "inputTokens": 10,
+        "outputTokens": 3268,
+        "cacheReadTokens": 265557,
+        "cacheWriteTokens": 55992,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "ask",
+    "F2": "ask",
+    "F3": "fix",
+    "F5": "withheld"
+  }
+}

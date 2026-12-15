@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a24398ab5a-d86e-21",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-116.1",
+  "baseName": "main",
+  "base": "e6c68aada145c411dfe90ebcf629229683ac5b08",
+  "head": "796319c4fe55f440186cc3a2a28fa1ac7aad11f0",
+  "createdAtMs": 1796430408538,
+  "filesChanged": 1,
+  "additions": 11,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed test setup, the two stop tests and every other use of the gate log and release file in test/land-queue.test.ts. I traced what happens when stop() does and does not kill the check, both for passing runs and for runs aborted midway. I did not run the tests, and I did not open the land queue source to measure stop latency under load.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the release file through fixture setup, both stop tests, queue shutdown, and teardown. The marker prevents the original early `end`, but the fixture retains the fixed delay, one assertion still relies on scheduling, and the requested shutdown regression can stall teardown. This was a read-only review; I did not run the tests or mutate `stop()`.",
+      "reported": 3
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Releasing the fake gate immediately still imposes a 300 ms delay on every completed check",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "In tests that create the release file during setup, every fake check still sleeps for 0.3 seconds before it first inspects the file. The requested replacement of the fixed sleep with an explicit release therefore does not take effect for those checks, including each successive check in multi-entry tests.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "`[gates]\\nchecks = [{ name = \"land\", run = \"echo start >> '${gateLogPath()}'; sleep 0.3; while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'\" }]\\n`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A check that is not killed now polls forever if the release file is never created, where it used to stop after 0.3 s",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "Both stop tests delete the release file, and it is only written again after stop() returns. In two cases the release is never written:\n- A developer runs the verification the request asks for and makes stop() wait for the check to finish.\n- The test aborts between rmSync and writeFileSync, for example when a waitFor or expect fails, and a check is still alive.\n\nIn the first case stop() hangs until the 30 s test timeout, and afterEach's q.stop() hangs as well. In both cases afterEach then removes the root, so `[ ! -e release ]` stays true for good, and the shell loop runs `sleep 0.05` forever on the shared machine. Before the change the check ended on its own after 0.3 s.",
+      "consequence": "nuisance",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The test 'stopping mid-check leaves a later entry unstarted' still detects a surviving check only by a fixed 800 ms sleep, so its detection depends on timing again",
+      "file": "test/land-queue.test.ts",
+      "line": 688,
+      "failureScenario": "Suppose stop() regresses and leaves the check process running without killing it. The test then writes the release file and waits a fixed 800 ms. In that time the surviving check must finish what is left of `sleep 0.3`, reach its next 50 ms poll, spawn `echo` and append \"end\". On the loaded Linux runners where this issue started, that can take longer than 800 ms. The assertion at line 692 then still sees [\"start\"] and passes, even though stop() is broken. Every passing run also gets an extra 0.8 s of fixed wait. The request asked for the stop tests to rely on the release mechanism instead of on timing assumptions.",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "// A check that survived the stop would now finish its 0.3 s sleep and 50 ms poll and log \"end\".\n  writeFileSync(gateReleasePath(), \"\");\n  await Bun.sleep(800);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

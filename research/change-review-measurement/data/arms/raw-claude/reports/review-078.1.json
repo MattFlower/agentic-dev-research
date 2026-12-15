@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2444551f3-1b5c-5",
+  "worktree": "~/tempest/change-review-eval/arms/raw-claude/work/review-078.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "claude /code-review",
+      "summary": "",
+      "reported": 6
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Resuming an eval does not check the stored switch chain against exclude_origins, so an excluded model gets through and the trial fails in a later round after round 1 has already been paid for. The resume loop only calls `router.resolveFor(\"implement\", target)`. The excluded model is caught later, when `nextImplementTarget` calls `router.toTarget`, which now throws, and `runTrial` (around line 1150) records that as an operational failure. Fix: in the resume loop, also call `originExclusion(model, router.excludeOrigins)` on each switch-chain target and refuse the resume, the way `validateRequest` does for explicit targets.",
+      "file": "src/evals/runner.ts",
+      "line": 245,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "When exclusions are set, `assertOriginEligible` calls `this.resolve(modelId)`, which throws a plain `unknown model ID \"…\"` Error if the model was removed from the catalog after routing. That error is not an OriginExcludedError, so the eval runner and the concierge treat it as a failed model call. In `src/evals/runner.ts`, `observe(target, result)` (line 1083) then calls `tracker.record(provider, \"error\")`, and the error text matches the `unknown model` regex, which triggers `tracker.blockModel`. The concierge also records a provider error. Fix: look the model up with `this.models.get` and treat a missing model as not eligible by throwing OriginExcludedError (or skip the call without recording a provider failure).",
+      "file": "src/router/router.ts",
+      "line": 144,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F3",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "If a chat target fails the origin guard, the whole chat request fails instead of moving to the next eligible candidate. `assertOriginEligible` throws, `originFailure` is set, and `throw originFailure` runs straight after `recordChatCall`, which skips the remaining tries. AGENTS.md asks that a failed candidate hand over to a different one. Fix: on OriginExcludedError, record the call, add the model to `tried`, and `continue` so the loop routes again (the router will skip the model). Fail only when no candidates remain. The eval runner (`if (originFailure) throw originFailure`) has the same pattern, but a single trial target has no fallback there.",
+      "file": "src/concierge.ts",
+      "line": 332,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Native smoke checks report a failure when exclude_origins removes every catalog model for claude or codex, while backend checks report a skip in the same situation. In `nativeChecks`, `modelsByPrice`/`selectedTarget()` → `cheapestModel` → `eligibleModels` throw the exclusion reason inside `run`, which `reportChecks` counts as a failed check. A failed check can make `limitless deploy --smoke` roll back. Fix: return `{ status: \"skip\", reason }` in that case, as `providerAvailability` already does for backends.",
+      "file": "scripts/smoke.ts",
+      "line": 283,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "When only some verifier targets are excluded, the exclusions are dropped without a trace. If `pickVerifier` then finds no acceptable target among the rest, it throws \"verifier … raised a candidate it would check\", and that message does not mention that eligible verifiers were removed by origin. Fix: include `exclusions` in the NoCapacityError (or log them through `ctx.log`) whenever the list is not empty, not only when every target is excluded.",
+      "file": "src/pipeline/engine.ts",
+      "line": 1347,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The private-output NoCapacityError repeats each origin reason once per skipped model, while the warn log on line 648 removes duplicates with a Set. Each reason holds only origin and baseOrigin, not the model id, so several excluded models produce identical repeated text. Fix: use `[...new Set(origins)]` in the thrown message too.",
+      "file": "src/pipeline/context.ts",
+      "line": 654,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    }
+  ],
+  "notes": []
+}

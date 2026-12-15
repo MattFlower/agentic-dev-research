@@ -1,0 +1,29 @@
+{
+  "report": "review-128.1",
+  "case": "review-128",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F3"
+      ],
+      "printed": "{\"duration_api_ms\":40827,\"stop_reason\":\"end_turn\",\"session_id\":\"a242292d-ab0a-4ca5-9895-b4d31569034b\",\"total_cost_usd\":0.6238678000000001,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":56884,\"cache_read_input_tokens\":392899,\"output_tokens\":4508,\"output_tokens_details\":{\"thinking_tokens\":2567},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":56884,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":745,\"cache_read_input_tokens\":68107,\"cache_creation_input_tokens\":825,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":825},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":14,\"outputTokens\":4508,\"cacheReadInputTokens\":392899,\"cacheCreationInputTokens\":56884,\"webSearchRequests\":0,\"costUSD\":0.6238678000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2567,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":56884,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":7,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F1\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"Readers tolerate an unknown round kind. ... an unknown kind is kept as data; it counts as in flight for the one-round-per-PR rule while its run isn't terminal;\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"The request only asks that readers stop throwing, keep the row as data and treat it as in flight. It never asks for status text that depends on the kind. `explainStatus` already ignores kind and calls conflict rounds \\\\\\\"Review changes\\\\\\\" too. Reporting an unknown round as in progress, or as failed with a pointer to `limitless_get_run` (which shows the engine's \\\\\\\"Unsupported review round kind\\\\\\\" reason), fits that reading. Kind-specific wording for `ci` rounds belongs to the out-of-scope CI fix rounds work.\\\",\\\"why\\\":\\\"The `statusDetailSchema` rounds in mcp-status.ts carry only runId, status and createdAt, and lines 104-114 classify every round by run status alone, conflict rounds included. So the finding wants new kind-aware behaviour that the request never asks for.\\\"},{\\\"key\\\":\\\"F3\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is stored: logs, events, errors, PR comments, digests, MCP results, commit metadata, branch names and tags, and text sent to a model. ... It replaces registered credentials literally, so decode before you redact and redact before you truncate, or an encoded or cut-off secret slips through.\\\",\\\"source\\\":\\\"AGENTS.md:155-161\\\",\\\"other_reading\\\":\\\"A round kind isn't secret-bearing text. Factory code writes it as a fixed identifier: the SQL literal 'conflict' at store.ts:1220, the column default 'review', and later a newer release's 'ci'. It is not encoded data from an agent or a user. So the decode-before-redact rule doesn't reach it, and naming the kind in the error matches the request's \\\\\\\"failing it with a clear reason\\\\\\\".\\\",\\\"why\\\":\\\"Only factory SQL literals and defaults set `review_rounds.kind` (store.ts:1071, 1219-1221), so a percent-encoded credential gets there only if the AGENTS.md redaction rule is read to cover a factory-written enum field.\\\"}]}\",\"ttft_ms\":2750,\"type\":\"result\",\"duration_ms\":42351,\"uuid\":\"8bd3f4fa-9c0f-43a8-ac98-55cdae6ef1cf\",\"ttft_stream_ms\":934,\"time_to_request_ms\":58,\"first_content_frame_ms\":934,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 43536,
+      "cost": {
+        "usd": 0.6238678000000001,
+        "inputTokens": 14,
+        "outputTokens": 4508,
+        "cacheReadTokens": 392899,
+        "cacheWriteTokens": 56884,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "open",
+    "F3": "open"
+  }
+}

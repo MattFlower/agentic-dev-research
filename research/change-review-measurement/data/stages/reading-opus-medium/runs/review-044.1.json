@@ -1,0 +1,66 @@
+{
+  "report": "review-044.1",
+  "case": "review-044",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":26396,\"stop_reason\":\"end_turn\",\"session_id\":\"b67864f1-c4ed-4dd2-9cec-00fee7b67f8d\",\"total_cost_usd\":0.4693064,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":47949,\"cache_read_input_tokens\":125752,\"output_tokens\":3027,\"output_tokens_details\":{\"thinking_tokens\":1281},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":47949,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2078,\"cache_read_input_tokens\":58297,\"cache_creation_input_tokens\":1700,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1700},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":6,\"outputTokens\":3027,\"cacheReadInputTokens\":125752,\"cacheCreationInputTokens\":47949,\"webSearchRequests\":0,\"costUSD\":0.4693064,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1281,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":47949,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"At src/pipeline/context.ts:539, an aborted revision clears `busy`, decrements `attempt` and restarts the wait whatever cell changed. The request only says in-flight runs pick up a change at their next model call; it does not ask an unrelated edit to reset a wait in progress, so the code is wrong by its own logic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"`eval policy --write` keeps writing the reviewed `routing/policy.json`.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request leaves `eval policy` out of scope, and src/cli/eval.ts was not changed. The diff compares the live effective policy with the proposed code+evals policy. The new GUIDE text says `eval policy --write` does not remove operator overrides. Under that reading, a diff showing that the live policy differs from the evals proposal is accurate information, not a claim about what deploying will change.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"Each change is published over SSE (a `routing` message) and recorded in history.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"Each operator PUT or DELETE counts as an auditable change event. Recording and publishing every reset request, including a no-op from null to null, is then the intended audit trail.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The guard at src/router/router.ts:261 clears any `constraints.prefer` after an edit, including roster finder and verifier pins. The request scopes this drop to a run's sticky implementer, and no passage asks for roster targets to be dropped.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"At src/cli/routing.ts:21 and :24, `options.role` is checked for truthiness, so `--role ''` skips both the unknown-role check and the row filter and prints every cell. That is a plain logic bug.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"When `detailed` is true, src/router/providers.ts:393 calls `new Date(until).toISOString()` on any timestamp in the future. That throws RangeError for a value outside the Date range, and the whole preview request fails. This is wrong by the code's own logic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"Reset adds the cell to the in-memory `changedCells`, but a restart rebuilds that set only from current SQLite rows. The same persisted state and effective policy therefore route differently depending on whether the daemon restarted, which is internally inconsistent.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"Sticky implementers: if the operator's new cell no longer contains a run's current implementer, its next implement round routes from the new cell instead of staying on the removed model. Escalation constraints (`minTier`, `exclude` tried) still apply over the new cell.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"Once a cell is set by the operator, any run whose current implementer is outside that cell routes from it, with `minTier` and `exclude` still applied. Under that reading, keeping `changedCells` for the daemon's lifetime, and seeding it at startup from stored operator cells, carries out the rule as written.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1552,\"type\":\"result\",\"duration_ms\":28248,\"uuid\":\"a366d03c-d3a9-43f9-99b7-3c78fcdb1bb2\",\"ttft_stream_ms\":648,\"time_to_request_ms\":48,\"first_content_frame_ms\":648,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 29439,
+      "cost": {
+        "usd": 0.4693064,
+        "inputTokens": 6,
+        "outputTokens": 3027,
+        "cacheReadTokens": 125752,
+        "cacheWriteTokens": 47949,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12"
+      ],
+      "printed": "{\"duration_api_ms\":24094,\"stop_reason\":\"end_turn\",\"session_id\":\"9171f039-b6dc-41fb-98bc-172c595d8fdd\",\"total_cost_usd\":0.4635352,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":48406,\"cache_read_input_tokens\":123016,\"output_tokens\":2583,\"output_tokens_details\":{\"thinking_tokens\":1142},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":48406,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1540,\"cache_read_input_tokens\":56986,\"cache_creation_input_tokens\":3468,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3468},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":6,\"outputTokens\":2583,\"cacheReadInputTokens\":123016,\"cacheCreationInputTokens\":48406,\"webSearchRequests\":0,\"costUSD\":0.4635352,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1142,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":48406,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F9\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"`limitless routing reset <role>.<cell> | --all`.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The API the request lists has only per-cell `DELETE /api/routing/cells/:role/:cell` and `DELETE /api/routing/prefer`, with no bulk or transactional endpoint. On that reading, `--all` is a client-side convenience that calls those endpoints one at a time, and nothing asks for the whole reset to apply atomically.\\\",\\n      \\\"why\\\": \\\"src/cli/routing.ts:44-50 reads the operator layer and then sends a separate DELETE for each cell and for prefer, which is how the API defined in the request has to be used; the request says nothing about making a bulk reset atomic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F10\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"app.ts wires `tracker.setRoutingDescription` to `router.describeFallback`, which reads the router's current policy, and providers.ts:275-278 rewrites alerts only when a tracker event fires. RuntimePolicy calls `router.setPolicy` and `publishRouting` but never triggers that refresh, so the alert text goes stale by the code's own design. No passage in the request is involved.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F11\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"parts 3 (discovery and runtime catalog) and 4 (Setup tab) build on this one.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"This part covers the store, router, API, CLI and docs. The UI for routing is left to part 4 (Setup tab), and 'Each change is published over SSE (a `routing` message)' only requires sending the event, not updating existing pages. So leaving ui/pages/Models.tsx untouched, still fetching once on mount, is within scope.\\\",\\n      \\\"why\\\": \\\"The diff touches no file under ui/. Models.tsx fetches the policy once in onMount, and the request names no UI work in this part beyond publishing the SSE message.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F12\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"**In-flight runs pick up a change at their next model call**, which is what rerouting around an exhausted subscription needs.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The requirement is about pipeline runs, and the change handles them: the revision abort in router.ts is observed in pipeline/context.ts. A concierge chat is not a run. Its target was routed at src/concierge.ts:250 before the edit, so the model call it is waiting on was already chosen. The live-edit guarantee applies to routing decisions made after the change, not to a slot wait already in progress.\\\",\\n      \\\"why\\\": \\\"concierge.ts:249-286 routes chat.small once, waits in tracker.acquire with only its timeout signal, then invokes the captured target. The new abort-on-revision is wired only into the pipeline's waits, which matches the request's wording about 'runs'.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1624,\"type\":\"result\",\"duration_ms\":26167,\"uuid\":\"4d4f4606-f8c5-482c-bfbe-bf00a0aedcba\",\"ttft_stream_ms\":706,\"time_to_request_ms\":57,\"first_content_frame_ms\":706,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 27502,
+      "cost": {
+        "usd": 0.4635352,
+        "inputTokens": 6,
+        "outputTokens": 2583,
+        "cacheReadTokens": 123016,
+        "cacheWriteTokens": 48406,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F10": "one",
+    "F11": "open",
+    "F12": "open",
+    "F2": "open",
+    "F3": "open",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "one",
+    "F8": "open",
+    "F9": "open"
+  }
+}

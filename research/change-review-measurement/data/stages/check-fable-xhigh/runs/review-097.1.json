@@ -1,0 +1,37 @@
+{
+  "report": "review-097.1",
+  "case": "review-097",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "printed": "{\"duration_api_ms\":507090,\"stop_reason\":\"end_turn\",\"session_id\":\"6661cae8-505f-485a-8dac-07851d272750\",\"total_cost_usd\":4.397832200000001,\"usage\":{\"input_tokens\":22,\"cache_creation_input_tokens\":142995,\"cache_read_input_tokens\":1045881,\"output_tokens\":47514,\"output_tokens_details\":{\"thinking_tokens\":41968},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":142995,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1479,\"cache_read_input_tokens\":154239,\"cache_creation_input_tokens\":804,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":804},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-fable-5-2\":{\"inputTokens\":22,\"outputTokens\":47514,\"cacheReadInputTokens\":1045881,\"cacheCreationInputTokens\":142995,\"webSearchRequests\":0,\"costUSD\":4.397832200000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":41968,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":142995,\"canonicalModel\":\"claude-fable-5-2\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":21,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"Record in the failure (signature or line) that the log was unavailable, so a later `ci.needs_fix` says so instead of quoting nothing.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The new line 94 puts the synthetic `error:` line first, so `ciSignature` gives both same-named jobs the signature [check, \\\\\\\"error: Job log unavailable (HTTP 404)\\\\\\\", image] and the second `ci.needs_fix` insert is dropped by `ON CONFLICT (dedupe_key) DO NOTHING`; but the request asks for the marker in the signature or line, and test/ci-classifier.test.ts:170 and :184 pin it.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The rerun-reconciliation block (lines 283-306) never read check output for `unsafeEvidence` or the excerpt before the change either; the only edit is `true` at line 286, which lets a 404 log reach that older code, where the failure is recorded, marked resolved and skipped at line 396.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is\\\\n  stored: logs, events, errors, PR comments, digests, MCP results, commit metadata, branch names\\\\n  and tags, and text sent to a model.\\\",\\n      \\\"source\\\": \\\"AGENTS.md:147\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The 404 fallback copies check text/summary into `log`, and the unchanged `emit` (lines 182-205) quotes, slices and stores it via `saveGithubPr` with no redaction; `emit` already stored raw job logs and non-Actions check output the same way, so the change only adds a new source into the older sink.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is\\\\n  stored: logs, events, errors, PR comments, digests, MCP results, commit metadata, branch names\\\\n  and tags, and text sent to a model.\\\",\\n      \\\"source\\\": \\\"AGENTS.md:147\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"Same trace as F3: summary goes from line 333 through the fallback at 373/94 into the excerpt at 414/200 and into `feed.data` at src/db/store.ts:2476, with no `redactCredentials` in the classifier, store or `/api/feed`; the missing redaction is in the older `emit`, which the change did not alter.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"Logs are data. Only these literal failure patterns participate in deterministic classification.\\\",\\n      \\\"source\\\": \\\"src/integrations/ci-classifier.ts:61\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"`securityFailure` (lines 51-56, unchanged) rejects `- **error: security tests failed**` because the line starts with `-`, so `unsafe` stays false and the cancelled job is rerun; before the change a missing log threw instead, so the older regex is only now reached with check output as the sole evidence.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"a missing log retains recognized timeout diagnostics from check output\\\",\\n      \\\"source\\\": \\\"test/ci-classifier.test.ts:961\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new fallback at line 373 passes only `log` (`text ?? summary`), so with text populated the summary's `Test timeout of 30000ms exceeded.` never reaches the timeout test at line 420 and the job gets needs-fix; check output only began to affect rerun eligibility with this change's fallback, and no pre-change path had this effect.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":5243,\"type\":\"result\",\"duration_ms\":509153,\"uuid\":\"9cdc5f81-e27b-4794-9c76-2808d2a4fd39\",\"ttft_stream_ms\":2655,\"time_to_request_ms\":52,\"first_content_frame_ms\":2655,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 511295,
+      "cost": {
+        "usd": 4.397832200000001,
+        "inputTokens": 22,
+        "outputTokens": 47514,
+        "cacheReadTokens": 1045881,
+        "cacheWriteTokens": 142995,
+        "models": [
+          "claude-fable-5-2"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "ask",
+    "F2": "ask",
+    "F3": "ask",
+    "F4": "ask",
+    "F5": "ask",
+    "F6": "ask"
+  }
+}

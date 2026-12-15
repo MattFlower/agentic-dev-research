@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2444f1dd5-120e5",
+  "worktree": "~/tempest/change-review-eval/arms/codex-codex/work/review-050.1/repo",
+  "baseName": "main",
+  "base": "585fdaeb0ee37f01174eecd0b05f1b65c7e730df",
+  "head": "07bc9a5452716153be004f37abaadb8ea18ec326",
+  "createdAtMs": 1796442365397,
+  "filesChanged": 2,
+  "additions": 59,
+  "deletions": 3,
+  "reviewers": [
+    {
+      "agent": "Codex 1",
+      "summary": "I traced restart recovery through preparation, preview restoration, and both needs-human draft delivery paths. I also checked how the Git wrapper writes and validates the sidecar. `bun run check` stopped at lint because `biome` was unavailable, so typechecking and tests did not run.",
+      "reported": 6
+    },
+    {
+      "agent": "Codex 2",
+      "summary": "I traced the resume path through preparation, preview restoration, draft delivery, and the Git trust checks. The added test covers a parked implementation run, but two other recovery paths still reach Git without a record. This was a static review; the checkout had no installed dependencies, and I did not run the tests.",
+      "reported": 9
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Resuming needs-human draft delivery skips legacy worktree registration",
+      "file": "src/pipeline/engine.ts",
+      "line": 173,
+      "failureScenario": "The old daemon saves `needsHumanReason` and stops before it finishes draft delivery. On restart, line 173 throws before registration. The catch handler resumes ordinary or verified draft delivery, whose first hardened worktree Git call still fails with `Missing trusted Git paths`. The run ends as `needs_human` without delivering the draft.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "if (ctx.state.needsHumanReason) throw new NeedsHumanError(ctx.state.needsHumanReason);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "A restart after registration can permanently omit the required log event",
+      "file": "src/pipeline/engine.ts",
+      "line": 185,
+      "failureScenario": "The daemon stops after the complete sidecar has been written but before the SQLite log event is stored. The next resume finds the valid record, skips the entire block, and can finish with zero `recorded legacy worktree` events.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "await recordWorktree(worktree);\n      ctx.log(`recorded legacy worktree: ${worktree}`);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A worktree created before the prepare checkpoint is missed on restart",
+      "file": "src/pipeline/engine.ts",
+      "line": 178,
+      "failureScenario": "The old daemon creates the linked worktree and stops before persisting `worktreePath`. On restart, registration skips the run because that field is absent. Preparation independently finds the existing directory under `cfg.paths.work` and calls `worktreeGit` to read HEAD before it can return the path. That call fails with `Missing trusted Git paths`.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "const worktree = ctx.state.worktreePath;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "the reviewers disagree on how much it matters: needs an unusual input or timing"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An interrupted sidecar write leaves a legacy run permanently unreadable on retry",
+      "file": "src/git/command.ts",
+      "line": 38,
+      "failureScenario": "If storage fills after the sidecar is created, or the daemon stops between creating it and completing the write, an empty or partial JSON file remains at the final path. Later resumes skip registration because the file exists. Every hardened Git call then fails parsing it, even after storage is available again.",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "writeFileSync(`${resolve(cwd)}.git-paths`, JSON.stringify(dirs));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Registration can overwrite a record created while Git discovery is running",
+      "file": "src/pipeline/engine.ts",
+      "line": 182,
+      "failureScenario": "A resume observes the sidecar missing and starts asynchronous Git discovery. If a second daemon registers the same run, or an operator restores its original record during discovery, the first resume overwrites that record unconditionally. A restored mismatch is erased instead of failing closed, and overlapping resumes can both log registration.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "!lstatSync(`${resolve(worktree)}.git-paths`, { throwIfNoEntry: false })\n    ) {\n      await recordWorktree(worktree);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Registration trusts Git administration paths supplied by an already-edited checkout",
+      "file": "src/pipeline/engine.ts",
+      "line": 184,
+      "failureScenario": "If a pre-upgrade checkout has altered Git metadata when it parks, `recordWorktree` asks Git in that checkout which administrative and common directories to trust. It never verifies ownership against the run's registered repository. Internally consistent metadata can therefore pass the later backlink checks while naming a different repository. Factory Git operations then read or update that repository under daemon permissions.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "await recordWorktree(worktree);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Inherited Git directory settings can poison a valid legacy worktree's record",
+      "file": "src/git/command.ts",
+      "line": 36,
+      "failureScenario": "If the restarted daemon inherits `GIT_DIR` pointing at another valid repository, the discovery subprocess uses that repository despite its checkout working directory. Registration persists the unrelated paths. Subsequent Git calls reject the record, and restarting with a clean environment does not repair it because the sidecar now exists.",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "const r = await sh(cmd, { cwd });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 2"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A newline in the factory home path prevents legacy registration",
+      "file": "src/git/command.ts",
+      "line": 37,
+      "failureScenario": "An existing installation has a valid `LIMITLESS_HOME` directory containing a newline. Both absolute Git paths include that character. Registration splits each path into fragments and calls `realpathSync` on them, so a previously usable run fails during upgrade.",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "const dirs = [cwd, ...r.stdout.trim().split(\"\\n\")].map((p) => realpathSync(p));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 2"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A legacy local run can still fail delivery when its source is a linked worktree",
+      "file": "src/git/repos.ts",
+      "line": 955,
+      "failureScenario": "A user registered a linked worktree as the local source repository before the upgrade. Resume records the factory run checkout, allowing the run to reach delivery. `pushBranch` also calls `worktreeOwner` on the user's source checkout. That separate checkout has no factory sidecar, so delivery fails with `Missing trusted Git paths` even if the completed branch already belongs to the source repository.",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "if ((await worktreeOwner(cwd)) === (await worktreeOwner(repo.localPath))) return;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 2"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

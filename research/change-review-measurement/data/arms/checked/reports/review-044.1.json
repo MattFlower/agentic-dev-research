@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a24c3c044a-13fce-1",
+  "worktree": "~/tempest/change-review-eval/arms/checked/work/review-044.1/repo",
+  "baseName": "main",
+  "base": "d2c80c38f1cac7d7c25439ec2c0b2f943f8096b7",
+  "head": "f9a6242f17d01e960492513d2679e7e20cbc9d7c",
+  "createdAtMs": 1796575331402,
+  "filesChanged": 18,
+  "additions": 1208,
+  "deletions": 26,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the diff alongside the code around it: the Router's decideRoute/route/describeFallback, the invoke admission loop in context.ts, how engine.ts sets up sticky and escalated implementers, overlayPolicy/validatePolicy, the Factory eval-data producer and the `eval policy` diff in src/cli/eval.ts. I traced live edits through queued waits, preflight, implementer persistence and daemon restart. I ran no tests and did not check the UI's handling of the new SSE kind.",
+      "reported": 5
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the change at f9a6242 through startup, routing, admission waits, review panels, chat, evals, persistence, and the UI. A read-only Bun probe reproduced the lost review pin and the change in sticky routing after reset and restart. `bun run check` stopped at lint because Biome was unavailable, so typechecking and the test suite did not run.",
+      "reported": 12
+    }
+  ],
+  "checker": "Claude",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "fix",
+      "severity": "major",
+      "title": "The `eval policy` diff now treats live operator overrides as the current policy",
+      "file": "src/cli/eval.ts",
+      "line": 75,
+      "failureScenario": "`Factory.policy` is now a getter for the router's effective policy, operator layer included, and the eval data payload sends `policy: this.policy`. With an operator override on triage.default, `limitless eval policy` diffs that override against `overlayPolicy(DEFAULT_POLICY, proposed)`. It reports the override as a change the eval write would make, or hides a real eval change, even though `--write` only touches routing/policy.json and the override stays in force. Before this change, data.policy was code+evals, the layer the diff is about.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "get policy(): Policy {\n    return this.router.getPolicy();\n  }",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "`Factory.policy` is now a getter for `router.getPolicy()`, which includes operator cells (app.ts:57, set through RuntimePolicy), and the eval payload sends `policy: this.policy` (app.ts:179). That value is diffed in eval.ts:75 against `overlayPolicy(DEFAULT_POLICY, proposed)`, so operator overrides show up as eval changes; before the change this value was code+evals only."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Every routing edit, even an unrelated or no-op one, aborts all queued slot waits and resets their spent wait budgets",
+      "file": "src/pipeline/context.ts",
+      "line": 539,
+      "failureScenario": "Several runs are queued for a claude slot, and some have already spent their per-provider wait budget, so those providers are in `busy`. The operator changes chat.default, or sends a DELETE for a cell that has no override. `invalidateRouting()` aborts the single global revision signal. Every waiting invocation, whatever its role, drops its place in the tracker's queue and re-enqueues. `busy.clear()` also gives providers whose budget was already spent a full budget again. This breaks the rule that a wait budget is spent once per provider per invocation, and waiters can lose their FIFO position.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (revision.aborted) {\n        release?.();\n        busy.clear();\n        attempt--;\n        continue;\n      }",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "required_otherwise",
+        "quote": "A slot wait budget is spent once per provider in an invocation, across all its models.",
+        "source": "docs/GUIDE.md:524",
+        "quoteFound": true,
+        "why": "Every `setPolicy`/`setPreferProviders` calls `invalidateRouting()`, which aborts one global revision signal, even for a no-op or unrelated-role edit (e.g. a DELETE with no override still calls setPolicy). context.ts then drops the queued acquire, runs `busy.clear()` and retries, which resets the spent budgets and re-enqueues the call. The only test covers a reset of the waiter's own cell."
+      }
+    },
+    {
+      "id": "F3",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Any edit to a cell permanently drops the sticky preference for escalated implementers that are outside the cell",
+      "file": "src/router/router.ts",
+      "line": 261,
+      "failureScenario": "A run's implementer is escalated to claude/opus through minTier, and opus is not in implement.small. The next round routes with only `{prefer: opus}`. Before this change, `consider([c.prefer])` kept opus and pinned it first. Now, if implement.small was ever touched since the daemon started (a set, a reset, an edit that still contains the same models, or a persisted operator cell applied by RuntimePolicy's constructor at startup), `edited` is true. opus is not in `groups`, so `preference` is cleared, the line `if (c.prefer && preference)` skips it, and the round goes back to the weaker cell model that already used up its rounds. `changedCells` is never cleared, so this lasts until restart, and after a restart it is on again for every persisted operator cell.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const edited =\n      this.changedCells.has(`${role}.${complexity}`) ||\n      (entry?.[complexity] === undefined && this.changedCells.has(`${role}.default`));\n    // A live edit can remove a saved target, including its explicit effort.\n    let preference = c.prefer ? identity(c.prefer) : undefined;\n    if (edited && !groups.some((g) => g.split(\"|\").some((id) => identity(id) === preference)))\n      preference = undefined;\n...\n    if (c.prefer && preference) consider([c.prefer]);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "Once a cell is in `changedCells`, it stays there: the set is never cleared, and the RuntimePolicy constructor adds every persisted operator cell at startup. After that, a prefer target that is not in the cell's groups is cleared and `consider([c.prefer])` is skipped. So an implementer escalated through minTier beyond the cell loses its sticky pin, even though the request only drops implementers the cell 'no longer contains'."
+      }
+    },
+    {
+      "id": "F4",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Restarting after a reset can resurrect the implementer the reset removed",
+      "file": "src/router/router.ts",
+      "line": 49,
+      "failureScenario": "A run uses a model supplied only by an operator override. The operator resets the cell and the daemon restarts before the next round. No operator row remains, so startup compares the base policy with itself and never marks the cell changed. The resumed run's saved `prefer` adds the removed model back. With the same policy and saved preference, I observed a different first candidate before and after reconstructing the Router.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "private readonly changedCells = new Set<string>();",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "After a reset, no operator row is left. At restart the constructor's `setPolicy(merge({}))` equals the Router's initial policy, so `changedCells` stays empty and the resumed run's saved prefer is considered and pinned again, even though the reset had removed that model."
+      }
+    },
+    {
+      "id": "F5",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Editing a review cell silently drops configured finder and verifier targets",
+      "file": "src/router/router.ts",
+      "line": 261,
+      "failureScenario": "A panel finder or single-target verifier is configured for codex/luna. The review engine passes that target through `prefer`. After an operator edits the applicable review cell to contain claude/opus, the router clears the configured target and sends the review to Claude. I reproduced the switch with an available codex/luna. The sticky-implementer rule is being applied to review roster pins.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (edited && !groups.some((g) => g.split(\"|\").some((id) => identity(id) === preference)))\n      preference = undefined;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "Review finders and verifiers pass roster targets through `prefer` (engine.ts:1283). The new `edited` check in `decideRoute` applies to every role, so after any edit of that review cell a configured target outside the cell is dropped. The request and GUIDE describe this rule only for implementers."
+      }
+    },
+    {
+      "id": "F6",
+      "tier": "fix",
+      "severity": "major",
+      "title": "The open Models page keeps showing the policy from before a live edit",
+      "file": "ui/pages/Models.tsx",
+      "line": 19,
+      "failureScenario": "An operator opens Models, changes a cell using the CLI, and consults the displayed routing table. The page fetched the policy only on mount, and the live store ignores `routing` messages. The table continues showing the old chain until the page is remounted.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "onMount(() => {\n    getModels()\n      .then(setCatalog)\n      .catch(() => {});",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "Models.tsx fetches `/api/models` (which returns `factory.policy`) only in onMount, and ui/store.ts has no handling for `routing` messages. The policy never changed at runtime before, but now it does, so the open page shows a stale table."
+      }
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "A queued chat request still calls the provider removed by a live edit",
+      "file": "src/concierge.ts",
+      "line": 263,
+      "failureScenario": "A chat request is waiting for a slot on its sole candidate. The operator changes `chat.small` to an idle provider. Concierge waits on its timeout signal alone and does not revalidate the selection after preflight. It can time out waiting for the old provider or call it when its slot opens, even though the edit preceded the model call.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "const release = await tracker.acquire(\n        target.provider,\n        signal,\n        seconds === undefined ? undefined : seconds * 1000,\n      );",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "the check found the code behaved this way before the change",
+      "withheldAs": "pre_existing",
+      "check": {
+        "holds": "yes",
+        "cause": "before",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The change does not touch concierge.ts. It waits on its own timeout signal as it did before, and the request's live-pickup requirement is about runs, not chat requests."
+      }
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "A replacement implementer inherits the previous model's failed-round count",
+      "file": "src/pipeline/engine.ts",
+      "line": 795,
+      "failureScenario": "Model A fails one round. A live edit removes A, and model B runs the next round and fails once. The shared counter reaches two, so the following round escalates beyond B even though B has had only one failed round. This can immediately move the run outside the operator's new chain.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "ctx.state.roundsOnImplementer++;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "the check found the code behaved this way before the change",
+      "withheldAs": "pre_existing",
+      "check": {
+        "holds": "yes",
+        "cause": "before",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "`roundsOnImplementer` is reset only when the implementer escalates (engine.ts:929). Before the change it already carried over whenever the implementer changed for other reasons, such as the preferred model being unavailable, and the request does not ask for a reset."
+      }
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Rerouting before dispatch can leave an uncalled model saved as the implementer",
+      "file": "src/pipeline/context.ts",
+      "line": 665,
+      "failureScenario": "The pipeline saves a newly selected implementer, then a policy edit lands before its harness call. The cancellation branch removes the target from the local tried list but leaves `state.implementer` persisted. If the replacement chain has no available provider, the retry exits before saving another implementer. The run is left attributing implementation to a model whose invocation was cancelled before dispatch.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "tried.pop();\n          busy.clear();\n          attempt--;\n          continue;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F10",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A live edit lets shadow review spend a subscription with unknown headroom",
+      "file": "src/pipeline/review-shadow.ts",
+      "line": 56,
+      "failureScenario": "A shadow panel passes its initial quota check. During worktree preparation or between finder calls, an edit adds a subscription provider with no observed quota windows to the review cell. The next finder routes to that provider. The per-call guard only checks numeric headroom, which defaults to 1 with no windows, so the shadow call proceeds despite the panel's unknown-headroom rule.",
+      "consequence": "bypassable_check",
+      "trigger": "operator_action",
+      "origin": "newly_exposed",
+      "evidence": "const low = providers.find((id) => unknown(id) || stop(id));\n        if (low) throw new NoCapacityError(unknown(low) ? `${low} quota headroom is unknown` : stop(low));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F11",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An out-of-range quota reset timestamp makes the entire preview fail",
+      "file": "src/router/providers.ts",
+      "line": 393,
+      "failureScenario": "A Claude quota event can supply a numeric `resetsAt` that becomes greater than 8.64e15 milliseconds after conversion. The tracker accepts it as a future exhaustion time. Regular routing skips the provider, but preview calls `toISOString()` on an invalid Date and throws instead of listing that candidate and the remaining fallbacks.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "(detailed ? `; exhausted until ${new Date(p.exhaustedUntil).toISOString()}` : \"\")",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F12",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A persisted operator cell or prefer entry that becomes invalid stops the daemon from starting, and the only fix (the CLI) needs the daemon",
+      "file": "src/router/runtime-policy.ts",
+      "line": 25,
+      "failureScenario": "An operator sets implement.small to a model, or sets prefer to a provider. A later release retires that model (it moves to REMOVED_MODELS) or removes the provider. On upgrade, the RuntimePolicy constructor validates the SQLite rows and throws inside `new Factory`, so `serve` never starts. `limitless routing reset` goes through the HTTP API, so it cannot recover this. The operator has to edit SQLite by hand. Unlike routing/policy.json, these rows are never reviewed when a release ships.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "for (const row of store.routingCells()) {\n      const { role, cell } = this.entry(row.role, row.cell);\n      this.operator[role] = { ...this.operator[role], [cell]: this.groups(role, cell, row.groups) };\n    }\n    this.operatorPrefer = store.routingPrefer();\n    if (this.operatorPrefer !== null) this.validatePrefer(this.operatorPrefer);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F13",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Resetting a cell with no override still writes history, publishes SSE and invalidates routing",
+      "file": "src/router/runtime-policy.ts",
+      "line": 115,
+      "failureScenario": "`limitless routing reset implement.small` on a cell with no operator override, or a repeated DELETE. setCell still calls writeRouting, which appends a history row with old=null and new=null, publishes a `routing` message and calls router.setPolicy, which aborts every in-flight wait.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const change = this.store.writeRouting(`${role}.${cell}`, groups, this.note(note), by);\n    this.operator = next;\n    this.router.setPolicy(merged);\n    this.store.publishRouting(change);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F14",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Operator validation accepts a retired ID if configuration puts it back in the catalog",
+      "file": "src/router/targets.ts",
+      "line": 31,
+      "failureScenario": "Provider configuration can add a model named `fable` under `claude`, yielding the retired ID `claude/fable`. A PUT containing that ID passes operator validation because `resolveTarget` checks the retirement map only when catalog lookup fails. The cell is stored and can route calls to the retired ID without reporting the retirement reason.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "const model = lookup(parsed.modelId);\n  if (!model) {\n    const removed = REMOVED_MODELS.get(parsed.modelId);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

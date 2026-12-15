@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a243adf644-1866c-d",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "a911e2164593a50d29ce6c322966025edb7c633d",
+  "head": "08dd5a9778722e660aa31c994208ea324e68ab56",
+  "createdAtMs": 1796431803972,
+  "filesChanged": 3,
+  "additions": 66,
+  "deletions": 8,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed classifier preflight (`inspectCi` and `ciDecision` in src/integrations/ci-classifier.ts), all of `awaitCi` in src/land/queue.ts, and the poller's call to `ciDecision`, which passes no `approvedSha` and so behaves as before. I traced three cases. If the approved head lags, the preflight returns false, the decision stays pending, the failure stays recorded as `failed`, so the next inspection can still rerun it once, and the wait is bounded by the CI deadline. Any other head still returns `head_moved` and blocks. When `approvedSha` is undefined or equals the pushed SHA, behaviour is unchanged. The two `test.each` cases share the lag phase, which would block without the fix, so each one fails without the change. I did not run the tests.",
+      "reported": 0
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the rerun preflight through both callers, the persisted rerun claim, and the queue’s wake-up and timeout paths. The single-failure cases behave as requested, but a lagging read can hide a separate CI failure depending on check order. This was a read-only review, and I did not run the tests.",
+      "reported": 1
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A lagging preflight skips later failing checks on the pinned commit",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 440,
+      "failureScenario": "The pushed merge has both a timed-out job and a failed build. If the classifier visits the timeout first and the preflight reports the approved SHA, it returns from the entire inspection before processing the build. The queue stays in waiting_ci and can eventually report “CI did not finish” despite the definitive build failure. With the same checks in reverse order, the build sets the failure flag before the lagging read, so the queue blocks immediately and reports the CI failure.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (remote.head.sha !== snap.headRefOid) return false;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a24442684b-1b5c-4",
+  "worktree": "~/tempest/change-review-eval/arms/raw-claude/work/review-070.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "claude /code-review",
+      "summary": "",
+      "reported": 9
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "A resolved or cancelled run whose last land entry is blocked shows up under \"Blocked lands\" in every session digest, and nothing can clear it. In the group-2 branch of `actionable`, only `state.land?.state === \"blocked\"` and the PR state are checked. The `handled` check that the other two groups use is skipped. `explainStatus` in src/integrations/mcp-status.ts (line ~54) has the same ordering problem: it checks `land?.state === \"blocked\"` before the `cancelled`/`resolved` status checks, so it reports \"Landing blocked\" for runs already dealt with. Fix: add `!handled &&` to the blocked-lands condition, and in mcp-status move the blocked/in-progress land checks after the cancelled/resolved checks or skip them for those statuses.",
+      "file": "src/cli/digest.ts",
+      "line": 92,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "limitless_status can report an old, superseded review round as the current problem even when a valid approval exists. `approvalIsLatest` requires `approval.sha === pr?.headRefOid`. When no PR snapshot is saved (prSnapshot null) or the snapshot has no headRefOid, it is false, so `round = latestRound`, and an old failed, cancelled or needs_human round wins. Fix: compare approvedAt with the round's createdAt alone to decide whether the round is superseded, and leave the head check to the later \"PR head unknown\" or \"Review needed\" branches.",
+      "file": "src/integrations/mcp-status.ts",
+      "line": 88,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F3",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "An approved PR is listed under \"PRs awaiting review\" whenever no PR snapshot is saved. The check `approval.sha !== pr?.headRefOid` is true whenever `pr` is undefined or lacks headRefOid. A fresh, matching approval is then treated as needing review. Fix: when the head is unknown, don't count a non-stale approval as needing review (or show it as unknown), the way limitless_status reports \"PR head unknown\".",
+      "file": "src/cli/digest.ts",
+      "line": 90,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F4",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Approvals made by an agent through MCP are recorded as reviewer \"human\". limitless_review drops `reviewer` from its schema, and `submitReview` defaults `parsed.data.reviewer ?? \"human\"`. The approval row and the `review.approved` feed item (\"approved … by human\") then misattribute the reviewer. Fix: pass a reviewer such as \"mcp\" from both backends, the way `answer` passes `by: \"mcp\"`.",
+      "file": "src/integrations/mcp.ts",
+      "line": 263,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F5",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "The SessionStart digest can be very slow. It reads the consumer's whole unacknowledged feed (from id 0 if the consumer has no cursor), then makes one or two sequential HTTP calls per distinct run (`/api/runs/:id` plus `/api/land?run=`). Nothing bounds the number of runs or pages. Fix: only fetch details for the newest items each group can display, or batch or parallelize the lookups, and/or bound the pages read.",
+      "file": "src/cli/digest.ts",
+      "line": 71,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The digest takes the first element of the sorted `/api/land` response without checking that it belongs to the run or PR. It relies entirely on the server-side `?run=` filter. A daemon from the previous release ignores `?run=` and returns the 100 latest entries for all runs, so an unrelated land's state is used. mcp-status filters defensively by runId/prUrl; digest does not. Fix: filter `lands` by `runId === item.runId || prUrl === detail.run.prUrl` before sorting.",
+      "file": "src/cli/digest.ts",
+      "line": 75,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "`GET /api/land?run=` with an empty value now fails with \"run not found\". Before this change it returned the land list. `searchParams.get(\"run\") ?? undefined` keeps the empty string, so `list(\"\")` runs and `getRun(\"\")` throws. Fix: use `|| undefined` (or trim the value first) so an empty `run` falls back to the full list.",
+      "file": "src/server/http.ts",
+      "line": 534,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The Codex skill tells Codex to run `limitless digest --consumer claude`. Codex would then read, and later ack, Claude's feed cursor. The file was copied verbatim from the Claude plugin skill. Fix: use a Codex-specific consumer name (e.g. `--consumer codex`) in the Codex copy.",
+      "file": "integrations/codex/.agents/skills/limitless/SKILL.md",
+      "line": 32,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Untrusted feed text is printed into the Claude session context with no length cap and without escaping bidi/format characters. `quote` escapes only U+007F–U+009F and U+2028/2029. U+202A–U+202E, U+2066–U+2069 and zero-width characters pass through, and a long title or summary is emitted in full. Fix: also escape the bidi and format character ranges, and truncate each quoted field (e.g. to 200 characters).",
+      "file": "src/cli/digest.ts",
+      "line": 13,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,29 @@
+{
+  "report": "review-080.1",
+  "case": "review-080",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":408077,\"stop_reason\":\"end_turn\",\"session_id\":\"b972ecb1-7e7e-4f29-bf73-427910e13e37\",\"total_cost_usd\":3.4091059999999995,\"usage\":{\"input_tokens\":16,\"cache_creation_input_tokens\":108861,\"cache_read_input_tokens\":578410,\"output_tokens\":38788,\"output_tokens_details\":{\"thinking_tokens\":36236},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":108861,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":12538,\"cache_read_input_tokens\":101117,\"cache_creation_input_tokens\":19792,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":19792},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-fable-5-2\":{\"inputTokens\":16,\"outputTokens\":38788,\"cacheReadInputTokens\":578410,\"cacheCreationInputTokens\":108861,\"webSearchRequests\":0,\"costUSD\":3.4091059999999995,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":36236,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":108861,\"canonicalModel\":\"claude-fable-5-2\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":13,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"The executable bit only matters where content would otherwise pass as inert media.\\\",\\n      \\\"source\\\": \\\"src/git/repos.ts:958\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"Traced by reading, not run: exit.com (mode 100755, bytes CD 20) is text to numstat and has no NUL, %PDF- or known header, so it stays in afterText.raw and fails both branches at repos.ts:960–963, where the base's bare modeRequiresAllowance flagged it; but dropping the mode condition off media paths is the fix the request itself describes (\\\\\\\"the mode condition applies only to paths matching `INERT_MEDIA_PATH`\\\\\\\").\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"text files, executable or not, are diffed and reviewed like any other text\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"Traced by reading, not run: render.PNG (mode 100755, text content) is in afterText.raw, yet the suffix test this change added at repos.ts:960 puts it in binaryPaths and audit.ts:280–287 blocks it with the NUL message; the base flagged it too, but the request and the comment at repos.ts:959 say executable text is reviewed as text, no test pins text at an image path as needing the allowance, and the request's \\\\\\\"applies only to paths matching `INERT_MEDIA_PATH`\\\\\\\" still holds if text content is exempted.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":6740,\"type\":\"result\",\"duration_ms\":409755,\"uuid\":\"e8e153f1-3e6f-41d8-b495-a1ab82af1354\",\"ttft_stream_ms\":3674,\"time_to_request_ms\":53,\"first_content_frame_ms\":3675,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 412197,
+      "cost": {
+        "usd": 3.4091059999999995,
+        "inputTokens": 16,
+        "outputTokens": 38788,
+        "cacheReadTokens": 578410,
+        "cacheWriteTokens": 108861,
+        "models": [
+          "claude-fable-5-2"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "ask",
+    "F2": "ask"
+  }
+}

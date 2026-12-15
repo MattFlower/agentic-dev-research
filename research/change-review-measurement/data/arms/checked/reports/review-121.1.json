@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a24c4a8afa-13fce-c",
+  "worktree": "~/tempest/change-review-eval/arms/checked/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "cbd5655ed4c76b8312ca067ea06a928deca3f695",
+  "head": "3440e824642c402616ad01cce65bda71d2f942bf",
+  "createdAtMs": 1796576283386,
+  "filesChanged": 3,
+  "additions": 66,
+  "deletions": 8,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I traced the new `headMoved` helper through `inspectCi` and `ciDecision` (src/integrations/ci-classifier.ts) and through every use in `awaitCi` (src/land/queue.ts), including the poller caller, which passes no `approvedSha` and so behaves as before. I also checked the new test against the old code. When the preflight read lags at the approved SHA, `inspectCi` returns false, which becomes a `pending` decision and then `ciWake`, so the entry waits up to the CI deadline. The failure recorded as `failed` does not count as a prior attempt, so the rerun is still claimed once GitHub reports the pushed head. Any other head still returns `head_moved` and blocks. Both test cases fail without the change, because the first assertion expects `waiting_ci` where the old code blocks. I did not run the tests.",
+      "reported": 0
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the rerun preflight through both classifier callers and the persisted rerun claim. The approved-head read leaves the landing entry pending without consuming its rerun, while an unrelated head still blocks. Both new test cases would fail against the previous classifier at the first waiting-state assertion. I verified this by code inspection without running the tests.",
+      "reported": 0
+    }
+  ],
+  "findings": [],
+  "notes": []
+}

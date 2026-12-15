@@ -1,0 +1,27 @@
+{
+  "report": "review-121.1",
+  "case": "review-121",
+  "runs": [
+    {
+      "asked": [
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":12142,\"stop_reason\":\"end_turn\",\"session_id\":\"092d5c13-b0e3-42cf-8701-84ee7ea9576b\",\"total_cost_usd\":0.4916778,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":53377,\"cache_read_input_tokens\":190949,\"output_tokens\":1322,\"output_tokens_details\":{\"thinking_tokens\":670},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":53377,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":680,\"cache_read_input_tokens\":62129,\"cache_creation_input_tokens\":3296,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3296},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":8,\"outputTokens\":1322,\"cacheReadInputTokens\":190949,\"cacheCreationInputTokens\":53377,\"webSearchRequests\":0,\"costUSD\":0.4916778,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":670,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":53377,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F2\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The land still never merges the superseded commit: it waits up to the CI deadline and then blocks with the wrong reason, 'CI did not finish' instead of 'head moved after approval', so the operator is told it is blocked and only loses time. It also needs the PR branch to be reset to the approved commit right after a factory push whose check timed out, which is an odd sequence.\\\"}]}\\n```\",\"ttft_ms\":1734,\"type\":\"result\",\"duration_ms\":13278,\"uuid\":\"6127d2f3-f3a3-428a-9fdd-20eacf1a8556\",\"ttft_stream_ms\":649,\"time_to_request_ms\":42,\"first_content_frame_ms\":649,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 14427,
+      "cost": {
+        "usd": 0.4916778,
+        "inputTokens": 8,
+        "outputTokens": 1322,
+        "cacheReadTokens": 190949,
+        "cacheWriteTokens": 53377,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F2": "limited"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "report": "review-106.1",
+  "case": "review-106",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":19930,\"stop_reason\":\"end_turn\",\"session_id\":\"ba0ae7ea-489d-4d35-bcea-fffacbab2596\",\"total_cost_usd\":0.479946,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":52477,\"cache_read_input_tokens\":72170,\"output_tokens\":2284,\"output_tokens_details\":{\"thinking_tokens\":842},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":52477,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1971,\"cache_read_input_tokens\":60122,\"cache_creation_input_tokens\":4403,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4403},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":2284,\"cacheReadInputTokens\":72170,\"cacheCreationInputTokens\":52477,\"webSearchRequests\":0,\"costUSD\":0.479946,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":842,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":52477,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`src/server/http.ts` now sends every artifact through `redactGateArtifact`, which runs JSON.parse and then `serialize`, or strips VT controls for non-JSON text. That reformats or changes unrelated artifacts, which is wrong whatever the request says; the request also asked for one redaction point in `runGates`, not an endpoint rewrite.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`src/util/private-output.ts:12` now withholds any text containing \\\\\\\"[redacted]\\\\\\\". This change to the privacy policy for MCP, status and digest output has no basis in the request, which places other output redaction out of scope, and it hides ordinary text.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"In `src/gates/run.ts`, `redactGateStreams` redacts stdout as \\\\\\\"value\\\\\\\\n\\\\\\\", which does not match the whole-value rule for short credentials, and only then does `.trim()` reduce the output to the bare credential. A registered credential stored in the gate result is exactly what the request says must not happen.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The request says \\\\\\\"About 30 net source lines\\\\\\\" and asks for redaction at one point in `runGates` plus the deploy gate. The diff instead adds about 100 lines to `proc.ts`, a new `output.ts`, and changes to the HTTP, context, prompts, report and private-output code. AGENTS.md requires naming such an overrun, and nobody did.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The new per-stream overlap buffering in `src/util/proc.ts` holds lines from one stream while the other stream's lines go through, which reorders input to the shared coverage parser and excerpt collector. That breaks those parsers by their own logic, whatever the request says.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`runOne` turns on `redactOutput` in `runProcess`, so the line callback receives redacted lines, while `sandbox.ts` compares the startup token against the unredacted original. A credential that overlaps the token therefore turns a successful launch into a ConfinementError, which is wrong by the code's own logic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`context.ts` applies `redactGateData` to the whole loaded run state, so a resumed run gets rewritten gate command strings and worktree paths and executes different commands. That is a plain correctness break, and AGENTS.md requires runs to resume.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`serialize` in `src/server/http.ts` redacts each JSON field on its own. The full prompt is masked but the clipped title fragment is left as is, so the digest's title-equals-prompt-prefix check fails and the prefix of the credential is shown. This new leak is a defect without relying on any reading of the request.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1504,\"type\":\"result\",\"duration_ms\":21001,\"uuid\":\"3acc9298-a972-4d41-bdd5-976a7da948fe\",\"ttft_stream_ms\":455,\"time_to_request_ms\":42,\"first_content_frame_ms\":455,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 22161,
+      "cost": {
+        "usd": 0.479946,
+        "inputTokens": 4,
+        "outputTokens": 2284,
+        "cacheReadTokens": 72170,
+        "cacheWriteTokens": 52477,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F14",
+        "F15"
+      ],
+      "printed": "{\"duration_api_ms\":34673,\"stop_reason\":\"end_turn\",\"session_id\":\"9eb53326-2710-4958-a220-5484e0bc2f1c\",\"total_cost_usd\":0.6159048,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":61916,\"cache_read_input_tokens\":216524,\"output_tokens\":3862,\"output_tokens_details\":{\"thinking_tokens\":2023},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":61916,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2536,\"cache_read_input_tokens\":73365,\"cache_creation_input_tokens\":599,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":599},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":8,\"outputTokens\":3862,\"cacheReadInputTokens\":216524,\"cacheCreationInputTokens\":61916,\"webSearchRequests\":0,\"costUSD\":0.6159048,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2023,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":61916,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F9\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The finding does not depend on the request. `redactGateArtifact` (src/server/http.ts:31-35) sends every JSON artifact through `redactGateData`, and that function adds `confinementError` to any object that has `ok` and a string `output` (src/gates/output.ts:32-34). A non-gate report therefore gets a field it never contained, which is wrong by the code's own logic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F10\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The new per-stream hold-back in `streamOutput` (src/util/proc.ts) emits stdout and stderr lines out of order. Both streams feed one `FailureExcerpts` instance (src/gates/run.ts), so a diagnostic held on one stream arrives after the failure was already finalized. That loses #408's excerpt content, a regression that does not rest on any reading of the request.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F11\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The do/while loop that moves `cut` backward over overlapping matches (src/util/proc.ts) can drive `cut` to 0 on a self-overlapping credential. `pending` then grows without limit and is rescanned on every chunk, because `tailLimit` applies only to emitted text. This is plainly wrong on its own logic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F12\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"The deploy gate in `src/cli/service.ts` builds its own tails; redact them the same way, through the same helper.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request asks only that the deploy tails go through the shared redaction helper, which works against whatever credentials are registered. The Problem itself was demonstrated with \\\\\\\"synthetic registered credentials\\\\\\\". Making the `deploy` CLI load config so provider keys get registered is a separate change to process setup that the wording does not ask for.\\\",\\n      \\\"why\\\": \\\"`service.ts` `gates()` now calls `run(..., redactOutput: true)` and `redactGateStreams` as requested. However, the `deploy` case in src/cli/main.ts never calls `loadConfig`, and `loadConfig` (src/config.ts:182) is the only place `registerCredential` is called, so the registry is empty in that process.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F14\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"The deploy gate in `src/cli/service.ts` builds its own tails; redact them the same way, through the same helper.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"As literally worded, the deploy item asks for the same helper applied to the deploy tails, and the code does that. Registering provider keys in the fresh `deploy` CLI process means changing how that process loads config, which goes beyond the wording.\\\",\\n      \\\"why\\\": \\\"Same trace as F12: the `deploy` branch in src/cli/main.ts calls `svc.deploy` without `loadConfig`. Since config.ts:182 is the only place credentials are registered, `redactCredentials` has nothing to match when the deploy CLI redacts.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F15\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`runOne` redacts the stream text `abc\\\\\\\\n`, which a short credential does not match because short credentials only match the whole string. It then calls `.trim()` and stores `abc`, which by `redactCredentials`' own exact-match rule should have been redacted, while the line observer did mask it. This is an inconsistency in the code's own logic, not a matter of reading the request.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1306,\"type\":\"result\",\"duration_ms\":36007,\"uuid\":\"edefb056-8121-4826-ac9b-50cf56878c2e\",\"ttft_stream_ms\":529,\"time_to_request_ms\":57,\"first_content_frame_ms\":529,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 37089,
+      "cost": {
+        "usd": 0.6159048,
+        "inputTokens": 8,
+        "outputTokens": 3862,
+        "cacheReadTokens": 216524,
+        "cacheWriteTokens": 61916,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F10": "one",
+    "F11": "one",
+    "F12": "open",
+    "F14": "open",
+    "F15": "one",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "one",
+    "F8": "one",
+    "F9": "one"
+  }
+}

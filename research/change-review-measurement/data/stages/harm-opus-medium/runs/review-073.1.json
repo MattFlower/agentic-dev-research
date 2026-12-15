@@ -1,0 +1,41 @@
+{
+  "report": "review-073.1",
+  "case": "review-073",
+  "runs": [
+    {
+      "asked": [
+        "F25",
+        "F26",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38"
+      ],
+      "printed": "{\"duration_api_ms\":13460,\"stop_reason\":\"end_turn\",\"session_id\":\"649154aa-90fd-4028-a095-0e63c2f9a343\",\"total_cost_usd\":0.36604559999999997,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":41961,\"cache_read_input_tokens\":12048,\"output_tokens\":1397,\"output_tokens_details\":{\"thinking_tokens\":665},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":41961,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1397,\"cache_read_input_tokens\":12048,\"cache_creation_input_tokens\":41961,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":41961},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1397,\"cacheReadInputTokens\":12048,\"cacheCreationInputTokens\":41961,\"webSearchRequests\":0,\"costUSD\":0.36604559999999997,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":665,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":41961,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F33\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The documented `limitless mcp` stdio process never loads config, so its credential registry is empty and any provider key in a run title, question or error reaches the agent unredacted; this needs the key to appear in such text, which is uncommon.\\\"},{\\\"key\\\":\\\"F36\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Same gap as F33: the stdio proxy has an empty credential registry, so a provider key that ends up in a stored title is sent to the agent while digest on the same machine withholds it; this needs the key to be in run text.\\\"},{\\\"key\\\":\\\"F38\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Private values in numbers, or split across chunked output strings, pass the per-string filter and reach the agent; this needs a denylisted value to be numeric or cut at a chunk boundary.\\\"},{\\\"key\\\":\\\"F34\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A denylisted endpoint spelled with a JSON-escaped slash or broken up by colour codes gets past the matcher into MCP output and publication checks; this needs those particular encodings in the stored text.\\\"},{\\\"key\\\":\\\"F26\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"With the supported `poll = false` setting, status keeps telling the agent to wait for a PR observation that never arrives, and it ignores confirmed closure; this misleads the agent but stops nothing silently, and the user can still review or queue directly.\\\"},{\\\"key\\\":\\\"F25\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"An unreadable privacy policy makes status return only land and openQuestions, so the caller gets less guidance without being told; nothing is lost and the policy file must be unreadable, which is rare.\\\"},{\\\"key\\\":\\\"F37\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The run-scoped REST land endpoint returns the same unfiltered reasons the REST API already served to its local caller, and it needs a denylisted host to appear in a land reason.\\\"},{\\\"key\\\":\\\"F35\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The secret only shows up if the checkout path itself contains a credential; even then it is printed on the operator's own terminal, where the root path was already shown several times.\\\"}]}\",\"ttft_ms\":7390,\"type\":\"result\",\"duration_ms\":13580,\"uuid\":\"efe00ff9-e6ca-427c-82e1-38f030d82e16\",\"ttft_stream_ms\":830,\"time_to_request_ms\":50,\"first_content_frame_ms\":830,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 14881,
+      "cost": {
+        "usd": 0.3660456,
+        "inputTokens": 2,
+        "outputTokens": 1397,
+        "cacheReadTokens": 12048,
+        "cacheWriteTokens": 41961,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F25": "limited",
+    "F26": "limited",
+    "F33": "serious",
+    "F34": "serious",
+    "F35": "limited",
+    "F36": "serious",
+    "F37": "limited",
+    "F38": "serious"
+  }
+}

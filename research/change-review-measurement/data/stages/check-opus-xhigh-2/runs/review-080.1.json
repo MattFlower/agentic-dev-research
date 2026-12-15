@@ -1,0 +1,29 @@
+{
+  "report": "review-080.1",
+  "case": "review-080",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":79527,\"stop_reason\":\"end_turn\",\"session_id\":\"e9ae64a2-9f21-4365-91c1-61d90b13c6c4\",\"total_cost_usd\":0.8298099999999998,\"usage\":{\"input_tokens\":16,\"cache_creation_input_tokens\":68714,\"cache_read_input_tokens\":490170,\"output_tokens\":9100,\"output_tokens_details\":{\"thinking_tokens\":6884},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":68714,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":4613,\"cache_read_input_tokens\":79733,\"cache_creation_input_tokens\":1029,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1029},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":16,\"outputTokens\":9100,\"cacheReadInputTokens\":490170,\"cacheCreationInputTokens\":68714,\"webSearchRequests\":0,\"costUSD\":0.8298099999999998,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":6884,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":68714,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":10,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"// The executable bit only matters where content would otherwise pass as inert media.\\\\n// A text script, executable or not, is diffed and reviewed like any other text.\\\",\\n      \\\"source\\\": \\\"src/git/repos.ts:958\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"Bytes CD 20 have no NUL or %PDF- and match no header in isForbiddenFormat, so textAt keeps exit.com in afterText.raw and the second branch at line 961–963 is false; .com fails INERT_MEDIA_PATH, so the narrowed first branch at line 960 is also false, while at base the bare modeRequiresAllowance flagged it. The change dropped the executable-bit check for non-media paths on purpose, and both its new comment and the request ('text files, executable or not, are diffed and reviewed like any other text') say so.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"// The executable bit only matters where content would otherwise pass as inert media.\\\\n// A text script, executable or not, is diffed and reviewed like any other text.\\\",\\n      \\\"source\\\": \\\"src/git/repos.ts:958\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"render.PNG is text, so it stays in afterText.raw. That keeps it out of `eligible` and `inert` and makes the content branch false. But the new condition at line 960 still flags it, because modeRequiresAllowance is set by the 100755 mode at line 561 and the case-insensitive INERT_MEDIA_PATH matches .PNG. The audit then reports 'binary bytes, such as a NUL' for an executable text script. That contradicts the change's own comment and the request's 'text files, executable or not, are diffed and reviewed like any other text' / 'where it removes the inert-media exemption'. The existing executable-image test uses only real PNG data, so no test pins this case.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":3412,\"type\":\"result\",\"duration_ms\":81159,\"uuid\":\"f264d11f-8c88-412d-937e-d1a5ab50d9fb\",\"ttft_stream_ms\":802,\"time_to_request_ms\":74,\"first_content_frame_ms\":802,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 82233,
+      "cost": {
+        "usd": 0.8298099999999998,
+        "inputTokens": 16,
+        "outputTokens": 9100,
+        "cacheReadTokens": 490170,
+        "cacheWriteTokens": 68714,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "ask",
+    "F2": "ask"
+  }
+}

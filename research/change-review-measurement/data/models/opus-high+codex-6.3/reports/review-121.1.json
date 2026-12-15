@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c69f0ac-14eb-f",
+  "worktree": "~/tempest/change-review-eval/models/opus-high+codex-6.3/work/review-121.1/repo",
+  "repository": "~/tempest/change-review-eval/models/opus-high+codex-6.3/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "843603bc6b18ca0b9e7f3f5c005921c5149d46e3",
+  "head": "26f8698d7605cfbcfedcdd2f1863a5e588f85da2",
+  "createdAtMs": 1797115358578,
+  "filesChanged": 3,
+  "additions": 66,
+  "deletions": 8,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed `headMoved` helper and the rerun preflight in `inspectCi`/`ciDecision` (`src/integrations/ci-classifier.ts`), `awaitCi` and `ciWake` (`src/land/queue.ts`), the other caller of `ciDecision` (`src/integrations/github-poller.ts:376`, which passes no `approvedSha`, so its old strict comparison is unchanged), and the store methods involved (`recordCiFailure`, `claimCiRerun`). I traced these cases: a lagging read that returns the approved head (returns false, so the entry stays pending and the check runs again on the next wake); an unrelated head (still `head_moved`, so the entry blocks); no base merge (`sha === approvedSha`); a rerun claimed during the lag (none, because the claim comes after the head check); and the shared in-flight inspection key. I found no defect. Because plan mode was on, I did not run the new test, so I have not confirmed that it passes or is stable. From reading it, it fails without the fix, because the lagging read would block the entry before the first `waiting_ci` assertion.",
+      "reported": 0,
+      "model": "claude-opus-5-5",
+      "effort": "high"
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the classifier through both callers, the queue’s wakeup and restart paths, and the persisted rerun claim. The approved-head lag leaves the rerun available, while an unrelated head still blocks and the poller retains its previous behavior. I reviewed both regression tests statically and did not execute them because the review is read-only.",
+      "reported": 0,
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 1,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "checker": "Claude",
+  "request": "## Problem\nFollow-up to #448 / #449. After the landing queue pushes its own base merge, GitHub can briefly still report the approved head. #449 made every explicit head check in `awaitCi` (`src/land/queue.ts`) tolerate that lag, but one path still doesn't: when CI **fails** on the pushed merge and the transient-failure rerun preflight runs, `ciDecision` (`src/integrations/ci-classifier.ts:434`) returns `head_moved` for any head other than the pinned SHA, including the approved SHA, and `awaitCi` (`src/land/queue.ts:450`) treats `head_moved` as fatal. The entry then blocks with `head moved after approval` instead of waiting for GitHub to catch up and re-running the transient failure. A review reproduced it: failed CI on the pushed merge plus a lagging preflight read leaves the entry `blocked` where `waiting_ci` is expected.\n\nIt fails closed (it never merges), but a transient CI failure right after a base merge loses its one rerun.\n\n## Change\nLet the classifier's result distinguish \"the reported head is the approved SHA\" (lag: pending, no rerun requested yet) from \"some other head\" (blocks, as today), using the same rule as #449's `headMoved` helper. Keep one implementation of the rule.\n\n## Tests\n- Failed CI on the pushed merge with a lagging approved-head read stays `waiting_ci`, then reruns once when GitHub reports the pushed head.\n- A head that is neither still blocks with `head moved after approval`.\n- Each test fails without the change.\n\n## Budget\nSmall.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "Approved-head lag can expose an unredacted check name through the land failure reason",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 440,
+      "failureScenario": "Input: A registered credential is `example-secret-123`. The pinned head has two failing checks in order, `build-example-secret-123` with a permanent failure and `network` with a verified transient timeout. The rerun preflight returns the original approved SHA, distinct from the pinned SHA.\nsrc/land/queue.ts:629-635 copies saved check names unchanged. src/integrations/ci-classifier.ts:319-327 processes them in order. The first check reaches needsFix at line 459 and sets failed through lines 194 and 503-505. The second reaches the new return false at line 440. Unlike the previous head_moved return, this reaches lines 511-518, where failed takes precedence over incomplete inspection. src/land/queue.ts:502-503 joins the raw names into the block reason. Lines 285 and 662-668 log and persist it and send it to landFeed. src/db/store.ts:2356 and 2361-2374 store the reason without the credential filtering implemented at src/util/proc.ts:666-670 and used for other failure reasons at src/router/runtime-policy.ts:115.\nFor this newly reachable decision path, the land log, persisted entry and blocked feed contain `CI failed: build-example-secret-123, network` instead of a redacted reason. The previous preflight returned the fixed head-movement reason for the same input.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "",
+      "rule": "",
+      "security": true,
+      "focused": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "it holds, but the code that is wrong is older than this change, which adds a new way to reach it",
+      "check": {
+        "holds": "yes",
+        "cause": "new_path",
+        "intent": "required_otherwise",
+        "quote": "Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is\n  stored: logs, events, errors, PR comments, digests, MCP results, commit metadata, branch names\n  and tags, and text sent to a model.",
+        "source": "AGENTS.md:155",
+        "quoteFound": true,
+        "why": "In the given scenario, the first check fails and sets `failed`; then the new `return false` at ci-classifier.ts:440 (lagging approved head) replaces the old `head_moved`. So ciDecision returns `failed`, and queue.ts:503 joins the raw check names into the reason. block() then logs it, and updateLandEntry and landFeed store it with no redaction (store.ts:2356, 2361-2374). That unredacted join and the block path are older code the change did not touch. The same check names already reached that exact reason when the preflight read reported the pinned head, and line 459's `ci.needs_fix` emit already stored the name unredacted for this same input. So the change only adds a new way to reach older code, and fixing it means editing that older code.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "serious",
+        "harmWhy": "An unredacted credential would end up in the land log, the persisted land entry and the land.blocked feed, which counts as a secret reaching places the project requires to be redacted; but it only happens if someone hardcodes a registered credential into a CI job name (GitHub job names cannot use the secrets context), the approved head also has to be lagging at that moment, and the same name already reaches this reason through older unredacted paths."
+      }
+    }
+  ],
+  "notes": []
+}

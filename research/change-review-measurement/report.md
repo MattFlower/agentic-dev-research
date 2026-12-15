@@ -9,10 +9,11 @@ no severity, and lets code decide what is shown: **Must fix** (both reviewers, m
 [automated code review](../automated-code-review/report.md). This topic records what measuring it on
 Limitless's review cases showed. Most of what we learned is about the measuring, not the tool.
 
-The data is not in this repository, because it describes Limitless code: it is on Matt's machine in
-`~/tempest/change-review-eval/` (reports per arm, `labels.json` with every judgement and both judges'
-evidence, the focused-pass and verifier outputs). The harness is
-`crates/tempest-core/examples/review_eval.rs` in tempest3; `AI_DOCS/change-review.md` there describes it.
+The results are in [`data/`](data/README.md): every arm's scorecard and saved reports, every stage
+replay, and `labels.json` with every judgement and both judges' evidence. They are copied from Matt's
+machine (`~/tempest/change-review-eval/`) by `tools/sync-data.py`, which leaves out the cases file and
+refuses anything naming a held-out case. The harness is `crates/tempest-core/examples/review_eval.rs`
+in tempest3; `AI_DOCS/change-review.md` there describes it.
 
 ## Setup
 

@@ -1,0 +1,29 @@
+{
+  "report": "review-121.1",
+  "case": "review-121",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":155273,\"stop_reason\":\"end_turn\",\"session_id\":\"6c93fa3c-82be-48ef-830d-dbb296d99312\",\"total_cost_usd\":2.1750872,\"usage\":{\"input_tokens\":16,\"cache_creation_input_tokens\":93672,\"cache_read_input_tokens\":506836,\"output_tokens\":14371,\"output_tokens_details\":{\"thinking_tokens\":11713},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":93672,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":4770,\"cache_read_input_tokens\":102151,\"cache_creation_input_tokens\":3569,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3569},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-fable-5-2\":{\"inputTokens\":16,\"outputTokens\":14371,\"cacheReadInputTokens\":506836,\"cacheCreationInputTokens\":93672,\"webSearchRequests\":0,\"costUSD\":2.1750872,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":11713,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":93672,\"canonicalModel\":\"claude-fable-5-2\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":13,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new `return false` at src/integrations/ci-classifier.ts:440 leaves `inspectCi` before later check names are classified, so timeout-first gives `pending` (stays `waiting_ci`, then `CI did not finish` at src/land/queue.ts:505) while build-first sets `failed` and blocks; the request's \\\\\\\"lag: pending\\\\\\\" covers only the transient check's rerun, and nothing written says a separate real failure should be held back during lag.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"Let the classifier's result distinguish \\\\\\\"the reported head is the approved SHA\\\\\\\" (lag: pending, no rerun requested yet) from \\\\\\\"some other head\\\\\\\" (blocks, as today), using the same rule as #449's `headMoved` helper.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"A preflight read of the approved SHA passes line 439 and returns false at 440 (pending), later approved-head observations pass src/land/queue.ts:400 and 405, skip inspection at 426 and end in `CI did not finish` after the 60-minute default, where the base blocked at once with `head moved after approval`; treating the approved SHA as lag is the rule the request asks for.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":5005,\"type\":\"result\",\"duration_ms\":156834,\"uuid\":\"77c2130f-c03f-4a8d-9aa6-5f3c8d953725\",\"ttft_stream_ms\":2783,\"time_to_request_ms\":53,\"first_content_frame_ms\":2783,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 158277,
+      "cost": {
+        "usd": 2.1750872,
+        "inputTokens": 16,
+        "outputTokens": 14371,
+        "cacheReadTokens": 506836,
+        "cacheWriteTokens": 93672,
+        "models": [
+          "claude-fable-5-2"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "fix",
+    "F2": "ask"
+  }
+}

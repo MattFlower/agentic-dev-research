@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a243acc89d-1866c-9",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-117.1/repo",
+  "baseName": "main",
+  "base": "04e9c87596b6196ea21f062798c07b5ac0470b99",
+  "head": "5a32243568dedbe5c2a3344f7ef716044724bf32",
+  "createdAtMs": 1796431726749,
+  "filesChanged": 1,
+  "additions": 5,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I compared the one-line change with the other real-git test files. git-integrity, sandbox, github-delivery, failure-injection and others call `setDefaultTimeout(30_000)` the same way, at module level after the imports. I checked `test/land-pr.test.ts` for per-test timeout arguments that would override the new default and found none, and `test/setup.ts` and `bunfig.toml` set no timeout of their own. I did not run the tests or time them under load, so I can't confirm that 30 s is enough on a heavily loaded machine. It matches the value the other real-git test files use.",
+      "reported": 0
+    },
+    {
+      "agent": "Codex",
+      "summary": "I checked the test registrations, the two reported slow cases, and the timeout pattern used by other real-git tests. Both reported cases inherit the 30-second default. I found one inaccurate comment and did not rerun the tests or measure timing under load.",
+      "reported": 1
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The timeout comment overstates which scenarios exercise the landing script",
+      "file": "test/land-pr.test.ts",
+      "line": 18,
+      "failureScenario": "A maintainer reading the comment would expect the invalid and unavailable pinned-SHA cases to exercise land-pr.sh. Both invoke check-private-strings.ts directly, so neither provides coverage through the landing script.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "// Each scenario drives the real script, git and fake tools (about 4 s on an idle machine); under CPU\n// load they outlast Bun's 5 s default (#140).\n\n        [process.execPath, resolve(\"scripts/check-private-strings.ts\"), \"123\", \"local\", \"safe\", \"pr\", head],",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

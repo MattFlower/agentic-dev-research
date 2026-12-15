@@ -1,0 +1,27 @@
+{
+  "report": "review-121.1",
+  "case": "review-121",
+  "runs": [
+    {
+      "asked": [
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":11929,\"stop_reason\":\"end_turn\",\"session_id\":\"e3a79e35-e3e3-4937-b694-5639efd2e19a\",\"total_cost_usd\":0.0130557,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":55597,\"cache_read_input_tokens\":70440,\"output_tokens\":2463,\"output_tokens_details\":{\"thinking_tokens\":1856},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":55597,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1184,\"cache_read_input_tokens\":58392,\"cache_creation_input_tokens\":9253,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":9253},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":4,\"outputTokens\":2463,\"cacheReadInputTokens\":70440,\"cacheCreationInputTokens\":55597,\"webSearchRequests\":0,\"costUSD\":0.0130557,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1856,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":55597,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F2\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A real reset to the approved commit only makes the land wait until 'CI did not finish' with a visible error, and the exact-SHA checks still stop any merge or rerun on the wrong head, so no secret, data or security check is affected; it needs someone to reset the PR branch back to the approved SHA after a factory push, which is not normal use.\\\"}]}\",\"ttft_ms\":4447,\"type\":\"result\",\"duration_ms\":12944,\"uuid\":\"82110976-071b-4ebf-997a-96b38b959792\",\"ttft_stream_ms\":646,\"time_to_request_ms\":51,\"first_content_frame_ms\":646,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 14083,
+      "cost": {
+        "usd": 0.0130557,
+        "inputTokens": 4,
+        "outputTokens": 2463,
+        "cacheReadTokens": 70440,
+        "cacheWriteTokens": 55597,
+        "models": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F2": "limited"
+  }
+}

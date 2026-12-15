@@ -1,0 +1,27 @@
+{
+  "report": "review-111.1",
+  "case": "review-111",
+  "runs": [
+    {
+      "asked": [
+        "F1"
+      ],
+      "printed": "{\"duration_api_ms\":9067,\"stop_reason\":\"end_turn\",\"session_id\":\"dbb76644-a5ea-4f59-a553-35821980a906\",\"total_cost_usd\":0.42723,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":47831,\"cache_read_input_tokens\":128190,\"output_tokens\":946,\"output_tokens_details\":{\"thinking_tokens\":487},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":47831,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":253,\"cache_read_input_tokens\":58677,\"cache_creation_input_tokens\":1202,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1202},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":6,\"outputTokens\":946,\"cacheReadInputTokens\":128190,\"cacheCreationInputTokens\":47831,\"webSearchRequests\":0,\"costUSD\":0.42723,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":487,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":47831,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F1\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Preview commands run unconfined under `/bin/sh` through `runProcess` (src/pipeline/preview.ts:183-190), so the gap only shows when a preview script explicitly calls zsh with a here-document, and then zsh just puts a short-lived private temp file in the system temp directory: the command still works, nothing is lost or leaked, and no check is bypassed.\\\"}]}\",\"ttft_ms\":2383,\"type\":\"result\",\"duration_ms\":10190,\"uuid\":\"8c6c7f48-da4c-4e65-94bb-4e3aa99032e3\",\"ttft_stream_ms\":807,\"time_to_request_ms\":41,\"first_content_frame_ms\":807,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 11378,
+      "cost": {
+        "usd": 0.42723,
+        "inputTokens": 6,
+        "outputTokens": 946,
+        "cacheReadTokens": 128190,
+        "cacheWriteTokens": 47831,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "limited"
+  }
+}

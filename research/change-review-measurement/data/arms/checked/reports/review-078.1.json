@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a24c34159a-13584-1",
+  "worktree": "~/tempest/change-review-eval/arms/checked/work/review-078.1/repo",
+  "baseName": "main",
+  "base": "7e73365bb4d132d1eef6c819cf4a1c4f2fec1a5f",
+  "head": "cbf91a89e6667bb955bb043ad1b8191600243705",
+  "createdAtMs": 1796574811546,
+  "filesChanged": 37,
+  "additions": 1159,
+  "deletions": 108,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the diff and checked how it reaches the code around it: every Router entry point (decideRoute, policyTargets, toTarget, preview), the context.ts invoke and slot-wait path, the engine's verifier selection, eval submit, resume and trial execution, concierge chat, runtime catalog and policy writes, retry and createRun callers, and the smoke checks. Route filtering, refusals of explicit choices and the read-only display look consistent with the request. I did not run tsc or the tests. The one defect I'm confident about is that the new throw in Router.toTarget is reached outside the per-trial error handling in the eval runner.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced routing, explicit pins, catalog edits, eval retries, panel selection, and smoke checks at cbf91a8. I found a dispatch identity mismatch, several cases where exclusions interrupt otherwise eligible work, and missing exclusion diagnostics. `git diff --check` passed. `bun run check` stopped at lint because Biome was unavailable, so typechecking and tests did not run.",
+      "reported": 10
+    }
+  ],
+  "checker": "Claude",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Explicit run pins can become excluded before the run is persisted",
+      "file": "src/app.ts",
+      "line": 298,
+      "failureScenario": "A caller pins an allowed runtime model when creating a run for a previously unseen GitHub repository. While `resolveRepo` awaits `gh repo view`, an operator patches the model's origin to CN. Creation then succeeds with the now-excluded pin. Dispatch remains protected, but the caller gets a created run instead of the required up-front refusal and can do work before reaching the pinned role.",
+      "consequence": "unmet_requirement",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "};\n    const repo = await resolveRepo(this.store, req.repo, this.cfg.githubMerge);\n    const run = chat\n      ? this.store.createChatRun(repo, req, chat.conversationId, chat.proposalId)\n      : this.store.createRun(repo, req, verifiedGitHubWebhook);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "required_otherwise",
+        "quote": "**Check-then-act across an await.** State can change while you wait on a push, a poll or a GitHub call. Re-read it afterwards and make the write conditional, so a late step never overwrites a cancel or a newer value",
+        "source": "AGENTS.md (Defects reviews keep finding)",
+        "quoteFound": true,
+        "why": "The change added the origin check to `validateRunModels` before `await resolveRepo(...)`, and `RuntimeCatalog.patch` can change a model's origin during that await, so `createRun` stores a pin that is excluded by then (dispatch still refuses it through `toTarget`/`assertOriginEligible`)."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Escalation can discard the only explanation for having no candidate",
+      "file": "src/pipeline/engine.ts",
+      "line": 936,
+      "failureScenario": "At implementer escalation, all in-cell providers are exhausted and the only otherwise available higher-tier model is outside the cell and origin-excluded. The `minTier` probe sees that exclusion, but the engine retains only the candidate count and falls back to empty constraints. With ordinary billing, the subsequent invocation examines only the cell and reports provider exhaustion. The out-of-cell exclusion that prevented escalation never reaches the run log or failure reason.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "ctx.deps.router.route(\"implement\", ctx.complexity, ctx.routingConstraints(c)).candidates\n                    .length,\n              ) ?? {});",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "Only the `minTier` probe looks at out-of-cell catalog models (router.ts:409-420). When the change's origin filter leaves that probe with no candidates, the engine falls back to `{}`, which routes only within the cell, so the invocation's `skipped` list (the only thing context.ts logs) never includes the `origin excluded` reason the request requires in the run log."
+      }
+    },
+    {
+      "id": "F3",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Listed verifier exclusions disappear from the run log when any listed entry survives",
+      "file": "src/pipeline/engine.ts",
+      "line": 1347,
+      "failureScenario": "A panel lists an excluded independent verifier followed by an allowed verifier. The engine removes the excluded entry before routing and reports its reason only if the filtered list is empty. On success, the invocation log contains only the selected verifier. If the remaining verifier raised the candidate itself, the run reports only the self-verification error. Neither outcome records why the independent verifier was skipped.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (!listed.length && exclusions.length) throw new NoCapacityError(exclusions.join(\"; \"));\n            const identity = ctx.deps.router.checkpointIdentity;\n            const only = pickVerifier(listed, avoidVendors, avoidModels, identity).targetId;\n            return call(request, { ...constraints, only }, undefined).catch(skip);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "In the new engine.ts verifier code, excluded listed targets go into `exclusions`, but those reasons are only raised when `listed` ends up empty; otherwise they are dropped without a log line, contrary to the request's \"skip reason in the run log\"."
+      }
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Concierge chat ends the conversation turn when the selected target is found excluded after the slot wait, instead of moving on to another eligible candidate",
+      "file": "src/concierge.ts",
+      "line": 332,
+      "failureScenario": "exclude_origins is configured and the chat policy lists two allowed models. A chat request routes to the first one and waits for a provider slot. Meanwhile the operator patches that model's origin to an excluded one. After the wait, `router.assertOriginEligible` throws OriginExcludedError, and the `if (originFailure) throw originFailure;` line ends submit with an error message. The retry loop (up to 3 attempts, re-routing with `exclude: tried`) never tries the second model, which is still eligible, so the user gets an error even though an allowed model was available.",
+      "consequence": "wrong_result",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "store.recordChatCall(conversationId, target.provider, target.modelId, startedAt, result);\n      if (originFailure) throw originFailure;",
+      "rule": "A failed candidate hands over to a different one or asks a question; it doesn't end the run or loop back to the model that just failed (#53, #254).",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Router.toTarget now throws for excluded models, and the eval runner calls it outside the trial's try, so one model whose origin becomes excluded fails every remaining trial for that provider",
+      "file": "src/evals/runner.ts",
+      "line": 617,
+      "failureScenario": "exclude_origins = [\"CN\"] is configured. An eval run is submitted with several models on one provider, or with k>1, so some trials sit in the provider's worker queue. While they wait, the operator runs `catalog patch` and sets one model's origin to CN (or a discovery or runtime edit makes its baseOrigin \"unknown\"). When the worker reaches that trial, `router.toTarget(model, …)` at runner.ts:617 throws `origin excluded (…)`. That call comes before the trial's try/catch, so the exception goes to the worker. The worker sets `failed = true` and the provider group rejects. executeRun then marks the whole eval run `failed` through interruptEval. The trial is never recorded as an error with the exclusion reason, as the new tests expect for an exclusion found during the slot wait. Queued trials for other, still-allowed models on the same provider stop being scheduled.",
+      "consequence": "wrong_result",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "if (transport) return skip(transport);\n    let target = router.toTarget(model, effort ?? null);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An intentionally excluded native provider makes smoke-gated deployments fail",
+      "file": "scripts/smoke.ts",
+      "line": 353,
+      "failureScenario": "With `exclude_origins = [\"US\"]`, all built-in Claude and Codex models are ineligible. The default native smoke checks still run and throw from `eligibleModels`. The smoke runner converts each exception into a failed row and returns exit code 1, so `deploy --smoke` cannot pass even when every eligible provider is healthy. Backend checks already classify the same policy outcome as a skip.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "if (models.length && !eligible.length)\n    throw new Error([...new Set(models.map((model) => originExclusion(model, excludeOrigins)))].join(\"; \"));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Effort-escalation evals hide origin exclusions as strategy exhaustion",
+      "file": "src/evals/implement.ts",
+      "line": 333,
+      "failureScenario": "An implement eval using the effort strategy finishes its first call with a task failure. During grading, its runtime model's origin changes to an excluded origin. Selecting the next effort now throws in `toTarget`, but the catch returns `undefined`. The runner records `strategy exhausted` even though a higher supported effort exists and origin policy stopped the retry.",
+      "consequence": "wrong_result",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "return router.toTarget(model, resolved.effort);\n  } catch {\n    return undefined;\n  }",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A panel exclusion drops the primary finder's provider-health observation",
+      "file": "src/evals/runner.ts",
+      "line": 1047,
+      "failureScenario": "The primary eval finder completes a real call, and another finder or verifier becomes excluded while waiting for a slot. The exception path totals the completed call's spend, then throws before `observe(target, own ?? result)` runs. For example, if the primary finder returned a quota rejection while a parallel finder was refused, the tracker misses the primary provider's exhaustion and can send it more calls.",
+      "consequence": "wrong_result",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "if (originFailure) throw originFailure;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An excluded roster member can suppress an otherwise runnable shadow panel",
+      "file": "src/pipeline/review-shadow.ts",
+      "line": 54,
+      "failureScenario": "A shadow roster lists an excluded model on a subscription provider with unknown or low quota headroom, alongside allowed targets on other providers. The shadow preflight filters policy targets by origin but adds the raw roster targets back when checking provider quotas. It skips the entire panel because of a provider that no eligible member would call.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "const providers = [...policy.map((t) => t.modelId), ...pinned.flatMap((t) => t ?? [])]\n          .map((t) => router.resolve(t).model.provider)\n          .filter((id) => tracker.def(id)?.billing === \"subscription\" && tracker.isEnabled(id));\n        const low = providers.find((id) => unknown(id) || stop(id));\n        if (low) throw new NoCapacityError(unknown(low) ? `${low} quota headroom is unknown` : stop(low));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F10",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Queued chat and eval calls check the current catalog entry but dispatch the old backend model",
+      "file": "src/router/router.ts",
+      "line": 144,
+      "failureScenario": "A queued call retains a runtime target pointing to backend A. While it waits, an operator corrects A's ancestry to CN, then repoints the same catalog ID to allowed backend B with B's origin metadata. The final check passes against B, but both chat and eval dispatch the retained target for A. The prompt goes to the backend whose origin the operator just excluded.",
+      "consequence": "bypassable_check",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "const { model } = this.resolve(modelId);\n    const reason = originExclusion(model, this.excludeOrigins);\n    if (reason) throw new OriginExcludedError(reason);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

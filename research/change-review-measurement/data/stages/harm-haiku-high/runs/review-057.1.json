@@ -1,0 +1,39 @@
+{
+  "report": "review-057.1",
+  "case": "review-057",
+  "runs": [
+    {
+      "asked": [
+        "F14",
+        "F17",
+        "F18",
+        "F21",
+        "F23",
+        "F24",
+        "F26"
+      ],
+      "printed": "{\"duration_api_ms\":26668,\"stop_reason\":\"end_turn\",\"session_id\":\"a775606c-cc19-4459-8c21-3bf9cd5ac71e\",\"total_cost_usd\":0.014407780000000002,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":54843,\"cache_read_input_tokens\":66078,\"output_tokens\":5556,\"output_tokens_details\":{\"thinking_tokens\":4017},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":54843,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":3726,\"cache_read_input_tokens\":54030,\"cache_creation_input_tokens\":12861,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":12861},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":4,\"outputTokens\":5556,\"cacheReadInputTokens\":66078,\"cacheCreationInputTokens\":54843,\"webSearchRequests\":0,\"costUSD\":0.014407780000000002,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":4017,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":54843,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F18\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Serious because the bearer token, if a provider echoes it in its model list, is stored permanently in discovery history and returned by the catalog and provider APIs and published to subscribers; reach is unusual because it needs a provider to echo the credential back.\\\"},{\\\"key\\\":\\\"F26\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Serious because a secret written into a model's notes is returned unredacted by the new catalog snapshot and by every successful catalog mutation, but reach is unusual because it requires a note to contain the exact provider key, and /api/models already exposed notes on main.\\\"},{\\\"key\\\":\\\"F14\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"The CLI exits with a visible `--flag is required` error before contacting the daemon, so the user sees the failure and can act on it, and the requested command form hits it every time.\\\"},{\\\"key\\\":\\\"F21\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Explicit `--models` smoke checks throw an unknown-model error for config or runtime additions, which is loud and actionable, and an add-then-smoke flow is a normal use of the tool.\\\"},{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Eval trials to a model the provider does not serve produce rejected requests and failed trial records, which are wrong but visible and non-destructive, and reaching it requires a catalog model the backend lacks.\\\"},{\\\"key\\\":\\\"F17\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Ignoring `has_more` removes a served model from routing and fails its smoke check, which is a visible skip with recorded reasons rather than silent loss, and it only occurs when a provider paginates its model list.\\\"},{\\\"key\\\":\\\"F23\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Policy reuses evaluation scores from a previous backend for a replacement backend under the same local ID, which misleads routing recommendations without spending money or corrupting stored data, and it needs a deliberate runtime backend PATCH.\\\"}]}\",\"ttft_ms\":4907,\"type\":\"result\",\"duration_ms\":27667,\"uuid\":\"36e5754b-6335-48e4-8170-caa528cba581\",\"ttft_stream_ms\":740,\"time_to_request_ms\":52,\"first_content_frame_ms\":740,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 28933,
+      "cost": {
+        "usd": 0.014407780000000002,
+        "inputTokens": 4,
+        "outputTokens": 5556,
+        "cacheReadTokens": 66078,
+        "cacheWriteTokens": 54843,
+        "models": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F14": "limited",
+    "F17": "limited",
+    "F18": "serious",
+    "F21": "limited",
+    "F23": "limited",
+    "F24": "limited",
+    "F26": "serious"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "report": "review-053.1",
+  "case": "review-053",
+  "runs": [
+    {
+      "asked": [
+        "F24",
+        "F25",
+        "F26",
+        "F30",
+        "F31",
+        "F36",
+        "F38"
+      ],
+      "printed": "{\"duration_api_ms\":85008,\"stop_reason\":\"end_turn\",\"session_id\":\"9f8fec78-0235-441c-9d9a-6830920c275e\",\"total_cost_usd\":0.8746820000000001,\"usage\":{\"input_tokens\":16,\"cache_creation_input_tokens\":74015,\"cache_read_input_tokens\":509390,\"output_tokens\":9031,\"output_tokens_details\":{\"thinking_tokens\":6800},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":74015,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1813,\"cache_read_input_tokens\":80617,\"cache_creation_input_tokens\":5446,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":5446},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":16,\"outputTokens\":9031,\"cacheReadInputTokens\":509390,\"cacheCreationInputTokens\":74015,\"webSearchRequests\":0,\"costUSD\":0.8746820000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":6800,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":74015,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":9,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"GitHub routinely refuses to rerun a job while its workflow run is still in progress, or while an earlier rerun has restarted the run, and when it does the row stays 'rerun_requested' for good: the promised rerun never happens, ci.needs_fix is never emitted for that head, and the 403 also records a misleading 'forbidden' access problem, so after a single console line the CI reaction the user enabled by default silently stops while REST requests repeat every poll.\\\"},{\\\"key\\\":\\\"F31\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Matrix fail-fast cancellation is GitHub's default, so a real failure regularly causes one wasted rerun of the cancelled leg, and if that leg passes it is logged as failed_then_passed (false flake evidence); the genuinely failing leg still gets needs_fix in the same loop, so nothing goes unreported and the cost is one retry.\\\"},{\\\"key\\\":\\\"F25\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Whenever main is red, each paused PR repeats the commit, check-run and possibly log reads on every 15–45 s poll; this costs API quota and can trigger a rate-limit cooldown, but the poller honours cooldowns and nothing is lost.\\\"},{\\\"key\\\":\\\"F26\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Per-test timeouts from runners other than Bun, Playwright or the Actions runner (jest, vitest, mocha and others) get needs_fix instead of the single rerun, which is a misclassification costing extra work but still visibly reported.\\\"},{\\\"key\\\":\\\"F30\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"A failure skipped because main is red still produces a ci.main_red feed item carrying its signature, and the ledger exists for nondeterminism evidence that a main-red failure doesn't provide, so the only effect is a less complete history.\\\"},{\\\"key\\\":\\\"F36\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It needs two same-named checks on the same runner image whose error lines match for the first 500 characters, and even then the second job is only deferred: once the first row resolves it gets needs_fix on a later inspection.\\\"},{\\\"key\\\":\\\"F38\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It needs more than 100 check contexts on one PR plus a new failure beyond the first 100 while the visible ones and the rollup stay unchanged, and pr.ci_failed has already told the user CI is failing.\\\"}]}\\n```\",\"ttft_ms\":2180,\"type\":\"result\",\"duration_ms\":86538,\"uuid\":\"d4b06aae-0f83-439f-b371-9336773bb068\",\"ttft_stream_ms\":632,\"time_to_request_ms\":44,\"first_content_frame_ms\":632,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 87645,
+      "cost": {
+        "usd": 0.8746820000000001,
+        "inputTokens": 16,
+        "outputTokens": 9031,
+        "cacheReadTokens": 509390,
+        "cacheWriteTokens": 74015,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F24": "serious",
+    "F25": "limited",
+    "F26": "limited",
+    "F30": "limited",
+    "F31": "limited",
+    "F36": "limited",
+    "F38": "limited"
+  }
+}

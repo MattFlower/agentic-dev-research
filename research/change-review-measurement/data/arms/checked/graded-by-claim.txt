@@ -1,0 +1,24 @@
+review-128   clean required 0 | under fix 0 shown 0 reported 0 || fix 1 shown 1 (at nothing known 1) withheld 5
+
+122 of 211 findings are matched to recorded defects by what they claim, the rest by where they point.
+Changes with known defects: 11 reviews
+  Required defects under Fix:        3/16 (19%)
+  Required defects shown at all:     5/16 (31%)
+  Required defects reported at all:  9/16 (56%)
+  Shown, at no known defect:         8.1 per review (89 in 11)
+Clean changes: 6 reviews
+  Reviews with anything under Fix:   3/6 (50%)
+  Findings shown:                    1.2 per review (7 in 6)
+  Findings withheld:                 3.2 per review (19 in 6)
+Same severity for the same defect across repeats: n/a
+Findings, by what they turned out to be (99 of the 102 shown are judged):
+                                  Fix     Ask  Withheld
+  Serious defect                   10       2         7
+  Small defect                     44       3         4
+  Real, not from the change         0       0         5
+  Judgement call                   26      12        15
+  Not a defect                      0       2         1
+  Not judged                        2       1        77
+  Under Fix and a defect the change brought:  54/80 (68%) of those under Fix that are judged
+  Under Fix where there is no defect:         0/80 (0%) of those under Fix that are judged
+  Defects the change brought, not under Fix:  16/70 (23%) of those reported

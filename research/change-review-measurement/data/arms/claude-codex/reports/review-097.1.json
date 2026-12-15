@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244b3d760-612e-8",
+  "worktree": "~/tempest/change-review-eval/arms/claude-codex/work/review-097.1/repo",
+  "baseName": "main",
+  "base": "7549e735e91df121a9e6c92ba279e66f6cc95038",
+  "head": "4e7c4613520af81db75be8a7698e49bf50e1d47d",
+  "createdAtMs": 1796448966496,
+  "filesChanged": 3,
+  "additions": 172,
+  "deletions": 11,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the full diff, `inspectCi`/`ciSignature` in `src/integrations/ci-classifier.ts`, the poller's `ciCall`/`accessProblem` wrapper, and the land queue's call into `ciDecision`, then traced what each kind of job (cancelled, timed out, plain failure, rerun) does when its log returns 404. I did not run the tests and could not check how long GitHub actually serves 404 on a log after the job finishes. The narrowing itself looks right: only the two `/logs` reads, both made right after the job was read, skip the access-problem check, and the land path never records access problems.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced log responses through the poller and land queue, including rerun reconciliation, SQLite claims, and feed deduplication. I reviewed the fake GitHub tests without running them because their harness writes a temporary database and the review was read-only.",
+      "reported": 3
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "The new 404 fallback stores unredacted check output in the feed",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 200,
+      "failureScenario": "A failed job's log returns 404 and its check summary contains a registered credential near the beginning. The new fallback appends that summary to the missing-log message. When the job needs a fix, emit quotes and truncates the resulting excerpt, and the Store writes it directly into the SQLite feed. The credential is persisted and visible to feed readers.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "let log = c.output?.text ?? c.output?.summary ?? \"\";\n          const body = await read(`actions/jobs/${job.id}/logs`, true, log);\n          log = body;\n          excerpt: quote(excerpt.trim().slice(0, 2000)),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "When the log is missing, the signature line is always the placeholder, even when the check output has the real failure line",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 94,
+      "failureScenario": "A failed job's log returns 404, and its check output summary has a specific line such as `error: build failed in foo.ts`. `read` puts `error: Job log unavailable (HTTP 404)` before that output. `ciSignature` takes the first line matching `error|fail`, which is always the placeholder. So every missing-log failure of a check gets the same signature and line. The real error text survives only in the quoted excerpt, and different failures of one check on the same head share one signature, which `prior` matching and `ci.needs_fix` dedupe both rely on.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "return [\"error: Job log unavailable (HTTP 404)\", fallback].join(\"\\n\");",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Any 404 on a job log now ends classification at once; a log that is not uploaded yet becomes a permanent \"log unavailable\" failure",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 93,
+      "failureScenario": "The poller inspects a job with conclusion `failure` (not cancelled or timed out) soon after the rollup turns FAILURE. GitHub archives job logs asynchronously, so for a short time the logs endpoint can return 404 although the log will appear. Before this change the 404 threw, the inspection stayed pending, and a later poll read the real log. Now the 404 becomes the text `error: Job log unavailable (HTTP 404)`. The code then records the failure with that line as its signature, emits `ci.needs_fix` deduped by `${pr.url}:${sha}:${signature}`, and marks the job done. Nothing reads the log again, so the implementer is asked to fix a failure with no log. Security evidence that only the log holds is also never checked for this job. The same happens on the rerun path at line 286, which records `failed_again` straight away. The code doesn't separate a log that will never exist (the workflow-timeout cancellation the request is about) from one that is still uploading: any 404 counts as permanent, including for `failure` jobs that the request's scenario does not cover.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "if (optionalLog && res?.status === 404)\n      return [\"error: Job log unavailable (HTTP 404)\", fallback].join(\"\\n\");",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A rerun with a missing log can enter the failure ledger despite security evidence in its check output",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 300,
+      "failureScenario": "A timed-out job reruns and fails. Its log returns 404, its check summary says `error: security tests failed`, and its job name, step names, and annotations are generic. Rerun reconciliation passes only the synthetic missing-log line to unsafeEvidence and records the rerun failure in the ledger. The later check inspection sees the security evidence but skips the already-resolved job. The operator also gets only the missing-log message despite the available diagnosis.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": ": z.string().parse(await read(`actions/jobs/${job.id}/logs`, true));\n      const unsafe = security.test(f.check) || (await unsafeEvidence(Number(checkId[1]), job, log));\n      if (!unsafe) store.recordCiFailure(failure);\n      if (job && resolved.has(job.id)) continue;",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

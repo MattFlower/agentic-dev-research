@@ -1,0 +1,29 @@
+{
+  "report": "review-078.1",
+  "case": "review-078",
+  "runs": [
+    {
+      "asked": [
+        "F9",
+        "F11"
+      ],
+      "printed": "{\"duration_api_ms\":4508,\"stop_reason\":\"end_turn\",\"session_id\":\"119cc95b-a15e-44ce-a4c7-1c689057e752\",\"total_cost_usd\":0.3714856,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":45136,\"cache_read_input_tokens\":12048,\"output_tokens\":399,\"output_tokens_details\":{\"thinking_tokens\":185},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":45136,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":399,\"cache_read_input_tokens\":12048,\"cache_creation_input_tokens\":45136,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":45136},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":399,\"cacheReadInputTokens\":12048,\"cacheCreationInputTokens\":45136,\"webSearchRequests\":0,\"costUSD\":0.3714856,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":185,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":45136,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F9\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"If a registered provider credential is in exclude_origins, the change sends it unredacted through the routing and catalog API responses, both CLI views and the Setup page, which breaks the rule to redact at every boundary; this only happens when someone pastes a secret into an origin list by mistake.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Only an experimental shadow review panel is skipped, and production review does not change; it needs an excluded pinned model on a provider with low or unknown headroom, and the same veto already happened before this change.\\\"}]}\",\"ttft_ms\":2827,\"type\":\"result\",\"duration_ms\":4615,\"uuid\":\"9f0bc8d7-1900-4ba0-93d2-0089d7c9c7ca\",\"ttft_stream_ms\":771,\"time_to_request_ms\":51,\"first_content_frame_ms\":771,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 5880,
+      "cost": {
+        "usd": 0.3714856,
+        "inputTokens": 2,
+        "outputTokens": 399,
+        "cacheReadTokens": 12048,
+        "cacheWriteTokens": 45136,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F11": "limited",
+    "F9": "serious"
+  }
+}

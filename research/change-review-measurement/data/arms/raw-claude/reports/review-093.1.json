@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244471254-1b5c-8",
+  "worktree": "~/tempest/change-review-eval/arms/raw-claude/work/review-093.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "claude /code-review",
+      "summary": "",
+      "reported": 8
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "When a gate fails, the model and the reviewer table often lose the name of the failing test. formatGateOutput keeps only the first ~1,940 characters of the excerpts (failures.slice(0, room)). FailureExcerpts.observe also keeps the start of each block (block.slice(0, room)), even though the `(fail) <name>` line comes last in every block. Fix: cut each block from its start so its last line survives (for example, keep the failure line and the last N context lines), and drop whole blocks rather than cutting one mid-block.",
+      "file": "src/gates/failures.ts",
+      "line": 57,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "For TAP runners such as `node --test`, the new excerpts capture the wrong lines, and the real diagnostics disappear from feedback. TAP prints the YAML diagnostics (error, expected, actual, stack) after the `not ok` line. FailureExcerpts only collects lines before a failure line, so it captures a `# Subtest:` header and drops the diagnostics. Because `failures` is now set, formatGateOutput also shrinks the tail from 3,000 to 1,000 characters, which can cut the diagnostics the old tail used to show. Fix: for `not ok`, collect the indented `---` … `...` block that follows the line, or don't treat TAP lines as failures until that is done.",
+      "file": "src/gates/failures.ts",
+      "line": 17,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F3",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "When excerpts exist, the run UI and the land-queue log show only the last 1,000 characters of the stored 6,000-character output tail, so most of the recorded tail is hidden. The UI renders `failures + output.slice(-1_000)`. src/land/queue.ts:318 writes `formatGateOutput(r, 9_000)`, which also keeps 1,000 characters of tail, where it used to write the full `r.output`. Failures beyond the tenth, bun's summary and other trailing context are no longer visible to an operator. Fix: in these places, which have no prompt budget, show the excerpts followed by the full `output`.",
+      "file": "ui/components/ArtifactsPanel.tsx",
+      "line": 108,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F4",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "The deploy gate error is no longer bounded to about 4 KB, and its long lines are no longer capped. The new `failures` text, up to 8,000 characters, goes into the message without the GATE_LINE_CHARS cap, so a single minified line of up to 8,000 characters passes through whole. When `(fail)` or `not ok` appears anywhere in the output, tailBytes drops to 1,000, and the smoke FAIL-row reserve shrinks to 250 bytes (about 3 rows). Fix: cap the excerpt (for example to GATE_TAIL_BYTES), apply the per-line cap, and keep the smoke fail-row reserve independent of the excerpts.",
+      "file": "src/cli/service.ts",
+      "line": 449,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F5",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A failure in a file the change touched can be retried and graded `flaky` instead of `regressed`. retryRegressions decides whether a failure points at a changed file with pointsAt(c.result.output), which checks only the 6,000-character tail. The change now records the early diagnostics in `failures` but doesn't pass them to this check. Fix: pass `${c.result.failures ?? \"\"}\\n${c.result.output}` to pointsAt.",
+      "file": "src/gates/run.ts",
+      "line": 251,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Failure excerpts mix stdout and stderr in an arbitrary order, and the two capture paths order them differently. runOne feeds both pipes' lines into one FailureExcerpts as they arrive, so stdout lines (console.log from tests, an earlier command in the same gate) interleave unpredictably with bun's stderr diagnostics. service.ts instead concatenates all of stdout before all of stderr. Fix: keep one excerpt buffer per stream, or observe stderr only for bun, the same way in both paths.",
+      "file": "src/gates/run.ts",
+      "line": 74,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Unrelated lines from an earlier test file can leak into the next file's failure excerpt. The file-header reset recognizes only `<name>.test.ts:`, but bun also prints headers for `.test.tsx`, `.test.js`, `.spec.ts` and similar files. prompts.ts already uses the wider `(?:\\.test|\\.spec)\\.[cm]?[jt]sx?` pattern. Fix: use the same pattern here.",
+      "file": "src/gates/failures.ts",
+      "line": 28,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Part of the new gate test checks only that the Store returns the JSON it was given. It writes JSON.stringify(run) as an artifact, reads it back and asserts the same fields, which tests no gate behavior and adds Store and repo setup to a gate test. test/AGENTS.md says: \"Assertions that only validate the fixture or mock. Expected results must independently describe the contract, rather than repeat the implementation or compare a fake with itself.\" Fix: drop the Store round-trip, or replace it with a test that a previous-release reader tolerates the field.",
+      "file": "test/gates.test.ts",
+      "line": 135,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,163 @@
+{
+  "report": "review-073.1",
+  "case": "review-073",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":75564,\"stop_reason\":\"end_turn\",\"session_id\":\"5431fbf6-f552-4ad6-87f8-a4c9354020b0\",\"total_cost_usd\":0.6381289,\"usage\":{\"input_tokens\":18,\"cache_creation_input_tokens\":117354,\"cache_read_input_tokens\":580369,\"output_tokens\":11064,\"output_tokens_details\":{\"thinking_tokens\":6894},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":117354,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2515,\"cache_read_input_tokens\":117859,\"cache_creation_input_tokens\":11542,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":11542},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":18,\"outputTokens\":11064,\"cacheReadInputTokens\":580369,\"cacheCreationInputTokens\":117354,\"webSearchRequests\":0,\"costUSD\":0.6381289,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":6894,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":117354,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":16,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F1\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The added line in the Codex skill hardcodes `--consumer claude` although the same section tells the agent to use its own stable consumer; test/integrations-install.test.ts requires the Codex and Claude skills to be identical, so the fix needs agent-neutral wording in both.\\\"},{\\\"key\\\":\\\"F2\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"digest.ts:81-95 serially requests each candidate run's detail, plus its land entry when it has a PR, and keeps every full RunDetail in `current` until the scan ends; nothing written says this is intended.\\\"},{\\\"key\\\":\\\"F3\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The notifier sets `prClosedUnmerged` even with polling off, but `observeGithubPrState` only updates an existing `github_prs` row, so `prSnapshot` stays null and digest.ts:103-108 never checks the run's flag.\\\"},{\\\"key\\\":\\\"F4\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`createReviewRound` stales the approval and queues a round, but digest.ts:103-108 ignores `review.rounds`, so the open PR at its old head is still listed while a second changes verdict would be refused.\\\"},{\\\"key\\\":\\\"F5\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`submitReview` records the approval and PR head but writes no `github_prs` snapshot, so `approval.sha !== undefined` lists the approved PR; the existing unobserved-PR test covers only a PR with no approval.\\\"},{\\\"key\\\":\\\"F6\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The blocked-land branch at digest.ts:109 ignores `handled`, so a run that is merged or resolved stays listed when its snapshot is absent or not yet MERGED or CLOSED, because the land entry remains `blocked`.\\\"},{\\\"key\\\":\\\"F7\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`decoded` now percent-decodes and then Unicode-unescapes in one step, so for a percent-encoded `\\\\\\\\ubeef`-style path component the percent-only form is never added to `layers` and is missed, whereas the previous code matched it.\\\"},{\\\"key\\\":\\\"F8\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The new hook command carries no URL or port and the CLI defaults to `LIMITLESS_PORT` or 7400, ignoring the configured port that init puts into MCP's `LIMITLESS_URL`; the exact-command test covers `integrations install`, so a fix for init should leave that default output unchanged.\\\"}]}\",\"ttft_ms\":2807,\"type\":\"result\",\"duration_ms\":77481,\"uuid\":\"3f7cb927-73f4-446d-b352-b284f68db9a6\",\"ttft_stream_ms\":515,\"time_to_request_ms\":41,\"first_content_frame_ms\":515,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 78576,
+      "cost": {
+        "usd": 0.6381289,
+        "inputTokens": 18,
+        "outputTokens": 11064,
+        "cacheReadTokens": 580369,
+        "cacheWriteTokens": 117354,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16"
+      ],
+      "printed": "{\"duration_api_ms\":144224,\"stop_reason\":\"end_turn\",\"session_id\":\"ae53389e-ae01-4e7b-b5ca-e1b6fe10b42f\",\"total_cost_usd\":0.9526634999999997,\"usage\":{\"input_tokens\":30,\"cache_creation_input_tokens\":147893,\"cache_read_input_tokens\":1600415,\"output_tokens\":20099,\"output_tokens_details\":{\"thinking_tokens\":14042},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":147893,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":5042,\"cache_read_input_tokens\":157992,\"cache_creation_input_tokens\":1948,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1948},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":30,\"outputTokens\":20099,\"cacheReadInputTokens\":1600415,\"cacheCreationInputTokens\":147893,\"webSearchRequests\":0,\"costUSD\":0.9526634999999997,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":14042,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":147893,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":26,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F9\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new status schema drops `run.merged` and line 59 never checks it, so a succeeded run merged by auto-merge or reconciliation, with an OPEN or missing snapshot and no landed entry or merged resolution, reads as review needed or PR state unknown, although the new digest (digest.ts:98) does treat `run.merged` as handled.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F10\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The `blocked` branch at line 61 returns before the resolved, cancelled and CLOSED checks and advises `limitless_land`, which `LandQueue.request` refuses for a PR observed as closed; no test or comment covers a blocked entry on a closed or resolved run.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F11\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"Without `approvedAt` or `createdAt`, `approvalIsLatest` is false and a current non-stale approval loses to the older failed round, even though `createReviewRound` stales earlier approvals; the tests that order by timestamp supply both values, so a fix should be limited to the case where they are missing.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F12\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"A round run carries the same `prUrl`, so its own status finds itself as the latest queued, waiting or running round and says to inspect that same run with `limitless_status`; the existing test only covers the call made from a different run.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F13\\\",\\n      \\\"holds\\\": \\\"no\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"drop\\\",\\n      \\\"why\\\": \\\"`githubTracked` (store.ts:2393-2395) excludes delivery-branch and pull_request runs and only the poller creates snapshots, so the OPEN observation the scenario needs does not arise and these runs get \\\\\\\"PR state unknown\\\\\\\" instead (that message still mentions reviewing later, which is a different issue from the one reported).\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F14\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new tool sends no `reviewer`, so `submitReview` records \\\\\\\"human\\\\\\\"; the request's tool signature and the exact-body test leave the reviewer out but say nothing about attributing it to a human, so a fix that sets a fixed reviewer must also update that test's expected body.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F15\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"before\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"drop\\\",\\n      \\\"why\\\": \\\"Only provider keys are registered (config.ts:182), so the Discord token and webhook secret pass the new filter, but `limitless feed` and `limitless_feed` already printed the same text unfiltered before the change and the request does not ask for redaction; a person may still want to track this gap separately.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F16\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"before\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"drop\\\",\\n      \\\"why\\\": \\\"The trigger cuts the summary to 500 characters, so a partial private string passes the new full-string match in the digest and MCP feed, but the feed CLI and MCP feed already showed that same truncated text unfiltered before the change; it remains a real limit of the new filter that a person may want to track.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":2854,\"type\":\"result\",\"duration_ms\":146821,\"uuid\":\"f00b63ee-8c2d-4347-abe6-cdd8771b7191\",\"ttft_stream_ms\":473,\"time_to_request_ms\":51,\"first_content_frame_ms\":473,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 147950,
+      "cost": {
+        "usd": 0.9526634999999996,
+        "inputTokens": 30,
+        "outputTokens": 20099,
+        "cacheReadTokens": 1600415,
+        "cacheWriteTokens": 147893,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24"
+      ],
+      "printed": "{\"duration_api_ms\":82809,\"stop_reason\":\"end_turn\",\"session_id\":\"7c4c9b2c-1ebd-4507-b39e-480c0cd56d43\",\"total_cost_usd\":0.6461509999999999,\"usage\":{\"input_tokens\":18,\"cache_creation_input_tokens\":112964,\"cache_read_input_tokens\":759390,\"output_tokens\":11832,\"output_tokens_details\":{\"thinking_tokens\":7175},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":112964,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":6459,\"cache_read_input_tokens\":122127,\"cache_creation_input_tokens\":2884,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2884},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":18,\"outputTokens\":11832,\"cacheReadInputTokens\":759390,\"cacheCreationInputTokens\":112964,\"webSearchRequests\":0,\"costUSD\":0.6461509999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":7175,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":112964,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":15,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F17\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The new digest case calls loadConfig at src/cli/main.ts:293, outside digestCommand's filter, so the unknown-key error from src/config.ts:236 (which includes the key) reaches main().catch and is printed unchanged.\\\"},\\n{\\\"key\\\":\\\"F18\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"statusDetailSchema strips merged and prClosedUnmerged, so a merged run with no snapshot, resolution or land entry reads 'PR state unknown', and digest.ts:98-108 still counts a closed, unmerged, snapshot-less PR as awaiting review; README's 'An absent PR observation is unknown' does not say a recorded merge or closure should be ignored.\\\"},\\n{\\\"key\\\":\\\"F19\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"explainStatus returns 'Landing blocked' at mcp-status.ts:61 before the CLOSED check at :120, although digest.ts:109 excludes that case and queue.ts:157 refuses a new land; the tests cover a blocked land only with an open PR.\\\"},\\n{\\\"key\\\":\\\"F20\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"before\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"drop\\\",\\\"why\\\":\\\"Only provider apiKeySecret values are registered (config.ts:179-182), so the webhook secret does pass the new filter, but the earlier get_run and feed outputs already returned the same stored text unfiltered, and the request asks for quoting, not secret redaction.\\\"},\\n{\\\"key\\\":\\\"F21\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"before\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"drop\\\",\\\"why\\\":\\\"Neither privateMatches nor redactCredentials decodes the '+' or Base64 forms, but the earlier get_run and feed outputs already returned that text verbatim; setup.ts's wider encoding list only ever covered setup output.\\\"},\\n{\\\"key\\\":\\\"F22\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The base GET /api/land ignores ?run= and returns every run's entries, and the new digest.ts:93 takes the highest id without checking runId or prUrl; a fix also needs the digest test fixture to return those fields, which it currently omits.\\\"},\\n{\\\"key\\\":\\\"F23\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"Output is at most 20 lines. Untrusted text (PR titles, comments, CI excerpts) is quoted.\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"api() puts a non-JSON error body into the exception, digest.ts:27-32 only redacts it without quoting or truncating it, and main().catch prints it raw.\\\"},\\n{\\\"key\\\":\\\"F24\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"After the approval is acknowledged, a new head stales it and at most emits pr.ci_passed or pr.ci_failed, neither of which is in the review group's kinds at digest.ts:52, so the PR is not listed; the existing stale-approval test still has run.pr_opened unread.\\\"}\\n]}\",\"ttft_ms\":3097,\"type\":\"result\",\"duration_ms\":84809,\"uuid\":\"9f02d500-c6cb-40ed-ad54-6c5e9e7a262e\",\"ttft_stream_ms\":436,\"time_to_request_ms\":50,\"first_content_frame_ms\":436,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 85989,
+      "cost": {
+        "usd": 0.6461509999999999,
+        "inputTokens": 18,
+        "outputTokens": 11832,
+        "cacheReadTokens": 759390,
+        "cacheWriteTokens": 112964,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F33",
+        "F34",
+        "F35"
+      ],
+      "printed": "{\"duration_api_ms\":121803,\"stop_reason\":\"end_turn\",\"session_id\":\"536613da-f00b-43a0-821f-cd02f5b322ec\",\"total_cost_usd\":0.7688036999999999,\"usage\":{\"input_tokens\":20,\"cache_creation_input_tokens\":128016,\"cache_read_input_tokens\":856997,\"output_tokens\":17100,\"output_tokens_details\":{\"thinking_tokens\":11168},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":128016,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":6282,\"cache_read_input_tokens\":135023,\"cache_creation_input_tokens\":5040,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":5040},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":20,\"outputTokens\":17100,\"cacheReadInputTokens\":856997,\"cacheCreationInputTokens\":128016,\"webSearchRequests\":0,\"costUSD\":0.7688036999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":11168,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":128016,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":23,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F25\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"// Only validated enum values and counts are safe without the privacy policy.\\\",\\\"source\\\":\\\"src/integrations/mcp-status.ts:49\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"With no readable policy, `explainStatus` returns only `land` and `openQuestions`; the comment explains this, and test/mcp-proxy.test.ts:615-618 asserts that exact shape with `toEqual`, although the request asks for a state and next action.\\\"},\\n{\\\"key\\\":\\\"F26\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"With polling off nothing creates a `github_prs` snapshot (`observeGithubPrState` only updates existing rows), so a delivered PR with no pending round or land gets \\\\\\\"await a saved observation\\\\\\\" and `prClosedUnmerged` is ignored; a fix should still not claim readiness when the PR state is unknown.\\\"},\\n{\\\"key\\\":\\\"F27\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"Output is at most 20 lines. Untrusted text (PR titles, comments, CI excerpts) is quoted.\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`api()` puts a non-JSON error body into `ApiError`, the new digest catch only redacts it without quoting, and `main` prints it raw, so newlines and ESC reach the terminal.\\\"},\\n{\\\"key\\\":\\\"F28\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The new digest casts feed JSON without validating it and interpolates `item.id` without quoting or redaction, though this takes a malformed or hostile daemon response to trigger.\\\"},\\n{\\\"key\\\":\\\"F29\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"Neither MCP backend supplies `reviewer`, so `submitReview` records \\\\\\\"human\\\\\\\"; test/mcp-proxy.test.ts:231-245 pins request bodies without `reviewer` but says nothing about human attribution, so a fix will need to update it.\\\"},\\n{\\\"key\\\":\\\"F33\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`case \\\\\\\"mcp\\\\\\\"` never calls `loadConfig`, unlike the new digest case, so the added credential redaction has an empty registry in the stdio process; raw output over stdio predates the change, but the new filter is what fails to work there.\\\"},\\n{\\\"key\\\":\\\"F34\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"before\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"drop\\\",\\\"why\\\":\\\"The matcher handles neither `\\\\\\\\/` nor SGR sequences, but it did not at base either, where such text also passed publication checks and reached MCP unfiltered, and the request does not ask for this.\\\"},\\n{\\\"key\\\":\\\"F35\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"before\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"drop\\\",\\\"why\\\":\\\"The added hook snippet prints the checkout path unredacted, but `installIntegrations` at base already printed that same path verbatim several times.\\\"}\\n]}\",\"ttft_ms\":3328,\"type\":\"result\",\"duration_ms\":124048,\"uuid\":\"32ea55de-8a0f-4f64-818f-ecc426b9ed10\",\"ttft_stream_ms\":662,\"time_to_request_ms\":44,\"first_content_frame_ms\":662,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 125203,
+      "cost": {
+        "usd": 0.7688036999999999,
+        "inputTokens": 20,
+        "outputTokens": 17100,
+        "cacheReadTokens": 856997,
+        "cacheWriteTokens": 128016,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F36",
+        "F37",
+        "F38"
+      ],
+      "printed": "{\"duration_api_ms\":70630,\"stop_reason\":\"end_turn\",\"session_id\":\"4255d01b-3956-4032-8c99-c1588ccb5d1c\",\"total_cost_usd\":0.5798139999999999,\"usage\":{\"input_tokens\":16,\"cache_creation_input_tokens\":107027,\"cache_read_input_tokens\":569740,\"output_tokens\":9470,\"output_tokens_details\":{\"thinking_tokens\":7010},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":107027,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":4,\"output_tokens\":646,\"cache_read_input_tokens\":116873,\"cache_creation_input_tokens\":2201,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2201},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":16,\"outputTokens\":9470,\"cacheReadInputTokens\":569740,\"cacheCreationInputTokens\":107027,\"webSearchRequests\":0,\"costUSD\":0.5798139999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":7010,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":107027,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":11,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F36\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"\\\\\\\"%s MCP withholds encoded private fields and errors\\\\\\\" (run for \\\\\\\"proxy\\\\\\\" too, after registerCredential(\\\\\\\"PRIVACY_TEST_CREDENTIAL\\\\\\\", \\\\\\\"privacy-test-credential\\\\\\\"))\\\",\\\"source\\\":\\\"test/mcp-proxy.test.ts:630\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The new output filter relies on a process-local credential registry that `loadConfig` fills for `digest` but never for the stdio `mcp` command, and neither the store nor the daemon API redacts the title; the test passes only because it registers the credential in-process, although the unfiltered `get_run` title itself predates the change.\\\"},{\\\"key\\\":\\\"F37\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"before\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"drop\\\",\\\"why\\\":\\\"`GET /api/land?run=` returns the reason unfiltered, but before the change the same request ignored the query and returned the land list with that reason unfiltered, and the request does not ask for REST output to be filtered.\\\"},{\\\"key\\\":\\\"F38\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"before\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"drop\\\",\\\"why\\\":\\\"`privateOutputData` skips numbers and matches each string separately, but `get_run` already returned the same event data verbatim before the change, and the request does not ask for numeric or cross-field secret detection.\\\"}]}\",\"ttft_ms\":3971,\"type\":\"result\",\"duration_ms\":72073,\"uuid\":\"620407de-1255-4001-bf70-860079443d1d\",\"ttft_stream_ms\":452,\"time_to_request_ms\":50,\"first_content_frame_ms\":452,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 73242,
+      "cost": {
+        "usd": 0.5798139999999999,
+        "inputTokens": 16,
+        "outputTokens": 9470,
+        "cacheReadTokens": 569740,
+        "cacheWriteTokens": 107027,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "fix",
+    "F10": "fix",
+    "F11": "fix",
+    "F12": "fix",
+    "F13": "withheld",
+    "F14": "fix",
+    "F15": "follow_up",
+    "F16": "follow_up",
+    "F17": "fix",
+    "F18": "fix",
+    "F19": "fix",
+    "F2": "fix",
+    "F20": "follow_up",
+    "F21": "follow_up",
+    "F22": "fix",
+    "F23": "fix",
+    "F24": "fix",
+    "F25": "ask",
+    "F26": "fix",
+    "F27": "fix",
+    "F28": "fix",
+    "F29": "fix",
+    "F3": "fix",
+    "F33": "ask",
+    "F34": "follow_up",
+    "F35": "follow_up",
+    "F36": "ask",
+    "F37": "follow_up",
+    "F38": "follow_up",
+    "F4": "fix",
+    "F5": "fix",
+    "F6": "fix",
+    "F7": "fix",
+    "F8": "fix",
+    "F9": "fix"
+  }
+}

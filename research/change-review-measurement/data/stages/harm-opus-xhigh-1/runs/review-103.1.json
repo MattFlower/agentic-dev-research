@@ -1,0 +1,39 @@
+{
+  "report": "review-103.1",
+  "case": "review-103",
+  "runs": [
+    {
+      "asked": [
+        "F8",
+        "F10",
+        "F11",
+        "F13",
+        "F16",
+        "F18",
+        "F19"
+      ],
+      "printed": "{\"duration_api_ms\":70329,\"stop_reason\":\"end_turn\",\"session_id\":\"aa203564-4d5e-4b32-8b80-6e148ed53bba\",\"total_cost_usd\":0.7453506000000001,\"usage\":{\"input_tokens\":12,\"cache_creation_input_tokens\":66327,\"cache_read_input_tokens\":352333,\"output_tokens\":7211,\"output_tokens_details\":{\"thinking_tokens\":5583},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":66327,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1411,\"cache_read_input_tokens\":75900,\"cache_creation_input_tokens\":2475,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2475},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":12,\"outputTokens\":7211,\"cacheReadInputTokens\":352333,\"cacheCreationInputTokens\":66327,\"webSearchRequests\":0,\"costUSD\":0.7453506000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":5583,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":66327,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A whole provider key, only percent-encoded and easy to decode, gets past literal redaction into gate feedback sent to the model and into events; this needs a key with URL-reserved characters to show up in a gate's URL diagnostic even though agentEnv strips keys from the gate environment.\\\"},{\\\"key\\\":\\\"F13\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A legacy tail cut a few characters into a key (often inside a public prefix like `sk-ant-api03-`) still hands almost the whole secret to the API and the model on resume; this needs a key printed in old gate output right at the 6,000-character tail boundary.\\\"},{\\\"key\\\":\\\"F19\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Stored tails cut before redaction existed can begin partway through a key, and the read-side filter only matches whole values, so a large suffix reaches the artifact API and prompts; this needs a key to have straddled the old tail boundary.\\\"},{\\\"key\\\":\\\"F18\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A key used as a JSON property name would go out whole through the events API and the SSE replay, but event data uses keys fixed in code, so this needs an unusual structure keyed by a credential value.\\\"},{\\\"key\\\":\\\"F8\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"Most of a key's suffix survives only if escape-sequence parameters longer than the longest key's length sit inside the key and the 64,000-character cut lands inside them, which real terminal output with NO_COLOR set never produces.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"With ordinary colour codes the leftover `[31m` is only a few characters long, so after dropping the overlap just a short trailing fragment of the key survives (like the familiar last four characters), and only when the cut lands on the escape byte inside the key.\\\"},{\\\"key\\\":\\\"F16\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"This needs passing baseline output to contain a value that is registered as a key only later, and the raw copies land in local artifacts and events that the HTTP, prompt and report paths now redact on the way out.\\\"}]}\",\"ttft_ms\":2372,\"type\":\"result\",\"duration_ms\":71788,\"uuid\":\"c7014a33-1919-4e42-be07-373761483371\",\"ttft_stream_ms\":646,\"time_to_request_ms\":41,\"first_content_frame_ms\":646,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 73095,
+      "cost": {
+        "usd": 0.7453506000000001,
+        "inputTokens": 12,
+        "outputTokens": 7211,
+        "cacheReadTokens": 352333,
+        "cacheWriteTokens": 66327,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "serious",
+    "F11": "limited",
+    "F13": "serious",
+    "F16": "limited",
+    "F18": "serious",
+    "F19": "serious",
+    "F8": "serious"
+  }
+}

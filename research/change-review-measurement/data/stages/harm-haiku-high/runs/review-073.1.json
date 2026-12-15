@@ -1,0 +1,41 @@
+{
+  "report": "review-073.1",
+  "case": "review-073",
+  "runs": [
+    {
+      "asked": [
+        "F25",
+        "F26",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38"
+      ],
+      "printed": "{\"duration_api_ms\":46649,\"stop_reason\":\"end_turn\",\"session_id\":\"a4fcbed5-ab68-4c1d-a707-0cf25ca95244\",\"total_cost_usd\":0.0191031,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":65392,\"cache_read_input_tokens\":136510,\"output_tokens\":9318,\"output_tokens_details\":{\"thinking_tokens\":7575},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":65392,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1868,\"cache_read_input_tokens\":69698,\"cache_creation_input_tokens\":7742,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":7742},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":6,\"outputTokens\":9318,\"cacheReadInputTokens\":136510,\"cacheCreationInputTokens\":65392,\"webSearchRequests\":0,\"costUSD\":0.0191031,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":7575,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":65392,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F33\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The stdio process never loads the config, so a provider key appearing in a run title, question or backend error reaches the agent unredacted, and that needs key text in run output.\\\"},{\\\"key\\\":\\\"F36\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"This is the same missing-config path as F33, shown through the installed integration: a provider key in a stored run title is returned to the agent when the digest withholds it.\\\"},{\\\"key\\\":\\\"F34\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A JSON-escaped slash or an embedded ANSI sequence in a diagnostic defeats the matcher, so a denylisted endpoint reaches the agent and the publication check passes it, but this needs a specific encoded form.\\\"},{\\\"key\\\":\\\"F38\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Numeric JSON values and strings split across array fields bypass the per-string matcher, so a private number or hostname in event data reaches the agent, but this needs a matching numeric value or a split layout.\\\"},{\\\"key\\\":\\\"F35\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A checkout path that contains a configured credential is printed in the new hook snippet the operator copies, which requires a credential-shaped path that is rare, though the root path was already printed unredacted.\\\"},{\\\"key\\\":\\\"F37\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"The unredacted reason goes only to the local REST caller, which is the owner's own client and predates the change, while the MCP path redacts it before the agent sees it.\\\"},{\\\"key\\\":\\\"F26\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"With the supported poll=false setting, status tells the agent to wait for an observation that never comes, which stalls work with a misleading message, but the agent is not pushed into a wrong landing.\\\"},{\\\"key\\\":\\\"F25\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"An unreadable privacy policy yields a success-shaped result without state or next action, which is confusing and missing guidance but triggers only on a misconfigured or unreadable policy file.\\\"}]}\",\"ttft_ms\":3984,\"type\":\"result\",\"duration_ms\":47839,\"uuid\":\"b73456a9-957b-4235-b212-c3768169bc02\",\"ttft_stream_ms\":632,\"time_to_request_ms\":43,\"first_content_frame_ms\":632,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 48975,
+      "cost": {
+        "usd": 0.0191031,
+        "inputTokens": 6,
+        "outputTokens": 9318,
+        "cacheReadTokens": 136510,
+        "cacheWriteTokens": 65392,
+        "models": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F25": "limited",
+    "F26": "limited",
+    "F33": "serious",
+    "F34": "serious",
+    "F35": "serious",
+    "F36": "serious",
+    "F37": "limited",
+    "F38": "serious"
+  }
+}

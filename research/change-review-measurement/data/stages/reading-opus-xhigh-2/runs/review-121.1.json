@@ -1,0 +1,27 @@
+{
+  "report": "review-121.1",
+  "case": "review-121",
+  "runs": [
+    {
+      "asked": [
+        "F1"
+      ],
+      "printed": "{\"duration_api_ms\":35598,\"stop_reason\":\"end_turn\",\"session_id\":\"82d972ed-47ec-4c22-9fd5-453641819c57\",\"total_cost_usd\":0.6648761999999999,\"usage\":{\"input_tokens\":12,\"cache_creation_input_tokens\":64883,\"cache_read_input_tokens\":348821,\"output_tokens\":3800,\"output_tokens_details\":{\"thinking_tokens\":2480},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":64883,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":882,\"cache_read_input_tokens\":75958,\"cache_creation_input_tokens\":973,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":973},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":12,\"outputTokens\":3800,\"cacheReadInputTokens\":348821,\"cacheCreationInputTokens\":64883,\"webSearchRequests\":0,\"costUSD\":0.6648761999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2480,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":64883,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"Classifying F1 now; I've traced the code.\\n\\n```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"Let the classifier's result distinguish \\\\\\\"the reported head is the approved SHA\\\\\\\" (lag: pending, no rerun requested yet) from \\\\\\\"some other head\\\\\\\" (blocks, as today)\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request sets the classifier's whole result to pending when the head lags, with no rerun requested yet. The code does exactly that: `return false` at ci-classifier.ts:440, the same early return the existing `if (!ready()) return false` uses two lines earlier, and the pre-change `head_moved` return also stopped the loop early. Under this reading, a lag read ends this pass of the inspection. The entry stays `waiting_ci` and never merges. On the next pass the failures are classified again once GitHub reports the pushed head, so the remaining checks don't need to be classified during the lag.\\\",\\n      \\\"why\\\": \\\"In `inspectCi`'s loop over failing checks, `headMoved(...)` at line 439 passes the approved SHA, so line 440 returns `false` out of the whole inspection. If no `needsFix` ran earlier in that pass, `ciDecision` reports `pending` and `awaitCi` (queue.ts:501-506) waits or times out with `CI did not finish`. If an earlier check already ran `needsFix`, the result is `failed`. So the finding's ordering effect is real. It is a defect only if the request's \\\\\\\"lag: pending\\\\\\\" applies to the transient check alone, not to the classifier's whole result.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1506,\"type\":\"result\",\"duration_ms\":36844,\"uuid\":\"4d68181d-099e-40cc-871b-64fcd826ad9f\",\"ttft_stream_ms\":493,\"time_to_request_ms\":54,\"first_content_frame_ms\":493,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 37873,
+      "cost": {
+        "usd": 0.6648761999999999,
+        "inputTokens": 12,
+        "outputTokens": 3800,
+        "cacheReadTokens": 348821,
+        "cacheWriteTokens": 64883,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "open"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "report": "review-097.1",
+  "case": "review-097",
+  "runs": [
+    {
+      "asked": [
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":63144,\"stop_reason\":\"end_turn\",\"session_id\":\"b9fd62a4-e660-4588-a54d-2a56876131d7\",\"total_cost_usd\":0.684739,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":63502,\"cache_read_input_tokens\":197955,\"output_tokens\":6855,\"output_tokens_details\":{\"thinking_tokens\":5869},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":63502,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2942,\"cache_read_input_tokens\":67913,\"cache_creation_input_tokens\":7637,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":7637},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":8,\"outputTokens\":6855,\"cacheReadInputTokens\":197955,\"cacheCreationInputTokens\":63502,\"webSearchRequests\":0,\"costUSD\":0.684739,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":5869,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":63502,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"Classification continues without the log, so a `cancelled` or `timed_out` job is still transient and gets its one rerun under the existing rules.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"\\\\\\\"Continues without the log\\\\\\\" can mean the rerun-reconciliation path keeps classifying with the evidence it already used: the job name, failed step names, annotations and the log. It never read the check-run output, even when a log came back 200. On that reading, a 404 there is meant to drop the log and go on under those same rules. It does not have to fetch the check summary as a stand-in. Item 2 (\\\\\\\"Record in the failure … that the log was unavailable, so a later `ci.needs_fix` says so instead of quoting nothing\\\\\\\") is met by the synthetic \\\\\\\"Job log unavailable\\\\\\\" line. Bringing check output into this path would add evidence on top of a change the request keeps narrow, at about 20 lines.\\\",\\n      \\\"why\\\": \\\"Traced :286. read(..., true) gives no fallback, so on a 404 `log` is only the synthetic line. At :300 unsafeEvidence sees only the job, its steps, the annotations and that line; this path never read c.output, before or after the change. :302 records the failure and :306 marks the job resolved, so :396 skips the later check-list pass whose evidence (:385) includes the summary. The defect therefore depends on reading the request as requiring check output to stand in for the missing log in the rerun path, which goes beyond its literal 'continues without the log … under the existing rules'.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1883,\"type\":\"result\",\"duration_ms\":64315,\"uuid\":\"5a99f7d0-5574-4cf3-bb77-6712c5a67ba4\",\"ttft_stream_ms\":652,\"time_to_request_ms\":56,\"first_content_frame_ms\":652,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 65444,
+      "cost": {
+        "usd": 0.684739,
+        "inputTokens": 8,
+        "outputTokens": 6855,
+        "cacheReadTokens": 197955,
+        "cacheWriteTokens": 63502,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F2": "open"
+  }
+}

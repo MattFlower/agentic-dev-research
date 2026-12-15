@@ -1,0 +1,39 @@
+{
+  "report": "review-103.1",
+  "case": "review-103",
+  "runs": [
+    {
+      "asked": [
+        "F8",
+        "F10",
+        "F11",
+        "F13",
+        "F16",
+        "F18",
+        "F19"
+      ],
+      "printed": "{\"duration_api_ms\":42903,\"stop_reason\":\"end_turn\",\"session_id\":\"b22944e0-46a1-47fb-8d91-9df510fa1151\",\"total_cost_usd\":0.02018951,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":68489,\"cache_read_input_tokens\":210091,\"output_tokens\":8780,\"output_tokens_details\":{\"thinking_tokens\":7253},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":68489,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2160,\"cache_read_input_tokens\":72570,\"cache_creation_input_tokens\":7967,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":7967},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":8,\"outputTokens\":8780,\"cacheReadInputTokens\":210091,\"cacheCreationInputTokens\":68489,\"webSearchRequests\":0,\"costUSD\":0.02018951,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":7253,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":68489,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F8\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A partial credential suffix reaches the gate result only when a 64,000-character cut lands inside an embedded ANSI sequence in a credential that is printed in gate output, which needs an unusual output length and alignment.\\\"},{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A percent-encoded credential in a URL that a gate prints is not matched by the literal redaction, so it reaches events and feedback only when the gate logs such a URL.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Only a credential printed at the exact cut boundary, with colour codes that the gate environment normally suppresses, leaves a suffix in the normalised output.\\\"},{\\\"key\\\":\\\"F13\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Legacy gate tails that were cut mid-credential before this release are not repaired by the read-side filter, so the surviving suffix is exposed only for failed gates that printed a registered credential near the 6,000-character boundary.\\\"},{\\\"key\\\":\\\"F16\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A pre-release baseline cache row containing a raw credential is returned unsanitised and copied into artifacts and events, which requires such a row to exist within the seven-day cache TTL, since fresh rows are redacted.\\\"},{\\\"key\\\":\\\"F18\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The replacer never rewrites object keys, so a credential exposed as a JSON property name passes through the events API and SSE, which needs a credential to be used as a key.\\\"},{\\\"key\\\":\\\"F19\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A legacy stored tail that begins mid-credential keeps its surviving suffix on artifact download, which requires a pre-release failed gate that printed a registered credential at the cut point.\\\"}]}\",\"ttft_ms\":2879,\"type\":\"result\",\"duration_ms\":44171,\"uuid\":\"12563d7a-a06c-4584-b7ec-b83011670aac\",\"ttft_stream_ms\":726,\"time_to_request_ms\":44,\"first_content_frame_ms\":726,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 45233,
+      "cost": {
+        "usd": 0.02018951,
+        "inputTokens": 8,
+        "outputTokens": 8780,
+        "cacheReadTokens": 210091,
+        "cacheWriteTokens": 68489,
+        "models": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "serious",
+    "F11": "serious",
+    "F13": "serious",
+    "F16": "serious",
+    "F18": "serious",
+    "F19": "serious",
+    "F8": "serious"
+  }
+}

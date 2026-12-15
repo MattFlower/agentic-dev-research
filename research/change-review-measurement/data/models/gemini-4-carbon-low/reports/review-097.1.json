@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c1ae765-17017-5",
+  "worktree": "~/tempest/change-review-eval/models/gemini-4-carbon-low/work/review-097.1/repo",
+  "repository": "~/tempest/change-review-eval/models/gemini-4-carbon-low/work/review-097.1/repo",
+  "baseName": "main",
+  "base": "159fc1ac2d622b45513ce2085e960239b16aa8b4",
+  "head": "d9dbb9fd9e1eb29817a2bf4d724f10bf18c615ff",
+  "createdAtMs": 1797110301082,
+  "filesChanged": 3,
+  "additions": 172,
+  "deletions": 11,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the full diff against main and traced both callers of `ciDecision`: the poller's `ciCall` with `accessProblem`/base `call` handling, and the land queue's direct client. I followed the 404-log path through `read`, `ciSignature`, the transient/rerun rules, the rerun-resolution path and `claimCiRerun`/signature dedupe, and compared the new tests with what the request asks for. I could not run the tests, lint or typecheck because the worktree has no `node_modules`, and installing them would modify it.",
+      "reported": 2,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed the CI log 404 handling across `ci-classifier.ts`, `github-poller.ts`, `land/queue.ts`, and `test/ci-classifier.test.ts` by tracing both initial failure classification and rerun reconciliation, access-problem episodes and rate-limit cooldowns, security/timeout diagnostics fallback, and restart persistence. Could not run `bun test` or `tsc` due to the review shell rules.",
+      "reported": 0,
+      "model": "gemini-4-carbon-low"
+    }
+  ],
+  "checker": "Claude",
+  "request": "## Problem\nWhen a CI job hits its workflow `timeout-minutes`, GitHub cancels it, and the job's log is never uploaded. `GET /repos/{owner}/{repo}/actions/jobs/{id}/logs` then returns 404 (`BlobNotFound`). The CI classifier (`src/integrations/ci-classifier.ts`) downloads the log of every failed job that started. The GitHub poller's generic handling turns any 404 into an access problem (`accessProblem` in `src/integrations/github-poller.ts`: \"The gh token cannot see <repo>\"). So the classifier emits `github.access_problem` and stops, and it never reaches its own rule that reruns a `cancelled` or `timed_out` job once.\n\nThis happened twice on 2026-10-08, on factory PRs #408 (run 37725010065) and #415 (run 37725905014). Each emitted `pr.ci_failed`, then `github.access_problem` (reason `not_found`) although the token could read the repository and the rate limits were full. Neither job was rerun until the orchestrator reran it by hand, and both reruns passed. This affects any repository whose CI job can time out.\n\n## Change\n1. In the classifier, a 404 on the log of a job it has just read counts as \"log unavailable\", not as an access problem. Classification continues without the log, so a `cancelled` or `timed_out` job is still transient and gets its one rerun under the existing rules. Keep this narrow: a 404 on the repository, the PR, the run or the job itself is still an access problem.\n2. Record in the failure (signature or line) that the log was unavailable, so a later `ci.needs_fix` says so instead of quoting nothing.\n\n## Tests (fake `gh` fixtures)\n- A cancelled job after `timeout-minutes` whose log endpoint returns 404 gets exactly one rerun and emits no `github.access_problem`. If the rerun times out the same way, the result is `ci.needs_fix` noting the missing log, with no second rerun.\n- A 404 on the PR or the repository still emits `github.access_problem` with reason `not_found`.\n- A job log that returns 200 is classified exactly as before.\n\n## Budget\nAbout 20 net source lines, plus tests.\n\n## Out of scope\n- Making this repository's hung CI runs visible (#416).\n- Changing the rerun policy.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "When a job log 404s, the check-run output becomes the log, so it can now trigger reruns of `failure` jobs (a change to the rerun policy)",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 420,
+      "failureScenario": "A GitHub Actions job finishes with conclusion `failure` (not cancelled or timed out), and its log endpoint returns 404. Its check-run output summary or text contains a line such as \"Test timeout of 30000ms exceeded.\" `read(..., true, log)` returns the synthetic line joined with the check output, so the `timeoutDiagnostic` scan of `log` now sees the check output. The job is classified as transient and rerun once. When the log downloads (200), `log = body` replaces the check output, which is then never used for transient classification, and the same job gets `ci.needs_fix` with no rerun. The request asks for classification to continue *without* the log, and lists 'Changing the rerun policy' as out of scope. The new test 'a missing log retains recognized timeout diagnostics from check output' (conclusion \"failure\", expects one rerun) locks in this extra rerun trigger.",
+      "consequence": "rule_violation",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "return [\"error: Job log unavailable (HTTP 404)\", fallback].join(\"\\n\");\n...\n          const body = await read(`actions/jobs/${job.id}/logs`, true, log);\n...\n        logLines(log).some((line) => timeoutDiagnostic.test(line));",
+      "rule": "Keep to its line budget and its \"Out of scope\" list, name any overrun in your report, and add no retries, fallbacks or hardening that nobody asked for.",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "test(\"a missing log retains recognized timeout diagnostics from check output\", async () => {\n  h = pollerHarness();\n  const f = failure(1, \"test\", \"failure\");\n  ... summary: \"Test timeout of 30000ms exceeded.\" ...\n  h.gh.responses.set(`repos/o/r/actions/jobs/${f.job.id}/logs`, () => respond(404, \"BlobNotFound\"));\n  ...\n  expect(reruns()).toHaveLength(1);",
+        "source": "test/ci-classifier.test.ts:961",
+        "quoteFound": true,
+        "why": "The finding is right about what the code does: `read(..., true, log)` (ci-classifier.ts:373) now returns the 404 marker joined with the check-run output, and line 420 checks that text for timeout lines. A `failure` job with a timeout line in its check summary therefore becomes transient and gets a rerun. A 200 log replaces the check output and does not; before this change the 404 stopped with an access problem. The change added this, and the new test with a `failure` job expects exactly one rerun, so the author meant it. Against that, the request says to classify 'without the log' and puts rerun-policy changes out of scope, so the author should decide.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "limited",
+        "harmWhy": "The worst outcome is one extra rerun of a `failure` job, capped by the existing one-rerun claim; a second failure still reports `ci.needs_fix`, and jobs with unsafe or security evidence are still excluded. It only happens when the job log returns 404 and the check-run summary or text also contains a recognized timeout line, which is an uncommon combination."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "No test checks that a 404 on the repository is still an access problem",
+      "file": "test/ci-classifier.test.ts",
+      "line": 893,
+      "failureScenario": "The request asks for a test showing that 'A 404 on the PR or the repository still emits github.access_problem with reason not_found'. The new parameterized test covers only the job, the run and the PR (`pulls/1`). No case returns 404 for a repository-level read, such as `repos/o/r/commits/main` or the check-runs listing. A later change that widened the 404 exemption to repository reads would not be caught.",
+      "consequence": "test_gap",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "test.each([\"job\", \"run\", \"PR\"])(\"a %s 404 remains a CI access problem\", async (part) => {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

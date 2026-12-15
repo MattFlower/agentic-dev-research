@@ -1,0 +1,39 @@
+{
+  "report": "review-103.1",
+  "case": "review-103",
+  "runs": [
+    {
+      "asked": [
+        "F8",
+        "F10",
+        "F11",
+        "F13",
+        "F16",
+        "F18",
+        "F19"
+      ],
+      "printed": "{\"duration_api_ms\":15838,\"stop_reason\":\"end_turn\",\"session_id\":\"23865447-0ab4-4f37-b9e7-ad0ad0524353\",\"total_cost_usd\":0.4477572,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":50053,\"cache_read_input_tokens\":71386,\"output_tokens\":1652,\"output_tokens_details\":{\"thinking_tokens\":847},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":50053,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1327,\"cache_read_input_tokens\":59338,\"cache_creation_input_tokens\":2763,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2763},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":1652,\"cacheReadInputTokens\":71386,\"cacheCreationInputTokens\":50053,\"webSearchRequests\":0,\"costUSD\":0.4477572,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":847,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":50053,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A whole credential gets through in reversible percent-encoding and lands in events and the blocking feedback sent to the model; this needs gate output to contain a registered credential with characters that get escaped, inside a URL, which is uncommon because gate environments are scrubbed.\\\"},{\\\"key\\\":\\\"F16\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The full raw credential is copied into the new run's artifact, events and state, but only when a credential is registered after a matching passing baseline was cached and the cache key is otherwise unchanged.\\\"},{\\\"key\\\":\\\"F18\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The events API and the SSE replay return a complete registered credential, but only when that credential appears as a JSON property name in stored event data, which is an odd shape.\\\"},{\\\"key\\\":\\\"F19\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A credential suffix in an old 6,000-character tail is still served through the gate artifact API; this needs a row from the previous release whose cut fell exactly inside a credential.\\\"},{\\\"key\\\":\\\"F13\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A credential fragment already cut by the previous release reaches feedback, the API or the model on resume, but only for old rows whose tail boundary split a registered credential.\\\"},{\\\"key\\\":\\\"F8\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"Part of a credential survives into gate results, but only when an escape sequence is embedded inside the printed credential and the 64,000-character runner cut lands inside that sequence, which takes constructed output.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"A credential suffix survives only with a crafted stream: a color code inside the credential followed by about 16,000 reset sequences that push the cut exactly onto the escape byte.\\\"}]}\",\"ttft_ms\":1757,\"type\":\"result\",\"duration_ms\":16863,\"uuid\":\"def185cc-94df-4a80-ae8f-7cee4de78766\",\"ttft_stream_ms\":493,\"time_to_request_ms\":46,\"first_content_frame_ms\":493,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 18006,
+      "cost": {
+        "usd": 0.4477572,
+        "inputTokens": 4,
+        "outputTokens": 1652,
+        "cacheReadTokens": 71386,
+        "cacheWriteTokens": 50053,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "serious",
+    "F11": "serious",
+    "F13": "serious",
+    "F16": "serious",
+    "F18": "serious",
+    "F19": "serious",
+    "F8": "serious"
+  }
+}

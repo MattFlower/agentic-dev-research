@@ -1,0 +1,41 @@
+{
+  "report": "review-099.1",
+  "case": "review-099",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":68138,\"stop_reason\":\"end_turn\",\"session_id\":\"43bade97-f531-470f-a32c-377a37d050e5\",\"total_cost_usd\":0.8592088,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":77129,\"cache_read_input_tokens\":450804,\"output_tokens\":7598,\"output_tokens_details\":{\"thinking_tokens\":4618},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":77129,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":3231,\"cache_read_input_tokens\":85797,\"cache_creation_input_tokens\":3380,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3380},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":14,\"outputTokens\":7598,\"cacheReadInputTokens\":450804,\"cacheCreationInputTokens\":77129,\"webSearchRequests\":0,\"costUSD\":0.8592088,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":4618,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":77129,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":10,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The RuntimePolicy constructor (runtime-policy.ts:29-31) drops retired-only cells from `this.operator` but leaves the rows in SQLite. `routing reset --all` (cli/routing.ts:57-61) sends DELETEs only for the cells in `layers.operator` and then prints \\\\\\\"all operator overrides\\\\\\\", so the command contradicts its own output; no wording in the request is involved.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"main.ts now passes `cfg.catalog.providers`, so `token(\\\\\\\"omlx\\\\\\\")` in local.ts:79-81 looks up whatever `apiKeySecret` the config sets. The failure text at local.ts:89 still hardcodes OMLX_API_KEY, so the message disagrees with the lookup it reports on.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"local.ts:93-94 matches on `URL.origin` alone and takes the first provider by `find`. A gateway on the same host:8080 that comes earlier in the catalog gets picked, and `setEnabled(remoteProvider.id, false)` at :133 then disables the wrong provider. This is the code's own matching logic, not a question of reading the request.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`affected` in runtime-catalog.ts:55-66 filters against the old `this.models`, and the operator layer from `routing.snapshot()` is already filtered. So when the retired id is re-added, its stored refs are never checked against `next`. On restart they pass `filterRetiredTargets`, and `this.groups()` at runtime-policy.ts:31 rejects the unsupported effort, so the constructor throws.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"runtime-policy.ts:36 removes every prefer entry that isn't a provider id before `validatePrefer` sees it, so the model-ID check at prefer.ts:9-13 never runs. unavailable() at :113-115 then reports the live model `codex/sol` as \\\\\\\"not in the catalog\\\\\\\". The code misclassifies this case by its own logic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`RuntimeCatalog.apply` (runtime-catalog.ts:103-107) updates the models, router and tracker but never rebuilds `RuntimePolicy.operator`. `unavailable()` re-reads the store against the updated models, so the warning disappears while the effective policy stays on the fallback until restart. The policy state and its diagnostic disagree with each other.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"runtime-policy.ts:110 always says \\\\\\\"falling back to code/evals policy\\\\\\\". But `decideRoute` (router.ts:284) uses `entry?.[complexity] ?? entry?.default` on the merged policy, so an empty small cell falls through to the operator's `chat.default`, and the diagnostic names the wrong source.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"Handle unknown ids generically, without keeping the old name in code (no entry for it in a removed-models list).\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request removes the provider from the built-in catalog and forbids keeping its name in code. Once removed, its env var is no longer a factory credential, any more than any other unrelated variable. An operator who still runs such a host defines it as a config provider, whose `api_key_env` config.ts:179-182 registers as before. The request also says no configuration uses the provider.\\\",\\n      \\\"why\\\": \\\"config.ts:179-182 registers only the `apiKeySecret` values of current catalog providers, and agentEnv's fixed prefixes don't cover the old key name. Stripping or redacting that variable would mean naming the removed provider's key in code, which the request rules out.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":2356,\"type\":\"result\",\"duration_ms\":69723,\"uuid\":\"27573b45-336a-422a-8830-216d4a6fc5b4\",\"ttft_stream_ms\":704,\"time_to_request_ms\":55,\"first_content_frame_ms\":705,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 70961,
+      "cost": {
+        "usd": 0.8592088,
+        "inputTokens": 14,
+        "outputTokens": 7598,
+        "cacheReadTokens": 450804,
+        "cacheWriteTokens": 77129,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "one",
+    "F8": "open"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "report": "review-099.1",
+  "case": "review-099",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":81002,\"stop_reason\":\"end_turn\",\"session_id\":\"e802b762-9fd2-4f8b-928f-8fa3c775ca86\",\"total_cost_usd\":0.792759,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":152553,\"cache_read_input_tokens\":684190,\"output_tokens\":11410,\"output_tokens_details\":{\"thinking_tokens\":7645},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":152553,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":4268,\"cache_read_input_tokens\":156758,\"cache_creation_input_tokens\":7842,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":7842},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":14,\"outputTokens\":11410,\"cacheReadInputTokens\":684190,\"cacheCreationInputTokens\":152553,\"webSearchRequests\":0,\"costUSD\":0.792759,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":7645,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":152553,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":14,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F1\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The new filtering in the RuntimePolicy constructor leaves retired-only cells out of `layers.operator`, so `reset --all` sends no DELETE for them yet reports success, and Setup shows its reset button only for operator-layer cells.\\\"},{\\\"key\\\":\\\"F2\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`main.ts` now passes the configured providers, so the token lookup follows an overridden `api_key_env` while the message still hard-codes `OMLX_API_KEY`; the tests pin that text only for the default provider.\\\"},{\\\"key\\\":\\\"F3\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The new matcher takes the first provider whose `openaiBaseUrl` has the same origin and ignores the path, so an earlier gateway on that origin would be probed and enabled or disabled instead; the docs and tests do not say this is intended for two providers on one origin.\\\"},{\\\"key\\\":\\\"F4\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`apply` checks only references that were live before the edit, so re-adding the missing ID skips the stored `@high` cell, and the next startup validates that cell against the low-only model and throws; the comment about previously valid references does not accept that outcome.\\\"},{\\\"key\\\":\\\"F5\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The new provider-only filter removes `codex/sol` before `validatePrefer` can reject it and reports it as absent from the catalog, and the change dropped the old test that expected startup to fail here.\\\"},{\\\"key\\\":\\\"F6\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`unavailable()` is recomputed from SQLite and the updated model list, but `apply` never rebuilds the in-memory operator layer, so the warning disappears while routing stays on the fallback until a restart or an operator edit.\\\"},{\\\"key\\\":\\\"F7\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"When a retired-only `chat.small` cell is dropped, the router falls back to the merged `chat.default`, which can be the operator's, but the new message always says code/evals policy; the tests cover only default cells.\\\"},{\\\"key\\\":\\\"F8\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"Handle unknown ids generically, without keeping the old name in code (no entry for it in a removed-models list).\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"Only current-catalog key names are registered, so a still-exported former key passes `agentEnv` unredacted, but naming that key in code would go against the request's removal of the old name (the quote is about ids, so the author should decide how to handle the key).\\\"}]}\",\"ttft_ms\":3245,\"type\":\"result\",\"duration_ms\":82792,\"uuid\":\"56ae70f3-8a2d-4378-ba4c-8b2c5a5fec6c\",\"ttft_stream_ms\":591,\"time_to_request_ms\":53,\"first_content_frame_ms\":591,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 84193,
+      "cost": {
+        "usd": 0.792759,
+        "inputTokens": 14,
+        "outputTokens": 11410,
+        "cacheReadTokens": 684190,
+        "cacheWriteTokens": 152553,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F14",
+        "F17",
+        "F20",
+        "F21"
+      ],
+      "printed": "{\"duration_api_ms\":147497,\"stop_reason\":\"end_turn\",\"session_id\":\"aeeaf14a-61a4-4ecc-ac7f-4c0d31c62a70\",\"total_cost_usd\":0.9721886,\"usage\":{\"input_tokens\":26,\"cache_creation_input_tokens\":153796,\"cache_read_input_tokens\":1546126,\"output_tokens\":20234,\"output_tokens_details\":{\"thinking_tokens\":14410},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":153796,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1329,\"cache_read_input_tokens\":165424,\"cache_creation_input_tokens\":419,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":419},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":26,\"outputTokens\":20234,\"cacheReadInputTokens\":1546126,\"cacheCreationInputTokens\":153796,\"webSearchRequests\":0,\"costUSD\":0.9721886,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":14410,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":153796,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":25,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F9\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`backendChecks` in scripts/smoke.ts now loops only over `omlx` and `openrouter` (plus typesafe), so a config-defined LAN provider gets at most the catalog check and no inference check or skip row; I found nothing saying that lost coverage is intended, though a fix must handle an openai-compatible provider, which the existing `runClaude` check path is not built for.\\\"},\\n{\\\"key\\\":\\\"F10\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"Filter persisted chains only; new writes still go through the strict validators.\\\",\\\"source\\\":\\\"src/router/retired.ts:8\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"`retryRun` passes the saved chain to `createRun`, where `validateRunModels` rejects a retired ID even beside a live fallback; removing the model causes this, but a retry creates a new run, which the comment keeps under strict validation.\\\"},\\n{\\\"key\\\":\\\"F11\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"Up/down update enablement only for a configured provider whose endpoint matches the remote host.\\\",\\\"source\\\":\\\"docs/OPERATIONS.md:120\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"A loopback SSH-forwarded endpoint never matches `http://<host>:8080`, so status probes the direct address without the key and up/down skip enablement; the docs state the enablement matching rule, although the old ID-based code handled forwarding and the request asks to keep remote management.\\\"},\\n{\\\"key\\\":\\\"F12\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"// Resuming the eval re-validates its stored request, which names the removed model.\\\",\\\"source\\\":\\\"test/removed-models.test.ts:138\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"`resume` resubmits the whole stored request through `validateRequest`, so one retired target blocks the live ones, and the updated test asserts a 400 for a retired ID, in tension with the request's \\\\\\\"still render and resume\\\\\\\".\\\"},\\n{\\\"key\\\":\\\"F14\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"// Evidence for a model since removed from the catalog stays in the report but never routes.\\\",\\\"source\\\":\\\"src/evals/policy.ts:146\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"`renderEvidence` writes historical candidate IDs and reasons into routing/EVIDENCE.md, which can undo the neutral wording the request asks for, but keeping removed models in the report is deliberate.\\\"},\\n{\\\"key\\\":\\\"F17\\\",\\\"holds\\\":\\\"no\\\",\\\"cause\\\":\\\"before\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"drop\\\",\\\"why\\\":\\\"An in-memory probe on Bun 1.4.5 showed `fetch` accepts a URL with a username (200, with a supplied Bearer header preserved), so the claimed rejection does not happen, and the old code built the same `http://${host}:8080` URL.\\\"},\\n{\\\"key\\\":\\\"F20\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"Substring matches require at least 8 characters to avoid redacting common short strings.\\\",\\\"source\\\":\\\"src/util/proc.ts:555\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The new warnings pass a longer string to `redactCredentials`, which leaves short secrets and encoded forms in place; the short-secret limit is deliberate, and both examples need a provider ID that equals a key.\\\"},\\n{\\\"key\\\":\\\"F21\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is\\\",\\\"source\\\":\\\"AGENTS.md:147\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The new `unavailable` fields and tolerant startup return retired IDs and reasons through unredacted `JSON.stringify`, where this state previously stopped startup, though it only matters if a provider ID equals a registered key.\\\"}\\n]}\",\"ttft_ms\":3445,\"type\":\"result\",\"duration_ms\":149987,\"uuid\":\"26d12350-6a3c-4f4e-b971-09f44495c487\",\"ttft_stream_ms\":672,\"time_to_request_ms\":55,\"first_content_frame_ms\":672,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 151115,
+      "cost": {
+        "usd": 0.9721886,
+        "inputTokens": 26,
+        "outputTokens": 20234,
+        "cacheReadTokens": 1546126,
+        "cacheWriteTokens": 153796,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "fix",
+    "F10": "ask",
+    "F11": "ask",
+    "F12": "ask",
+    "F14": "ask",
+    "F17": "withheld",
+    "F2": "fix",
+    "F20": "ask",
+    "F21": "ask",
+    "F3": "fix",
+    "F4": "fix",
+    "F5": "fix",
+    "F6": "fix",
+    "F7": "fix",
+    "F8": "ask",
+    "F9": "fix"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "report": "review-106.1",
+  "case": "review-106",
+  "runs": [
+    {
+      "asked": [
+        "F13",
+        "F16",
+        "F17",
+        "F19",
+        "F20"
+      ],
+      "printed": "{\"duration_api_ms\":12357,\"stop_reason\":\"end_turn\",\"session_id\":\"806e1194-a85f-4d73-9539-2175d7aaa9f3\",\"total_cost_usd\":0.435767,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":49564,\"cache_read_input_tokens\":70395,\"output_tokens\":1258,\"output_tokens_details\":{\"thinking_tokens\":673},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":49564,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":950,\"cache_read_input_tokens\":58347,\"cache_creation_input_tokens\":3265,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3265},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":1258,\"cacheReadInputTokens\":70395,\"cacheCreationInputTokens\":49564,\"webSearchRequests\":0,\"costUSD\":0.435767,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":673,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":49564,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F13\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A complete registered credential can end up in stored gate results, but only when a multiline secret happens to be split exactly at the stdout/stderr boundary.\\\"},{\\\"key\\\":\\\"F16\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"This is the same issue as F13: the un-redacted `combined` output from run.ts:88 is stored as event data, so the rebuilt credential reaches disk, but only when the credential is split exactly at the stream boundary.\\\"},{\\\"key\\\":\\\"F17\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Part of a credential can reach HTTP clients or model prompts, but only for rows an older release saved with its tail cut through a credential.\\\"},{\\\"key\\\":\\\"F19\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"An unredacted credential is copied into new persisted rows and artifacts, but only for a passing baseline cached before the deploy, still within the TTL, whose check printed a registered credential.\\\"},{\\\"key\\\":\\\"F20\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"A credential could reach JSON or SSE responses whole, but gate output is stored as values, so the credential would only become a property name if someone worked to put it there.\\\"}]}\",\"ttft_ms\":1951,\"type\":\"result\",\"duration_ms\":13349,\"uuid\":\"df335bc6-598c-4121-8447-2840a80ea4d6\",\"ttft_stream_ms\":686,\"time_to_request_ms\":44,\"first_content_frame_ms\":686,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 15853,
+      "cost": {
+        "usd": 0.435767,
+        "inputTokens": 4,
+        "outputTokens": 1258,
+        "cacheReadTokens": 70395,
+        "cacheWriteTokens": 49564,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F13": "serious",
+    "F16": "serious",
+    "F17": "serious",
+    "F19": "serious",
+    "F20": "serious"
+  }
+}

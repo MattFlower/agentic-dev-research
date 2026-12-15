@@ -1,0 +1,41 @@
+{
+  "report": "review-099.1",
+  "case": "review-099",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":65750,\"stop_reason\":\"end_turn\",\"session_id\":\"da9077dd-8676-4a4d-ba43-4367829b7b36\",\"total_cost_usd\":0.5970626,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":112383,\"cache_read_input_tokens\":567826,\"output_tokens\":9072,\"output_tokens_details\":{\"thinking_tokens\":6078},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":112383,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1102,\"cache_read_input_tokens\":123836,\"cache_creation_input_tokens\":594,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":594},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":14,\"outputTokens\":9072,\"cacheReadInputTokens\":567826,\"cacheCreationInputTokens\":112383,\"webSearchRequests\":0,\"costUSD\":0.5970626,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":6078,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":112383,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":10,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F1\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The constructor leaves retired-only cells out of `this.operator`, and `reset --all` in src/cli/routing.ts deletes only the cells in that layer, so the SQLite row survives the printed \\\\\\\"all operator overrides\\\\\\\" reset and applies again once the model returns.\\\"},\\n{\\\"key\\\":\\\"F2\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`manageLocal` now reads the token through the configured provider's `apiKeySecret` (main.ts passes `cfg.catalog.providers`), but src/cli/local.ts:89 still hardcodes `OMLX_API_KEY` in the missing-key message.\\\"},\\n{\\\"key\\\":\\\"F3\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`remoteProvider` is the first provider in catalog order whose `openaiBaseUrl` has the same origin, whatever its path, and that ID drives enable and disable even though the managed unit's default URL is `/v1`.\\\"},\\n{\\\"key\\\":\\\"F4\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`apply` checks only references that are live under the old model list, so the add persists, and on restart the no-longer-retired `@high` cell reaches `validatePolicy` in the `RuntimePolicy` constructor and throws.\\\"},\\n{\\\"key\\\":\\\"F5\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The stored-preference filter and `unavailable()` test only provider membership, so a live model ID is dropped before `validatePrefer` sees it and is reported as a retired reference not in the catalog.\\\"},\\n{\\\"key\\\":\\\"F6\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`RuntimeCatalog.apply` updates the models but never rebuilds `RuntimePolicy.operator`, while `unavailable()` recomputes from SQLite against the new models, so the warning clears while routing stays on the fallback until restart.\\\"},\\n{\\\"key\\\":\\\"F7\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`overlayPolicy` keeps the operator's `chat.default`, and the router resolves a missing `chat.small` to it, but the diagnostic always says the cell falls back to code/evals policy.\\\"},\\n{\\\"key\\\":\\\"F8\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"environments come from `agentEnv()`, which strips factory secrets.\\\",\\\"source\\\":\\\"AGENTS.md:117\\\",\\\"other_reading\\\":\\\"Once the provider is removed from the catalog, its old key is no longer a factory secret, only an ordinary variable in the user's environment; only configured providers' keys must be stripped, and the request also forbids keeping the old name in code.\\\",\\\"why\\\":\\\"src/config.ts registers credentials only for providers in the current catalog, and `agentEnv` excludes only registered names or values and fixed prefixes, so whether the leftover key still counts as a factory secret depends on how that rule is read.\\\"}\\n]}\",\"ttft_ms\":2510,\"type\":\"result\",\"duration_ms\":67500,\"uuid\":\"900a871c-7e97-4aa3-bf70-6a0193f65e8f\",\"ttft_stream_ms\":602,\"time_to_request_ms\":50,\"first_content_frame_ms\":602,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 68550,
+      "cost": {
+        "usd": 0.5970626,
+        "inputTokens": 14,
+        "outputTokens": 9072,
+        "cacheReadTokens": 567826,
+        "cacheWriteTokens": 112383,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "one",
+    "F8": "open"
+  }
+}

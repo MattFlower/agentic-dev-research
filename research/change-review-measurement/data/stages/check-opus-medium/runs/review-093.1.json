@@ -1,0 +1,41 @@
+{
+  "report": "review-093.1",
+  "case": "review-093",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F8",
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13"
+      ],
+      "printed": "{\"duration_api_ms\":42160,\"stop_reason\":\"end_turn\",\"session_id\":\"126a8ad6-36cf-4de9-ad39-263a3dd3d9f5\",\"total_cost_usd\":0.6284865999999999,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":61134,\"cache_read_input_tokens\":209813,\"output_tokens\":4871,\"output_tokens_details\":{\"thinking_tokens\":2643},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":61134,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2805,\"cache_read_input_tokens\":71332,\"cache_creation_input_tokens\":1850,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1850},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":8,\"outputTokens\":4871,\"cacheReadInputTokens\":209813,\"cacheCreationInputTokens\":61134,\"webSearchRequests\":0,\"costUSD\":0.6284865999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2643,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":61134,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"FailureExcerpts.observe keeps `block.slice(0, room)`, and formatGateOutput keeps `failures.slice(0, room)` (about 1,939 characters), so both keep the start of a block. A block that is too long, or a later failure once `room` has shrunk, loses its trailing error:/Expected/(fail) lines. The request says nothing about which end to keep.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"When `failures` is set, land's onResult writes `formatGateOutput(r, 9_000)`, which appends only `output.slice(-1_000)` instead of the full 6,000-character tail written before. ArtifactsPanel likewise shows only the last 1,000 characters. The request's 'shorter tail, within a similar total size' is about formatGateFeedback only.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"Every `(fail)` line, including bun's end-of-run summary repeats, matches the failure regex and pushes its own excerpt. Each real failure is therefore counted twice against the 10-excerpt cap, which can set `omitted` falsely and spends the excerpt budget on repeats. Nothing written says the duplicates are intended.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F9\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"Every consumer that shows a failed check uses the excerpts before the tail: the land queue log, the deploy gate's error, and `formatGateFeedback`\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"service.ts puts the whole excerpt (up to about 8,000 characters) ahead of a 1,000-byte tail and outside the byte accounting, so the error can exceed the old 4,000-byte bound. The request asks for the excerpts in the deploy error and sets their cap in characters, not bytes.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F10\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"The excerpts follow exactly the same redaction and storage path as `output` does today; don't add a second path.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"Neither `output` nor `failures` goes through redactCredentials on the gate, land-log or deploy paths. That missing redaction is older code, but excerpts now carry early text that the old tail cut, and the request explicitly reuses output's existing path.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F11\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"for each bun `(fail)` line and each TAP `not ok` line (ANSI control sequences stripped, as `formatGateFeedback` already does), the lines before it back to the previous test result line or file header\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"A `not ok` line closes its excerpt immediately. A following `ok` clears the buffered YAML lines, and a following `not ok` picks them up. The request specifies only the lines before each result.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F12\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"the lines before it back to the previous test result line or file header (`<path>.test.ts:`)\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The reset regex matches only `.test.ts:` headers, while test-coverage.ts also recognises `.spec`/`.js` variants. The request names only the `.test.ts:` form and puts other formats out of scope.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F13\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"formatGateOutput always reserves 1,000 characters for the tail plus room for the omission note (room ≈ 1,939). A 1,980-character excerpt is therefore clipped even when the excerpt and the actual tail would fit within 3,000. The request asks only for 'a similar total size'.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1500,\"type\":\"result\",\"duration_ms\":43442,\"uuid\":\"843377c5-c4ab-4f24-912a-c85e3c0b2693\",\"ttft_stream_ms\":659,\"time_to_request_ms\":58,\"first_content_frame_ms\":659,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 44531,
+      "cost": {
+        "usd": 0.6284865999999999,
+        "inputTokens": 8,
+        "outputTokens": 4871,
+        "cacheReadTokens": 209813,
+        "cacheWriteTokens": 61134,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "fix",
+    "F10": "ask",
+    "F11": "ask",
+    "F12": "ask",
+    "F13": "fix",
+    "F2": "fix",
+    "F8": "fix",
+    "F9": "ask"
+  }
+}

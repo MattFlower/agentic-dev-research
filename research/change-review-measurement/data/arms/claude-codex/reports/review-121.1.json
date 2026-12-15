@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244b9eb48-612e-f",
+  "worktree": "~/tempest/change-review-eval/arms/claude-codex/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "283e5bc19ea451b3d40d458f29621312aaffa417",
+  "head": "977ba8f4d3aab6120bdb92be8a858fe3612e9472",
+  "createdAtMs": 1796449364808,
+  "filesChanged": 3,
+  "additions": 66,
+  "deletions": 8,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed `inspectCi`/`ciDecision` code in src/integrations/ci-classifier.ts and the `awaitCi` loop in src/land/queue.ts, which is the only land caller. I also checked the poller caller (github-poller.ts:376), which passes no `approvedSha`, so its behaviour is unchanged. I traced what the new `return false` does: ciDecision reports `pending`, the queue waits in `ciWake`, and the next inspection finds no claimed prior failure. Rows recorded as `failed` are filtered out of `prior`, so the rerun is still offered once GitHub reports the pushed head. I also traced older entries with no `approvedSha`, which behave as before, the unrelated-head path, which still blocks, and the new test. Both test cases fail without the change, because the first lag step would block. I did not run the tests.",
+      "reported": 0
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced both `ciDecision` callers, the durable rerun claim, and the queue’s wake and timeout paths. The single-failure cases behave as requested, but with multiple failed checks the result can depend on their order. I reviewed the tests statically because their setup writes Git repositories and SQLite files.",
+      "reported": 1
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A lagging rerun preflight skips later failed checks on the same commit",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 440,
+      "failureScenario": "The pushed commit has both a timed-out job and a genuine build failure. If the timeout is inspected first and the preflight reports the approved SHA, `return false` exits the entire inspection before the build failure can emit `ci.needs_fix`. The entry stays in `waiting_ci` and can request a rerun when GitHub catches up even though the build already needs a fix. With the checks in reverse order, the classifier records the build failure and the queue blocks on that same observation.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (remote.head.sha !== snap.headRefOid) return false;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    }
+  ],
+  "notes": []
+}

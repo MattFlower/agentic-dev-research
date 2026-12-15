@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244683dde-e5e3",
+  "worktree": "~/tempest/change-review-eval/arms/codex-antigravity/work/review-050.1/repo",
+  "baseName": "main",
+  "base": "2ce159f0007473ba2a426698110dfd1ba1f38098",
+  "head": "1e4ff8e808659e5d15501e0c3fc52cc0a015b251",
+  "createdAtMs": 1796444011998,
+  "filesChanged": 2,
+  "additions": 59,
+  "deletions": 3,
+  "reviewers": [
+    {
+      "agent": "Codex",
+      "summary": "I traced the resume path through preparation, preview restoration, draft delivery, and Git’s sidecar validation. The new test covers a parked build-loop run, but two other restart paths still reach Git before registration, and registration can trust repository metadata changed before the upgrade. I reviewed the code statically and did not run the suite in the read-only checkout.",
+      "reported": 6
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed the resume-time legacy worktree recording change in src/pipeline/engine.ts and its test in test/pipeline.test.ts against all resume paths in executeScopedRun, prepare, deliver, deliverVerifiedDraft, createWorktree, trustedEnv/recordWorktree, and write confinement in src/harness/scratch.ts. Traced persisted state checkpoints, needs_human draft delivery resumes, mid-prepare restarts, tampered sidecar handling, and path/symlink resolution; tests and typechecks were not executed due to shell restrictions.",
+      "reported": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Legacy worktree recording is skipped when resuming a run with needsHumanReason set",
+      "file": "src/pipeline/engine.ts",
+      "line": 178,
+      "failureScenario": "A pre-#323 run reaches needs_human (e.g., via NeedsHumanError, blocked verification at line 1568, or a verifiedFailure during delivery at line 279), persists ctx.state.needsHumanReason, and is interrupted/re-queued by daemon shutdown or restart before draft delivery finishes. When it resumes under the new code, line 173 throws NeedsHumanError(ctx.state.needsHumanReason) before reaching the legacy worktree recording block at lines 178-186. The catch block then invokes deliverVerifiedDraft (line 284) or deliver(ctx, false) (line 313), which runs worktreeGit commands (commitAll, headSha, checkPublication, pushBranch) against ctx.state.worktreePath without a .git-paths sidecar; these still fail with \"Missing trusted Git paths\" (and if private strings are configured, checkPublication converts that error into NeedsHumanError(\"Private-string check blocked\"), overwriting the run's error), so the draft PR or local branch delivery is never completed.",
+      "consequence": "compat_break",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "if (ctx.state.needsHumanReason) throw new NeedsHumanError(ctx.state.needsHumanReason);\n        await ctx.save(\"needs-human\");\n            await deliverVerifiedDraft(ctx, verifiedSha, failureStage, message);\n        await deliver(ctx, false);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A restart between recording and logging loses the migration event",
+      "file": "src/pipeline/engine.ts",
+      "line": 185,
+      "failureScenario": "If the daemon exits after the sidecar write succeeds but before the log event is persisted, the following resume finds the record and skips the entire block. The run can finish with zero “recorded legacy worktree” events.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "!lstatSync(`${resolve(worktree)}.git-paths`, { throwIfNoEntry: false })\n    ) {\n      await recordWorktree(worktree);\n      ctx.log(`recorded legacy worktree: ${worktree}`);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Legacy worktree created during prepare before ctx.save() is not recorded on resume",
+      "file": "src/pipeline/engine.ts",
+      "line": 178,
+      "failureScenario": "A pre-#323 run in phase \"prepare\" creates its linked worktree at join(cfg.paths.work, ctx.run.id) in createWorktree (engine.ts:389) and is interrupted before ctx.state.worktreePath is first persisted to SQLite at engine.ts:449 (for example during mergeReviewBase's fetchBase, resetTo, discardChanges, withBaseSnapshot, or detectGates; store.updateRun at line 406 does not save ctx.state). On resume under the new code, ctx.state.worktreePath is still undefined, so lines 178-186 skip recordWorktree. prepare() then calls createWorktree(), which enters its `if (existsSync(path))` reuse branch (src/git/repos.ts:299-305) and immediately runs `worktreeGit([\"git\", \"rev-parse\", \"HEAD\"], { cwd: path })`, failing with \"Missing trusted Git paths\".",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "const worktree = ctx.state.worktreePath;\n    if (\n      worktree &&\n  if (existsSync(path)) {\n    // Resuming an interrupted run: reuse the worktree as-is.\n    const head = await worktreeGit([\"git\", \"rev-parse\", \"HEAD\"], { cwd: path });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An interrupted sidecar write leaves a record that resume cannot repair",
+      "file": "src/git/command.ts",
+      "line": 38,
+      "failureScenario": "Registration creates the final sidecar directly. A process termination after file creation but before the write completes, or a disk-full error during the write, can leave empty or partial JSON. The next resume skips registration solely because the file exists, then `trustedEnv` fails to parse it. Restoring disk space and restarting is insufficient.",
+      "consequence": "crash",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "writeFileSync(`${resolve(cwd)}.git-paths`, JSON.stringify(dirs));\n      !lstatSync(`${resolve(worktree)}.git-paths`, { throwIfNoEntry: false })\n  const [work, admin, common] = z.tuple([path, path, path]).parse(JSON.parse(readFileSync(record, \"utf8\")));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Inherited Git directory settings can permanently misregister a valid worktree",
+      "file": "src/git/command.ts",
+      "line": 36,
+      "failureScenario": "If the restarted daemon inherits `GIT_DIR` pointing at another repository, the raw `rev-parse` used for registration can report that repository’s directories even though the checkout itself is intact. The next hardened call rejects the resulting sidecar. Restarting with a clean environment does not recover the run because the sidecar now exists.",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "const r = await sh(cmd, { cwd });\n    env: opts.env ?? (process.env as Record<string, string>),\n      !lstatSync(`${resolve(worktree)}.git-paths`, { throwIfNoEntry: false })",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Resume trusts the legacy checkout to identify its own Git repository",
+      "file": "src/pipeline/engine.ts",
+      "line": 184,
+      "failureScenario": "A pre-upgrade checkout can have a changed Git common-directory pointer that names another valid repository while its private administration directory still points back to the run. Registration records that other repository as trusted. The subsequent check compares the pointer with the value just learned from it, so it passes and daemon Git commands can update refs or objects in the wrong repository. The regular-file check on `.git` establishes no relationship to the run’s expected repository.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "await recordWorktree(worktree);\n  const cmd = [\"git\", \"rev-parse\", \"--path-format=absolute\", \"--git-dir\", \"--git-common-dir\"];\n  const r = await sh(cmd, { cwd });\n  const dirs = [cwd, ...r.stdout.trim().split(\"\\n\")].map((p) => realpathSync(p));\n  writeFileSync(`${resolve(cwd)}.git-paths`, JSON.stringify(dirs));",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

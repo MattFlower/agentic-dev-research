@@ -1,0 +1,39 @@
+{
+  "report": "review-050.1",
+  "case": "review-050",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "printed": "{\"duration_api_ms\":78384,\"stop_reason\":\"end_turn\",\"session_id\":\"d13b7e25-63aa-4e68-a06e-a14769781044\",\"total_cost_usd\":0.7508161999999999,\"usage\":{\"input_tokens\":12,\"cache_creation_input_tokens\":63770,\"cache_read_input_tokens\":332341,\"output_tokens\":8707,\"output_tokens_details\":{\"thinking_tokens\":6376},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":63770,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":3685,\"cache_read_input_tokens\":73239,\"cache_creation_input_tokens\":2579,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2579},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":12,\"outputTokens\":8707,\"cacheReadInputTokens\":332341,\"cacheCreationInputTokens\":63770,\"webSearchRequests\":0,\"costUSD\":0.7508161999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":6376,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":63770,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":7,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"A shutdown during draft delivery sends the run back to the queue with `needsHumanReason` saved (engine.ts:311, 321 → `cancelled()`). On resume, line 173 throws before the recording block at 178–186, and `deliver(ctx, false)` then hits `trustedEnv`'s 'Missing trusted Git paths'. That is the incident's needs_human case, and the request's 'When a run resumes … record it' plainly covers it.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"docs/ARCHITECTURE.md:252 still says unrecorded linked worktrees 'must be recreated', but engine.ts:178–186 now records them on resume. The doc is contradicted by the code, and no reading of the request is involved.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`recordWorktree` (command.ts:34–38) runs `git rev-parse` through `sh`. Its failure message, which includes Git's stderr, reaches the run's error log and stored error (engine.ts:274, 327) without redaction. This is a code-logic issue that the request's wording does not touch.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"engine.ts:185 puts the raw worktree path into the event message without credential redaction. The request only asks to 'Log that this happened' and does not require the path, so the finding does not rest on the request.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`).\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"'Its worktree' means the worktree the run's saved state names (`state.worktreePath`). A run interrupted in prepare before that path was saved (it is first saved at engine.ts:449) has no recorded worktree to migrate. The acceptance case is a parked run, and a parked run always has one.\\\",\\n      \\\"why\\\": \\\"The new block only looks at `ctx.state.worktreePath`. `prepare` → `createWorktree` (repos.ts:299–301) calls `worktreeGit` on the existing path at paths.work/runId before that path is ever saved, so the finding depends on reading 'its worktree' as the directory on disk.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"A run whose worktree has no record is parked, then resumed under the new code. It finishes, with exactly one \\\\\\\"recorded legacy worktree\\\\\\\" log line.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The acceptance describes a single park-and-resume, and in that case the code logs exactly once. It does not require the record write and the log line to survive a crash that lands between them.\\\",\\n      \\\"why\\\": \\\"engine.ts:184–185 writes the record file and then logs. A crash between the two leaves a record, so the check at 182 skips the block next time and nothing is logged. That only counts as a defect if the acceptance criterion is stretched to cover a crash in that window.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`).\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"'Its worktree' is the path saved in the run's state. A checkout made during an interrupted prepare, but not yet saved to state, is not the run's recorded worktree, and the request's acceptance does not cover it.\\\",\\n      \\\"why\\\": \\\"This is the same path as F5. Lines 178–180 skip the run when `state.worktreePath` is absent, and repos.ts:301 calls hardened `worktreeGit` on paths.work/runId before engine.ts:398 assigns the path. Whether that counts as a miss depends on how 'its worktree' is read.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":2317,\"type\":\"result\",\"duration_ms\":79645,\"uuid\":\"fbbd5ecd-2632-4e87-91c8-725ac411baed\",\"ttft_stream_ms\":517,\"time_to_request_ms\":49,\"first_content_frame_ms\":517,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 80784,
+      "cost": {
+        "usd": 0.7508161999999999,
+        "inputTokens": 12,
+        "outputTokens": 8707,
+        "cacheReadTokens": 332341,
+        "cacheWriteTokens": 63770,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "open",
+    "F6": "open",
+    "F7": "open"
+  }
+}

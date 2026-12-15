@@ -1,0 +1,39 @@
+{
+  "report": "review-103.1",
+  "case": "review-103",
+  "runs": [
+    {
+      "asked": [
+        "F8",
+        "F10",
+        "F11",
+        "F13",
+        "F16",
+        "F18",
+        "F19"
+      ],
+      "printed": "{\"duration_api_ms\":76179,\"stop_reason\":\"end_turn\",\"session_id\":\"0f823f80-ff28-449f-ae1d-93731bba418e\",\"total_cost_usd\":0.6938712,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":62253,\"cache_read_input_tokens\":201576,\"output_tokens\":7775,\"output_tokens_details\":{\"thinking_tokens\":6521},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":62253,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":3912,\"cache_read_input_tokens\":69382,\"cache_creation_input_tokens\":4919,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4919},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":8,\"outputTokens\":7775,\"cacheReadInputTokens\":201576,\"cacheCreationInputTokens\":62253,\"webSearchRequests\":0,\"costUSD\":0.6938712,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":6521,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":62253,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A full credential whose characters get percent-encoded (for example one containing `/` or `+`) passes literal matching and reaches gate events and the blocking feedback sent to the model, but only if a gate prints that credential inside a URL, and the gate environment strips factory secrets.\\\"},{\\\"key\\\":\\\"F13\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A gate tail saved by the previous release can start partway into a registered credential, possibly keeping all but its first few characters, and the read-side filter only matches whole values, so that fragment reaches feedback, the API and the model; it needs an old gate to have printed a credential with the 6,000-character cut landing inside it.\\\"},{\\\"key\\\":\\\"F19\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Same legacy-tail case as F13: a stored tail that begins mid-credential is returned unchanged through the gate artifact endpoint, which needs a historical gate that printed a registered credential right at the cut point.\\\"},{\\\"key\\\":\\\"F18\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"`redactGateData` rewrites only string values, so a registered credential used as a JSON property name goes out in full through the events API and the SSE replay, but event data almost never uses a credential as a key.\\\"},{\\\"key\\\":\\\"F8\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"Parameters left behind when the 64,000-character cut splits a long escape sequence inside a credential count toward the overlap, so a suffix of the credential survives into gate output, but the cut has to land exactly inside a sequence embedded in the credential, and the change's comment puts that case out of scope.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"The reproduction leaks a credential suffix (`VO12`), but it needs a color code inside the credential (gate runs set NO_COLOR=1) and padding sized so the cut lands exactly inside that code.\\\"},{\\\"key\\\":\\\"F16\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A cached baseline copies a value that was registered as a credential only after it was cached into the new run's rows in the same local database that already holds it, while the HTTP, SSE, prompt and report paths now redact it on the way out; it also needs a configuration change within the cache lifetime.\\\"}]}\",\"ttft_ms\":2155,\"type\":\"result\",\"duration_ms\":77437,\"uuid\":\"588f4f8f-0564-4bf5-9f72-5bbe10d887bb\",\"ttft_stream_ms\":479,\"time_to_request_ms\":56,\"first_content_frame_ms\":479,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 78556,
+      "cost": {
+        "usd": 0.6938712,
+        "inputTokens": 8,
+        "outputTokens": 7775,
+        "cacheReadTokens": 201576,
+        "cacheWriteTokens": 62253,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "serious",
+    "F11": "serious",
+    "F13": "serious",
+    "F16": "limited",
+    "F18": "serious",
+    "F19": "serious",
+    "F8": "serious"
+  }
+}

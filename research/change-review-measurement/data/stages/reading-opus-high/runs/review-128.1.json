@@ -1,0 +1,29 @@
+{
+  "report": "review-128.1",
+  "case": "review-128",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F3"
+      ],
+      "printed": "{\"duration_api_ms\":22170,\"stop_reason\":\"end_turn\",\"session_id\":\"c4e749c6-b89b-4bdf-9e58-3ef7f97940e9\",\"total_cost_usd\":0.4911358,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":50745,\"cache_read_input_tokens\":192419,\"output_tokens\":2333,\"output_tokens_details\":{\"thinking_tokens\":1153},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":50745,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":848,\"cache_read_input_tokens\":61579,\"cache_creation_input_tokens\":1214,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1214},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":8,\"outputTokens\":2333,\"cacheReadInputTokens\":192419,\"cacheCreationInputTokens\":50745,\"webSearchRequests\":0,\"costUSD\":0.4911358,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1153,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":50745,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"an unknown kind is kept as data;\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request requires only that readers stop throwing and pass an unknown round through unchanged. It lists the engine as the one place that must act on the kind, and it leaves CI rounds out of scope. Status wording is not mentioned. `mcp-status.ts` already labels every round \\\\\\\"Review changes\\\\\\\" by run status alone, conflict rounds included, so giving an unknown kind the same generic label is consistent and leaves kind-specific wording to the CI-rounds follow-up.\\\",\\n      \\\"why\\\": \\\"This change did not touch `mcp-status.ts:103-111`. That code already classifies `latestRound` only by `round.status`, conflict rounds included. The finding only appears because readers no longer throw, and the request asks for a status-text change nowhere.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"so decode before you redact and redact before you truncate\\\",\\n      \\\"source\\\": \\\"AGENTS.md:160\\\",\\n      \\\"other_reading\\\": \\\"The rule covers secret-bearing text that some consumer decodes. A round kind is an enum token that only a factory release writes into `review_rounds.kind`, and nothing downstream URL-decodes it. Under that reading, the literal `redactCredentials` call in `engine.ts:377`, plus passing the kind through to the round list and the HTTP response, already meets the rule.\\\",\\n      \\\"why\\\": \\\"`engine.ts:376-377` (added by the change) redacts the kind literally before throwing. `store.ts` now returns the stored kind unvalidated. Treating the kind as a percent-encoded carrier for a credential needs the redaction rule stretched from secret-bearing, decoded text to a factory-written enum column.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1317,\"type\":\"result\",\"duration_ms\":23452,\"uuid\":\"2d9c7b16-7ad8-44c0-b252-9b8748f48378\",\"ttft_stream_ms\":452,\"time_to_request_ms\":53,\"first_content_frame_ms\":452,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 24541,
+      "cost": {
+        "usd": 0.4911358,
+        "inputTokens": 8,
+        "outputTokens": 2333,
+        "cacheReadTokens": 192419,
+        "cacheWriteTokens": 50745,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "open",
+    "F3": "open"
+  }
+}

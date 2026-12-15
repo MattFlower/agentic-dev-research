@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244b29a88-612e-6",
+  "worktree": "~/tempest/change-review-eval/arms/claude-codex/work/review-080.1/repo",
+  "baseName": "main",
+  "base": "712d223d39527ded0e2a1ba6f8b0c8701a0f8ec1",
+  "head": "5181869d1e703dc9e7134b470834b307ac7b3c39",
+  "createdAtMs": 1796448885384,
+  "filesChanged": 2,
+  "additions": 18,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed filter in src/git/repos.ts, where `modeRequiresAllowance` is now honoured only for paths matching `INERT_MEDIA_PATH`. I also read how `modeRequiresAllowance` is computed in `diffSince`, the `textAt`, `matches` and `inert` classification that feeds the second clause, how `auditDiff` consumes `binaryPaths` in src/gates/audit.ts, the existing executable-image test and the new test. Opaque non-media binaries, executable or not, are still flagged through the `!inert` clause, and executable or mode-flipped media still need the allowance. Mode-only changes to other modes (for example a file turned into a symlink) no longer get flagged on non-media paths, but #382 added that only as a side effect, and it was never a symlink guard: new symlinks were not flagged before or after. So this is not a regression. I did not run the tests.",
+      "reported": 0
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced executable edits, additions, and mode-only changes from Git’s raw diff through blob classification and `auditDiff`. Static inspection found a false positive for reviewable text and a false negative for opaque binary content. I did not run the Git-backed tests because they write temporary repositories.",
+      "reported": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Executable text with an image suffix still requires a binary allowance",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A contributor edits an executable ASCII script named `fixture.png`. Git produces a text diff and `afterText.raw` contains the path, but the mode and suffix alone put it in `binaryPaths`. The audit blocks the edit and reports binary bytes even though the file contains only text and never qualified for the inert-media exemption.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&\n            (beforeText.text.has(from ?? \"\") || !inert.has(path))),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "NUL-free opaque binaries outside the image suffix list can pass as executable text",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A change adds a mode-100755 `sample.cbor` containing the valid CBOR byte string `43 ff fe fd` (hex). Git numstat counts it as text because it contains no NUL, and the full-blob check recognizes neither its format nor its invalid UTF-8 as binary. The path therefore stays in `afterText.raw`. Previously its executable mode required an allowance. Now neither branch adds it to `binaryPaths`, so the binary audit passes without authorization.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "forbidden: isForbiddenFormat(\"\", bytes),\n          binary: bytes.includes(0) || bytes.includes(Buffer.from(\"%PDF-\")),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

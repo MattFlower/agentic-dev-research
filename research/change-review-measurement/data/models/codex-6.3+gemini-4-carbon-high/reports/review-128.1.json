@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26d4bad12-f48f-b",
+  "worktree": "~/tempest/change-review-eval/models/codex-6.3+gemini-4-carbon-high/work/review-128.1/repo",
+  "repository": "~/tempest/change-review-eval/models/codex-6.3+gemini-4-carbon-high/work/review-128.1/repo",
+  "baseName": "main",
+  "base": "db67aa3e06258ed27f332d13555cf05360e02d46",
+  "head": "0f63e0a0d826a5a2c8ff967176f71ef46f088814",
+  "createdAtMs": 1797131157846,
+  "filesChanged": 5,
+  "additions": 123,
+  "deletions": 28,
+  "reviewers": [
+    {
+      "agent": "Codex",
+      "summary": "I traced round creation, cap accounting, engine execution and delivery, and the poller and land queue paths that consume conflict triggers. The unknown-kind guard covers initial execution and resume, but draft deferrals still have ordering and restart defects. I reviewed the code statically and did not run tests because the review prohibits file modifications.",
+      "reported": 3,
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "I traced every caller and data path for unknown `review_rounds.kind` values across `Store`, `executeRun`/`prepare`/`deliver`, `submitReview`, `LandQueue`, CLI, MCP, feed triggers, and UI detail readers, as well as the `conflict_triggers` state machine across `startGitHubPoller`, `processConflictTriggers`, and `LandQueue`. Unknown round kinds are preserved by readers, block concurrent rounds while non-terminal, skip both caps, and fail closed in `reviewRound(ctx)` before execution or delivery. I could not execute `bun test`, `tsc`, or `biome` due to the read-only review shell constraints.",
+      "reported": 2,
+      "model": "gemini-4-carbon-high"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 2,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "checker": "Claude",
+  "request": "Follow-up from #458's review. It ships before CI fix rounds, which will add a new `review_rounds.kind`.\n\n## Change\n1. **Readers tolerate an unknown round kind.** `validateRoundKind` (`src/db/store.ts`) throws on any kind other than `review` or `conflict`, and `reviewRounds` runs it on every row. A rollback from a release that writes a new kind would therefore make every round read for that PR throw. Instead:\n   - an unknown kind is kept as data;\n   - it counts as in flight for the one-round-per-PR rule while its run isn't terminal;\n   - it counts toward neither the review cap nor the conflict cap;\n   - the engine refuses to execute or deliver a round of an unknown kind, failing it with a clear reason, without throwing in readers.\n2. **Draft deferrals are rechecked on change, not on every pass.** A trigger skipped with \"PR is draft\" is looked up live about every 60 s for as long as the PR stays a draft (`pendingConflictTriggers`, `processConflictTriggers`). Recheck it only when the poller observes a change on that PR: no longer draft, a new head, or closed.\n\n## Tests (no network)\n- A row with kind `ci` doesn't make `reviewRounds` throw. It blocks a new review or conflict round on that PR while in flight, and counts toward neither cap.\n- An unknown-kind round run fails with a clear reason and pushes nothing.\n- A draft deferral makes no `gh` lookups while the PR is unchanged, and starts its round once the poller sees the PR become ready on the same head.\n\n## Budget\nAbout 40 lines plus tests.\n\n## Out of scope\nCI fix rounds themselves (filed separately, after this ships).",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "fix",
+      "severity": "major",
+      "title": "A late lookup failure can reactivate an unchanged draft deferral",
+      "file": "src/db/store.ts",
+      "line": 1125,
+      "failureScenario": "The land queue and GitHub poller can both start a live lookup for the same pending trigger, including during daemon startup. One lookup succeeds and records 'PR is draft'. The other fails afterward. failConflictLookup still accepts the skipped draft row, replaces its reason, and returns it to pending with a retry deadline. The daemon consequently performs another live lookup without any observed PR change. On the fifth failure it instead permanently loses the draft deferral, so a later ready observation cannot revive it.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": ".query(`UPDATE conflict_triggers SET attempts = attempts + 1, reason = ?,\n      state = CASE WHEN attempts + 1 >= 5 THEN 'skipped' ELSE 'pending' END,\n      next_attempt_at = CASE WHEN attempts + 1 >= 5 THEN 0 ELSE ? + 60000 * (1 << attempts) END\n      WHERE id = ? AND (state = 'pending' OR (state = 'skipped' AND reason = 'PR is draft'))`)",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "At daemon startup, `LandQueue.start()` (src/land/queue.ts:132) and the poller's `tick` (src/integrations/github-poller.ts:476) can both run `processConflictTriggers` and read the same pending trigger. If one lookup records 'PR is draft' and the other then fails, `failConflictLookup` still matches `state = 'skipped' AND reason = 'PR is draft'` (src/db/store.ts:1125) and resets the row to pending with a retry deadline. That causes a live lookup with no observed PR change, which breaks the request's 'Recheck it only when the poller observes a change'. The clause made sense only under the old design, where draft rows were in `pendingConflictTriggers`; the change removed them from that query but left this clause in place, and no comment or test keeps it on purpose.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "unrated",
+        "harmWhy": ""
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "ask",
+      "severity": "major",
+      "title": "Terminal formatting bypasses unsupported-kind credential redaction before error truncation",
+      "file": "src/pipeline/engine.ts",
+      "line": 377,
+      "failureScenario": "Input: Register credential 'abcdefgh12345678' and store review_rounds.kind as 1,956 copies of 'x' followed by 'abcdefgh\\u001b[31m12345678', with an actual ESC character in the stored value.\nsrc/db/store.ts:1252-1253 returns the unrestricted kind. src/pipeline/engine.ts:376-377 calls redactCredentials directly, which performs literal matching at src/util/proc.ts:666-670 and misses the interrupted credential. The engine logs the formatted value and stack at src/pipeline/engine.ts:285-287 and stores message.slice(0, 2000) at line 345. The 31-character diagnostic prefix, padding, eight credential characters and five-character escape consume exactly 2,000 characters. src/server/http.ts:27-29 and 429-433 subsequently apply src/gates/output.ts:22-23, which strips the escape but cannot match the now-truncated credential. The existing redactGateOutput path strips formatting before redaction.\nThe full formatted credential is persisted in the event log, and the run-detail API exposes its first eight characters in runs.error despite downstream sanitization.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "",
+      "rule": "",
+      "security": true,
+      "focused": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "it holds and this change caused it, but it is a defect only under one reading of what was asked for",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The new line src/pipeline/engine.ts:377 puts the stored kind into the error text after only literal `redactCredentials`, with no `stripVTControlCharacters`. `ctx.log` stores the message unredacted through `addEvent`, and engine.ts:345 stores `message.slice(0, 2000)`. The 31-character prefix plus 1956 + 8 + 5 characters is exactly 2000, so the HTTP `redactGateData` strip-then-redact sees only the cut-off prefix 'abcdefgh'. The previous `validateRoundKind` error never included the kind. The input can only come from writing `review_rounds.kind` directly, because the factory itself writes only 'review' or 'conflict'.",
+        "reading": "open",
+        "passage": "It replaces registered credentials literally, so decode before you redact and redact before you truncate, or an encoded or cut-off secret slips through.",
+        "passageSource": "AGENTS.md:159-161",
+        "passageFound": true,
+        "otherReading": "The kind column is a factory-written enum value (`review`/`conflict`/`ci`), not secret-bearing text. engine.ts:377 does call `redactCredentials` on it before it reaches the error, so the rule's literal redaction is met. \"Decode\" means undoing encodings such as JSON escaping, not stripping ANSI escapes planted in a database column; terminal stripping is a gate-output concern (`redactGateOutput`).",
+        "harm": "serious",
+        "harmWhy": "The ESC character splits the credential, so literal `redactCredentials` misses it: the whole credential goes into the event log, and after the 2,000-character cut the run-detail API shows its first eight characters in `runs.error`; but this only happens if someone writes a crafted `review_rounds.kind` straight into the database, since the factory itself only writes 'review' or 'conflict'."
+      }
+    },
+    {
+      "id": "F3",
+      "tier": "ask",
+      "severity": "major",
+      "title": "A late lookup failure reactivates a deferred draft without a changed observation",
+      "file": "src/db/store.ts",
+      "line": 1125,
+      "failureScenario": "Input: Two concurrent processConflictTriggers calls select the same pending trigger with attempts=0. The first lookup returns OPEN, isDraft=true, headRefOid equal to the trigger head. The second lookup subsequently fails with 'network timeout'.\nsrc/land/queue.ts:303 and src/integrations/github-poller.ts:476 can independently invoke processing. Both select the trigger before awaiting readPrHead at src/pipeline/conflict-round.ts:14-19. The first result writes skipped/'PR is draft' at src/db/store.ts:1177-1191. The second calls failConflictLookup at src/pipeline/conflict-round.ts:22, whose UPDATE at src/db/store.ts:1122-1126 still accepts skipped draft rows and changes this one to pending. The new pending-only filter at src/db/store.ts:1114 then selects it again.\nThe daemon resumes live lookups for an unchanged draft, bypassing the new observation-based deferral. A late fifth failure can instead replace the draft reason permanently, preventing the ready observation from reactivating it.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "",
+      "rule": "",
+      "security": true,
+      "focused": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "it holds, and the check says this change caused it, but it is not on a line the change wrote",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "required_otherwise",
+        "quote": "Recheck it only when the poller observes a change on that PR: no longer draft, a new head, or closed.",
+        "source": "request",
+        "quoteFound": true,
+        "why": "The change took skipped 'PR is draft' rows out of `pendingConflictTriggers` (src/db/store.ts:1114) but left `failConflictLookup` still matching them (`OR (state = 'skipped' AND reason = 'PR is draft')`, src/db/store.ts:1125), and two daemon loops can run `processConflictTriggers` at the same time: the land queue (src/land/queue.ts:132 and :303) and the poller tick (src/integrations/github-poller.ts:476). So if one call marks the trigger as a draft deferral and the other call's lookup then fails, the trigger goes back to pending and gets a fresh `gh` lookup while the draft is unchanged, which breaks the request's rule; the fifth-failure case that loses the draft reason for good could already happen before this change, but the reactivation is what the change was meant to stop.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "limited",
+        "harmWhy": "It needs the land queue and the poller to process the same draft trigger at once, with one lookup failing after the other has marked the trigger as a draft; the usual result is one extra `gh` lookup that marks the trigger as a draft again, and losing the draft reason permanently also needs repeated lookup failures, which could already happen before this change."
+      }
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Rechecking a draft deferral on a new head leaves its reason as 'PR is draft' instead of retiring it as 'PR head moved'",
+      "file": "src/db/store.ts",
+      "line": 1177,
+      "failureScenario": "A conflict trigger for head H1 on a draft PR is skipped with `reason = 'PR is draft'`. When a new commit H2 is pushed while the PR remains a draft, the poller calls `recheckDraftConflictTriggers` (matching `observed_sha <> ?` at line 1107) to reset the H1 trigger to `state = 'pending'`, then immediately calls `startConflictTrigger` with `snap` (`isDraft: true, headRefOid: H2`). Because `startConflictTrigger` checks `seen.isDraft` (line 1177) before `seen.headRefOid !== trigger.head` (line 1179), it writes `state = 'skipped'` and `reason = 'PR is draft'` right back onto the stale H1 trigger instead of `'PR head moved'` (which `test/conflict-rounds.test.ts:849` asserts as `'PR is draft'`). Every subsequent commit pushed to the draft PR re-wakes and re-evaluates all earlier heads' triggers again, and if the branch is later reset/force-pushed back to H1 (e.g., discarding H2 after `main` moved cleanly so H1 no longer conflicts) and marked ready, the unretired trigger resurrects and starts an unintended conflict round that merges `main` and pushes to the PR branch.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": ": seen.isDraft\n                      ? \"PR is draft\"\n                      : seen.headRefOid !== trigger.head\n                        ? \"PR head moved\"",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A restart between saving a merged observation and rechecking deferrals strands the draft trigger",
+      "file": "src/integrations/github-poller.ts",
+      "line": 372,
+      "failureScenario": "A previously deferred draft PR becomes ready and is merged between polls. The poller persists the MERGED snapshot, then the daemon terminates before recheckDraftConflictTriggers runs. On restart githubTracked excludes the persisted MERGED PR, and pendingConflictTriggers excludes the skipped draft row. Neither consumer can revisit the trigger, which permanently retains 'PR is draft' despite the poller having observed the terminal state. The previous pending query allowed startup processing to reconcile this row.",
+      "consequence": "silent_failure",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "save(unknown ? (prev?.nudged ?? null) : null);\n    if (!same || snap.isDraft === false || snap.state !== \"OPEN\")\n      store.recheckDraftConflictTriggers(pr.url, snap);\n    for (const trigger of store.pendingConflictTriggers()) {\n      if (trigger.prUrl === pr.url) store.startConflictTrigger(trigger.id, snap, now());\n    }",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An older poll response can undo a newer live draft observation",
+      "file": "src/integrations/github-poller.ts",
+      "line": 373,
+      "failureScenario": "A GraphQL request observes an open, ready PR. Before its response is processed, the PR becomes a draft on the same head and the land queue's live lookup records a draft deferral. The older GraphQL response then passes the head-version check because the SHA did not change. Its isDraft=false value unconditionally reactivates the newly deferred trigger and immediately starts a conflict round. This can consume a daily round slot and run an implementation against a PR that is already a draft.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "if (!store.observePrHead(pr.url, head, since)) return undefined;\n    const version = store.prHead(pr.url)?.version;\n    const current = () =>\n      !stopped && store.prHead(pr.url)?.version === version && store.observePrHead(pr.url, head, version);\n    const same = prev?.headRefOid === head;\n    const unknown = snap.mergeable !== \"UNKNOWN\" ? 0 : same ? (prev?.unknown ?? 0) + 1 : 1;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

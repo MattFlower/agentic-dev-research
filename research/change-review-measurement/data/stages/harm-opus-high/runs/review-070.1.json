@@ -1,0 +1,37 @@
+{
+  "report": "review-070.1",
+  "case": "review-070",
+  "runs": [
+    {
+      "asked": [
+        "F24",
+        "F25",
+        "F27",
+        "F29",
+        "F30",
+        "F31"
+      ],
+      "printed": "{\"duration_api_ms\":13312,\"stop_reason\":\"end_turn\",\"session_id\":\"dd6f341a-b9b5-4823-900f-506f268ac9d4\",\"total_cost_usd\":0.3891542,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":43639,\"cache_read_input_tokens\":65531,\"output_tokens\":1346,\"output_tokens_details\":{\"thinking_tokens\":599},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":43639,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1066,\"cache_read_input_tokens\":53483,\"cache_creation_input_tokens\":2204,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2204},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":1346,\"cacheReadInputTokens\":65531,\"cacheCreationInputTokens\":43639,\"webSearchRequests\":0,\"costUSD\":0.3891542,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":599,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":43639,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F31\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"If an agent passes a bare PR number to limitless_land, the request can queue an approved PR in a different repository, and a merge can't be undone; this needs two repositories with the same approved, open PR number.\\\"},{\\\"key\\\":\\\"F27\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The session-start hook automatically prints any question or error text that contains the configured GITHUB_WEBHOOK_SECRET, because config.ts never registers that secret for redaction; this needs the secret to appear in that text.\\\"},{\\\"key\\\":\\\"F25\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The Discord bot token and the webhook secret are loaded but never registered with redactCredentials, so the digest hook prints them into the agent session if they appear in a question or error, which is uncommon.\\\"},{\\\"key\\\":\\\"F29\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The feed trigger cuts titles at 200 characters before the digest redacts them, so a credential or private string that straddles that limit is printed minus its last characters; this needs a value to land exactly on the boundary.\\\"},{\\\"key\\\":\\\"F30\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The status tool returns the land reason unredacted only when a private string is in a branch name or similar, and it goes to the local agent, which already got this text through limitless_feed and GET /api/land; the project guide doesn't apply private-string redaction to MCP.\\\"},{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Every MCP review is recorded as a 'human' approval or a 'ui' source, so stored provenance and feed text are wrong, but no data is lost and no check is bypassed.\\\"}]}\",\"ttft_ms\":1634,\"type\":\"result\",\"duration_ms\":14309,\"uuid\":\"6a93e140-8ce4-4a7d-b722-69be38cf6ef5\",\"ttft_stream_ms\":755,\"time_to_request_ms\":45,\"first_content_frame_ms\":755,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 15394,
+      "cost": {
+        "usd": 0.3891542,
+        "inputTokens": 4,
+        "outputTokens": 1346,
+        "cacheReadTokens": 65531,
+        "cacheWriteTokens": 43639,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F24": "limited",
+    "F25": "serious",
+    "F27": "serious",
+    "F29": "serious",
+    "F30": "limited",
+    "F31": "serious"
+  }
+}

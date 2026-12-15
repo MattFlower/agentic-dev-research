@@ -1,0 +1,33 @@
+{
+  "report": "review-093.1",
+  "case": "review-093",
+  "runs": [
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12"
+      ],
+      "printed": "{\"duration_api_ms\":33405,\"stop_reason\":\"end_turn\",\"session_id\":\"db6a8faa-8a4f-4895-935a-2f2154b6917f\",\"total_cost_usd\":0.6022584000000001,\"usage\":{\"input_tokens\":12,\"cache_creation_input_tokens\":58296,\"cache_read_input_tokens\":330412,\"output_tokens\":3488,\"output_tokens_details\":{\"thinking_tokens\":2105},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":58296,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1867,\"cache_read_input_tokens\":68839,\"cache_creation_input_tokens\":1505,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1505},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":12,\"outputTokens\":3488,\"cacheReadInputTokens\":330412,\"cacheCreationInputTokens\":58296,\"webSearchRequests\":0,\"costUSD\":0.6022584000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2105,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":58296,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Gate output was never credential-redacted, but now an early-printed registered credential that the 6,000-character tail used to drop is kept in the gates artifact, the land log, the deploy error and the feedback sent to the model, and with gate environments stripped by agentEnv this needs a test that actually prints such a credential.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Standard TAP13 producers (node --test piped, node-tap) put the YAML diagnostic after `not ok`, so the excerpt drops it or pins it on the next failure, which misleads the fix round but still leaves the raw 1,000-character tail and fails nothing silently.\\\"},{\\\"key\\\":\\\"F9\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Any failing deploy check with a few thousand characters of Bun diagnostics makes the thrown error larger than the old 4,000-byte budget, which only produces a longer error message and is within the ~8,000-character cap the request sets.\\\"},{\\\"key\\\":\\\"F12\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Only repositories whose Bun test files aren't `*.test.ts` carry the previous file's trailing output into the next excerpt, which makes the excerpt confusing or crowds out the real error but loses or exposes nothing.\\\"}]}\",\"ttft_ms\":1605,\"type\":\"result\",\"duration_ms\":34909,\"uuid\":\"9e3e03d6-1065-4194-8d1d-847435050b22\",\"ttft_stream_ms\":619,\"time_to_request_ms\":53,\"first_content_frame_ms\":620,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 36041,
+      "cost": {
+        "usd": 0.6022584000000001,
+        "inputTokens": 12,
+        "outputTokens": 3488,
+        "cacheReadTokens": 330412,
+        "cacheWriteTokens": 58296,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "serious",
+    "F11": "limited",
+    "F12": "limited",
+    "F9": "limited"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a243afe47c-1866c-f",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-127.1/repo",
+  "baseName": "main",
+  "base": "179fa6d9be931d111f17da4d6a3246f11262fb57",
+  "head": "aafe37ec7451f0c9627775d70d4b8b32e8ff7e91",
+  "createdAtMs": 1796431930492,
+  "filesChanged": 3,
+  "additions": 197,
+  "deletions": 4,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the new `assertDeliveryHead` and both places that call it in `deliver`. I followed the merge paths it accepts (`mergeForDelivery`, `validateMerge`/`prepareMerge` in `src/git/merge.ts`), the fallback draft routes in the run's catch block, the push sites, and where gate, review and audit evidence is recorded. I did not run the tests. I also could not tell from the history whether runs saved by older releases always carry `gateEvidence` and `lastAudit`.",
+      "reported": 1
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the delivery guard through review rounds, existing-branch repairs, new PRs, draft fallbacks, and clean-merge restarts. The ordinary amended-HEAD path is covered, but several other paths can still push without the required evidence or refuse a valid delivery. This was a read-only review of commit aafe37e. I did not run the tests.",
+      "reported": 9
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A verified-draft fallback can push before the HEAD guard ever runs",
+      "file": "src/pipeline/engine.ts",
+      "line": 1897,
+      "failureScenario": "A new-PR run resumes with an amended HEAD. The preliminary GitHub PR lookup fails before delivery reaches assertDeliveryHead. The outer handler sees an ordinary lookup error and a saved lastVerifiedSha, so it calls deliverVerifiedDraft. If GitHub recovers, that function pushes the saved SHA and opens a draft even though HEAD still differs. The pushed SHA can be the original verified work, but the required outcome was no push and a reason naming both SHAs.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "!(e instanceof DeliveryHeadError) &&",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "An existing-branch repair reset to the original PR head misses the required mismatch handling",
+      "file": "src/pipeline/engine.ts",
+      "line": 2117,
+      "failureScenario": "A verify-change run reviews a repair and stops before delivering it to the existing branch. If HEAD is reset to the original PR head, the diff against verification.headSha is empty. Delivery takes the verdict-comment path before it reaches the new guard. Its stale-worktree check throws a plain Error, so the run ends failed with neither SHA in the reason. The amended-existing-branch test leaves a nonempty diff and misses this case.",
+      "consequence": "unmet_requirement",
+      "trigger": "operator_action",
+      "origin": "requested",
+      "evidence": "reason = \"Stale PR verification: worktree does not match the reviewed commit\";",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Unsuccessful rounds can still push unchecked work to a new draft PR",
+      "file": "src/pipeline/engine.ts",
+      "line": 2198,
+      "failureScenario": "A GitHub build exhausts its implementation rounds with blocking findings. Its phase is still `loop` and the needs-human handler calls `deliver(ctx, false)`. Both calls to assertDeliveryHead are skipped. The ordinary new-PR path then pushes the current commit and creates a draft, even though that commit has no passing review. A restart from the saved needs-human reason takes the same path.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "if (success || ctx.state.phase === \"deliver\") await assertDeliveryHead(ctx, head);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The pending-merge exception checks only a commit's parents, so a changed merge commit nobody reviewed passes the head check",
+      "file": "src/pipeline/engine.ts",
+      "line": 1791,
+      "failureScenario": "A new-PR delivery starts a clean merge with the base. `completeMerge` commits it, so `pendingRebaseSha` and `preRebaseHead` (the reviewed SHA) are saved. The run stops before the post-merge gates. Someone then amends the merge commit in the worktree and keeps its two parents (reviewed SHA, base) but adds unreviewed content, much like the issue's amend reproduction. On resume, `head !== expected`, so `base = pendingRebaseSha`, `preRebaseHead === expected` holds, and `validateMerge(cwd, expected, base)` passes, because it only checks that HEAD has exactly those two parents and no MERGE_HEAD. The helper returns without an error. `prepareMerge` sees HEAD differ from `before` and accepts it for the same reason. Only the post-merge gates run, and the amended commit is pushed and a PR opened, although review and audit never saw its content. The new check accepts any tree that has the right parents.",
+      "consequence": "bypassable_check",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "const base = ctx.state.pendingRebaseSha ?? (head === ctx.run.headSha ? ctx.run.baseSha : null);\n  if (base && (!ctx.state.pendingRebaseSha || ctx.state.preRebaseHead === expected)) {\n    try {\n      await validateMerge(ctx.state.worktreePath as string, expected, base);\n      return; // Pending merges still go through post-merge gates before pushing.",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A gate/review SHA mismatch reports the same SHA twice",
+      "file": "src/pipeline/engine.ts",
+      "line": 1773,
+      "failureScenario": "Gates record A, HEAD moves to B before review, and review approves B. At delivery, reviewedSha and HEAD are both B. The guard correctly refuses because gates.sha is A, but its reason prints B as both the expected and actual SHA and omits A. The operator cannot identify the conflicting gate commit from the refusal.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const reason = `Delivery refused: expected checked SHA ${expected ?? \"missing\"}, actual HEAD ${head}`;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A crash between saving gate results and finishing the stage rejects an unchanged commit",
+      "file": "src/pipeline/engine.ts",
+      "line": 1780,
+      "failureScenario": "RunContext.stage persists completedChecks and gateEvidence before it marks the gate stage succeeded. If the process stops between those writes, restart reuses the cached result for the same round and SHA without finishing the original stage or creating a new one. Audit and review can then pass, but delivery refuses because gateEvidence still points to a stage without succeeded status. The unchanged run has no automatic path to complete.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "stage.status !== \"succeeded\" ||",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Resetting to the pre-merge commit bypasses the completed merge checkpoint",
+      "file": "src/pipeline/engine.ts",
+      "line": 1788,
+      "failureScenario": "After a clean merge has passed gates and its SHA and new base are saved, delivery stops before pushing. HEAD is reset to the original reviewed commit. The early return accepts it and delivery overwrites the saved merge SHA. If the remote base has stayed put, delivery skips merging, logs that the branch lacks the recorded base, and pushes the pre-merge commit while retaining the post-merge gate results.",
+      "consequence": "wrong_result",
+      "trigger": "operator_action",
+      "origin": "requested",
+      "evidence": "if (head === expected) return;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The completed-merge exception can authorize a SHA changed after post-merge gates",
+      "file": "src/pipeline/engine.ts",
+      "line": 1790,
+      "failureScenario": "Post-merge gates finish on merge M. Before mergeForDelivery records the run's headSha, HEAD is amended to M2 with the same parents. The completion path reads HEAD after the gates and stores M2. The guard treats equality with that stored value as evidence and checks only ancestry. It therefore publishes M2 although the post-merge gates ran on M.",
+      "consequence": "bypassable_check",
+      "trigger": "operator_action",
+      "origin": "requested",
+      "evidence": "const base = ctx.state.pendingRebaseSha ?? (head === ctx.run.headSha ? ctx.run.baseSha : null);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A second legitimate clean merge is refused after restart",
+      "file": "src/pipeline/engine.ts",
+      "line": 1793,
+      "failureScenario": "A new-PR delivery completes and gates clean merge M1, then stops before delivery completes. The base advances again before restart. The first guard accepts M1, and mergeForDelivery creates and gates M2 with M1 as its first parent. The second guard still requires the original reviewed commit as M2's first parent. It rejects the valid merge and ends the run needs_human.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "await validateMerge(ctx.state.worktreePath as string, expected, base);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

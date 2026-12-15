@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c23a970-17019-5",
+  "worktree": "~/tempest/change-review-eval/models/gemini-4-carbon-high/work/review-080.1/repo",
+  "repository": "~/tempest/change-review-eval/models/gemini-4-carbon-high/work/review-080.1/repo",
+  "baseName": "main",
+  "base": "8a7aaa84158e330ac37c055d007a9bfa07b53344",
+  "head": "25fa6485d15459e8ae3ea4e1647c2d9868838fa9",
+  "createdAtMs": 1797111264099,
+  "filesChanged": 2,
+  "additions": 18,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I traced `diffSince` → `attributeInfo` → `binaryPaths` → `auditDiff`. I checked that opaque binaries at non-media paths are still flagged by the content branch, whatever their file mode: NUL bytes, executable/zip/tar/PDF magic, and LFS pointers all count, and `inert` can only hold `INERT_MEDIA_PATH` paths. Executable inert media is still caught by the narrowed mode clause. I also checked renames, mode-only and type changes, gitlinks and symlinks, the two remaining uses of the mode flag, and the docs, and confirmed the new test fails on the base code (all three `.sh` paths have new mode 100755). I did not run the tests, because plan mode allows only read-only actions. One small discrepancy: the request says the test fails on main with 5 flagged paths, but by my reading of the code it would flag 3.",
+      "reported": 1,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Traced diffSince, attributeInfo, textAt, blobPrivateEntries, isInertMedia, and auditDiff across all combinations of file modes (100644, 100755, 120000, 160000), base/HEAD content types (text, NUL/opaque binary, validated inert media, LFS pointers, renames), and pipeline callers (build and verify-change), and inspected the new test and formatting rules. Per the review environment constraints, tests, typecheck, and lint were not executed.",
+      "reported": 3,
+      "model": "gemini-4-carbon-high"
+    }
+  ],
+  "request": "#382 (d38da5e) set \\`modeRequiresAllowance\\` for every path whose new mode is 100755 and put it first in \\`binaryPaths\\`, so **any** edit to an executable text script (e.g. \\`scripts/land-pr.sh\\`) is reported as \\`[binary-content] … binary bytes, such as a NUL\\` and needs \\`Allow: binary\\`. #382's request and its test (\\`executable image additions and mode-only changes need a binary allowance\\`, all \\`.png\\`) are about executable *media* passing as inert. Run <run-id> (#376) spent three implementation rounds hunting NUL bytes that weren't there (verified: no NUL or control bytes; git's numstat treats the files as text).\n\nFix: the mode condition applies only to paths matching \\`INERT_MEDIA_PATH\\` (where it removes the inert-media exemption). Opaque binaries already need the allowance through the existing \\`!inert\\` branch; text files, executable or not, are diffed and reviewed like any other text.\n\nTests: new \\`text scripts may be executable, edited, added or chmodded without a binary allowance\\` (fails on main with 5 flagged paths, passes now); the existing executable-image test still passes; \\`test/git-integrity.test.ts\\` 188/188.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Replacing an existing binary file with an executable text script omits the script from diff.patch without triggering binaryPaths",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A repository has a committed binary file containing NUL bytes at a path not matching INERT_MEDIA_PATH (for example, a compiled helper binary `bin/helper`, `test/helper.sh`, or `bun.lockb`), and an untrusted change or PR overwrites that path in place with a 100755 UTF-8 text script (no NUL bytes) containing hardcoded secrets, private strings, lint/type suppressions, skipped-test markers, or malicious commands. Previously `modeRequiresAllowance` (`newMode === \"100755\"`) placed the path into `diff.binaryPaths` and `auditDiff` blocked it unless `Allow: binary` was granted. Now `(modeRequiresAllowance && INERT_MEDIA_PATH.test(path))` is false, and because `textAt(\"HEAD\", ...)` diffs `HEAD` against the empty tree, `afterText.raw.has(path)` is true and `diff.binaryPaths` is empty. However, `diffSince` generates `diff.patch` via `git diff` across `base..HEAD` without `--text` (`src/git/repos.ts:531, 884, 896`): because the base blob contains NUL bytes, Git outputs only `Binary files a/... and b/... differ` with zero added lines. `auditDiff` (`src/gates/audit.ts:212, 224-227, 345-366`) therefore scans zero added lines for secrets, skipped tests, suppressions, or private strings, while `blobPrivateEntries` (`src/git/repos.ts:615`) also skips the HEAD blob because `text.includes(\"\\0\")` is false on the new script—allowing private strings and secrets to pass `auditDiff` (and `verify-change`, where `checkPrivateRange` does not run when no repairs are made and `reviewDiff.patch` hides the script body).",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "// The executable bit only matters where content would otherwise pass as inert media.\n          // A text script, executable or not, is diffed and reviewed like any other text.\n          (modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Mode changes or 100755 on plain-text files matching INERT_MEDIA_PATH are still falsely blocked as binary content",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A change adds/edits a plain-text (or empty) file with mode 100755, or runs `chmod -x` (100755 -> 100644, `oldOid === newOid`) to clean up accidental executable permissions on a corrupt-image text test fixture whose filename matches `INERT_MEDIA_PATH` (such as `text.png` containing `\"not a png\\n\"`), or converts a path matching `INERT_MEDIA_PATH` between a regular text file and a symlink with identical target bytes (`100644 <-> 120000`, `oldOid === newOid`). Even though `afterText.raw.has(path)` is true, `!headPointers.has(path)` is true, the file contains zero binary bytes, never entered `inert`, and is diffed as ordinary text, placing `(modeRequiresAllowance && INERT_MEDIA_PATH.test(path))` ahead of `(!afterText.raw.has(path) || headPointers.has(path))` rather than gating the `inert` exemption puts the path in `diff.binaryPaths` and blocks the audit with `binary bytes, such as a NUL, hide the content from review`.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&\n            (beforeText.text.has(from ?? \"\") || !inert.has(path))),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "New test omits mode-only chmod -x on text scripts and executable/mode-only regression checks on non-media binaries",
+      "file": "test/git-integrity.test.ts",
+      "line": 3022,
+      "failureScenario": "All three files in the new test (`edited.sh`, `added.sh`, `flipped.sh`) end with `newMode === \"100755\"`, leaving two changed behaviors around `modeRequiresAllowance` (`newMode === \"100755\" || (oldMode !== \":${newMode}\" && oldOid === newOid)`) untested across the suite: (1) a mode-only `0o755 -> 0o644` (`chmod -x`) downgrade on a text script (the only text case exercising the second `modeRequiresAllowance` clause when `newMode === \"100644\"`), and (2) an executable (`0o755`) or mode-only `chmod` (`+x` / `-x`) change on an opaque non-`INERT_MEDIA_PATH` binary (e.g., `binary.sh` or `tool.bin`) confirming it still blocks without `Allow: binary` after `modeRequiresAllowance` was removed for non-media paths.",
+      "consequence": "test_gap",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "test(\"text scripts may be executable, edited, added or chmodded without a binary allowance\", async () => {\n  await factory(\"config\", \"core.filemode\", \"true\");\n  writeFileSync(join(work, \"edited.sh\"), \"#!/usr/bin/env bash\\necho one\\n\", { mode: 0o755 });\n  writeFileSync(join(work, \"flipped.sh\"), \"#!/usr/bin/env bash\\necho two\\n\");\n  await commitAll(work, \"scripts base\");\n  const revision = await headSha(work);\n  writeFileSync(join(work, \"edited.sh\"), \"#!/usr/bin/env bash\\necho one changed\\n\");\n  writeFileSync(join(work, \"added.sh\"), \"#!/usr/bin/env bash\\necho three\\n\", { mode: 0o755 });\n  chmodSync(join(work, \"flipped.sh\"), 0o755);\n  await commitAll(work, \"script edits and modes\");\n  const diff = await diffSince(work, revision);\n  expect(diff.binaryPaths ?? []).toEqual([]);\n  expect(auditDiff(diff, { taskClass: null, protectedPaths: [] })).toEqual([]);\n});",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "nit",
+      "title": "`modeRequiresAllowance` is still computed as true for every 100755 path, but now only matters for media paths, so the name no longer matches what it does",
+      "file": "src/git/repos.ts",
+      "line": 561,
+      "failureScenario": "Someone reading `diffSince` sees `modeRequiresAllowance: newMode === \"100755\" || …` set on every change and concludes that executable or mode-changed files need `Allow: binary`. The rule now only applies when the path also matches `INERT_MEDIA_PATH`, and that condition is added far away in `attributeInfo`'s filter. A later caller of `changes` that trusts the flag would re-introduce the over-blocking this change removes.",
+      "consequence": "style",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "modeRequiresAllowance: newMode === \"100755\" || (oldMode !== `:${newMode}` && oldOid === newOid),\n...\n          (modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "style",
+      "withheldAs": "nit"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,29 @@
+{
+  "report": "review-078.1",
+  "case": "review-078",
+  "runs": [
+    {
+      "asked": [
+        "F9",
+        "F11"
+      ],
+      "printed": "{\"duration_api_ms\":7325,\"stop_reason\":\"end_turn\",\"session_id\":\"cedd1084-7130-4b35-bfca-b82aa11c63c4\",\"total_cost_usd\":0.4221928,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":49403,\"cache_read_input_tokens\":62164,\"output_tokens\":726,\"output_tokens_details\":{\"thinking_tokens\":313},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":49403,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":416,\"cache_read_input_tokens\":50116,\"cache_creation_input_tokens\":11335,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":11335},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":726,\"cacheReadInputTokens\":62164,\"cacheCreationInputTokens\":49403,\"webSearchRequests\":0,\"costUSD\":0.4221928,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":313,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":49403,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F9\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"If a registered provider key is ever typed into `exclude_origins`, the routing and catalog API responses, both CLI views and the Setup page print it without redaction, but this only happens when someone puts a credential in the origin list by mistake.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Only the experimental shadow review panel is affected, it is recorded as skipped with a reason rather than dropped silently, production review still runs, and it needs a roster pinned to an excluded model whose subscription provider has low or unknown headroom.\\\"}]}\",\"ttft_ms\":1768,\"type\":\"result\",\"duration_ms\":8412,\"uuid\":\"1a7fe2cd-8b2e-4ce3-818e-c58f335a977d\",\"ttft_stream_ms\":927,\"time_to_request_ms\":53,\"first_content_frame_ms\":927,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 10981,
+      "cost": {
+        "usd": 0.4221928,
+        "inputTokens": 4,
+        "outputTokens": 726,
+        "cacheReadTokens": 62164,
+        "cacheWriteTokens": 49403,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F11": "limited",
+    "F9": "serious"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2437214c5-12059-1",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-pilot/work/review-082.1",
+  "baseName": "main",
+  "base": "0ea59522bb64330e3483cb64abdbbecb3e661c84",
+  "head": "c6f57a5a6bb149f9efc3fe1b723e663150debc17",
+  "createdAtMs": 1796427879621,
+  "filesChanged": 2,
+  "additions": 94,
+  "deletions": 4,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed diffSince and attribute-classification code in src/git/repos.ts, how binaryPaths becomes the audit message in src/gates/audit.ts (line 286), and the new tests. I traced added, edited and chmodded files, renames, typechanges (to symlinks and gitlinks), LFS pointers and ASCII PDFs through the new mode branch and the reviewableText predicate. I did not run the tests or real git to confirm raw output for typechanges.",
+      "reported": 4
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the raw mode changes, rename mapping and blob classification through `diffSince` and `auditDiff`, and compared them with the regression tests. A read-only Git comparison confirmed that a binary base blob can hide the entire replacement script from the patch. I did not run the repository tests because their fixtures write files.",
+      "reported": 5
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Executable text scripts that are not strict UTF-8, or that contain a control byte such as ESC, are still reported as binary content containing a NUL",
+      "file": "src/git/repos.ts",
+      "line": 527,
+      "failureScenario": "An implementer edits or adds an executable shell script whose bytes include a raw ESC (0x1b) for coloured output, a backspace, or Latin-1 text (for example a comment containing 0xE9). Git's numstat treats the file as text and there is no NUL, but reviewableText returns false. The mode branch therefore puts the path in binaryPaths, and the audit reports `binary bytes, such as a NUL, hide the content from review` and requires `Allow: binary`. This is the same false report and NUL hunt that #376 hit. The request says text files, executable or not, are diffed and reviewed like any other text, and that the mode condition applies only to INERT_MEDIA_PATH paths.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "if (byte === 0x7f || (byte < 0x20 && ![9, 10, 12, 13].includes(byte))) return false;\n...\n          (modeRequiresAllowance &&\n            (INERT_MEDIA_PATH.test(path) || !contents.get(afterText.blobs.get(path) ?? \"\")?.reviewable)) ||",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "The mode check is widened beyond the request to cover content-changing transitions, renames and non-media paths",
+      "file": "src/git/repos.ts",
+      "line": 580,
+      "failureScenario": "The request asks for one narrowing: apply the mode condition only to INERT_MEDIA_PATH paths. Instead, the change drops the `oldOid === newOid` (mode-only) condition so that any mode transition, including one that also changes the content, now counts. It adds tracking of rename-origin modes through deletedModes, adds a new reviewableText classifier for every non-media path, and adds two tests for behaviour nobody requested (an image losing its executable bit while it changes, and renames). This is added hardening outside the issue's scope, and it is what creates the gitlink and non-UTF-8 regressions above.",
+      "consequence": "rule_violation",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const oldMode = (from && from !== path ? deletedModes.get(from) : undefined) ?? rawOldMode;\n...\n      modeRequiresAllowance: newMode === \"100755\" || (oldMode !== \":000000\" && oldMode !== `:${newMode}`),",
+      "rule": "Keep to its line budget and its \"Out of scope\" list, name any overrun in your report, and add no retries, fallbacks or hardening that nobody asked for.",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Replacing a file with a gitlink is now also reported as binary content, so `Allow: submodules` alone no longer passes",
+      "file": "src/git/repos.ts",
+      "line": 580,
+      "failureScenario": "A change replaces a tracked file (100644) with a submodule (160000). Before this change, modeRequiresAllowance needed oldOid === newOid, so it was false here. It is now true because the mode changed. textAt skips 160000 entries, so afterText.blobs has no oid for the path, `contents.get(\"\")` is undefined, and `!undefined?.reviewable` is true. The gitlink is put in binaryPaths and the audit raises a binary-content block saying there are NUL bytes. A requester who granted `Allow: submodules` is still blocked and has to add `Allow: binary` for something that has no bytes at all.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "modeRequiresAllowance: newMode === \"100755\" || (oldMode !== \":000000\" && oldMode !== `:${newMode}`),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "reviewableText runs a per-byte JavaScript loop over every text blob read, even when no path changes mode",
+      "file": "src/git/repos.ts",
+      "line": 857,
+      "failureScenario": "Consider an audit of a large change, such as a vendored directory or thousands of text files totalling hundreds of MB, where no path changes mode. Every blob read for classification is now fully UTF-8 decoded and then scanned byte by byte with `Array.includes`. The result is used only for paths whose modeRequiresAllowance is true, so the work is wasted. It adds seconds to an audit that the existing code took pains to keep fast, and it runs against the attribute-classification deadline.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "reviewable: reviewableText(bytes),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Replacing a binary with an executable script can hide the entire script from review",
+      "file": "src/git/repos.ts",
+      "line": 984,
+      "failureScenario": "A change replaces an existing file containing a NUL near the start with a mode-100755 UTF-8 shell script at the same path. Git emits only “Binary files … differ” because of the base blob. The mode check exempts the readable head blob, and `afterText.raw.has(path)` prevents the other branch from reporting it. The audit therefore accepts the change without a binary allowance even though the patch contains none of the new commands.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "(modeRequiresAllowance &&\n            (INERT_MEDIA_PATH.test(path) || !contents.get(afterText.blobs.get(path) ?? \"\")?.reviewable)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&\n            (beforeText.text.has(from ?? \"\") || !inert.has(path))),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A binary asset made of printable bytes passes the executable-text exemption",
+      "file": "src/git/repos.ts",
+      "line": 984,
+      "failureScenario": "A mode-100755 binary PGM image can contain the ASCII header `P5\\n1 1\\n255\\n` followed by a single pixel of value 65. Its `.pgm` suffix is outside `INERT_MEDIA_PATH`, and all its bytes pass `reviewableText` and Git's text heuristic. The audit accepts this executable binary image without validating it as inert or requiring the binary allowance that the previous mode check enforced.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "(modeRequiresAllowance &&\n            (INERT_MEDIA_PATH.test(path) || !contents.get(afterText.blobs.get(path) ?? \"\")?.reviewable)) ||",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

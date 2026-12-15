@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c924ccc-7f1c-f",
+  "worktree": "~/tempest/change-review-eval/models/fable-xhigh+codex-6.3/work/review-121.1/repo",
+  "repository": "~/tempest/change-review-eval/models/fable-xhigh+codex-6.3/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "54458f02a0835f912dec526d117d0a509c025eb9",
+  "head": "0f0251cb2e80fd6acf19d066605272156733756d",
+  "createdAtMs": 1797118324443,
+  "filesChanged": 3,
+  "additions": 66,
+  "deletions": 8,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I traced the changed preflight in `inspectCi`/`ciDecision` and every head check in `awaitCi` against the store, the poller's unchanged call and the fake GitHub/`gh` helpers. I walked the lagging-approved-head, pushed-head, unrelated-head, cancel, restart and poller-concurrency paths and found no defect in the production code; by the same trace the new test passes with the change and both cases fail without it. I could not run anything: the worktree has no `node_modules`, so `bun test` and `tsc` fail on missing modules, `biome` printed nothing, and installing or reverting files was off limits. The one finding is a timing weakness in the new test.",
+      "reported": 1,
+      "model": "claude-fable-5-2",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Codex",
+      "summary": "Reviewed the three-file diff against 54458f02a083 and traced the classifier through both callers, persisted rerun claims, queue wakeups, and restart handling. The approved-head lag leaves the rerun unclaimed, the pinned head permits one rerun, and an unrelated head still blocks. I found no defects in the change. This was a read-only review, so I did not execute the tests.",
+      "reported": 0,
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "request": "## Problem\nFollow-up to #448 / #449. After the landing queue pushes its own base merge, GitHub can briefly still report the approved head. #449 made every explicit head check in `awaitCi` (`src/land/queue.ts`) tolerate that lag, but one path still doesn't: when CI **fails** on the pushed merge and the transient-failure rerun preflight runs, `ciDecision` (`src/integrations/ci-classifier.ts:434`) returns `head_moved` for any head other than the pinned SHA, including the approved SHA, and `awaitCi` (`src/land/queue.ts:450`) treats `head_moved` as fatal. The entry then blocks with `head moved after approval` instead of waiting for GitHub to catch up and re-running the transient failure. A review reproduced it: failed CI on the pushed merge plus a lagging preflight read leaves the entry `blocked` where `waiting_ci` is expected.\n\nIt fails closed (it never merges), but a transient CI failure right after a base merge loses its one rerun.\n\n## Change\nLet the classifier's result distinguish \"the reported head is the approved SHA\" (lag: pending, no rerun requested yet) from \"some other head\" (blocks, as today), using the same rule as #449's `headMoved` helper. Keep one implementation of the rule.\n\n## Tests\n- Failed CI on the pushed merge with a lagging approved-head read stays `waiting_ci`, then reruns once when GitHub reports the pushed head.\n- A head that is neither still blocks with `head moved after approval`.\n- Each test fails without the change.\n\n## Budget\nSmall.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "New test gives a real `gh` subprocess only the 1-second wall-clock budget of `waitWithoutClock`, so it can fail under CPU load",
+      "file": "test/land-queue.test.ts",
+      "line": 1036,
+      "failureScenario": "The test advances the base, so when the entry reaches `waiting_ci` the saved observation still holds the approved head while the pinned SHA is the merge commit. `awaitCi`'s first `observe()` therefore falls through to the default `getGitHubPr`, which spawns the fake `gh` through `sh` (a Bun script that runs `git rev-parse`, followed by `runProcess`'s post-exit process scans). `waitFor(... === \"waiting_ci\")` returns as soon as the state is written, while that subprocess is still running. The next `waitWithoutClock` then allows 1 s of real time for the subprocess, its cleanup and the whole inspection. On a loaded machine (parallel test files, other runs' gates) the spawn can exceed 1 s; `reads` is still 0, `expect(check()).toBe(true)` fails, and the gate or land check goes red although the code is correct. Every other `waitWithoutClock` call in this file waits only on in-process work, because those tests inject a client or keep the saved head equal to the pushed head.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "await waitFor(() => store.getLandEntry(entry.id)?.state === \"waiting_ci\");\n...\n    await waitWithoutClock(\n      () => reads === 1 && (clock.pending > 1 || store.getLandEntry(entry.id)?.state === \"blocked\"),\n    );\n\nasync function waitWithoutClock(check: () => boolean): Promise<void> {\n  const end = Date.now() + 1_000;\n  while (!check() && Date.now() < end) await settleIdle();\n  expect(check()).toBe(true);\n}",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

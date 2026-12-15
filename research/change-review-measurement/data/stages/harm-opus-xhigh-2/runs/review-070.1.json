@@ -1,0 +1,37 @@
+{
+  "report": "review-070.1",
+  "case": "review-070",
+  "runs": [
+    {
+      "asked": [
+        "F24",
+        "F25",
+        "F27",
+        "F29",
+        "F30",
+        "F31"
+      ],
+      "printed": "{\"duration_api_ms\":54649,\"stop_reason\":\"end_turn\",\"session_id\":\"5523b269-5f59-4c36-b751-08ddd2fd4dd6\",\"total_cost_usd\":0.7622378,\"usage\":{\"input_tokens\":18,\"cache_creation_input_tokens\":67403,\"cache_read_input_tokens\":555909,\"output_tokens\":5588,\"output_tokens_details\":{\"thinking_tokens\":3463},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":67403,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1023,\"cache_read_input_tokens\":77476,\"cache_creation_input_tokens\":1975,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1975},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":18,\"outputTokens\":5588,\"cacheReadInputTokens\":555909,\"cacheCreationInputTokens\":67403,\"webSearchRequests\":0,\"costUSD\":0.7622378,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":3463,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":67403,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":9,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F31\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"If an agent passes a bare PR number to limitless_land while two repositories each have an approved open PR with that number, the newest run's PR is queued and merged, even though the user never asked for that merge and it cannot be undone; it needs that number collision plus a number passed instead of a run ID.\\\"},{\\\"key\\\":\\\"F27\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"loadConfig never registers GITHUB_WEBHOOK_SECRET with redactCredentials, so a question or error containing it is printed whole into every new agent session, even though the setup CLI masks it; but the webhook secret rarely appears in question or error text, since worker harnesses never see it.\\\"},{\\\"key\\\":\\\"F25\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The Discord bot token and webhook secret are loaded but never registered, so they pass through the digest's redaction straight into the session-start agent context; it only happens if one of those values ends up in a question or run error, which is uncommon.\\\"},{\\\"key\\\":\\\"F29\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Redacting after the feed trigger has cut the title at 200 characters lets all but the last character of a registered credential through the new digest's protection; this needs a credential inside a run title at exactly the cut point.\\\"},{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Every MCP approval or changes verdict is stored and shown in the feed as 'human' or 'ui', but no gate reads the reviewer or source field, so only the record of who acted is wrong.\\\"},{\\\"key\\\":\\\"F30\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A land reason containing a private string reaches only the user's own local agent through limitless_status, which GUIDE.md does not count as publication, and the base branch has to contain a private string, which is uncommon.\\\"}]}\\n```\",\"ttft_ms\":2029,\"type\":\"result\",\"duration_ms\":56395,\"uuid\":\"6a215bd6-41cc-454d-948a-66aea1b653b1\",\"ttft_stream_ms\":989,\"time_to_request_ms\":42,\"first_content_frame_ms\":989,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 57509,
+      "cost": {
+        "usd": 0.7622378,
+        "inputTokens": 18,
+        "outputTokens": 5588,
+        "cacheReadTokens": 555909,
+        "cacheWriteTokens": 67403,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F24": "limited",
+    "F25": "serious",
+    "F27": "serious",
+    "F29": "serious",
+    "F30": "limited",
+    "F31": "serious"
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a24390d3de-d86e-18",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-100.1",
+  "baseName": "main",
+  "base": "b81a1a8f494fbabad5cb5e0c83e8978afa209822",
+  "head": "de5aec61aef78a44e5adf0aa5339a46329ab9ad4",
+  "createdAtMs": 1796429894622,
+  "filesChanged": 41,
+  "additions": 985,
+  "deletions": 385,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "Read the diff and the code around it: src/cli/local.ts, src/router/runtime-policy.ts, src/router/runtime-catalog.ts, src/router/retired.ts, src/router/prefer.ts and src/config.ts secret loading. I grepped the repo outside test/fixtures, evals and PROMPT.md for the old name and found none left. I also checked that catalog removal still refuses a model that operator cells reference, which it now does through scoped validation. I could not run the tests in plan mode, so the findings come from reading the code.",
+      "reported": 3
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the changes from b81a1a8f494f through configuration loading, routing, catalog edits, run retries, eval resumption, HTTP responses, and the UI. I reproduced the wrong-provider selection with an in-memory Bun probe and found no remaining machine-name matches outside the excluded paths. I did not run the repository tests because their preload writes temporary files. The source and scripts account for 184 additions and 94 deletions against the requested budget of about 120 changed lines.",
+      "reported": 18
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "The reasoning guide says the documented LAN provider supports agentic roles",
+      "file": "docs/REASONING_EFFORT.md",
+      "line": 64,
+      "failureScenario": "The guide includes the remote host among Claude CLI backends and says bare model IDs remain valid for agentic roles. The new LAN example uses openai-compatible transport, for which resolveCatalog removes baseUrl. An operator following that advice with a bare LAN ID for review or implement gets a transport validation error.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "through the Claude CLI's Anthropic-compatible backend (OpenRouter, mtplx, the remote llama.cpp host) only",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Deployment smoke no longer exercises inference on a configured LAN provider",
+      "file": "scripts/smoke.ts",
+      "line": 935,
+      "failureScenario": "An installation migrates its healthy LAN service to an explicit provider and runs deploy --smoke. The structured-check loop does not enumerate that provider. Its model-list endpoint can answer while completions fail, and deployment receives neither a failed inference check nor a skip for it.",
+      "consequence": "silent_failure",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "for (const id of [\"omlx\", \"openrouter\"]) {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Retry rejects an inherited run chain even when it has a live fallback",
+      "file": "src/app.ts",
+      "line": 328,
+      "failureScenario": "A stored run has the retired model followed by codex/sol. The router can skip the retired model during execution, but `limitless retry <run>` passes the original chain to createRun, whose strict new-request validation rejects the entire retry. The operator must reconstruct the pins manually to use the surviving fallback.",
+      "consequence": "compat_break",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "models: models === undefined ? run.models : models,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F4",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Resetting all routing overrides leaves retired-only cells in SQLite",
+      "file": "src/cli/routing.ts",
+      "line": 57,
+      "failureScenario": "After upgrade, an operator runs `limitless routing reset --all` with a cell whose only target was removed. The command enumerates the filtered operator layer, never sends DELETE for that cell, and prints that all overrides were reset. Setup also hides the cell's Reset button. The stored override can become active again on rollback or when the model returns.",
+      "consequence": "silent_failure",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "for (const [role, cells] of Object.entries(routing.layers.operator) as [\n        Role,\n        Record<string, string[]>,\n      ][])\n        for (const cell of Object.keys(cells)) await api(cellPath(`${role}.${cell}`), { method: \"DELETE\" });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F5",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "The retired provider's API key can now reach agents and gate commands",
+      "file": "src/config.ts",
+      "line": 179,
+      "failureScenario": "An installation upgrades with the old provider key still exported in the daemon environment and no explicit provider definition. On a fresh process start, removing the catalog entry also removes the only registration of that credential. The old variable matches none of agentEnv's fixed exclusion prefixes, so harnesses and repository gate commands inherit its value. The value also loses its literal-redaction protection.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "for (const p of catalog.providers) {\n    const key = p.apiKeySecret;\n    if (key) secrets[key] = fileSecrets[key] || (Object.hasOwn(process.env, key) && process.env[key]) || \"\";\n    if (key) registerCredential(key, secrets[key]);\n  }",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "An interrupted multi-model eval cannot resume its surviving targets",
+      "file": "src/evals/runner.ts",
+      "line": 254,
+      "failureScenario": "An eval is interrupted after the LAN model's trials finish but while another model still has work. Resume revalidates the entire original request. The removed model makes submission fail before any finished trials are reused or the remaining model is scheduled. The new compatibility test explicitly expects HTTP 400 on this path.",
+      "consequence": "compat_break",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "return this.submit(stored.request, { from: id, switchChains: stored.switchChains });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Catalog and routing responses still expose credentials from retired records",
+      "file": "src/router/runtime-catalog.ts",
+      "line": 32,
+      "failureScenario": "With the credential-bearing provider ID seeded by the new HTTP test, GET /api/catalog returns the original credential in models[].provider and in catalog history. GET /api/routing likewise returns the original routing values in history, which Setup renders. Only the diagnostic fields are redacted. The UI test copies the diagnostic and one model into its fixture while leaving out the real history, so its whole-page assertion misses the disclosure.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "...m,\n          source: m.source ?? \"code\",\n          ...(unavailable ? { unavailable: redactCredentials(unavailable) } : {}),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "An all-retired operator chain can start sending work to a paid provider",
+      "file": "src/router/runtime-policy.ts",
+      "line": 30,
+      "failureScenario": "An operator set triage.default to the LAN model alone. Before upgrade, ordinary triage had no eligible candidate while that provider was disabled. After upgrade, the stored cell is omitted from the effective policy. Ordinary triage now uses the underlying chain, which can dispatch to a metered provider although the operator never reset the override or added that fallback.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (groups.length)\n        this.operator[role] = { ...this.operator[role], [cell]: this.groups(role, cell, groups) };",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Orphaned runtime models appear as selectable targets in run and routing forms",
+      "file": "ui/components/ChainPicker.tsx",
+      "line": 81,
+      "failureScenario": "After reopening a database containing a runtime model on the removed provider, both pickers receive it in the catalog. They render its ID as an ordinary enabled option. Selecting it and submitting the run or routing edit fails with an unknown-provider error. The unavailable message on the separate Setup model card does not reach either picker.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "<For each={props.models.map((m) => m.id)}>",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F10",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Rewritten GUIDE sentence says TYPESAFE_API_KEY is read only from the file, but the environment is used as a fallback",
+      "file": "docs/GUIDE.md",
+      "line": 157,
+      "failureScenario": "An operator reads that TYPESAFE_API_KEY is read only from secrets.env and expects an exported environment variable to be ignored. In src/config.ts, every provider apiKeySecret, including TYPESAFE_API_KEY, falls back to process.env when the file value is empty, so an environment value is used. The new sentence on config-defined keys describes this correctly but contradicts the line just before it.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "pre_existing",
+      "evidence": "`TYPESAFE_API_KEY`, which is read only from the file. Config-defined provider keys\nuse the file first, then the environment.",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "was there before this change",
+      "withheldAs": "pre_existing"
+    },
+    {
+      "id": "F11",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The operations link skips the LAN configuration example it promises",
+      "file": "docs/OPERATIONS.md",
+      "line": 119,
+      "failureScenario": "An operator follows the link to configure the matching provider and key. The LAN example is under the first Providers heading, while #providers-1 leads to the second heading and examples for other endpoints.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "[GUIDE](GUIDE.md#providers-1), using that key for authenticated health checks. Up/down update",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F12",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "EVIDENCE.md still lists the LAN llama.cpp model in triage.default, which policy.json no longer contains",
+      "file": "routing/EVIDENCE.md",
+      "line": 13,
+      "failureScenario": "A reader comparing EVIDENCE.md with the committed policy sees triage.default listed with 'LAN llama.cpp model@none' as an availability fallback. The change removed that entry from routing/policy.json, so the evidence describes a chain that does not exist.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "Update triage.default: openrouter/gpt-6-luna@none → openrouter/gpt-6-luna@low → openrouter/gpt-6-luna@medium → LAN llama.cpp model@none → mtplx/qwen-27b@high → codex/luna@none → claude/sonnet@low",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F13",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A bare IPv6 remote host aborts local management before SSH runs",
+      "file": "src/cli/local.ts",
+      "line": 93,
+      "failureScenario": "An operator sets remote_host to an IPv6 literal such as `2001:db8::10`, a valid SSH destination. Interpolating it into an HTTP authority without brackets throws during URL construction. Even `local down`, which needs no HTTP probe to stop the service, exits before the SSH command.",
+      "consequence": "crash",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const origin = new URL(`http://${host}:8080`).origin;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F14",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Local management probes and toggles the first provider on a shared origin",
+      "file": "src/cli/local.ts",
+      "line": 94,
+      "failureScenario": "Two configured providers use example.com:8080, one at /unrelated and the managed service at /v1. With the unrelated provider listed first, my probe of `manageLocal(\"up\")` recorded a request to /unrelated/models and an enable update for the unrelated provider. Down likewise disables that provider while leaving the managed one enabled. Comparing only URL origins discards the endpoint path.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const remoteProvider = providers.find((p) => p.openaiBaseUrl && new URL(p.openaiBaseUrl).origin === origin);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F15",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A provider using the supported SSH forward cannot be managed correctly",
+      "file": "src/cli/local.ts",
+      "line": 94,
+      "failureScenario": "A provider forwards a local port to port 8080 on the configured remote host and uses the loopback URL for inference and health. Local management compares that loopback origin with the remote host's direct origin, so it never finds the provider. SSH can start the unit successfully while status probes the inaccessible direct URL without its key and up/down skip provider enablement.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const remoteProvider = providers.find((p) => p.openaiBaseUrl && new URL(p.openaiBaseUrl).origin === origin);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F16",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Restoring a retired model can make the next daemon start fail",
+      "file": "src/router/runtime-catalog.ts",
+      "line": 59,
+      "failureScenario": "A stored operator cell names a missing model at @high on a provider that still exists. Adding that model back with only low effort succeeds because validation filters against the old catalog, where the model is absent. The next startup finds a live model, validates the persisted @high reference, and throws. A successful catalog POST has left a database the daemon cannot reopen.",
+      "consequence": "outage",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "filterRetiredTargets(groups, this.models, this.providers).flatMap((group) =>",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F17",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Deleting a runtime model can break retries of previously valid runs",
+      "file": "src/router/runtime-catalog.ts",
+      "line": 93,
+      "failureScenario": "A failed or needs_human run pins a still-valid runtime model. DELETE now succeeds solely because the run is terminal. A subsequent ordinary retry inherits that pin and fails validation. This changes deletion behavior for every runtime model, including models on providers unaffected by the catalog retirement.",
+      "consequence": "compat_break",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "if (model === null && TERMINAL_STATUSES.includes(run.status)) continue;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F18",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A valid restored model takes effect only after restart",
+      "file": "src/router/runtime-policy.ts",
+      "line": 29,
+      "failureScenario": "A stored operator chain has a missing first choice and a live fallback. After an operator adds the first model back with compatible metadata, the unavailable warning disappears because it is computed against the current catalog. Actual routing still uses the fallback because the operator chain was filtered once in the constructor. Restarting the same database changes the routing decision without another edit.",
+      "consequence": "wrong_result",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "const groups = filterRetiredTargets(row.groups, models, providers);\n      if (groups.length)\n        this.operator[role] = { ...this.operator[role], [cell]: this.groups(role, cell, groups) };",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F19",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Stored prefer list made up only of retired providers becomes [] and overrides config prefer instead of falling back",
+      "file": "src/router/runtime-policy.ts",
+      "line": 35,
+      "failureScenario": "The previous release stored routing.prefer = [\"<removed provider>\"] (one entry). After upgrading, the constructor filters out every entry, so operatorPrefer becomes [] rather than null. `prefer` returns operatorPrefer ?? configPrefer, so the empty array wins and the config.toml [routing] prefer is ignored without notice. Retired operator cells behave differently: when every target is gone, the cell is dropped and routing falls back to the code/evals layer, and the warning says so. The prefer warning only says 'prefer' and does not mention that config prefer is now suppressed.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "this.operatorPrefer = validatePrefer(\n        this.operatorPrefer.filter((id) => !retiredReason(id, providers)),\n        this.models,\n        this.providers,\n      );",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F20",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Startup misclassifies a current model ID as a retired provider preference",
+      "file": "src/router/runtime-policy.ts",
+      "line": 36,
+      "failureScenario": "If persisted prefer contains `codex/sol`, startup drops it before validatePrefer can identify it as a current model ID used in a provider-only field. The daemon accepts the malformed setting and calls it retired. The previous startup test specifically checked that this input produced the model-versus-provider diagnostic.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "this.operatorPrefer.filter((id) => !retiredReason(id, providers)),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

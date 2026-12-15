@@ -1,0 +1,29 @@
+{
+  "report": "review-080.1",
+  "case": "review-080",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":17274,\"stop_reason\":\"end_turn\",\"session_id\":\"0900c07b-2d9a-4da0-badb-e9a946eb1794\",\"total_cost_usd\":0.4999094,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":53043,\"cache_read_input_tokens\":188267,\"output_tokens\":1894,\"output_tokens_details\":{\"thinking_tokens\":721},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":53043,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":850,\"cache_read_input_tokens\":64384,\"cache_creation_input_tokens\":707,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":707},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":8,\"outputTokens\":1894,\"cacheReadInputTokens\":188267,\"cacheCreationInputTokens\":53043,\"webSearchRequests\":0,\"costUSD\":0.4999094,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":721,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":53043,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"Fix: the mode condition applies only to paths matching `INERT_MEDIA_PATH` (where it removes the inert-media exemption). Opaque binaries already need the allowance through the existing `!inert` branch; text files, executable or not, are diffed and reviewed like any other text.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"I traced the bytes CD 20 with no NUL: git's numstat reports them as text, so `textAt` adds the path to `raw` and keeps it there (no NUL, no %PDF-, no forbidden format). `.com` fails `INERT_MEDIA_PATH`, and the `matches` branch needs the path to be missing from `afterText.raw`, so after the change nothing flags it. Before the change, `modeRequiresAllowance` alone flagged it. The request deliberately leaves this to content classification (comment at src/git/repos.ts:958-959), so whether to tighten it is the author's call.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"before\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"Fix: the mode condition applies only to paths matching `INERT_MEDIA_PATH` (where it removes the inert-media exemption).\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"drop\\\",\\n      \\\"why\\\": \\\"render.PNG with mode 100755 sets `modeRequiresAllowance`, and the case-insensitive `INERT_MEDIA_PATH` matches it, so line 960 flags it whatever its content is. The base revision flagged it the same way through `modeRequiresAllowance` alone, and the request explicitly asks for the mode condition to stay on image-suffixed paths.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1496,\"type\":\"result\",\"duration_ms\":18554,\"uuid\":\"01c84b56-bbc4-428c-bdae-128fa0f82efd\",\"ttft_stream_ms\":753,\"time_to_request_ms\":55,\"first_content_frame_ms\":753,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 21026,
+      "cost": {
+        "usd": 0.4999094,
+        "inputTokens": 8,
+        "outputTokens": 1894,
+        "cacheReadTokens": 188267,
+        "cacheWriteTokens": 53043,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "ask",
+    "F2": "follow_up"
+  }
+}

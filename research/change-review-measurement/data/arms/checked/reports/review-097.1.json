@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a24c4569e0-13fce-7",
+  "worktree": "~/tempest/change-review-eval/arms/checked/work/review-097.1/repo",
+  "baseName": "main",
+  "base": "c970e32008447e5cd654a896fe31181c4d7ea303",
+  "head": "626cf36e8728596ec21cfdea530848f90eece3b4",
+  "createdAtMs": 1796575947232,
+  "filesChanged": 3,
+  "additions": 172,
+  "deletions": 11,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed `read` helper and both log-download sites in `src/integrations/ci-classifier.ts`. I also traced the poller's base `call` and `ciCall`, which keep a 404 that `accessProblem` calls `not_found`, return it, and now skip recording it when the request was a log, plus the land-queue caller, which never records access problems. I checked how a missing log flows through `ciSignature`, `securityFailure`, `timeoutDiagnostic` and the `ci.needs_fix` excerpt. Only the job-log reads set `optionalLog`, so a 404 on the job, run, PR or repository still counts as an access problem. I could not run `test/ci-classifier.test.ts`: in this checkout it fails at import (`floors.prefault is not a function` in `src/evals/settings.ts`), which comes from the installed dependencies, not from this change.",
+      "reported": 1
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced both classifier entry points, the poller’s access and rate-limit handling, and the database keys used for reruns and feed deduplication. The log-only 404 exception is scoped to the intended requests, but the synthetic log changes how failures are identified and what evidence reaches the ledger and feed. This was a static review; I did not run the tests.",
+      "reported": 4
+    }
+  ],
+  "checker": "Claude",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Two same-name jobs with missing logs can hide the second failure",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 94,
+      "failureScenario": "Two workflows on one PR head have a check named `test`, the same runner label, and missing logs. The first job is cancelled and claims the rerun. The second has an ordinary failure with a different error in its check output. The synthetic `error:` line wins over both jobs’ actual output, so their signatures match. The classifier finds the first job’s pending claim and skips the second job without recording its failure or emitting `ci.needs_fix`.",
+      "consequence": "silent_failure",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "return [\"error: Job log unavailable (HTTP 404)\", fallback].join(\"\\n\");\n    lines.find((l) => /timed out after|##\\[error\\]|\\b(?:error|fail(?:ed|ure)?)\\b/i.test(l)) ?? fallback,\n            (p.signature === f.signature ||\n              (job && p.rerunJob?.runId === job.run_id && p.rerunJob.name === job.name)),\n        if (!refused) continue;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "When a log returns 404, `read` puts `error: Job log unavailable (HTTP 404)` on the first line (ci-classifier.ts:94), and `ciSignature` (line 65) picks that line over the check output, so two same-name, same-image checks get the same signature; the second then finds the first's pending claim at lines 388-407 and is skipped with no record and no `ci.needs_fix`. Before the change, a 404 stopped inspection instead. The request asks to record the missing log 'in the failure (signature or line)' but says nothing about letting the marker hide the check's own error line, so the fix must keep the marker."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Rerun reconciliation records a security failure when only the check output identifies it",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 286,
+      "failureScenario": "A rerun of a generic `test` job fails. Its log returns 404, its check summary says `error: security tests failed`, and its step names and annotations do not identify the security test. Reconciliation supplies no check output to the fallback, so `unsafeEvidence` sees only the missing-log marker and records a new ordinary failure in the ledger. The later check pass skips the resolved job ID, so the available security evidence never corrects the record or appears in the alert.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": ": z.string().parse(await read(`actions/jobs/${job.id}/logs`, true));\n      const unsafe = security.test(f.check) || (await unsafeEvidence(Number(checkId[1]), job, log));\n      if (!unsafe) store.recordCiFailure(failure);\n      if (job && resolved.has(job.id)) continue;",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "On the rerun path (line 286), `read` is called with no fallback, so after a 404 the only evidence passed to `unsafeEvidence` (line 300) is the marker. A security error that appears only in the check summary is therefore missed, `recordCiFailure` runs, and line 396 skips the resolved job in the later check pass. Before the change, that 404 aborted inspection instead of recording an ordinary failure."
+      }
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "A missing log can copy an unredacted credential from check output into the feed",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 373,
+      "failureScenario": "A failed job’s check summary contains a registered credential near the start, and its log returns 404. The classifier appends the summary to the marker and passes the resulting string to `ci.needs_fix`. The excerpt is quoted and truncated, then stored as feed JSON without credential redaction. Before this change, that log response stopped inspection before the summary could reach the feed on this path.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "let log = c.output?.text ?? c.output?.summary ?? \"\";\n          const body = await read(`actions/jobs/${job.id}/logs`, true, log);\n      return [\"error: Job log unavailable (HTTP 404)\", fallback].join(\"\\n\");\n          excerpt: quote(excerpt.trim().slice(0, 2000)),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "the check found the code behaved this way before the change",
+      "withheldAs": "pre_existing",
+      "check": {
+        "holds": "yes",
+        "cause": "before",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "`emit` stores the excerpt without redaction, but it did so before the change too: it stored the full unredacted job log on a 200, and the check output text or summary when there was no Actions job or the job never started. Neither the classifier nor the poller calls `redactCredentials`, so the change only adds one more route to an existing gap."
+      }
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A change in log availability can report the same failed attempt twice",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 94,
+      "failureScenario": "An ordinary failed check initially has a downloadable log and emits `ci.needs_fix` with its error line. Its log later expires, and a sibling check completing causes another inspection on the same head. The unchanged failed attempt now gets the missing-log marker as its signature line. The new signature produces a different feed deduplication key, so the operator receives another needs-fix item for the same attempt.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "return [\"error: Job log unavailable (HTTP 404)\", fallback].join(\"\\n\");\n  return { check, line, image, signature: JSON.stringify([check, line, image]) };\n        emit(\"ci.needs_fix\", f, `${pr.url}:${snap.headRefOid}:${f.signature}`, false, log || f.line);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "No test that a 404 on the repository still raises github.access_problem, which the request asks for",
+      "file": "test/ci-classifier.test.ts",
+      "line": 893,
+      "failureScenario": "The request asks for a test that a 404 on the PR or on the repository still emits `github.access_problem` with reason `not_found`. The new parameterized test covers only `job`, `run` and `PR` (`repos/o/r/actions/jobs/<id>`, `repos/o/r/actions/runs/1`, `repos/o/r/pulls/1`). No case makes a repository-level request return 404. If the exemption were later widened, for example keyed on status alone or on a path pattern, a repository 404 could be silently treated as 'log unavailable' and no test in this file would fail.",
+      "consequence": "test_gap",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "test.each([\"job\", \"run\", \"PR\"])(\"a %s 404 remains a CI access problem\", async (part) => {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

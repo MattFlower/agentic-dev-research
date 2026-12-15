@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c34f5d7-17018-c",
+  "worktree": "~/tempest/change-review-eval/models/gemini-4-carbon-medium/work/review-116.1/repo",
+  "repository": "~/tempest/change-review-eval/models/gemini-4-carbon-medium/work/review-116.1/repo",
+  "baseName": "main",
+  "base": "f2e285f410914aba1b79ecec89dda74e251ab670",
+  "head": "2f4a5d69b5720a464b35f2cbef053982a30db078",
+  "createdAtMs": 1797112353926,
+  "filesChanged": 1,
+  "additions": 11,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the whole diff against the base test, the land queue's `stop()`/`process()` path, `runGates`, `runConfined` (which runs the check as `/bin/sh -c`) and `runProcess` (detached child; it settles only on `close` after the process tree is confirmed dead). From this I conclude that a working `stop()` cannot return while the check is alive, so writing the release file right after `stop()` adds no new race, and the other tests behave as before because the release file exists from `beforeEach`. I did not run the tests or the mutation check the request asks for; the one defect I found is that the stop test detects a check that survived `stop()` only through a fixed 800 ms real-time sleep.",
+      "reported": 1,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed the diff in test/land-queue.test.ts against the issue requirements, repository rules (AGENTS.md, test/AGENTS.md, biome.json), and every test and teardown path in test/land-queue.test.ts as well as LandQueue.stop(), runGates(), runConfined(), and runProcess() process termination on Linux and macOS. Traced check release ordering, failure/timeout teardown in afterEach, and other land-queue tests that depend on check duration. Could not execute bun test, biome check, or tsc --noEmit directly because shell execution is restricted to read-only inspection commands.",
+      "reported": 2,
+      "model": "gemini-4-carbon-medium"
+    }
+  ],
+  "checker": "Claude",
+  "request": "## Problem\nTwo tests in `test/land-queue.test.ts` fail intermittently on Linux CI with one extra entry in the fake gate's log right after the queue stops:\n- \"stopping mid-check leaves a later entry unstarted\" (PR #433's CI, 2026-10-08), `expect(gateLog()).toEqual([\"start\"])` at line 581;\n- \"a restart during checking re-runs the checks from the start\" (PR #439's CI, run 37886446828, 2026-10-09), the same assertion at line 647.\n\nThe fake land check is `echo start >> gates.log; sleep 0.3; echo end >> gates.log` (line 76). Both tests wait until \"start\" appears, call `stop()`, and assert the log is still `[\"start\"]`, so they assume `stop()` interrupts the check within 0.3 s of the poll that saw \"start\". On a loaded runner the poll interval plus stop latency can exceed that, the check writes \"end\", and the assertion fails. This is a timing assumption in the test, not a land-queue defect: the tests' later assertions show a stopped check is re-run from the start.\n\n## Change\nMake the fake check wait for an explicit release instead of a fixed sleep: for example `echo start >> gates.log; while [ ! -e release ]; do sleep 0.05; done; echo end >> gates.log`, with the tests that need checks to finish creating the release file (immediately, or at the point they currently rely on the sleep). The two stop tests keep the check unreleased until after `stop()`, so \"end\" can only appear if `stop()` failed to interrupt it. Keep each test's other assertions as they are.\n\n## Tests\n- The two tests pass, and fail if `stop()` stops interrupting a running check (check by temporarily making `stop()` wait for the check to finish).\n- The other land-queue tests still pass with the release mechanism, without longer timeouts.\n\n## Budget\nTest-only, about 30 lines.\n\n## Out of scope\n- Changing the land queue's stop or resume behavior.\n- Raising timeouts or retrying tests.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "Fake land check keeps fixed sleep 0.3 instead of replacing it with explicit release",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "The request explicitly asks to make the fake check wait for an explicit release instead of a fixed sleep, with tests that need checks to finish creating the release file immediately or at the point they currently rely on the sleep. Line 80 keeps `sleep 0.3;` ahead of the `while [ ! -e ... ]` loop (and line 688 adds a new fixed `await Bun.sleep(800)` to wait past that 0.3 s sleep), while `beforeEach` pre-creates `release` for every other test. As a result, all ~37 check runs across `test/land-queue.test.ts` still pay a fixed 0.3 s sleep, `stopping mid-check leaves a later entry unstarted` relies on an 800 ms fixed timing margin to observe a leaked check, and `a push to the PR after approval blocks the entry and merges nothing` (lines 576-580) still races `pushBranch`'s five sequential `git` subprocesses against the 0.3 s sleep—so on a loaded CI runner where `pushBranch` takes longer than checkout plus 0.3 s, the land worker pushes its merge commit to `refs/heads/pr-1` first and `pushBranch`'s non-force `git push` fails with non-fast-forward.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "await q.stop(); // the daemon stops with the second entry still queued\n  // A check that survived the stop would now finish its 0.3 s sleep and 50 ms poll and log \"end\".\n  writeFileSync(gateReleasePath(), \"\");\n  await Bun.sleep(800);\n  expect(store.getLandEntry(1)?.state).toBe(\"checking\");\n  for (let i = 0; i < 20; i++) await settleIdle();\n  expect(store.getLandEntry(2)?.state).toBe(\"queued\");\n  expect(gateLog()).toEqual([\"start\"]);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "Keep the overlap window even when the release file already exists.",
+        "source": "test/land-queue.test.ts:75",
+        "quoteFound": true,
+        "why": "The change rewrote the check command at line 80 and kept `sleep 0.3;` in front of the new release loop, even though the request says \"instead of a fixed sleep\". It also added a fixed `await Bun.sleep(800)` at line 688 and creates the release file in `beforeEach`. The comment at line 75 says the sleep was kept on purpose to preserve the overlap window, which the two-queue test (line 744) depends on. That conflicts with the request, so the author should decide rather than a fixer removing it. The finding's `pushBranch` race in the push-after-approval test (lines 570-590) was already there before this change.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "limited",
+        "harmWhy": "Only test code changed, so leaving the 0.3 s sleep makes every land check in the suite slower on every run and leaves one fixed 800 ms wait and one older push race that can fail tests on a loaded runner, but no product behaviour, data, secret or safety check is affected."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "afterEach awaits q.stop() without releasing gateReleasePath(), cascading 30 s timeouts and leaking a 900 s shell loop when stop() fails to abort",
+      "file": "test/land-queue.test.ts",
+      "line": 89,
+      "failureScenario": "In the two stop tests (`stopping mid-check leaves a later entry unstarted` and `a restart during checking re-runs the checks from the start`), `rmSync(gateReleasePath())` deletes `release` before starting the check, and `writeFileSync(gateReleasePath(), \"\")` only runs after `await q.stop()` / `await first.stop()` resolves (not in `finally` or `afterEach`). When `stop()` fails to interrupt a running check and waits for the worker to finish (the regression these tests exist to catch, and the negative verification specified in the request), `await q.stop()` hits Bun's 30 s test timeout before `release` is recreated. `afterEach` then runs `for (const q of queues) await q.stop().catch(() => undefined)` at line 89 while `release` is still missing, so `afterEach` also hangs for 30 s and times out before executing lines 90-95 (`queues.length = 0`, `gateSlots.setLimit(slots)`, `process.env.PATH = originalPath`, `store.close()`, `rmSync(root)`). That leaves the `/bin/sh` loop polling for `runOne`'s 900 s gate timeout while holding the single `gateSlots` permit, `draining`, and `queues[0]`, causing all 22 remaining tests in `test/land-queue.test.ts` to cascade into 30 s timeouts.",
+      "consequence": "crash",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "afterEach(async () => {\n  for (const q of queues) await q.stop().catch(() => undefined);\n  queues.length = 0;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

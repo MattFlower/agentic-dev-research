@@ -1,0 +1,35 @@
+{
+  "report": "review-099.1",
+  "case": "review-099",
+  "runs": [
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F21"
+      ],
+      "printed": "{\"duration_api_ms\":37612,\"stop_reason\":\"end_turn\",\"session_id\":\"5632bb9f-f59b-4279-abee-f3f8c71dab62\",\"total_cost_usd\":0.7309430000000001,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":71025,\"cache_read_input_tokens\":431935,\"output_tokens\":3815,\"output_tokens_details\":{\"thinking_tokens\":2179},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":71025,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":507,\"cache_read_input_tokens\":80961,\"cache_creation_input_tokens\":2112,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2112},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":14,\"outputTokens\":3815,\"cacheReadInputTokens\":431935,\"cacheCreationInputTokens\":71025,\"webSearchRequests\":0,\"costUSD\":0.7309430000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2179,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":71025,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":7,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F21\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"The full credential does reach routing and catalog API readers and the Setup page, but only when a provider or model ID is set to the exact string of a registered secret, which nobody would do except on purpose; those IDs were already returned unredacted before the change.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Only an SSH-forwarded provider on a loopback port misses the origin match; then `local status` probes the wrong address and up/down skip the enable toggle, so a disabled provider stays visibly disabled and the router keeps routing around it until the owner enables it by hand.\\\"},{\\\"key\\\":\\\"F9\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The documented replacement uses the ID `lan`, which the old hard-coded smoke loop never checked anyway, and a gap matters only if inference breaks while `/v1/models` still answers; at runtime the router's health tracking and fallback would then surface the failures.\\\"},{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Retry fails with a visible validation error only for an old run whose saved chain pins the removed model, and the user can retry again with replacement models.\\\"},{\\\"key\\\":\\\"F12\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Resume refuses with a clear `cannot resume eval` error only for an interrupted eval whose stored request names the removed model; completed trials stay stored and the user can submit the eval again.\\\"}]}\",\"ttft_ms\":2348,\"type\":\"result\",\"duration_ms\":39127,\"uuid\":\"68c47f3d-d80b-4627-8f1f-a46445119341\",\"ttft_stream_ms\":913,\"time_to_request_ms\":41,\"first_content_frame_ms\":913,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 40260,
+      "cost": {
+        "usd": 0.7309430000000001,
+        "inputTokens": 14,
+        "outputTokens": 3815,
+        "cacheReadTokens": 431935,
+        "cacheWriteTokens": 71025,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "limited",
+    "F11": "limited",
+    "F12": "limited",
+    "F21": "serious",
+    "F9": "limited"
+  }
+}

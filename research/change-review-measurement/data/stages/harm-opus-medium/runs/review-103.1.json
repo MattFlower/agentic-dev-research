@@ -1,0 +1,39 @@
+{
+  "report": "review-103.1",
+  "case": "review-103",
+  "runs": [
+    {
+      "asked": [
+        "F8",
+        "F10",
+        "F11",
+        "F13",
+        "F16",
+        "F18",
+        "F19"
+      ],
+      "printed": "{\"duration_api_ms\":10071,\"stop_reason\":\"end_turn\",\"session_id\":\"91d13bb9-7709-4431-8c98-172d717f75ad\",\"total_cost_usd\":0.42403640000000004,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":48603,\"cache_read_input_tokens\":71382,\"output_tokens\":1046,\"output_tokens_details\":{\"thinking_tokens\":291},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":48603,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":846,\"cache_read_input_tokens\":59334,\"cache_creation_input_tokens\":1317,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1317},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":1046,\"cacheReadInputTokens\":71382,\"cacheCreationInputTokens\":48603,\"webSearchRequests\":0,\"costUSD\":0.42403640000000004,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":291,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":48603,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A percent-encoded credential in a URL diagnostic gets past the literal-only matching, so a credential that can be decoded back reaches gate events and agent feedback. That only happens when a tool prints the token in an encoded URL.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Part of a registered credential reaches stored gate results and model feedback. It needs a color code inside the credential and a 64,000-character runner cut that lands exactly inside that code.\\\"},{\\\"key\\\":\\\"F8\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"This is the same leak of a credential suffix through leftover parameters from a cut terminal escape sequence. It depends on a rare alignment of formatting inside the credential and the cut point.\\\"},{\\\"key\\\":\\\"F16\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A cached baseline that predates a credential's registration is copied unredacted into new artifacts and events. That needs a provider configuration change followed by an exact cache-key match.\\\"},{\\\"key\\\":\\\"F13\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A credential suffix in a gate tail stored by the previous release is served to feedback, the API or the model. This only happens for old rows whose 6,000-character cut fell inside a credential.\\\"},{\\\"key\\\":\\\"F19\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"This is the same case: the read-side filter on old gate artifacts can't match a credential whose prefix the old cut removed, so the suffix is returned. It needs a legacy row cut at exactly that boundary.\\\"},{\\\"key\\\":\\\"F18\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A registered credential used as a JSON property name in event data is returned whole through the events API and SSE. Credentials rarely appear as object keys.\\\"}]}\",\"ttft_ms\":1519,\"type\":\"result\",\"duration_ms\":11116,\"uuid\":\"7cf22b0b-030b-4ae3-a501-ab196c5c9aac\",\"ttft_stream_ms\":999,\"time_to_request_ms\":56,\"first_content_frame_ms\":999,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 12471,
+      "cost": {
+        "usd": 0.4240364,
+        "inputTokens": 4,
+        "outputTokens": 1046,
+        "cacheReadTokens": 71382,
+        "cacheWriteTokens": 48603,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "serious",
+    "F11": "serious",
+    "F13": "serious",
+    "F16": "serious",
+    "F18": "serious",
+    "F19": "serious",
+    "F8": "serious"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a24449eef8-1b5c-b",
+  "worktree": "~/tempest/change-review-eval/arms/raw-claude/work/review-103.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "claude /code-review",
+      "summary": "",
+      "reported": 8
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "The reviewer is shown a cleaned-up copy of the change instead of the real one. `reviewPrompt` passes its whole input through `redactGateData`, so `stripVTControlCharacters` and credential redaction also run on `patch` (the inline diff for PR verification), `stat`, `prompt`, `spec` and `previous.findings`, not only on gate output. `implementPrompt` (line 135) and `verifyPrompt` (line 611) do the same to the request and spec. Fix: redact only the gate fields (`gates`/`checks`/`baseline`) and leave the patch and the other inputs as they are.",
+      "file": "src/pipeline/prompts.ts",
+      "line": 388,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "MCP clients can still read unredacted gate output. The change redacts historical gate data only on the HTTP path (`serialize` in http.ts), but MCP `events` returns `store.listEvents` directly and `detail` returns `getRunDetail` directly, with no `redactGateData`. Gate events stored before this change (`addEvent({type: \"gate\", data: r})` in engine.ts:343) still hold raw output. Fix: route MCP results through the same redaction, or redact once at the store/event boundary so every reader is covered.",
+      "file": "src/integrations/mcp.ts",
+      "line": 132,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F3",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "A PR can still be merged with an unredacted body. The land queue sends the stored `report.md` artifact as the merge body without redacting it, and the new HTTP-side `redactGateArtifact` only protects the API. A `report.md` written before this change can include gate output tails with credentials. Fix: run the stored report through `redactGateOutput` before using it as the merge body (line 516) and before the private-text check (line 543).",
+      "file": "src/land/queue.ts",
+      "line": 516,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F4",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Opening a run now rewrites its whole saved state. The `RunContext` constructor applies `redactGateData` to the entire `RunState`, so every string (prompt, answers, feedback, worktreePath, implementerReport, cached review values) loses its ANSI sequences and has credentials replaced, and the next checkpoint saves those changed values. Any `{ok, output}` object in the state also gains a `confinementError` field. Fix: limit this normalization to the gate result fields (`lastGates`, `completedChecks.values.gates`, `baseline`).",
+      "file": "src/pipeline/context.ts",
+      "line": 306,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Every API response and SSE message now pays for a full redaction pass and can be changed by it. `serialize` runs `redactGateData` on all of them: JSON stringify, parse and stringify again, `redactCredentials` (which re-sorts the credential set) on every string, ANSI stripping on all text, and a `confinementError` field injected into any object that has `ok` and `output`. Fix: redact only the gate-bearing payloads (run state, gate events, gate artifacts), or reuse `redactCredentialData` and keep the confinement normalization off the generic responses.",
+      "file": "src/server/http.ts",
+      "line": 27,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "This adds a second JSON-walking redactor next to `redactCredentialData` in `src/util/proc.ts`, and the new one does not redact object keys. A credential used as a key passes through. Fix: build `redactGateData` on top of `redactCredentialData`, adding the confinement normalization, so there is one implementation.",
+      "file": "src/gates/output.ts",
+      "line": 91,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The artifact endpoint no longer returns the stored content. `redactGateArtifact` re-serializes any artifact that parses as JSON (losing the `null, 2` formatting and the precision of integers above 2^53) and runs ANSI stripping on every other artifact, including `diff.patch`. Fix: redact the text without re-serializing JSON, and leave `diff.patch` byte-accurate apart from credential replacement.",
+      "file": "src/server/http.ts",
+      "line": 308,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Tests register synthetic credentials in the process-global set and never remove them. Once registered, every later test in the same process redacts them and trims `overlap` (longest credential length minus 1) characters from the head of any truncated stream. Fix: add an unregister helper, or snapshot and restore the credential set in `afterEach`.",
+      "file": "test/gate-output-support.ts",
+      "line": 12,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    }
+  ],
+  "notes": []
+}

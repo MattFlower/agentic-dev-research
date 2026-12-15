@@ -1,0 +1,35 @@
+{
+  "report": "review-099.1",
+  "case": "review-099",
+  "runs": [
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F21"
+      ],
+      "printed": "{\"duration_api_ms\":9787,\"stop_reason\":\"end_turn\",\"session_id\":\"f8056eb8-4127-4dd9-99b9-11a31180ac5b\",\"total_cost_usd\":0.3939896,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":46334,\"cache_read_input_tokens\":12048,\"output_tokens\":1045,\"output_tokens_details\":{\"thinking_tokens\":572},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":46334,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1045,\"cache_read_input_tokens\":12048,\"cache_creation_input_tokens\":46334,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":46334},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1045,\"cacheReadInputTokens\":12048,\"cacheCreationInputTokens\":46334,\"webSearchRequests\":0,\"costUSD\":0.3939896,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":572,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":46334,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F9\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Deployment smoke is the check that should stop a broken release, and for an installation that moved its LAN endpoint to a config-defined provider, the structured-inference check is dropped without a skip row, so a deploy with broken inference passes with nothing telling the owner.\\\"},{\\\"key\\\":\\\"F21\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A registered credential would reach routing and catalog API readers and the Setup UI unredacted, but only when a removed provider's id is exactly the same string as a secret, which is an odd configuration.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"With the documented SSH-forward setup, remote status probes the wrong address and up/down skip the enablement toggle, so a provider stays disabled after a start; that is visible in status and fixable by hand, with no data loss or leak.\\\"},{\\\"key\\\":\\\"F12\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Resume fails loudly with an HTTP 400, and only for evals interrupted before the change that mix the retired model with live ones; the user can resubmit the surviving targets.\\\"},{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Retrying an old run whose saved chain names the retired model gives a visible validation error, and the user can fix it by resubmitting without that model; nothing is lost or silently skipped.\\\"}]}\",\"ttft_ms\":5715,\"type\":\"result\",\"duration_ms\":9887,\"uuid\":\"d35e7e29-34a3-45ae-9dc4-52fb64d04c9b\",\"ttft_stream_ms\":491,\"time_to_request_ms\":47,\"first_content_frame_ms\":491,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 11142,
+      "cost": {
+        "usd": 0.3939896,
+        "inputTokens": 2,
+        "outputTokens": 1045,
+        "cacheReadTokens": 12048,
+        "cacheWriteTokens": 46334,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "limited",
+    "F11": "limited",
+    "F12": "limited",
+    "F21": "serious",
+    "F9": "serious"
+  }
+}

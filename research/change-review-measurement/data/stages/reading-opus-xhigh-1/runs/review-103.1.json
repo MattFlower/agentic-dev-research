@@ -1,0 +1,41 @@
+{
+  "report": "review-103.1",
+  "case": "review-103",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F9"
+      ],
+      "printed": "{\"duration_api_ms\":60005,\"stop_reason\":\"end_turn\",\"session_id\":\"c33a433f-c728-4b7a-be2c-6f41ba2405e0\",\"total_cost_usd\":0.6658333999999999,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":62380,\"cache_read_input_tokens\":140747,\"output_tokens\":6931,\"output_tokens_details\":{\"thinking_tokens\":5080},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":62380,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2713,\"cache_read_input_tokens\":68572,\"cache_creation_input_tokens\":5856,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":5856},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":6,\"outputTokens\":6931,\"cacheReadInputTokens\":140747,\"cacheCreationInputTokens\":62380,\"webSearchRequests\":0,\"costUSD\":0.6658333999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":5080,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":62380,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"In src/server/http.ts, every artifact now goes through redactGateArtifact, which parses and reserializes anything that is valid JSON and strips VT sequences from everything else; that changes artifacts that contain no credential, which is wrong by the code's own logic and doesn't depend on how the request is read.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The observe hook in runOne redacts each line on its own, after runProcess has already split the output into lines, and FailureExcerpts then joins those lines back together; the request says to redact before excerpts are extracted, and its tests require no credential in an excerpt, while the code redacts the same value in the whole-stream tail but leaves it in failures.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"Same path as F2: line-level redaction runs after the line split, so a credential containing a newline is rebuilt in GateResult.failures while redactGateStreams removes it from the tail; this breaks the request's 'redact first, truncate after' rule and its excerpt test, with no other reading.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The RunContext constructor now runs redactGateData over the whole run state, which rewrites every string, including the trusted gate configuration's commands; after a restart the engine executes a different command, which is wrong on its own logic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The request says plainly to 'Redact gate output once, where runGates builds a check's result… Every consumer then receives redacted text from that single place' within 'About 30 net source lines'; the diff also adds redactGateData to the HTTP serialize path, the artifact endpoint, the RunContext state, cache reads, three prompts, formatGateFeedback, formatGateOutput and renderReport, for about 68 net source lines.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"redactGateArtifact runs JSON.parse and serialize on any artifact that happens to parse, including a Markdown implement-<round>.md whose text is a bare large integer; the round trip loses precision and changes the text without any credential being involved, which is wrong by the code's own logic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"The deploy gate in `src/cli/service.ts` builds its own tails; redact them the same way, through the same helper.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request only asks that the deploy tails pass through the same redaction helper (it says 'a registered credential' throughout); which credentials the separate deploy process registers is outside that wording, and the code does route the tails through redactGateStreams.\\\",\\n      \\\"why\\\": \\\"The deploy case in main.ts calls svc.deploy without loadConfig, so registerCredential never runs in that process and the registry is empty; the code still follows the request's literal instruction to redact the deploy tails through the shared helper.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F9\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"The deploy gate in `src/cli/service.ts` builds its own tails; redact them the same way, through the same helper.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"Under the request's wording the job is to apply the shared redaction helper to the deploy tails and test it with a registered credential; loading config so the deploy CLI registers provider keys is a separate change the request doesn't ask for.\\\",\\n      \\\"why\\\": \\\"This is the same trace as F7: main.ts runs deploy without loadConfig (unlike digest), so the registry in that process is empty; the code meets the literal 'through the same helper' requirement, and the finding asks for registry population that the request doesn't mention.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":2235,\"type\":\"result\",\"duration_ms\":61152,\"uuid\":\"41ff8393-9ead-4062-b0dd-b9ea380db63b\",\"ttft_stream_ms\":752,\"time_to_request_ms\":58,\"first_content_frame_ms\":752,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 62220,
+      "cost": {
+        "usd": 0.6658333999999999,
+        "inputTokens": 6,
+        "outputTokens": 6931,
+        "cacheReadTokens": 140747,
+        "cacheWriteTokens": 62380,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "open",
+    "F9": "open"
+  }
+}

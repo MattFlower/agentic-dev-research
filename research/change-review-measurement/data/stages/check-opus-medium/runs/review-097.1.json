@@ -1,0 +1,37 @@
+{
+  "report": "review-097.1",
+  "case": "review-097",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "printed": "{\"duration_api_ms\":44988,\"stop_reason\":\"end_turn\",\"session_id\":\"272299e1-cde6-4361-bf9d-3feeb91c5d50\",\"total_cost_usd\":0.6663075999999999,\"usage\":{\"input_tokens\":12,\"cache_creation_input_tokens\":62719,\"cache_read_input_tokens\":351238,\"output_tokens\":4713,\"output_tokens_details\":{\"thinking_tokens\":2518},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":62719,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1501,\"cache_read_input_tokens\":74451,\"cache_creation_input_tokens\":316,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":316},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":12,\"outputTokens\":4713,\"cacheReadInputTokens\":351238,\"cacheCreationInputTokens\":62719,\"webSearchRequests\":0,\"costUSD\":0.6663075999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2518,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":62719,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"Record in the failure (signature or line) that the log was unavailable, so a later `ci.needs_fix` says so instead of quoting nothing.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The fallback at ci-classifier.ts:94 puts 'error: Job log unavailable (HTTP 404)' first, and ciSignature at :65 picks it as the line. Two checks with the same name and image therefore get the same signature and the same needs_fix key at :414, and the store's ON CONFLICT DO NOTHING drops the second one. The request asked for the unavailable-log marker to go into the signature or line, so the author should decide.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"In the rerun-reconciliation path, the change made the log read at :286 accept a 404 with no fallback. unsafeEvidence at :300 then sees only the synthetic line, the job/step names and the annotations, never the check summary. So a security failure is recorded at :302 and the job is marked resolved at :306, which makes the check-list pass skip it at :396. Before the change this 404 stopped the inspection instead.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is stored: logs, events, errors, PR comments, digests, MCP results, commit metadata, branch names and tags, and text sent to a model.\\\",\\n      \\\"source\\\": \\\"AGENTS.md:147\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"emit (:182-205) and store.addFeedItems persist the excerpt without redaction. That is older code: non-Actions check output and 200 job logs already reached it unredacted. The change adds a new route into it by copying check text/summary into the 404 fallback at :373.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is stored: logs, events, errors, PR comments, digests, MCP results, commit metadata, branch names and tags, and text sent to a model.\\\",\\n      \\\"source\\\": \\\"AGENTS.md:147\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"This is the same defect as F3. The summary passes through :333 → :373 → :94 into the excerpt, which emit quotes and slices, and store.ts:2476 stores it without redaction. The emit/store path is older and was already reachable unredacted for non-Actions checks and job logs.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"before\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"drop\\\",\\n      \\\"why\\\": \\\"securityFailure (:51-56) requires the line to start with a failure prefix, so '- **error: security tests failed**' was never detected. Before the change, the same cancelled job with a 200 log already had the same summary checked at :385 and still got a rerun, so the 404 fallback adds nothing new.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"Changing the rerun policy.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The text-before-summary choice at :333 is older code. With a 404 log, only output.text reaches the fallback, so the timeout test at :420 never sees the summary's timeout line. A job with a 200 log never had its summary checked for timeouts either. The rerun policy is out of scope in the request, so the author should decide.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1646,\"type\":\"result\",\"duration_ms\":46315,\"uuid\":\"2afd9484-31e6-410a-ba01-d1a77b3c63df\",\"ttft_stream_ms\":1207,\"time_to_request_ms\":56,\"first_content_frame_ms\":1207,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 47368,
+      "cost": {
+        "usd": 0.6663075999999999,
+        "inputTokens": 12,
+        "outputTokens": 4713,
+        "cacheReadTokens": 351238,
+        "cacheWriteTokens": 62719,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "ask",
+    "F2": "fix",
+    "F3": "ask",
+    "F4": "ask",
+    "F5": "follow_up",
+    "F6": "ask"
+  }
+}

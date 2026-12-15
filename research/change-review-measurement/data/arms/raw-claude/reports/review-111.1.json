@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2444ab20a-1b5c-c",
+  "worktree": "~/tempest/change-review-eval/arms/raw-claude/work/review-111.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "claude /code-review",
+      "summary": "",
+      "reported": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Preview build and seed commands still get only TMPDIR/TMP/TEMP pointed at scratch, not TMPPREFIX, so zsh here-documents in a preview step write to /tmp/zsh* outside the run's scratch. preview.ts builds this env inline instead of calling the shared scratchEnv(), so the new key never reached it. Fix: replace the inline TMPDIR/TMP/TEMP entries with ...scratchEnv({ scratchDir: scratch }) so every scratch env comes from one function.",
+      "file": "src/pipeline/preview.ts",
+      "line": 174,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "scratchEnv now sets TMPPREFIX, a zsh-only variable, with no comment explaining why. A later reader could take it for a stray key and remove it, which would bring back the confined here-document failure. Fix: add a one-line comment saying that zsh writes here-doc and =(...) temp files under TMPPREFIX (default /tmp/zsh), which the Seatbelt profile denies.",
+      "file": "src/harness/scratch.ts",
+      "line": 83,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    }
+  ],
+  "notes": []
+}

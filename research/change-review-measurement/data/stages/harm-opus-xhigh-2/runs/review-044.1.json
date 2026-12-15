@@ -1,0 +1,35 @@
+{
+  "report": "review-044.1",
+  "case": "review-044",
+  "runs": [
+    {
+      "asked": [
+        "F13",
+        "F14",
+        "F16",
+        "F17",
+        "F19"
+      ],
+      "printed": "{\"duration_api_ms\":32657,\"stop_reason\":\"end_turn\",\"session_id\":\"a4a71d67-b92c-4ff6-9551-58d9dfface4a\",\"total_cost_usd\":0.5630502,\"usage\":{\"input_tokens\":16,\"cache_creation_input_tokens\":51580,\"cache_read_input_tokens\":423431,\"output_tokens\":3283,\"output_tokens_details\":{\"thinking_tokens\":1450},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":51580,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":849,\"cache_read_input_tokens\":62796,\"cache_creation_input_tokens\":832,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":832},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":16,\"outputTokens\":3283,\"cacheReadInputTokens\":423431,\"cacheCreationInputTokens\":51580,\"webSearchRequests\":0,\"costUSD\":0.5630502,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1450,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":51580,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":8,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"All five findings come out `limited`. None of them loses data, spends money wrongly, or lets a secret leave the operator's own machine. Escalation only switches to a stronger model and the run carries on. Routing stream messages go only to the signed-in UI's `/api/stream`; the Discord, GitHub-notifier and feed subscribers ignore them.\\n\\n```json\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F14\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A credential the operator typed into a note is stored for good in the local SQLite history, but it only goes back to the signed-in UI's /api/stream; no Discord, GitHub or LLM path receives routing messages, so it never leaves the operator's machine.\\\"},{\\\"key\\\":\\\"F13\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Only a key mistakenly pasted as a routing target triggers it, and the 400 message just echoes that key back to the same terminal or caller that typed it, which already holds it in shell history; nothing is persisted.\\\"},{\\\"key\\\":\\\"F17\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Replacing a failing implementer mid-run is exactly what live edits are for, but the inherited count only makes escalation to a stronger model happen one round early (engine.ts:906-929) while the run continues.\\\"},{\\\"key\\\":\\\"F16\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Only a chat request already waiting for a slot when the cell is edited is affected; it either times out with an error the user can retry or makes one call to a model that is still a configured provider.\\\"},{\\\"key\\\":\\\"F19\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It needs a provider error that contains a carriage return; the only effect is a garbled preview line in the operator's terminal, and `limitless providers` already prints the same text raw.\\\"}]}\\n```\",\"ttft_ms\":1756,\"type\":\"result\",\"duration_ms\":34372,\"uuid\":\"8b4a921b-c447-457c-a789-1eaf28bb0d9d\",\"ttft_stream_ms\":685,\"time_to_request_ms\":46,\"first_content_frame_ms\":685,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 35627,
+      "cost": {
+        "usd": 0.5630502,
+        "inputTokens": 16,
+        "outputTokens": 3283,
+        "cacheReadTokens": 423431,
+        "cacheWriteTokens": 51580,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F13": "limited",
+    "F14": "limited",
+    "F16": "limited",
+    "F17": "limited",
+    "F19": "limited"
+  }
+}

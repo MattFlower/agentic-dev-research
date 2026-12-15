@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2444cca7b-1b5c-f",
+  "worktree": "~/tempest/change-review-eval/arms/raw-claude/work/review-106.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "claude /code-review",
+      "summary": "",
+      "reported": 7
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "MCP tool results, MCP errors and digest output now show `[withheld: private text]` in place of whole strings. `loadOutputPrivacy` withholds any string that contains the literal `[redacted]`, and this change makes upstream text redacted far more often: gate output, every HTTP JSON response and SSE event. Ordinary text that just mentions `[redacted]` is withheld too. Fix: drop the `text.includes(\"[redacted]\")` test, or only treat a redaction marker as private where the raw text was known to hold a credential.",
+      "file": "src/util/private-output.ts",
+      "line": 12,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "The reviewer no longer sees the exact diff it is reviewing. `reviewPrompt` now runs `redactGateData` over its whole input, which applies `stripVTControlCharacters` to `patch`, `stat`, `implementerReport` and `prompt`, not just to gate results. Terminal escape sequences in the change, including OSC payloads such as `ESC]8;;<url>BEL`, are removed before the model reads them. Fix: redact only the gate fields (`gates`, and gate text inside `previous`), or redact credentials in `patch` without stripping control sequences.",
+      "file": "src/pipeline/prompts.ts",
+      "line": 388,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F3",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "`GET /api/runs/:id/artifacts/:name` no longer returns the stored artifact as stored. `redactGateArtifact` parses any artifact that is valid JSON and re-serializes it, so pretty-printed `gates-N.json` / `baseline-gates.json` come back on one line and integers above 2^53 lose precision. Non-JSON artifacts such as `diff.patch` have their VT sequences stripped, so the downloaded patch differs from the real diff. Fix: redact credentials with `redactCredentials` on the raw text and keep the bytes otherwise, or limit the parse-and-reserialize step to gate artifacts.",
+      "file": "src/server/http.ts",
+      "line": 31,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Every JSON response and SSE event now goes through a JSON round trip plus VT stripping and credential redaction on every string. On top of that cost, `redactGateData`'s replacer adds a `confinementError` field to any object with `ok` and `output` keys, even objects that are not gate results. Fix: apply gate redaction only to the gate-bearing payloads (run state, gate comparisons, artifacts), and match gate results by their real shape rather than by the presence of `ok` and `output`.",
+      "file": "src/server/http.ts",
+      "line": 27,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "With `redactOutput`, whether a short credential (under 8 characters) is redacted depends on how the output happens to be chunked. `redactCredentials` redacts a short secret only when the whole text equals it, and the streaming path calls it on arbitrary slices (`pending.slice(0, cut)`) whose bounds come from pipe reads. Fix: in the streaming path, apply only the substring-eligible variants and run the exact-match rule once on the final whole stream, or document that short credentials are not redacted in streams.",
+      "file": "src/util/proc.ts",
+      "line": 481,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F6",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Hidden eval tests run candidate code the same way gates do, but their output is stored without the new redaction. The `runConfined` call for hidden tests does not pass `redactOutput: true`, and `evidence.hidden.output` keeps the raw `stdout`/`stderr` tail. Fix: pass `redactOutput: true` and sanitize the stored tail with `redactGateStreams`, as `runOne` in `src/gates/run.ts` does.",
+      "file": "src/evals/implement.ts",
+      "line": 260,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Run state is redacted only when a `RunContext` is constructed, not when it is saved. Credential-bearing strings added to `this.state` during the run (feedback, `implementerReport`, review text) are written by `save()` unredacted and stay in the store until the next restart reloads them. The load-time pass also rewrites unrelated fields such as `spec` and paths. Fix: redact the gate-bearing fields when they are written, or in `save()`, instead of on construction.",
+      "file": "src/pipeline/context.ts",
+      "line": 306,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    }
+  ],
+  "notes": []
+}

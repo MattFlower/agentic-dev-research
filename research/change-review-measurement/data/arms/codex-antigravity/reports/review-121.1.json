@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244a28d86-e5e3-f",
+  "worktree": "~/tempest/change-review-eval/arms/codex-antigravity/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "1d97f78842caa7feb50dd8d0c26cd87ca40ff09e",
+  "head": "6139ad6c12431e8afe7eb49e85802aeb53721234",
+  "createdAtMs": 1796447833478,
+  "filesChanged": 3,
+  "additions": 66,
+  "deletions": 8,
+  "reviewers": [
+    {
+      "agent": "Codex",
+      "summary": "I traced the rerun preflight through both classifier callers, the persisted rerun claim, and the landing queue’s wait loop. The new tests cover both head transitions for a single failed check. I reviewed them statically and did not run them.",
+      "reported": 1
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed the diff across src/integrations/ci-classifier.ts, src/land/queue.ts, and test/land-queue.test.ts along with all callers of ciDecision and headMoved (including src/integrations/github-poller.ts), store persistence for pr_heads and ci_failures, and the fake-clock test harness. Traced lagging approved-head reads, unrelated head moves, no-base-merge lands, multi-check failures, concurrent poller/land inspections, restarts, and test synchronization, finding no defects. Could not execute bun test, tsc, or biome because running tests and builds is disallowed in this environment.",
+      "reported": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "An approved-head lag can hide a second, definitive CI failure",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 440,
+      "failureScenario": "The pushed commit has both a timed-out job and a compiler failure. If the classifier visits the timeout first and the preflight reports the approved SHA, it returns before inspecting the compiler failure. The entry stays in `waiting_ci` despite a failure that already requires a fix. Reversing the check order produces `failed` on the same poll because the compiler failure has already set the `failed` flag. If the lag lasts until the deadline, the timeout-first ordering reports `CI did not finish`.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "if (remote.head.sha !== snap.headRefOid) return false;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,35 @@
+{
+  "report": "review-044.1",
+  "case": "review-044",
+  "runs": [
+    {
+      "asked": [
+        "F13",
+        "F14",
+        "F16",
+        "F17",
+        "F19"
+      ],
+      "printed": "{\"duration_api_ms\":23902,\"stop_reason\":\"end_turn\",\"session_id\":\"2e72b62b-8902-4dcf-b08a-af1868f6ca4f\",\"total_cost_usd\":0.01390864,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":53818,\"cache_read_input_tokens\":65764,\"output_tokens\":4974,\"output_tokens_details\":{\"thinking_tokens\":3354},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":53818,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2733,\"cache_read_input_tokens\":53716,\"cache_creation_input_tokens\":12150,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":12150},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":4,\"outputTokens\":4974,\"cacheReadInputTokens\":65764,\"cacheCreationInputTokens\":53818,\"webSearchRequests\":0,\"costUSD\":0.01390864,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":3354,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":53818,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F14\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A registered key pasted into a routing or cell note is written to SQLite, kept in history after reset, and broadcast over /api/stream, with no redaction on that path, though it needs an operator to type the key into a note.\\\"},{\\\"key\\\":\\\"F13\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A registered key pasted into the target argument is echoed verbatim in the 400 response body and the CLI's stderr, since neither path applies redactCredentials, though it needs that mistaken paste.\\\"},{\\\"key\\\":\\\"F17\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A live edit that swaps the implementer without resetting roundsOnImplementer can escalate to a stronger model after one failure on the new model, costing extra work and spend but not losing or corrupting anything.\\\"},{\\\"key\\\":\\\"F16\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A chat request already queued for a removed target still calls that model or times out, which is a wrong or slow chat answer shown to the user and needs a live edit during a queued wait.\\\"},{\\\"key\\\":\\\"F19\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A carriage return in a provider's exhausted-reason text can overwrite the preview line in the terminal, which is confusing display only and needs a provider error containing that character.\\\"}]}\",\"ttft_ms\":5887,\"type\":\"result\",\"duration_ms\":25019,\"uuid\":\"26ce17c2-4c8c-4dfb-94fb-6ef4e9b98783\",\"ttft_stream_ms\":693,\"time_to_request_ms\":44,\"first_content_frame_ms\":693,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 26336,
+      "cost": {
+        "usd": 0.01390864,
+        "inputTokens": 4,
+        "outputTokens": 4974,
+        "cacheReadTokens": 65764,
+        "cacheWriteTokens": 53818,
+        "models": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F13": "serious",
+    "F14": "serious",
+    "F16": "limited",
+    "F17": "limited",
+    "F19": "limited"
+  }
+}

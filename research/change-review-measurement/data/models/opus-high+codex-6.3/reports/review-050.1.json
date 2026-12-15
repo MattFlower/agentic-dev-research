@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c484c49-14eb",
+  "worktree": "~/tempest/change-review-eval/models/opus-high+codex-6.3/work/review-050.1/repo",
+  "repository": "~/tempest/change-review-eval/models/opus-high+codex-6.3/work/review-050.1/repo",
+  "baseName": "main",
+  "base": "0ff0a3f95006f4d2b4358f07062ab034eb4d223f",
+  "head": "1d816aca0d0aba2741f133b865cc2bd7b6e85a14",
+  "createdAtMs": 1797113254590,
+  "filesChanged": 2,
+  "additions": 59,
+  "deletions": 3,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the new resume hook in executeScopedRun, plus recordWorktree and trustedEnv in src/git/command.ts. I also checked createWorktree and removeWorktree in src/git/repos.ts, the gc.ts sidecar cleanup, the other entry points that call worktreeGit (merge, review-shadow, gc, http), and the new test. The one real gap: the check only fires when state.worktreePath was saved, and a prepare-phase run can resume with a legacy worktree on disk before that field is saved. I did not run the test suite (read-only review), and I took the request's premise that recording the existing gitlink gives no less trust than before the upgrade as given.",
+      "reported": 1,
+      "model": "claude-opus-5-5",
+      "effort": "high"
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the resume, preparation, draft-delivery, and Git trust paths against the new tests. The migration misses two recoverable restart states, including the needs-human delivery case described in the request. I reviewed the code statically and did not run the write-producing test suite under the read-only constraint.",
+      "reported": 3,
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 2,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "checker": "Claude",
+  "request": "# Resume: record trusted Git paths for worktrees created before #323\n\n## What happened (2026-10-04, deploying #323)\nAfter the restart onto #323, every run whose worktree had been created by the previous release failed on its next git call with `Missing trusted Git paths`:\n- 3 fix runs failed;\n- 1 needs_human run failed at delivery after its work was done.\n\n#323's hardened wrapper (`trustedEnv`, src/git/command.ts) refuses a linked worktree without a `<worktree>.git-paths` record. Only `createWorktree` writes that record, so worktrees made before the upgrade never get one. The same check broke `scripts/land-pr.sh`'s private check in linked worktrees; that is fixed on #316's branch.\n\nThe work wasn't lost: the commits sat in the worktrees and were salvaged by hand.\n\n## Fix\n- When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`). Log that this happened.\n  - An agent confined by #323 can't delete the record, because the record sits outside the writable checkout. So a missing record means the worktree predates the upgrade.\n  - The resumed run gets no less trust than it had before the upgrade.\n- Alternatively, record every existing worktree from a migration step at daemon start.\n\n## Acceptance\n- A run whose worktree has no record is parked, then resumed under the new code. It finishes, with exactly one \"recorded legacy worktree\" log line.\n- A worktree whose record exists but no longer matches still fails closed (\"Unsafe worktree Git administration\").\n\nBudget: ≤ 20 changed source lines plus a test. Low priority: on this machine every affected run has been handled. It matters for the next install that upgrades with runs in flight.\n\nTracking issue: #357.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Legacy worktree is only recorded when state.worktreePath was saved, so a run resumed in prepare still fails with 'Missing trusted Git paths'",
+      "file": "src/pipeline/engine.ts",
+      "line": 178,
+      "failureScenario": "Under the previous release, a run in `prepare` gets as far as createWorktree, so `<work>/<runId>` exists as a linked worktree with no `.git-paths` record. The daemon then restarts for the upgrade before prepare's first `ctx.save()`. That save comes after mergeReviewBase (which may fetch), withBaseSnapshot and the gate detection steps. The persisted state has phase \"prepare\" and no worktreePath. On resume under the new code, `ctx.state.worktreePath` is undefined, so the new block is skipped. prepare() then calls createWorktree, which sees the path exists and calls `worktreeGit([\"git\",\"rev-parse\",\"HEAD\"], { cwd: path })`. trustedEnv throws \"Missing trusted Git paths\" and the run fails: the same failure the request asks to fix for runs that resume with a legacy worktree. Checking the deterministic path `join(cfg.paths.work, run.id)` instead of only the persisted field would cover this.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const worktree = ctx.state.worktreePath;\n    if (\n      worktree &&\n      lstatSync(join(worktree, \".git\"), { throwIfNoEntry: false })?.isFile() &&\n      !lstatSync(`${resolve(worktree)}.git-paths`, { throwIfNoEntry: false })\n    ) {",
+      "rule": "",
+      "security": true,
+      "focused": true,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "required_otherwise",
+        "quote": "When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`). Log that this happened.",
+        "source": "request",
+        "quoteFound": true,
+        "why": "prepare() sets ctx.state.worktreePath only in memory (engine.ts:398) and first saves it at engine.ts:449, so a run interrupted in that window resumes with no worktreePath; the new block at engine.ts:178 is skipped, and createWorktree's reuse branch (repos.ts:301) calls worktreeGit, whose trustedEnv throws 'Missing trusted Git paths'. (docs/ARCHITECTURE.md:252 still says such worktrees 'fail closed and must be recreated', but the request replaces that.)",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "unrated",
+        "harmWhy": ""
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Preparation recovery misses an existing worktree whose path was not checkpointed",
+      "file": "src/git/repos.ts",
+      "line": 301,
+      "failureScenario": "The previous daemon creates a linked worktree during prepare and stops before saving worktreePath to the run state. On restart, the new registration block sees an undefined path and skips migration. prepare reconstructs the path from the work directory and run ID, and createWorktree finds the existing checkout. Its first rev-parse goes through worktreeGit before the path can be assigned to the state, so the run fails with Missing trusted Git paths despite having a reusable legacy worktree.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "const path = join(paths.work, runId);\n  const branch = `limitless/${runId}-${slugify(title, 30)}`;\n  const baseRef = `refs/remotes/origin/${baseBranch}`;\n  if (existsSync(path)) {\n    // Resuming an interrupted run: reuse the worktree as-is.\n    const head = await worktreeGit([\"git\", \"rev-parse\", \"HEAD\"], { cwd: path });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "required_otherwise",
+        "quote": "When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`). Log that this happened.",
+        "source": "request",
+        "quoteFound": true,
+        "why": "Same gap as F1 seen from repos.ts:298-301: when join(paths.work, runId) exists, createWorktree goes straight to worktreeGit rev-parse without recording, and the change's registration only checks the saved worktreePath, so a resumed prepare-phase legacy worktree still fails, which the request asks to fix.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "unrated",
+        "harmWhy": ""
+      }
+    },
+    {
+      "id": "F3",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Resuming an interrupted needs-human draft skips legacy worktree registration",
+      "file": "src/pipeline/engine.ts",
+      "line": 173,
+      "failureScenario": "A pre-upgrade run persists needsHumanReason and is shut down before its draft PR is delivered. On restart, the early NeedsHumanError jumps over the new registration block. The catch handler retries deliver(ctx, false) or deliverVerifiedDraft with the unrecorded worktree, so hardened Git still rejects it with Missing trusted Git paths. The run ends in needs_human without publishing its draft. The existing shutdown-during-draft test in test/failure-injection.test.ts demonstrates that this checkpoint is reachable.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "if (ctx.state.needsHumanReason) throw new NeedsHumanError(ctx.state.needsHumanReason);\n    ctx.state.flow ??= \"build\";\n    await ctx.save();\n    if (ctx.state.flow === \"verify-change\" && ctx.state.phase !== \"prepare\" && !ctx.state.verification)\n      throw new Error(\"Verification state is missing its recorded PR revisions\");\n    const worktree = ctx.state.worktreePath;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "required_otherwise",
+        "quote": "1 needs_human run failed at delivery after its work was done.",
+        "source": "request",
+        "quoteFound": true,
+        "why": "The new block sits after `if (ctx.state.needsHumanReason) throw new NeedsHumanError(...)` (engine.ts:173), so a resumed run with a saved needsHumanReason goes straight to the catch handler. There, deliverVerifiedDraft or deliver(ctx,false) runs pushBranch, which calls worktreeGit with the unrecorded worktree as cwd (repos.ts:957) and throws 'Missing trusted Git paths'. This is the needs_human delivery failure the request lists.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "unrated",
+        "harmWhy": ""
+      }
+    },
+    {
+      "id": "F4",
+      "tier": "ask",
+      "severity": "major",
+      "title": "Missing trust records are reconstructed from already mutable Git administration data",
+      "file": "src/pipeline/engine.ts",
+      "line": 184,
+      "failureScenario": "Input: A parked run has worktreePath /factory/work/r1, a regular .git file, and no adjacent .git-paths record. Its Git administration directory retains the correct gitdir backlink but its commondir now points to another valid repository at /factory/cache/other.git.\nsrc/pipeline/engine.ts:178-184 accepts the regular .git file and absent sidecar without establishing the expected repository identity. src/git/command.ts:34-38 obtains the current common directory from Git and persists it as trusted. src/git/command.ts:52-64 subsequently compares commondir against that newly recorded value, so the altered directory passes and becomes GIT_COMMON_DIR. Previously src/git/command.ts:46-48 rejected the missing record.\nA resumed run can accept an unrelated repository as its trusted Git common directory, defeating the existing protection against changed administration paths.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "",
+      "rule": "",
+      "security": true,
+      "focused": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "An agent confined by #323 can't delete the record, because the record sits outside the writable checkout. So a missing record means the worktree predates the upgrade.\n  - The resumed run gets no less trust than it had before the upgrade.",
+        "source": "request",
+        "quoteFound": true,
+        "why": "recordWorktree (command.ts:34-38) stores whatever `git rev-parse --git-dir --git-common-dir` reports from the worktree's current admin/commondir files without checking them against the expected cache, so trustedEnv's later commondir comparison passes against the value just written. Before the change a missing record was rejected. The request deliberately chooses to trust worktrees from before the upgrade on this reasoning.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "serious",
+        "harmWhy": "The commondir/backlink check exists to stop a tampered Git admin directory being used as GIT_COMMON_DIR, and ARCHITECTURE.md:251-252 says worktrees with no record must fail closed; the change instead records whatever commondir Git reports and then trusts it, so the check passes for a different repository. This only happens if someone has rewritten the commondir file in the admin directory and no sidecar exists, which is deliberate tampering, not ordinary resume use."
+      }
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A restart between registration and logging leaves no migration event",
+      "file": "src/pipeline/engine.ts",
+      "line": 185,
+      "failureScenario": "The daemon terminates after recordWorktree writes the sidecar but before ctx.log persists the event. The scheduler requeues the interrupted run. On its next execution the existing sidecar suppresses the entire registration block, so the run can finish with zero recorded legacy worktree events despite having been migrated.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "!lstatSync(`${resolve(worktree)}.git-paths`, { throwIfNoEntry: false })\n    ) {\n      await recordWorktree(worktree);\n      ctx.log(`recorded legacy worktree: ${worktree}`);\n    }",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

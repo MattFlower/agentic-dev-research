@@ -1,0 +1,41 @@
+{
+  "report": "review-103.1",
+  "case": "review-103",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F9"
+      ],
+      "printed": "{\"duration_api_ms\":105669,\"stop_reason\":\"end_turn\",\"session_id\":\"5c6675ce-0fa7-4f0c-8a39-aa20d1839b9e\",\"total_cost_usd\":0.033168890000000006,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":84458,\"cache_read_input_tokens\":488289,\"output_tokens\":22786,\"output_tokens_details\":{\"thinking_tokens\":19305},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":84458,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":6313,\"cache_read_input_tokens\":95091,\"cache_creation_input_tokens\":1415,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1415},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":14,\"outputTokens\":22786,\"cacheReadInputTokens\":488289,\"cacheCreationInputTokens\":84458,\"webSearchRequests\":0,\"costUSD\":0.033168890000000006,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":19305,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":84458,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":10,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F1\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is\\\",\\\"source\\\":\\\"AGENTS.md:147\\\",\\\"other_reading\\\":\\\"Artifact downloads are a boundary where secret-bearing text leaves the process, so redacting every served artifact is required. Only the reserialization and ANSI stripping of unrelated artifacts would be excess, and the request never names the HTTP artifact endpoint.\\\",\\\"why\\\":\\\"http.ts:27-35 and 494 route every artifact through redactGateArtifact, which reserializes parseable JSON and strips terminal sequences from diff.patch, so unrelated artifacts change even with no credential present.\\\"},{\\\"key\\\":\\\"F2\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"runGates' observe redacts each split line before FailureExcerpts sees it (run.ts:74-76), so neither half of a two-line registered value matches, and finish() rejoins the halves into failures (failures.ts:44-53), while the request requires redaction to happen before excerpts are extracted.\\\"},{\\\"key\\\":\\\"F3\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The whole-stream redactGateStreams call (run.ts:87) removes the multiline value from the tail, but the per-line observer path feeding excerpts never sees it whole, so the stored failure excerpt keeps the full credential, which contradicts the request's redact-before-excerpt ordering.\\\"},{\\\"key\\\":\\\"F4\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The RunContext constructor applies redactGateData to the whole state (context.ts:306), which includes gatesConfig, and oneRound then executes that redacted command (engine.ts:1050 and 1098), so a restarted run runs a different command than the one that was checked.\\\"},{\\\"key\\\":\\\"F5\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"About 30 net source lines, plus tests.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"AGENTS.md:49 says to keep to the line budget and 'name any overrun in your report', so a counted overrun that is named is acceptable under the repo rules and the redaction-at-read-time additions are not automatically a defect.\\\",\\\"why\\\":\\\"The src diff is +94/-26 (about 68 net), and redaction also runs at serialize, RunContext, prompts, and renderReport, which is more than the single source-level redaction the request describes.\\\"},{\\\"key\\\":\\\"F6\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"http.ts:31-35 parses any artifact as JSON, so a plain-text implementer report of 9007199254740993 is reserialized as 9007199254740992, which the request does not call for and which changes stored text.\\\"},{\\\"key\\\":\\\"F7\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"redact them the same way, through the same helper.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"The request asks for the deploy tails to use the same helper and does not say the deploy process must load credentials; the registry is filled only by loadConfig (config.ts:182), which the deploy path does not call, so the code does what the request literally specifies.\\\",\\\"why\\\":\\\"main.ts dispatches deploy without loadConfig (main.ts:489-497), so registeredCredentials() is empty in that process and the deploy error keeps a configured key that the check printed.\\\"},{\\\"key\\\":\\\"F9\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"redact them the same way, through the same helper.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"The request specifies reuse of the helper for the deploy tails and says nothing about registering credentials in the deploy process, so the registry gap is outside the literal request.\\\",\\\"why\\\":\\\"Only the digest path calls loadConfig (main.ts:292-293) and the deploy path never registers the OPENROUTER key, so the redaction is a no-op in a fresh deploy process and the existing tests hide this by registering the key themselves.\\\"}]}\",\"ttft_ms\":3207,\"type\":\"result\",\"duration_ms\":107349,\"uuid\":\"5c58bea4-9962-412a-bb8e-433f61192f34\",\"ttft_stream_ms\":789,\"time_to_request_ms\":56,\"first_content_frame_ms\":789,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 108463,
+      "cost": {
+        "usd": 0.033168890000000006,
+        "inputTokens": 14,
+        "outputTokens": 22786,
+        "cacheReadTokens": 488289,
+        "cacheWriteTokens": 84458,
+        "models": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "open",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "open",
+    "F6": "one",
+    "F7": "open",
+    "F9": "open"
+  }
+}

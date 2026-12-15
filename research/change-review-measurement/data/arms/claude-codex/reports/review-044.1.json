@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244aa8a8c-612e-1",
+  "worktree": "~/tempest/change-review-eval/arms/claude-codex/work/review-044.1/repo",
+  "baseName": "main",
+  "base": "bd78fe2afc0482f8aa1800c9942f78fdc29b33aa",
+  "head": "a4ebed581bd8b361d9442b6b7de98b4df6274507",
+  "createdAtMs": 1796448357004,
+  "filesChanged": 18,
+  "additions": 1208,
+  "deletions": 26,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the diff together with the code around it: Router.decideRoute and route, the invoke loop in PipelineContext, the engine's implement and review callers that pass `prefer`, policy.ts, the HTTP and CLI wiring, the migration README, and the `eval policy` CLI, which consumes `factory.policy`. I could not run `bun run check` or the tests because plan mode allows only read-only actions, so every finding here comes from reading the code.",
+      "reported": 6
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the changes at a4ebed5 through routing, pipeline admission, chat, evals, persistence, the CLI, and the UI. I reproduced the review-target regression and the sticky-implementer restart mismatch with the Router and a fake tracker. `bun run check` stopped at lint because Biome was unavailable, so typechecking and the full test suite remain unverified.",
+      "reported": 15
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "`eval policy` now diffs against the effective policy, operator overrides included, so it reports changes `--write` will not make",
+      "file": "src/cli/eval.ts",
+      "line": 75,
+      "failureScenario": "`Factory.policy` is now `router.getPolicy()`, which includes the operator layer. The evals data endpoint returns `policy: this.policy`, and `eval policy` prints `policyDiff(data.policy, overlayPolicy(DEFAULT_POLICY, proposed))`. Suppose an operator override is active, for example `triage.default` set to `codex/luna` while subscription quota is low. The eval diff then shows `triage.default` changing from codex/luna to the eval value, as if writing the overlay would change live routing. In fact the operator layer keeps shadowing it. The diff no longer shows the real change to the reviewed overlay.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "get policy(): Policy {\n    return this.router.getPolicy();\n  }",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "`changedCells` is never cleared, so one edit drops sticky `prefer` for that cell until restart, even after a reset",
+      "file": "src/router/router.ts",
+      "line": 256,
+      "failureScenario": "The operator sets `implement.small` and later resets it, or a cell override is restored at startup from SQLite, which also calls `setPolicy` and marks the cell. From then on `edited` is true for that cell for every run. Suppose a run escalated (minTier) to a model outside the policy list, such as `claude/opus` reached through the 'any remaining catalog model' escalation, and `implementer` was saved. The next round routes with `prefer` set to that model. Because the model is not in the cell's groups, `preference` is set to undefined and `consider([c.prefer])` is skipped. The run silently falls back to the cell's first, weaker model. The operator never removed that implementer from the cell; it was never in it. The request asks for this only when \"the operator's new cell no longer contains a run's current implementer\".",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const edited =\n      this.changedCells.has(`${role}.${complexity}`) ||\n      (entry?.[complexity] === undefined && this.changedCells.has(`${role}.default`));\n    // A live edit can remove a saved target, including its explicit effort.\n    let preference = c.prefer ? identity(c.prefer) : undefined;\n    if (edited && !groups.some((g) => g.split(\"|\").some((id) => identity(id) === preference)))\n      preference = undefined;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F3",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Any edit to a review cell makes the router ignore finder and verifier targets that the review roster pins through `prefer`",
+      "file": "src/router/router.ts",
+      "line": 261,
+      "failureScenario": "The review engine passes `finder?.target` and `system.verifier?.target` as `prefer` (engine.ts call()). Suppose the operator edits, or edits and then resets, `review.medium` (or `review.default`), and a roster finder's target is not among the cell's groups. Then `preference` is dropped and `consider([c.prefer])` never runs. That finder and the verifier quietly run on the policy's top review model instead of the configured roster model. Panel diversity is lost with no warning.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (c.prefer && preference) consider([c.prefer]);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F4",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "An unrelated routing edit restarts provider wait budgets and loses queue position",
+      "file": "src/pipeline/context.ts",
+      "line": 539,
+      "failureScenario": "An implement call spends its wait budget on busy provider A and starts waiting for B. An operator edits `chat.default`. The global revision aborts the implement wait and clears its record of spent budgets, so it queues again for A with a full budget. Even reapplying an unchanged preference causes this. Repeated edits can indefinitely postpone an invocation without a deadline.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (revision.aborted) {\n        release?.();\n        busy.clear();\n        attempt--;\n        continue;\n      }",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "the reviewers disagree on how much it matters: a cosmetic or diagnostic cost"
+    },
+    {
+      "id": "F5",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Queued chat requests still invoke a model removed by a live edit",
+      "file": "src/concierge.ts",
+      "line": 263,
+      "failureScenario": "A chat request queues on the sole old chat provider. An operator moves the chat cell to an idle provider while the request waits. Concierge listens only to its timeout signal, so it can time out without trying the replacement, or acquire the old slot and call the removed model. The same stale selection survives an edit during chat preflight.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "const release = await tracker.acquire(\n        target.provider,\n        signal,\n        seconds === undefined ? undefined : seconds * 1000,\n      );",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F6",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A replacement implementer inherits the previous model's failed-round count",
+      "file": "src/pipeline/engine.ts",
+      "line": 795,
+      "failureScenario": "Model A fails one round, then a live edit moves the run to B. If B fails its first round, `roundsOnImplementer` reaches two because the live switch never resets it. The next round escalates past B after only one failure on B, contrary to the documented two failures on one model.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "ctx.state.roundsOnImplementer++;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F7",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Active quota alerts retain obsolete fallback advice after a routing edit",
+      "file": "src/router/runtime-policy.ts",
+      "line": 118,
+      "failureScenario": "An open dashboard has a quota alert recommending fallback B. An operator replaces B with C in the affected cell. Updating the router publishes a routing message but never refreshes the alert's stored routing description or publishes an updated alert. Connected consumers keep recommending B until another operation such as a route or an alerts GET refreshes it.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "this.router.setPolicy(merged);\n    this.store.publishRouting(change);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F8",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Routing unit tests read the developer's real config and create directories in their home",
+      "file": "test/runtime-policy.test.ts",
+      "line": 25,
+      "failureScenario": "The test creates an isolated temporary directory but calls `loadConfig()` without passing it. On a machine with a malformed personal config, these otherwise independent routing tests fail during setup. On a clean account, setup creates the real `~/.limitless` directory tree just to obtain reserve defaults.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const tracker = new ProviderTracker(PROVIDERS, store, loadConfig().reserves, {});",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F9",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "The Models page keeps showing obsolete routing policy after an edit",
+      "file": "ui/pages/Models.tsx",
+      "line": 19,
+      "failureScenario": "An operator leaves Models open and edits a cell from the CLI. The daemon sends a routing event, but the UI stream handler ignores that event and Models fetches the policy only on mount. Its routing table continues to show the old chain until the operator reloads or remounts the page.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "onMount(() => {\n    getModels()\n      .then(setCatalog)",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F10",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A persisted operator cell or `prefer` that names a later-retired model or provider makes the daemon fail at startup",
+      "file": "src/router/runtime-policy.ts",
+      "line": 23,
+      "failureScenario": "The operator sets `implement.small` to `codex/luna`. A later release retires `codex/luna` (adds it to REMOVED_MODELS) or removes a provider named in operator `prefer`. On restart, the RuntimePolicy constructor validates each stored row and throws, so the Factory constructor throws and `serve` never comes up. The rows live only in SQLite, so the person retiring the model cannot see them in review. The CLI `routing reset` cannot recover either, because it goes through the daemon API. The only fix is editing the DB by hand. In contrast, `routing/policy.json` is reviewed and changed in the same PR as the catalog.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "for (const row of store.routingCells()) {\n      const { role, cell } = this.entry(row.role, row.cell);\n      this.operator[role] = { ...this.operator[role], [cell]: this.groups(role, cell, row.groups) };\n    }\n    this.operatorPrefer = store.routingPrefer();\n    if (this.operatorPrefer !== null) this.validatePrefer(this.operatorPrefer);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F11",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Resetting all overrides can leave a partially reset policy in production",
+      "file": "src/cli/routing.ts",
+      "line": 49,
+      "failureScenario": "With two overridden cells and a runtime preference, `routing reset --all` commits the first DELETE before sending the others. A connection failure or daemon restart after that DELETE leaves the first cell reset and the others active. In-flight runs can observe the intermediate combination even when all requests eventually succeed.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "for (const cell of Object.keys(cells)) await api(cellPath(`${role}.${cell}`), { method: \"DELETE\" });\n      if (routing.operatorPrefer !== null) await api(\"/api/routing/prefer\", { method: \"DELETE\" });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F12",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Cancelling an obsolete selection leaves an uncalled model persisted as the implementer",
+      "file": "src/pipeline/context.ts",
+      "line": 665,
+      "failureScenario": "The implement path saves the selected model into run state before the final revision check. If a live edit arrives during that save and all replacement candidates are unavailable, the retry exits without overwriting the saved implementer. The invocation is marked cancelled, but run state still identifies the model that never ran as the current implementer.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "tried.pop();\n          busy.clear();\n          attempt--;\n          continue;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F13",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An out-of-range provider reset timestamp breaks the entire preview",
+      "file": "src/router/providers.ts",
+      "line": 393,
+      "failureScenario": "The harness parsers accept numeric reset times and multiply seconds by 1000 without checking the JavaScript Date range. A quota rejection carrying a sufficiently large future timestamp leaves ordinary routing able to skip the provider, but preview throws `RangeError` from `toISOString()` and returns HTTP 400 instead of listing the remaining candidates.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "(detailed ? `; exhausted until ${new Date(p.exhaustedUntil).toISOString()}` : \"\")",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F14",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A restart can restore the sticky implementer that an operator reset removed",
+      "file": "src/router/router.ts",
+      "line": 49,
+      "failureScenario": "A run uses `codex/luna` from an operator cell. The operator resets the cell, then the daemon restarts before the next implement round. The reset leaves no current override to reconstruct `changedCells`, so the saved Luna preference is reinserted. With the same restored policy and saved preference, I observed `claude/sonnet-5.5` before restart and `codex/luna@medium` afterward.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "private readonly changedCells = new Set<string>();",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F15",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Resetting a cell that has no operator override still writes a null→null history row, publishes SSE and invalidates routing",
+      "file": "src/router/runtime-policy.ts",
+      "line": 115,
+      "failureScenario": "The user runs `DELETE /api/routing/cells/triage/small`, or `routing reset triage.small`, when no operator entry exists. `setCell` still calls `writeRouting`, which appends a history row with old=null and new=null, publishes a `routing` SSE message and calls `router.setPolicy`. That aborts every in-flight admission, as described in the previous finding. The audit history fills with changes that never happened.",
+      "consequence": "nuisance",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "const change = this.store.writeRouting(`${role}.${cell}`, groups, this.note(note), by);\n    this.operator = next;\n    this.router.setPolicy(merged);\n    this.store.publishRouting(change);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F16",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A custom catalog entry can make a retired model ID pass operator validation",
+      "file": "src/router/targets.ts",
+      "line": 31,
+      "failureScenario": "Provider configuration can add a model with local ID `fable` under `claude`, producing the retired ID `claude/fable`. The operator PUT delegates to a resolver that checks the retirement map only when catalog lookup fails. With that configuration the PUT succeeds and persists the retired ID instead of rejecting it with its retirement reason.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "const model = lookup(parsed.modelId);\n  if (!model) {\n    const removed = REMOVED_MODELS.get(parsed.modelId);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2449ca00f-e5e3-c",
+  "worktree": "~/tempest/change-review-eval/arms/codex-antigravity/work/review-111.1/repo",
+  "baseName": "main",
+  "base": "26ddc362fb84c16a025ade392112d611e989e7ad",
+  "head": "b4db5c1a4ea7f941c072648b294d5c54f36ffd1d",
+  "createdAtMs": 1796447445007,
+  "filesChanged": 4,
+  "additions": 22,
+  "deletions": 9,
+  "reviewers": [
+    {
+      "agent": "Codex",
+      "summary": "I traced scratch environment construction through runConfined, both agent harnesses, and preview startup. I reproduced the zsh here-document failure with TMPPREFIX unset. Nested Seatbelt was unavailable in this session, so I could not run the positive confinement probe.",
+      "reported": 2
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed all four changed files, every call site in src/ and scripts/ that creates a private scratch directory or sets TMPDIR/TMP/TEMP, the agent and confinement environment builders (agentEnv, runConfined, runClaude, runCodex, startPreview), and the new/updated tests in test/sandbox.test.ts and test/scratch.test.ts. Did not run bun test, biome, tsc, or live Seatbelt/zsh probes because test and build execution is disallowed in this review.",
+      "reported": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "startPreview still hand-sets TMPDIR/TMP/TEMP to scratch without using scratchEnv or setting TMPPREFIX",
+      "file": "src/pipeline/preview.ts",
+      "line": 174,
+      "failureScenario": "Whenever startPreview runs for a repository with a [preview] configuration (including this repo's ui/ previews and test/preview.test.ts running inside confined gates), it creates a private scratch directory via createScratch(cwd) and overwrites HOME, TMPDIR, TMP, and TEMP to scratch, but does not call scratchEnv({ scratchDir: scratch }) or set TMPPREFIX. As a result, TMPPREFIX remains unset (causing zsh here-documents in preview build/seed/serve commands to write to /tmp/zsh* outside scratch, failing under confinement or escaping removeScratch cleanup), inherited from an outer environment's TMPPREFIX (such as a parent gate's scratch), or overridable via [preview].env.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "Object.assign(env, {\n      HOME: scratch,\n      TMPDIR: scratch,\n      TMP: scratch,\n      TEMP: scratch,\n      LIMITLESS_NO_SCHEDULER: \"1\",\n    });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "New confined zsh login-shell test inherits host ZDOTDIR, breaking when user zsh startup files print, write, or set TMPPREFIX",
+      "file": "test/sandbox.test.ts",
+      "line": 112,
+      "failureScenario": "When test/sandbox.test.ts runs on an unconfined macOS host where ZDOTDIR is set in process.env, agentEnv() preserves ZDOTDIR and runConfined only overrides HOME (not ZDOTDIR). Executing `/bin/zsh -lc` therefore sources `$ZDOTDIR/.zshenv`, `$ZDOTDIR/.zprofile`, and `$ZDOTDIR/.zlogin`: if those files set TMPPREFIX (e.g., to `$TMPDIR/zsh`), the `unfixed` case (`unset TMPPREFIX; /bin/zsh -lc ...`) succeeds instead of failing; if they print to stdout or fail when Seatbelt denies writes under `$ZDOTDIR`, the `fixed` case fails its exit-code or exact-stdout assertion.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const command = \"/bin/zsh -lc 'cat <<EOF\\nhere-doc\\nEOF'\";\n  const opts = { command, cwd: work, env: agentEnv() };\n  const fixed = await runConfined(opts);\n  expect(fixed.exitCode).toBe(0);\n  expect(fixed.stdout).toBe(\"here-doc\\n\");\n  const unfixed = await runConfined({ ...opts, command: `unset TMPPREFIX; ${command}` });\n  expect(unfixed.exitCode).not.toBe(0);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c3c73b6-17019-d",
+  "worktree": "~/tempest/change-review-eval/models/gemini-4-carbon-high/work/review-121.1/repo",
+  "repository": "~/tempest/change-review-eval/models/gemini-4-carbon-high/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "c5a291f100b4bec0a89963bb635d3e7785bf8fd5",
+  "head": "cf37afe9741869d1df22744365a01eb86e329309",
+  "createdAtMs": 1797112989238,
+  "filesChanged": 3,
+  "additions": 66,
+  "deletions": 8,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the full diff against the code around it: `inspectCi` and `ciDecision` in `src/integrations/ci-classifier.ts`, `awaitCi`, `ciWake`, `observe` and `process` in `src/land/queue.ts`, the poller's `ciDecision` call in `src/integrations/github-poller.ts`, and the land-queue test helpers (`waitClock`, `tick`, `settle`, `waitWithoutClock`). I traced several cases: a lagging read of the approved head, an unrelated head, the poller path (which passes no approved SHA, so its behaviour is unchanged), recorded failures after an early `false` return, timer-based waits in the test, and whether each test variant fails without the change. I found no real defects. I did not run the tests because this session was read-only, so I checked the test's ordering by reading the code: one heartbeat timer is always pending, so `pending > 1` holds only once `ciWake` is armed after the decision.",
+      "reported": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed the diff in src/integrations/ci-classifier.ts, src/land/queue.ts, and test/land-queue.test.ts alongside all callers of ciDecision/headMoved (including startGitHubPoller, LandQueue.awaitCi, restart/resume paths, Store CI failure/head-version persistence, and subprocess execution in getGitHubPr/runProcess). The production head-lag logic in ci-classifier.ts and queue.ts handles lagging approved heads, unrelated moved heads, concurrent poller/land inspections, and restarts cleanly, while the new test introduces a 1-second busy-spin subprocess timing race. Live test execution, typechecking, and Biome lint could not be run because the review environment forbids running tests or builds.",
+      "reported": 1,
+      "model": "gemini-4-carbon-high"
+    }
+  ],
+  "request": "## Problem\nFollow-up to #448 / #449. After the landing queue pushes its own base merge, GitHub can briefly still report the approved head. #449 made every explicit head check in `awaitCi` (`src/land/queue.ts`) tolerate that lag, but one path still doesn't: when CI **fails** on the pushed merge and the transient-failure rerun preflight runs, `ciDecision` (`src/integrations/ci-classifier.ts:434`) returns `head_moved` for any head other than the pinned SHA, including the approved SHA, and `awaitCi` (`src/land/queue.ts:450`) treats `head_moved` as fatal. The entry then blocks with `head moved after approval` instead of waiting for GitHub to catch up and re-running the transient failure. A review reproduced it: failed CI on the pushed merge plus a lagging preflight read leaves the entry `blocked` where `waiting_ci` is expected.\n\nIt fails closed (it never merges), but a transient CI failure right after a base merge loses its one rerun.\n\n## Change\nLet the classifier's result distinguish \"the reported head is the approved SHA\" (lag: pending, no rerun requested yet) from \"some other head\" (blocks, as today), using the same rule as #449's `headMoved` helper. Keep one implementation of the rule.\n\n## Tests\n- Failed CI on the pushed merge with a lagging approved-head read stays `waiting_ci`, then reruns once when GitHub reports the pushed head.\n- A head that is neither still blocks with `head moved after approval`.\n- Each test fails without the change.\n\n## Budget\nSmall.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "New lag test races a 1s busy-spin wait against an unawaited gh pr view subprocess",
+      "file": "test/land-queue.test.ts",
+      "line": 1036,
+      "failureScenario": "Because advanceBase() makes pushedSha (pinned) differ from approved while ci = () => null leaves github_prs storing headRefOid: approved, LandQueue.land() updates the entry to state: \"waiting_ci\" (src/land/queue.ts:321) and immediately enters awaitCi -> this.observe() (src/land/queue.ts:645-646), which misses saved.head === sha and spawns getGitHubPr (a detached #!bun fake-gh subprocess that spawns /usr/bin/git rev-parse and triggers stopMarkedProcesses OS process scanning) without an injected client fake. waitFor(() => store.getLandEntry(entry.id)?.state === \"waiting_ci\") resolves on the next setImmediate turn while that subprocess is still starting, and the test immediately calls observe(1, pinned, \"FAILURE\", [\"network\"]) and enters waitWithoutClock(...), which busy-spins setImmediate under a hard 1,000 ms wall-clock deadline (Date.now() + 1_000). Under parallel test/gate CPU load (where test/land-queue.test.ts:29-30 notes subprocesses outlast 5 s), the initial getGitHubPr subprocess does not finish within 1,000 ms, so awaitCi never starts its second iteration to read pulls/1 (reads === 1) and waitWithoutClock fails expect(check()).toBe(true).",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "await advanceBase();\n    ci = () => null;\n    const entry = await queue().request({ target: pr.run.id });\n    await waitFor(() => store.getLandEntry(entry.id)?.state === \"waiting_ci\");\n    const pinned = store.getLandEntry(entry.id)?.pushedSha ?? \"\";\n    expect(pinned).not.toBe(approved);\n    workflow(pinned, 1, \"failure\");\n    let remote = approved;\n    let reads = 0;\n    github.responses.set(`repos/${SLUG}/pulls/1`, () => {\n      reads++;\n      return respond(200, { head: { sha: remote }, state: \"open\" });\n    });\n    observe(1, pinned, \"FAILURE\", [\"network\"]);\n    await waitWithoutClock(\n      () => reads === 1 && (clock.pending > 1 || store.getLandEntry(entry.id)?.state === \"blocked\"),\n    );",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

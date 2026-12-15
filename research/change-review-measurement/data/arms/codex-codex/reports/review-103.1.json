@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2445d8966-120e5-a",
+  "worktree": "~/tempest/change-review-eval/arms/codex-codex/work/review-103.1/repo",
+  "baseName": "main",
+  "base": "59d6b96eaf212077eaa206f9bea2cff7947c91a1",
+  "head": "c47b13fda68b37f105a46d9d1e72b7076c08dab5",
+  "createdAtMs": 1796443310438,
+  "filesChanged": 18,
+  "additions": 652,
+  "deletions": 37,
+  "reviewers": [
+    {
+      "agent": "Codex 1",
+      "summary": "I traced gate output through subprocess capture, confinement errors, retries, SQLite writes, land logs, deploy errors, prompts, and HTTP reads. Read-only Bun probes confirmed that a multiline credential survives in failure excerpts and that a cut inside terminal formatting can expose a credential suffix. I did not run the repository test suite. The change adds 68 net production lines against the requested budget of about 30.",
+      "reported": 12
+    },
+    {
+      "agent": "Codex 2",
+      "summary": "I traced gate output through subprocess capture, failure excerpts, coverage, persistence, retries, deploy, and the HTTP and prompt readers at c47b13f. Read-only Bun probes confirmed leaks involving multiline credentials, short credentials, and a runner cut inside terminal formatting. I did not run the integration suite, which creates files.",
+      "reported": 13
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "blocker",
+      "title": "The deploy CLI never initializes the credential registry",
+      "file": "src/cli/service.ts",
+      "line": 450,
+      "failureScenario": "An operator runs `limitless deploy` in a fresh process and a failing check prints a configured provider credential. The deploy branch in `main.ts` calls `svc.deploy` without loading config. Credential registration happens in `loadConfig` and is process-local, so the running daemon's registrations do not help. The deploy error contains the original value. The new deploy tests manually register it before invoking deploy.",
+      "consequence": "secret_leak",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "const { stdout, stderr } = redactGateStreams(res.stdout, res.stderr);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "A short credential printed on a line by itself survives in the stored tail",
+      "file": "src/gates/output.ts",
+      "line": 8,
+      "failureScenario": "A check prints a registered seven-character value followed by a newline. `redactCredentials` permits short values to match only the entire input. The line callback matches it, but the tail helper receives the whole stream including the newline, so it misses. `runOne` trims the newline afterward and stores the exact credential as `output`. This occurs even when the credential is the only line printed.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "redactCredentials(stripVTControlCharacters(output));",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F3",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Historical redaction cannot recognize credentials already split by the old tail cut",
+      "file": "src/gates/output.ts",
+      "line": 16,
+      "failureScenario": "An older release saved a 6,000-character gate tail beginning halfway through a registered credential. After upgrade, the artifact endpoint and resumed feedback pass that string to literal replacement. The stored suffix does not match the full credential and is still returned to the client or model. The legacy test seeds complete credentials, so it misses precisely the historical boundary case.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "if (typeof v === \"string\") return redactGateOutput(v);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F4",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "A runner cut inside terminal formatting can expose the rest of a credential",
+      "file": "src/gates/output.ts",
+      "line": 35,
+      "failureScenario": "A formatted credential crosses the 64,000-character runner boundary inside a long SGR sequence. The retained sequence lacks its introducer, so stripping VT controls leaves parameter text before the credential suffix. The fixed overlap can be spent entirely on those parameters. I confirmed that a synthetic credential ending in `private-value` retained that entire suffix in the final tail when trailing controls normalized away. The same logic handles stderr.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "stdout: redactGateOutput(stdout).slice(cuts.stdoutTruncated ? overlap : 0),\n    stderr: redactGateOutput(stderr).slice(cuts.stderrTruncated ? overlap : 0),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F5",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Failure excerpts reassemble multiline credentials after redaction",
+      "file": "src/gates/run.ts",
+      "line": 74,
+      "failureScenario": "A provider credential supplied through an environment variable contains a newline. A failing assertion prints the value on consecutive lines before its `(fail)` row. Each callback receives only one line, so neither matches the credential. `FailureExcerpts` then joins the lines and the complete credential is written to `GateResult.failures` and the gate event even though the independently redacted output tail is clean.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "line = redactGateOutput(line);\n    coverage.observe(line);\n    excerpts.observe(line);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F6",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Coverage path resolution can introduce a secret after the line was redacted",
+      "file": "src/gates/test-coverage.ts",
+      "line": 41,
+      "failureScenario": "A test reporter prints an absolute symlink path ending in `.test.ts`, followed by a passing row. The printed alias is clean, but its real target is under a checkout directory whose name contains a registered value. Coverage resolves the alias after line redaction and stores the target's relative path in `testCoverage.passedFiles`. The gate event, state, and cache receive that path verbatim.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "? relative(this.canonical(this.cwd), this.canonical(file))",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F7",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Sandbox startup errors forward raw stderr before a gate result exists",
+      "file": "src/harness/sandbox.ts",
+      "line": 194,
+      "failureScenario": "If the confinement launcher fails before the startup marker and its diagnostic contains a registered value, `runSandboxed` throws with the raw stderr. Execution never reaches `redactGateStreams`. On the land path the catch handler passes that message to `this.block`, persisting it as the entry's reason.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "`Write confinement payload did not start: ${result.stderr || result.exitCode}`,",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F8",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Artifact downloads rewrite unrelated files even when they contain no secrets",
+      "file": "src/server/http.ts",
+      "line": 33,
+      "failureScenario": "Downloading any pretty-printed JSON artifact now compacts it. JSON numeric literals beyond JavaScript's safe integer range can also change value during parsing and serialization. For non-JSON artifacts such as `diff.patch`, the fallback strips literal terminal controls from the patch. The endpoint previously returned the stored content verbatim, and callers can now receive a different patch or document from the one the factory recorded.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "return serialize(JSON.parse(content));\n  } catch {\n    return redactGateOutput(content);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F9",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A baseline cache hit can copy newly registered credentials into fresh records",
+      "file": "src/pipeline/engine.ts",
+      "line": 492,
+      "failureScenario": "A passing baseline caches output containing a value before it is registered as a provider credential. The operator reloads credentials on the same build, and another run hits the same baseline key. The cache hit returns the old result directly after context initialization. The engine copies it to the new run's baseline artifact, events, and state without applying the current registry.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "return cached;",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 2"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F10",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Resuming a run rewrites the trusted gate configuration",
+      "file": "src/pipeline/context.ts",
+      "line": 306,
+      "failureScenario": "A run checkpoints a base-defined gate command or protected-path pattern containing a string that matches a registered credential. After restart, the constructor replaces that string inside `gatesConfig` with `[redacted]`. The engine then executes the altered command or audits against the altered pattern, and the next save persists it. A previously protected path can cease to match solely because the daemon restarted.",
+      "consequence": "data_loss",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "this.state = redactGateData(this.state);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F11",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Review prompt normalization can erase the change being reviewed",
+      "file": "src/pipeline/prompts.ts",
+      "line": 388,
+      "failureScenario": "A review input includes a patch that changes a literal terminal color or reset sequence. Normalizing the entire input strips those sequences from the patch before it is placed in the prompt. The reviewer receives identical-looking removed and added lines for a real behavioral change. This also affects patches supplied to reviewers without repository tools.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "input = redactGateData(input);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F12",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The confinement regression test no longer requires detection outside the runner tail",
+      "file": "test/gates.test.ts",
+      "line": 1490,
+      "failureScenario": "In the 70,000-character case, the revised command prints the launch diagnostic a second time after the padding. A regression that scans only retained raw output and misses an early confinement error would now pass this test. The original command printed the diagnostic only before the padding.",
+      "consequence": "test_gap",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "run: `cat credential.txt; printf '%${padding}s' ''; cat credential.txt; exit 1`,",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F13",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The overlap cut can erase the entire useful diagnostic from a truncated stream",
+      "file": "src/gates/output.ts",
+      "line": 35,
+      "failureScenario": "A command emits more than 64,000 characters of terminal formatting and ends with a short plain error. After normalization only that error remains, but the helper drops up to the longest registered credential's length minus one from the normalized text regardless of its contents. If the diagnostic is shorter and has no recognized failure row, the failed gate is stored with no explanation.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "stdout: redactGateOutput(stdout).slice(cuts.stdoutTruncated ? overlap : 0),\n    stderr: redactGateOutput(stderr).slice(cuts.stderrTruncated ? overlap : 0),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F14",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Rollback can reverse the confinement verdict of a persisted result",
+      "file": "src/gates/run.ts",
+      "line": 102,
+      "failureScenario": "A check prints the confinement diagnostic with a color sequence interrupting a word. The new release records `confinementError: false` alongside a normalized tail containing the uninterrupted diagnostic. If the daemon rolls back and resumes this result, the previous release ORs the flag with a scan of the tail. It now classifies the same check as a confinement failure and can block a run or suppress its retry.",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "confinementError,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 2"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

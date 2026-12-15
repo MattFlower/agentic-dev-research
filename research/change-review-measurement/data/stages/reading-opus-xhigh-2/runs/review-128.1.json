@@ -1,0 +1,29 @@
+{
+  "report": "review-128.1",
+  "case": "review-128",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F3"
+      ],
+      "printed": "{\"duration_api_ms\":34964,\"stop_reason\":\"end_turn\",\"session_id\":\"0508f236-5129-442d-aba0-0421c81f7135\",\"total_cost_usd\":0.5703624,\"usage\":{\"input_tokens\":12,\"cache_creation_input_tokens\":53761,\"cache_read_input_tokens\":322732,\"output_tokens\":3784,\"output_tokens_details\":{\"thinking_tokens\":2028},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":53761,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1183,\"cache_read_input_tokens\":65315,\"cache_creation_input_tokens\":494,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":494},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":12,\"outputTokens\":3784,\"cacheReadInputTokens\":322732,\"cacheCreationInputTokens\":53761,\"webSearchRequests\":0,\"costUSD\":0.5703624,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2028,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":53761,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"Both findings rest on an open reading; here is the JSON.\\n\\n```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"Readers tolerate an unknown round kind.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"Tolerating an unknown kind means not throwing and returning the kind as data. The request says nothing about status wording. `mcp-status.ts` was not changed and never looks at `kind`: its zod schema reads only runId, status and createdAt, so it already called conflict rounds \\\\\\\"Review changes\\\\\\\". Describing a `ci` round is part of the CI fix rounds work, which the request puts out of scope.\\\",\\n      \\\"why\\\": \\\"I traced `mcp-status.ts:90-113`. The round label comes only from `round.status` and the round schema has no `kind` field, so conflict rounds were already shown as \\\\\\\"Review changes\\\\\\\" before this change. The finding wants status text that knows the kind, and the request doesn't ask for it.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is\\\\n  stored: logs, events, errors, PR comments, digests, MCP results, commit metadata, branch names\\\\n  and tags, and text sent to a model. The CLI harnesses redact agent events and invocation results,\\\\n  but process execution and event storage don't, and error and retry paths need it as much as the\\\\n  normal path (#318, #367, #394). It replaces registered credentials\\\\n  literally, so decode before you redact and redact before you truncate, or an encoded or cut-off\\\\n  secret slips through.\\\",\\n      \\\"source\\\": \\\"AGENTS.md:155-161\\\",\\n      \\\"other_reading\\\": \\\"`review_rounds.kind` is a value the factory writes itself: `'conflict'` or the column default `'review'` (`store.ts:1071` and `store.ts:1219-1220`), and a later release will write `ci`. It is not secret-bearing text and nothing ever decodes it. \\\\\\\"Decode before you redact\\\\\\\" covers text that is actually encoded. Redacting the literal kind in the engine error is enough, and the request asks readers to return the kind as data.\\\",\\n      \\\"why\\\": \\\"I traced the writers of `review_rounds.kind`: only factory code sets it, to fixed values. The engine now throws `Unsupported review round kind: ${redactCredentials(review.kind)}`. The finding is a defect only if the AGENTS.md decode-before-redact rule is stretched to cover a factory-written value that no consumer percent-decodes.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":2219,\"type\":\"result\",\"duration_ms\":36364,\"uuid\":\"c5cc2360-2345-4c2a-84f0-1edd69590295\",\"ttft_stream_ms\":739,\"time_to_request_ms\":53,\"first_content_frame_ms\":739,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 37479,
+      "cost": {
+        "usd": 0.5703624,
+        "inputTokens": 12,
+        "outputTokens": 3784,
+        "cacheReadTokens": 322732,
+        "cacheWriteTokens": 53761,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "open",
+    "F3": "open"
+  }
+}

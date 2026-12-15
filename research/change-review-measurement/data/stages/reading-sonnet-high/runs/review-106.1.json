@@ -1,0 +1,70 @@
+{
+  "report": "review-106.1",
+  "case": "review-106",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":74745,\"stop_reason\":\"end_turn\",\"session_id\":\"c05590d3-8465-43cc-95d5-8b0107172a08\",\"total_cost_usd\":0.5231352999999999,\"usage\":{\"input_tokens\":16,\"cache_creation_input_tokens\":90839,\"cache_read_input_tokens\":616473,\"output_tokens\":9810,\"output_tokens_details\":{\"thinking_tokens\":7382},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":90839,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1319,\"cache_read_input_tokens\":100025,\"cache_creation_input_tokens\":5161,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":5161},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":16,\"outputTokens\":9810,\"cacheReadInputTokens\":616473,\"cacheCreationInputTokens\":90839,\"webSearchRequests\":0,\"costUSD\":0.5231352999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":7382,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":90839,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":11,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The artifact route sends every artifact through JSON parse and re-serialize, or control-stripping if it isn't JSON, so non-gate content such as `diff.patch` and large integers changes, and no passage asks for or permits that.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"Any field containing the literal `[redacted]` is now withheld, including ordinary text, which nothing requires; fields holding a registered credential were already withheld before, so the finding's \\\\\\\"previously kept\\\\\\\" is wrong for those but right for ordinary mentions of the marker.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The stream redactor sees value plus newline, which fails the whole-value match, and the later `trim()` stores exactly the credential, a string `redactCredentials` itself would replace and the request says must not be stored.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The diff adds HTTP-wide, run-state, report and privacy-filter rewrites on top of the stream redactor, well past the request's single redaction point and roughly 30 lines; some stream handling is arguably needed for cut secrets, but not the rest.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"Each stream holds back up to the longest credential variant minus one character until more output or EOF, while both feed the same stateful coverage and excerpt parsers, so records can be reordered; this is a fault in the code's own logic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"With `limitless-started` registered, the stream redactor rewrites the startup token line before `runSandboxed` compares it with the raw token, so `started` stays false and it throws `ConfinementError`.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The `RunContext` constructor redacts every string in the loaded state, including `gatesConfig` commands and `worktreePath`, and the engine then executes and uses those rewritten values.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The digest reads runs over HTTP, where the full prompt is now masked but the clipped title fragment isn't, so the title no longer matches the prompt's first 80 characters and is printed with `truncated` false.\\\"\\n    }\\n  ]\\n}\",\"ttft_ms\":3097,\"type\":\"result\",\"duration_ms\":76483,\"uuid\":\"f9aedab5-b3a5-46e4-8f7c-ed917c16b482\",\"ttft_stream_ms\":481,\"time_to_request_ms\":41,\"first_content_frame_ms\":481,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 78140,
+      "cost": {
+        "usd": 0.5231352999999999,
+        "inputTokens": 16,
+        "outputTokens": 9810,
+        "cacheReadTokens": 616473,
+        "cacheWriteTokens": 90839,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F14",
+        "F15"
+      ],
+      "printed": "{\"duration_api_ms\":40578,\"stop_reason\":\"end_turn\",\"session_id\":\"a5624ecd-e18d-42da-9167-ca9e212b9233\",\"total_cost_usd\":0.34250420000000004,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":67462,\"cache_read_input_tokens\":143742,\"output_tokens\":5827,\"output_tokens_details\":{\"thinking_tokens\":4350},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":67462,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1718,\"cache_read_input_tokens\":71947,\"cache_creation_input_tokens\":7562,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":7562},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":6,\"outputTokens\":5827,\"cacheReadInputTokens\":143742,\"cacheCreationInputTokens\":67462,\"webSearchRequests\":0,\"costUSD\":0.34250420000000004,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":4350,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":67462,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F9\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The artifacts route (src/server/http.ts:490-495) passes every artifact through `redactGateArtifact`, and `redactGateData` adds `confinementError` to any parsed object with `ok` and a string `output`, so non-gate JSON is altered whatever the request is taken to mean.\\\"},{\\\"key\\\":\\\"F10\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"With `redactOutput`, each stream holds back its own tail of characters before line splitting while both feed one `FailureExcerpts`, so a stdout diagnostic that arrived first can be delivered after a stderr failure has been finalized, a loss that depends on no wording in the request or docs.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"For a long run of `a` with the secret `aaaaaaaa`, the loop in src/util/proc.ts moves `cut` back 7 characters at a time until it reaches 0, so nothing is emitted and `pending` grows without bound, outside the tail limit.\\\"},{\\\"key\\\":\\\"F12\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The `deploy` branch of src/cli/main.ts never calls `loadConfig`, which holds the only `registerCredential` call (src/config.ts:182), so in that process the redaction the request requires for the deploy error has no credentials to match.\\\"},{\\\"key\\\":\\\"F14\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"Neither the `deploy` entry nor src/cli/service.ts loads config, so both redaction passes in `gates()` run against an empty registry and a configured provider key reaches the thrown error, which the request plainly requires to be redacted.\\\"},{\\\"key\\\":\\\"F15\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"// Substring matches require at least 8 characters to avoid redacting common short strings.\\\",\\\"source\\\":\\\"src/util/proc.ts:624\\\",\\\"other_reading\\\":\\\"A credential under 8 characters is deliberately redacted only when the whole text given to the helper equals it, so `abc` within the stream `abc\\\\\\\\n` is an intentionally unredacted substring match, even though the later trim leaves only `abc` in the stored output.\\\",\\\"why\\\":\\\"The stream is redacted as `abc\\\\\\\\n`, which the short-secret rule leaves alone, and src/gates/run.ts then trims it to `abc` without redacting again before storing it.\\\"}]}\",\"ttft_ms\":3589,\"type\":\"result\",\"duration_ms\":41762,\"uuid\":\"05de8834-2256-44fc-ae3b-72dd257ead2d\",\"ttft_stream_ms\":454,\"time_to_request_ms\":43,\"first_content_frame_ms\":454,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 42882,
+      "cost": {
+        "usd": 0.34250420000000004,
+        "inputTokens": 6,
+        "outputTokens": 5827,
+        "cacheReadTokens": 143742,
+        "cacheWriteTokens": 67462,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F10": "one",
+    "F11": "one",
+    "F12": "one",
+    "F14": "one",
+    "F15": "open",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "one",
+    "F8": "one",
+    "F9": "one"
+  }
+}

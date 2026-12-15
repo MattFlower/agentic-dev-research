@@ -1,0 +1,37 @@
+{
+  "report": "review-070.1",
+  "case": "review-070",
+  "runs": [
+    {
+      "asked": [
+        "F24",
+        "F25",
+        "F27",
+        "F29",
+        "F30",
+        "F31"
+      ],
+      "printed": "{\"duration_api_ms\":22712,\"stop_reason\":\"end_turn\",\"session_id\":\"a9e57324-763e-4ed3-b062-6e11701bd79c\",\"total_cost_usd\":0.3139846,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":67519,\"cache_read_input_tokens\":128466,\"output_tokens\":3105,\"output_tokens_details\":{\"thinking_tokens\":1668},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":67519,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1841,\"cache_read_input_tokens\":62742,\"cache_creation_input_tokens\":16824,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":16824},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":6,\"outputTokens\":3105,\"cacheReadInputTokens\":128466,\"cacheCreationInputTokens\":67519,\"webSearchRequests\":0,\"costUSD\":0.3139846,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1668,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":67519,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Every MCP approval or change request is attributed to `human` or `ui`, which makes the audit trail and feed text wrong, but I found no land or approval check that reads either value.\\\"},{\\\"key\\\":\\\"F25\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A webhook secret or Discord bot token would be printed into an agent session, but only if that value had already ended up in a question or error text.\\\"},{\\\"key\\\":\\\"F27\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The full webhook signing secret, which setup output masks, can reach the agent through the session-start hook when an open question quotes it.\\\"},{\\\"key\\\":\\\"F29\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Nearly all of a credential or private string can be printed into an agent session, but only when it straddles the feed's title or summary cut-off.\\\"},{\\\"key\\\":\\\"F30\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It takes a private string inside a land reason, and it goes to a local MCP agent that can already get the same text from the feed, while the documented private-string block covers publication.\\\"},{\\\"key\\\":\\\"F31\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Passing a bare PR number that exists in two repositories can queue, and irreversibly merge, an approved PR in the repository the caller did not mean.\\\"}]}\",\"ttft_ms\":2399,\"type\":\"result\",\"duration_ms\":23872,\"uuid\":\"3bde4e26-a8e3-4272-aaf4-97f5a0a9b833\",\"ttft_stream_ms\":490,\"time_to_request_ms\":40,\"first_content_frame_ms\":490,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 24947,
+      "cost": {
+        "usd": 0.3139846,
+        "inputTokens": 6,
+        "outputTokens": 3105,
+        "cacheReadTokens": 128466,
+        "cacheWriteTokens": 67519,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F24": "limited",
+    "F25": "serious",
+    "F27": "serious",
+    "F29": "serious",
+    "F30": "limited",
+    "F31": "serious"
+  }
+}

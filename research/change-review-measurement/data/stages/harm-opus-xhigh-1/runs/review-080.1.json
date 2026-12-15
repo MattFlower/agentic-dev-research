@@ -1,0 +1,29 @@
+{
+  "report": "review-080.1",
+  "case": "review-080",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":34299,\"stop_reason\":\"end_turn\",\"session_id\":\"856c90ac-b425-4ad9-8f84-132f533766f0\",\"total_cost_usd\":0.5582811999999999,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":56134,\"cache_read_input_tokens\":191586,\"output_tokens\":3543,\"output_tokens_details\":{\"thinking_tokens\":2346},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":56134,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":497,\"cache_read_input_tokens\":63933,\"cache_creation_input_tokens\":4249,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4249},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":8,\"outputTokens\":3543,\"cacheReadInputTokens\":191586,\"cacheCreationInputTokens\":56134,\"webSearchRequests\":0,\"costUSD\":0.5582811999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2346,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":56134,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":7,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F1\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"Before this change, any executable file needed a binary allowance; now a hand-made executable with no NUL bytes and no known header, such as a 2-byte DOS .COM file, gets past the binary-content audit with no allowance. Ordinary native executables (ELF, Mach-O, PE) contain NULs or match the header check in src/gates/media.ts, so they are still blocked, and only someone building such a file on purpose gets through.\\\"},{\\\"key\\\":\\\"F2\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"An executable text script named like an image (render.PNG) is wrongly blocked as binary content, which the base revision also did. The user sees the block and can grant `--allow binary` or rename the file, and the case needs an unusual mix of an image suffix, the executable bit and text contents.\\\"}]}\\n```\",\"ttft_ms\":1832,\"type\":\"result\",\"duration_ms\":35355,\"uuid\":\"c42cb388-e6f6-4e37-8d85-ab7550048552\",\"ttft_stream_ms\":498,\"time_to_request_ms\":39,\"first_content_frame_ms\":498,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 36721,
+      "cost": {
+        "usd": 0.5582811999999999,
+        "inputTokens": 8,
+        "outputTokens": 3543,
+        "cacheReadTokens": 191586,
+        "cacheWriteTokens": 56134,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "serious",
+    "F2": "limited"
+  }
+}
