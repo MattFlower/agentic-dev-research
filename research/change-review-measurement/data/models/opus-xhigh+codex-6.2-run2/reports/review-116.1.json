@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a27b3ed396-3ecd-e",
+  "worktree": "~/tempest/change-review-eval/models/opus-xhigh+codex-6.2-run2/work/review-116.1/repo",
+  "repository": "~/tempest/change-review-eval/models/opus-xhigh+codex-6.2-run2/work/review-116.1/repo",
+  "baseName": "main",
+  "base": "ca74b1884a0dcdd5c10d3653da013f3420f1433e",
+  "head": "76617c43a4e405afa4d94ddbe5f7c13d43aa9ae4",
+  "createdAtMs": 1797364311434,
+  "filesChanged": 1,
+  "additions": 11,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the diff in test/land-queue.test.ts against the base, the queue's stop()/process() path in src/land/queue.ts, and the abort and termination path through runGates/runOne in src/gates/run.ts and runProcess in src/util/proc.ts. That path shows stop() waits for the gate's process tree to be terminated before it returns. So writing the release file right after stop() cannot let the killed check log \"end\", and both flaky assertions now hold deterministically; the other tests keep the release file from beforeEach and behave as before. I did not run the tests or the requested stop() mutation check, because this session is read-only.",
+      "reported": 1,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the fake gate through queue shutdown, restart, and test teardown. The release file prevents the original premature `end`, but the fixture retains the fixed sleep and introduces a timing-dependent assertion and a teardown problem. I did not run the tests or the mutation check because both require filesystem writes.",
+      "reported": 3,
+      "model": "gpt-6.2-astra",
+      "effort": "medium"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 1,
+    "model": "gpt-6.2-astra",
+    "effort": "medium"
+  },
+  "checker": "Claude",
+  "request": "## Problem\nTwo tests in `test/land-queue.test.ts` fail intermittently on Linux CI with one extra entry in the fake gate's log right after the queue stops:\n- \"stopping mid-check leaves a later entry unstarted\" (PR #433's CI, 2026-10-08), `expect(gateLog()).toEqual([\"start\"])` at line 581;\n- \"a restart during checking re-runs the checks from the start\" (PR #439's CI, run 37886446828, 2026-10-09), the same assertion at line 647.\n\nThe fake land check is `echo start >> gates.log; sleep 0.3; echo end >> gates.log` (line 76). Both tests wait until \"start\" appears, call `stop()`, and assert the log is still `[\"start\"]`, so they assume `stop()` interrupts the check within 0.3 s of the poll that saw \"start\". On a loaded runner the poll interval plus stop latency can exceed that, the check writes \"end\", and the assertion fails. This is a timing assumption in the test, not a land-queue defect: the tests' later assertions show a stopped check is re-run from the start.\n\n## Change\nMake the fake check wait for an explicit release instead of a fixed sleep: for example `echo start >> gates.log; while [ ! -e release ]; do sleep 0.05; done; echo end >> gates.log`, with the tests that need checks to finish creating the release file (immediately, or at the point they currently rely on the sleep). The two stop tests keep the check unreleased until after `stop()`, so \"end\" can only appear if `stop()` failed to interrupt it. Keep each test's other assertions as they are.\n\n## Tests\n- The two tests pass, and fail if `stop()` stops interrupting a running check (check by temporarily making `stop()` wait for the check to finish).\n- The other land-queue tests still pass with the release mechanism, without longer timeouts.\n\n## Budget\nTest-only, about 30 lines.\n\n## Out of scope\n- Changing the land queue's stop or resume behavior.\n- Raising timeouts or retrying tests.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "An already-released check still waits 300 ms",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "Ordinary tests create the release file before starting the queue, but every check sleeps before inspecting it. The three-entry test therefore spends at least 900 ms in fixed sleeps even though all three checks are released. The request explicitly called for replacing the fixed sleep with the release condition.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "`[gates]\\nchecks = [{ name = \"land\", run = \"echo start >> '${gateLogPath()}'; sleep 0.3; while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'\" }]\\n`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "Keep the overlap window even when the release file already exists.",
+        "source": "test/land-queue.test.ts:75",
+        "quoteFound": true,
+        "why": "Line 80, which the change rewrote, still runs `sleep 0.3` before polling for the release file, so each released check takes at least 300 ms and the three-entry test at line 335 spends at least 900 ms in sleeps; the request asked to wait for the release \"instead of a fixed sleep\", but the change's own comment at line 75 says the sleep was kept on purpose so overlapping checks stay visible (the never-checking-at-once tests at lines 331 and 744 rely on this), and the stop test's comment at line 686 depends on it too, so the author should decide.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "limited",
+        "harmWhy": "This only affects the test file: every run of the queue tests spends about 300 ms per check (at least 900 ms in the three-entry test) in a fixed sleep that the change's own comment says was kept on purpose, so the cost is slower tests, not a wrong result or a hidden failure."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "follow_up",
+      "severity": "major",
+      "title": "TOML decoding can make the gate poll the wrong release path",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "Input: An existing Unix temporary directory with TMPDIR set to `/tmp/land\\u0020checks`, where `\\u0020` is six literal characters.\ntest/land-queue.test.ts:49 creates the test root under the literal directory, and line 77 creates its release marker. Line 80 embeds the path verbatim in a double-quoted TOML string. src/gates/detect.ts:32 decodes `\\u0020` to a space before src/land/queue.ts:315 runs the check. The shell therefore tests for the marker under `/tmp/land checks/`.\nThe release predicate sees an absent marker even after the fixture creates it. Recreating the marker at line 687 or 760 cannot release a gate waiting on the decoded path.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "",
+      "rule": "",
+      "security": true,
+      "focused": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "it holds, and the code behaved this way before the change",
+      "check": {
+        "holds": "yes",
+        "cause": "before",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "detectGates parses `.limitless.toml` with Bun.TOML.parse (src/gates/detect.ts:32), which decodes `\\u0020` in a double-quoted string, so the release path would be decoded wrongly; but the gate log path at line 80 was already embedded the same way before the change, so that TMPDIR already broke the fake gate and every test that reads gates.log.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "limited",
+        "harmWhy": "It needs a TMPDIR containing a literal `\\uXXXX` sequence, which the gate-log path already broke before this change, and the result is a test fixture that hangs until the visible 30 s test timeout, with no effect on production code or data."
+      }
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "\"stopping mid-check\" detects a surviving check only through a fixed 800 ms real-time window",
+      "file": "test/land-queue.test.ts",
+      "line": 688,
+      "failureScenario": "Suppose a later change makes stop() return without killing the running check, leaving it orphaned. This test releases the check after stop() and then sleeps a fixed 800 ms on the real clock before asserting the log is [\"start\"]. The orphaned check must still finish the rest of its `sleep 0.3`, wake for a 50 ms poll, and spawn `echo`. On a loaded runner, the condition that caused the original flake, this can take longer than 800 ms. The assertion then still sees [\"start\"] and the test passes despite the regression. The check rests on a timing margin, which is the kind of fixed-sleep ordering the test guidance says to replace with readiness signals. It also adds 0.8 s to every run. The stop()-waits-for-the-check mutation the request names is still caught, by a hang and timeout, and the restart test also catches an orphaned check.",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "// A check that survived the stop would now finish its 0.3 s sleep and 50 ms poll and log \"end\".\n  writeFileSync(gateReleasePath(), \"\");\n  await Bun.sleep(800);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A non-interrupting stop leaves teardown waiting for the same unreleased gate",
+      "file": "test/land-queue.test.ts",
+      "line": 89,
+      "failureScenario": "With the requested mutation that makes `stop()` wait for the running check, both tests block before reaching their release-file write. After the 30-second test timeout, `afterEach` calls `stop()` again before releasing the gate or restoring shared state. The worker can keep the gate slot and poll until its default 900-second command timeout, interfering with subsequent tests as well as failing the intended one.",
+      "consequence": "crash",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "afterEach(async () => {\n  for (const q of queues) await q.stop().catch(() => undefined);\n  queues.length = 0;\n  gateSlots.setLimit(slots);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

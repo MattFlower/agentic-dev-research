@@ -301,6 +301,31 @@ skipped) or limited; and how it is reached (ordinary, unusual, deliberate).
 - Reach separated nothing and is not used.
 - Built in: serious findings come first under Ask first and say why. One sample, one checker run.
 
+## Codex model: GPT-6.2 Astra against 6.3 (2026-12-12 and 2026-12-15)
+
+Codex's own default moved from `gpt-6.2-astra` to `gpt-6.3-astra`, and Change Review followed it,
+since only Codex's effort was pinned. Each model reviewed the 17-case subset twice beside Claude
+(Opus 5.5 at `xhigh` reviewing and checking, Codex at `medium`), the second time as an exact repeat of
+the first. Every shown finding was judged by two judges (`data/models/opus-xhigh+codex-6.*`).
+
+| | 6.2 run 1 | 6.2 run 2 | 6.3 run 1 | 6.3 run 2 |
+|---|---|---|---|---|
+| Required defects shown (of 16) | 11 | 10 | 9 | 8 |
+| Required defects under Fix | 5 | 7 | 4 | 3 |
+| Required defects reported by anyone | 13 | 13 | 14 | 14 |
+| Fix judged genuine | 79% | 75% | 77% | 75% |
+| Serious defects under Fix | 14 | 15 | 12 | 14 |
+| Small defects the change brought, under Fix | 69 | 63 | 45 | 42 |
+| Judgement calls under Fix | 16 | 19 | 14 | 16 |
+| Findings shown | 210 | 218 | 169 | 162 |
+| Codex's findings (focused pass) | 208 (125) | 207 (119) | 186 (96) | 184 (87) |
+
+- The two runs agree: 6.2 shows 2 more required defects and puts more of them under Fix, with a Fix
+  list as clean. 6.3 reports about 10% fewer findings and a quarter fewer in the focused pass.
+- 6.3's reviews still report the required defects (14 of 16): fewer of them reach the shown lists.
+- Tempest now pins Codex's model to 6.2 for reviews, as it pins Claude's, so a new Codex default does
+  not change reviews before it is measured.
+
 ## Open
 
 - The intent check lifts the fix list to 66% to 75% genuine. The rest are judgement calls with no

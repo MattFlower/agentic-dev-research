@@ -1,0 +1,26 @@
+1 reviews to run, 1 at a time.
+review-073 #1: reviewed
+review-073   real  required 1 | under fix 0 shown 1 reported 1 || fix 9 shown 17 (at nothing known 16) withheld 22
+
+2 of 39 findings are matched to recorded defects by what they claim, the rest by where they point.
+Changes with known defects: 1 reviews
+  Required defects under Fix:        0/1 (0%)
+  Required defects shown at all:     1/1 (100%)
+  Required defects reported at all:  1/1 (100%)
+  Shown, at no known defect:         16.0 per review (16 in 1)
+Clean changes: 0 reviews
+  Reviews with anything under Fix:   n/a
+  Findings shown:                    n/a
+  Findings withheld:                 n/a
+Same severity for the same defect across repeats: n/a
+Findings, by what they turned out to be (2 of the 17 shown are judged):
+                                  Fix     Ask  Withheld
+  Serious defect                    1       1         1
+  Small defect                      0       0         0
+  Real, not from the change         0       0         0
+  Judgement call                    0       0         1
+  Not a defect                      0       0         0
+  Not judged                        8       7        20
+  Under Fix and a defect the change brought:  1/1 (100%) of those under Fix that are judged
+  Under Fix where there is no defect:         0/1 (0%) of those under Fix that are judged
+  Defects the change brought, not under Fix:  2/3 (67%) of those reported

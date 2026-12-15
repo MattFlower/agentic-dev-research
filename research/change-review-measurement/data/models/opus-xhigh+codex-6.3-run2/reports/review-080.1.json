@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a27b1de1cd-3ece-6",
+  "worktree": "~/tempest/change-review-eval/models/opus-xhigh+codex-6.3-run2/work/review-080.1/repo",
+  "repository": "~/tempest/change-review-eval/models/opus-xhigh+codex-6.3-run2/work/review-080.1/repo",
+  "baseName": "main",
+  "base": "76110f00624a6be06134b4cbc055d9da50ec4b62",
+  "head": "be989c1918e59ec995315c3d601c30cd2dcefb76",
+  "createdAtMs": 1797362068858,
+  "filesChanged": 2,
+  "additions": 18,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the new `binaryPaths` filter in `attributeInfo`, how `modeRequiresAllowance` is derived from `git diff --raw` in `diffSince`, the `eligible`/`inert` media check, and how `auditDiff` turns `binaryPaths` into findings. I traced renames, mode-only and type changes, LFS pointers at source and non-source paths, executable opaque binaries at non-media paths, and text at media paths. The only cases whose result changes are text, non-LFS files at non-media paths with the executable bit set or a mode-only change. Opaque content at any non-media path is still flagged by the `!inert` branch, because only media paths can ever be marked inert. I did not run the test suite.",
+      "reported": 1,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced executable additions, edits, mode-only changes, opaque binaries, and media exemptions through diffSince and auditDiff. The intended text-script cases are covered, but the change exposes a binary inspection bypass for filenames that cannot round-trip through UTF-8. I reviewed the code statically and did not run tests because they create temporary files.",
+      "reported": 1,
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 1,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "checker": "Claude",
+  "request": "#382 (d38da5e) set \\`modeRequiresAllowance\\` for every path whose new mode is 100755 and put it first in \\`binaryPaths\\`, so **any** edit to an executable text script (e.g. \\`scripts/land-pr.sh\\`) is reported as \\`[binary-content] … binary bytes, such as a NUL\\` and needs \\`Allow: binary\\`. #382's request and its test (\\`executable image additions and mode-only changes need a binary allowance\\`, all \\`.png\\`) are about executable *media* passing as inert. Run <run-id> (#376) spent three implementation rounds hunting NUL bytes that weren't there (verified: no NUL or control bytes; git's numstat treats the files as text).\n\nFix: the mode condition applies only to paths matching \\`INERT_MEDIA_PATH\\` (where it removes the inert-media exemption). Opaque binaries already need the allowance through the existing \\`!inert\\` branch; text files, executable or not, are diffed and reviewed like any other text.\n\nTests: new \\`text scripts may be executable, edited, added or chmodded without a binary allowance\\` (fails on main with 5 flagged paths, passes now); the existing executable-image test still passes; \\`test/git-integrity.test.ts\\` 188/188.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "Executable binary files without NUL bytes can now pass as text",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "Input: Add an executable file named pixel.ppm with Git mode 100755 and bytes 50 36 0a 31 20 31 0a 32 35 35 0a ff ff ff, a valid binary P6 PPM image containing one white pixel.\nsrc/git/repos.ts:561 sets modeRequiresAllowance because the new mode is 100755. At lines 773-792 Git reports numeric numstat counts because the blob contains no NUL, so raw includes pixel.ppm. Lines 831-841 retain it because neither the NUL/PDF checks nor src/gates/media.ts:74-84 recognize this binary format. At src/git/repos.ts:960 the new extension check fails because src/gates/audit.ts:112 excludes .ppm. Lines 961-963 also fail because the path remains in raw and is not an LFS pointer. The previous unconditional modeRequiresAllowance branch would have included it.\nThe audit accepts an executable binary image without a binary allowance or inert-media validation. Its invalid UTF-8 pixel bytes are also decoded lossily in the normal patch output at src/util/proc.ts:433.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "",
+      "rule": "",
+      "security": true,
+      "focused": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "The executable bit only matters where content would otherwise pass as inert media.",
+        "source": "src/git/repos.ts:958",
+        "quoteFound": true,
+        "why": "I traced a 100755 `pixel.ppm` holding no NUL bytes. Git's numstat counts it as text, so `textAt` puts it in `afterText.raw`: line 834 checks only for NUL and `%PDF-`, and `isForbiddenFormat` doesn't recognise PPM. That makes the second clause at lines 961-963 false. `.ppm` isn't in `INERT_MEDIA_PATH` (audit.ts:112), so the narrowed mode clause at line 960 is false too, and the file now passes without an allowance; before this change, `modeRequiresAllowance` alone flagged it. The change's own comment and the request (\"the mode condition applies only to paths matching `INERT_MEDIA_PATH`\") say this narrowing is deliberate. One caveat: the request also says opaque binaries \"already need the allowance through the existing `!inert` branch\", and that isn't true for binaries without NULs, so whether to close the gap is the author's call.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "serious",
+        "harmWhy": "The binary-content audit is a security check, and before this change it blocked any executable opaque file without NULs and with a non-image extension (for example a 100755 `pixel.ppm`); it now lets that file through with no binary allowance, while the patch shows the invalid bytes only as lossy text, though such a file only appears when someone crafts it (real binaries contain NULs or match `isForbiddenFormat`), and the same file without the executable bit already passed before the change."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "When an executable image is blocked, the finding blames binary bytes instead of the file mode",
+      "file": "src/gates/audit.ts",
+      "line": 286,
+      "failureScenario": "An implementer adds a valid PNG with mode 100755, or chmods text saved under a `.png` name. The mode check still puts the path in `binaryPaths`, and `auditDiff` reports it with the only binary message it has: binary bytes, such as a NUL, hide the content. Valid PNGs normally pass as inert, and the text file has no NUL at all, so the implementer looks at the content for the cause. The real fix, dropping the executable bit, is never named. This is the same misdirection that cost run #376 three rounds, now limited to media paths.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "pre_existing",
+      "evidence": "detail: `${file}: binary bytes, such as a NUL, hide the content from review. ${allowHint(\"binary\")}`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "was there before this change",
+      "withheldAs": "pre_existing"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Executable binaries with non-UTF-8 filenames can escape the binary audit",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "On Linux, a change adds a 100755 binary containing NUL bytes whose filename contains an invalid UTF-8 byte and ends in .bin. The subprocess wrapper decodes Git's raw filename as UTF-8, replacing the invalid byte. The literal pathspec sent back to Git therefore selects no blob in the scratch index, leaving the path absent from matches. The previous unconditional mode check flagged this executable anyway. The new condition rejects its extension, and the content branch requires matches.has(path), so the audit reports neither binary content nor an inspection failure and permits the binary without an allowance.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&\n            (beforeText.text.has(from ?? \"\") || !inert.has(path))),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

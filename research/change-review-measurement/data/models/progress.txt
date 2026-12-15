@@ -37,3 +37,6 @@ harm-haiku-high exit 0
 harm-opus-xhigh-1 exit 0
 harm-opus-xhigh-2 exit 0
 questions done
+opus-xhigh+codex-6.3-run2 exit 0
+opus-xhigh+codex-6.2-run2 exit 0
+codex repeat done

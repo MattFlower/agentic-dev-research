@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a27b385417-3ece-e",
+  "worktree": "~/tempest/change-review-eval/models/opus-xhigh+codex-6.3-run2/work/review-121.1/repo",
+  "repository": "~/tempest/change-review-eval/models/opus-xhigh+codex-6.3-run2/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "1e92354ba97360aa3822be7a7ebf6fbd6e336511",
+  "head": "8d5c9c928fa42edd262aca055c40fd3fd7a8dfbe",
+  "createdAtMs": 1797363765973,
+  "filesChanged": 3,
+  "additions": 66,
+  "deletions": 8,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the full rerun preflight in `inspectCi` and `ciDecision`, the land queue's `awaitCi` and `ciWake`, the poller's `ciDecision` call, and the fake clock and GitHub helpers the new test relies on. I traced the lagging-approved-head, pushed-head and unrelated-head paths, including when an earlier failing check in the same inspection has already called needsFix or claimed a rerun, and the poller path (no approvedSha, so behaviour is unchanged). I worked through the test's wait conditions (the heartbeat timer plus the re-armed ciWake timer give pending > 1) and both variants should fail at the first waiting_ci expectation without the fix, but I did not run the tests because plan mode allows only read-only actions.",
+      "reported": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Codex",
+      "summary": "Reviewed the complete diff and traced the rerun preflight through the land queue, classifier, poller, and persisted rerun claims. The approved-head lag remains pending without consuming a rerun, while unrelated heads still block. Static inspection found no defects, and `git diff --check` passed. I did not execute tests because the review is read-only.",
+      "reported": 0,
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "request": "## Problem\nFollow-up to #448 / #449. After the landing queue pushes its own base merge, GitHub can briefly still report the approved head. #449 made every explicit head check in `awaitCi` (`src/land/queue.ts`) tolerate that lag, but one path still doesn't: when CI **fails** on the pushed merge and the transient-failure rerun preflight runs, `ciDecision` (`src/integrations/ci-classifier.ts:434`) returns `head_moved` for any head other than the pinned SHA, including the approved SHA, and `awaitCi` (`src/land/queue.ts:450`) treats `head_moved` as fatal. The entry then blocks with `head moved after approval` instead of waiting for GitHub to catch up and re-running the transient failure. A review reproduced it: failed CI on the pushed merge plus a lagging preflight read leaves the entry `blocked` where `waiting_ci` is expected.\n\nIt fails closed (it never merges), but a transient CI failure right after a base merge loses its one rerun.\n\n## Change\nLet the classifier's result distinguish \"the reported head is the approved SHA\" (lag: pending, no rerun requested yet) from \"some other head\" (blocks, as today), using the same rule as #449's `headMoved` helper. Keep one implementation of the rule.\n\n## Tests\n- Failed CI on the pushed merge with a lagging approved-head read stays `waiting_ci`, then reruns once when GitHub reports the pushed head.\n- A head that is neither still blocks with `head moved after approval`.\n- Each test fails without the change.\n\n## Budget\nSmall.",
+  "findings": [],
+  "notes": []
+}
