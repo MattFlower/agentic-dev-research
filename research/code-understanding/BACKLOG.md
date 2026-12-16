@@ -590,6 +590,13 @@ reading Matt Pocock's `teach`.*
 - **Idea:** an `example` block that traces one concrete input through the changed path: input → each stop (file:line)
   → output, before and after. Values come from **running** a test or script, captured with a command (the Showboat
   pattern), not typed in by the model. If nothing can be run, the block is labeled *inferred*.
+- **grsp, the branch taken (2026-12-16).** The same docs as #18. Each walkthrough block has
+  "a note, its code, and the branch that's taken." When a changed decision depends on an
+  input, a What if offers two or three values, and "Choosing another value re-routes the
+  rest of the chain." The docs say this "is reasoning over the code, not execution, and
+  it's labelled 'Based on reading the code.'" Not a value captured by a command. That is
+  this item's *inferred* label. Evidence: `vendor`. No user numbers on the pages read. The
+  step order is #19. See "Changes (2026-12-16 sweep)".
 - **Sources:** Litt's explain-diff has an "Intuition" section: "Use concrete examples with toy data… include example
   data" ([gist](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524)). Simon Willison's animated
   explanation made an algorithm "click" when a walkthrough didn't
@@ -880,6 +887,16 @@ reading Matt Pocock's `teach`.*
   Sonnet: about $0.80, $0.32 of it the analysis. Layers, sample values, the state diagram, ask-the-map,
   and the architecture map are #19, #4, #15, #6, and #7. Security and resilience are in the hand-off
   list. Evidence: `practitioner`, unverified. See "Changes (2026-12-07 sweep)".
+- **grsp, where they disagree (2026-12-16).** Native macOS app, open source, Apple silicon
+  and Intel ([site](https://grsp.app/), [docs](https://grsp.app/docs),
+  [changelog](https://grsp.app/changelog)). It checks a pull request out into a read-only
+  worktree and runs the Claude Code or Codex already signed in. No API keys. Changelog:
+  0.1.0 on 3 Oct 2026, 0.1.1 and 0.1.2 on 8 Oct 2026, 0.2.0 on 9 Oct 2026. The Gist puts
+  "Author says" next to "Code does", "with a callout when they disagree." The callout is a
+  description claim the code does not implement. This item lists changed files no author
+  quote explains. Evidence: `vendor`. No user numbers on the pages read. What's affected
+  is #21. The walkthrough is #19 and #4. Checked references are #11. Since you last looked
+  is #17. The Review tab is handed off. See "Changes (2026-12-16 sweep)".
 - **Why it helps:** A reviewer can see where the pull request's story and the diff disagree. That is the
   drive-by, and the file the description forgot. #5 records why a choice was made. This item records
   which changed files no stated intent covers.
@@ -1074,6 +1091,15 @@ reading Matt Pocock's `teach`.*
   surface the agent could not trace is a gap, not a guess. Mark each step verified or inferred. Verified
   means a separate pass checked that the cited lines support the step. Inferred carries the reason. A
   citation that is only a test does not count as verified.
+- **grsp, what's affected (2026-12-16).** The same docs as #18. "Every entry point whose
+  behaviour changes, and the ones the PR should have touched and didn't." Change status
+  (new, changed, unchanged, not covered) "comes from the diff", "never from the model."
+  The entry points the pull request should have touched and didn't are #7. Evidence:
+  `vendor`. No user numbers on the pages read. See "Changes (2026-12-16 sweep)".
+- **tldraw, old beside new (2026-12-16).** The same post as #11. Steve Ruiz, 30 Mar 2026,
+  [Text is not enough](https://tldraw.dev/blog/text-is-not-enough): a Cursor agent showed a
+  change "with the old approach on the left, the new approach on the right, and
+  annotations to highlight the key optimization." Evidence: `vendor`, weak.
 - **Sources:** Flowmaps pull-request previews, `vendor`, unverified
   ([previews](https://docs.flowmaps.ai/pull-requests/previews.md)). A preview compares each flow the
   pull request touches at the base and at the head. It reports steps added, removed, changed, or moved,
@@ -1114,6 +1140,17 @@ reading Matt Pocock's `teach`.*
   formatting, rename-only lines, and generated or vendored files. Report how many lines are left ("N of M lines
   to read"). Walk changed symbols from entry points down the call graph. Show which changed tests reach which
   changed functions, with the call path.
+- **Inside-out reading order (2026-12-16).**
+  [@vboykis](https://x.com/vboykis/status/2132853968422498530), 2026-12-15. fxtwitter on
+  2026-12-16: 79 likes, 19 bookmarks, 6 reposts, 8 replies. "Humans understand code from the
+  inside out (start with one method, increase complexity) but LLMs work top-down." Supports
+  offering that inside-out order as a choice, beside a top-down order. Garden's `layout` of
+  `top-down`, `bottom-up`, or `sandwich` is already in "Changes (2026-11-20 sweep)".
+  Bottom-up is the closest prior art. A different @vboykis post, the plain-English prompt,
+  is the 2026-12-14 sweep on #4. Evidence: `practitioner` with real `engagement`.
+  **Test, not run. Our own idea.** On one real multi-file pull request, produce the same
+  walkthrough top-down and inside-out, and time a reader answering the same three
+  `path:line` questions. The five-minute path is #19. See "Changes (2026-12-16 sweep)".
 - **Sources:** [perspica](https://github.com/sshah03/perspica) (MIT, Rust, beta). GitHub API on 2026-11-05:
   `stargazers_count` 41. The crates.io keyword `semantic-diff` lists the crate. Worked examples on the
   [homepage](https://sshah03.github.io/perspica/). pmndrs/react-three-fiber#4008 is "152 of 545".
@@ -1417,6 +1454,19 @@ reading Matt Pocock's `teach`.*
   neighbours. They never grade the change." Diagrams can be attached to a GitHub pull
   request or a GitLab merge request. The CLI runs deterministic layout-verification gates.
   Stars and the X post are on #7. Evidence: `vendor`. See "Changes (2026-11-26 sweep)".
+- **grsp, drop what fails (2026-12-16).** The same docs as #18. "Every reference the agent
+  returns is checked against the worktree. What fails is dropped." "The agent never
+  supplies code text." Evidence: `vendor`. No user numbers on the pages read. See
+  "Changes (2026-12-16 sweep)".
+- **tldraw MCP, a drawn flow (2026-12-16).**
+  [@tldraw](https://x.com/tldraw/status/2132869306639859825), 2026-12-15. fxtwitter on
+  2026-12-16: 22 likes, 10 bookmarks. "We asked an agent in Cursor to diagram the video
+  processing flow in a codebase. First, it read the codebase. Then it drew 54 shapes on a
+  tldraw canvas without leaving the chat, all using the tldraw MCP." Steve Ruiz, "Text is
+  not enough", 30 Mar 2026
+  ([blog](https://tldraw.dev/blog/text-is-not-enough)): "You can edit the canvas too—and
+  the agent can see your changes." Evidence: `vendor`, weak. Old beside new is #21. See
+  "Changes (2026-12-16 sweep)".
 - **Sources:** aictrl's explanation card, which keeps reviewer notes last and counts grounded against ungrounded
   claims ([blog, 2026-10-22](https://aictrl.dev/blog/understand-a-pull-request-before-you-review-it),
   [docs](https://aictrl.dev/docs/pr-explanations)). Evidence: `vendor`.
@@ -1800,6 +1850,14 @@ numbered item. Notes:
   `client-forbidden` (the token lacks `developer.billing.write`). The 0 was not re-counted.
   The proof tree, the unaccounted-for hunks, and "not a session dump" are on #11, #18, and
   #5, in "Changes (2026-11-20 sweep)". They are not this item.
+- **grsp, step-through (2026-12-16).** The same docs as #18. "Route, service, policy, write,
+  event. Each block has a note, its code, and the branch that's taken." The docs call it a
+  debugger for behaviour. The branch and the what-if values are #4. Evidence: `vendor`.
+  No user numbers on the pages read. See "Changes (2026-12-16 sweep)".
+- **Inside-out order (2026-12-16).** The same post as #8. Start at one changed method and
+  widen outward, as a choice beside a top-down order. Garden's `bottom-up` layout, in
+  "Changes (2026-11-20 sweep)", is the closest prior art. Evidence: `practitioner`. The
+  test is on #8.
 - **Walkthrough skill (2026-12-04).** [@o_kwasniewski](https://x.com/o_kwasniewski/status/2128492364553494715)
   is building a pull-request walkthrough that "highlights me the most important parts I need to check",
   rendering Pierre diffs as HTML in T3 Code (34 likes, 11 bookmarks, fxtwitter 2026-12-04).
@@ -2019,6 +2077,10 @@ numbered item. Notes:
   large review. This item remains the interdiff of hunks and notes since the last page. See #6 for the
   repo. Evidence: `vendor`.
 - **Test:** count re-read minutes on the second round across 5 feedback loops.
+- **grsp, since you last looked (2026-12-16).** The same app as #18. Changelog 0.2.0, 9 Oct
+  2026: point it at a commit, or at "everything since you last looked." "The commit message
+  stands in for the PR description." This item stays the interdiff of hunks and notes
+  since the last page. Evidence: `vendor`. See "Changes (2026-12-16 sweep)".
 - **Flyovers, re-render (2026-11-25).** The same product as #15 re-renders the walkthrough on new
   commits, so it does not drift from the branch. Evidence: `vendor`. See "Changes (2026-11-25 sweep)".
 - **CodeLens cache (2026-11-11).** Parses and descriptions are stored by content hash, so a later
@@ -2697,6 +2759,70 @@ is no `RESEARCH.md`. The draft header is unchanged. Notes:
 - Hand-off: Corgi's security page (trust boundaries, where sensitive data goes, who may do what)
   and resilience page (fault trees, timing axis, sandboxed probes). Review quality. Out of scope
   here.
+- Rank: unchanged. No new row.
+
+## Changes (2026-12-16 sweep)
+
+This section sits after the 2026-12-07 changelog and before the 2026-12-04 changelog. Open
+PR #62 inserts its 2026-12-09 changelog after the 2026-12-08 section and appends at the
+ends of #1, #3, #5, #7, #8, #11, #16, #18, #19, and #20. Open PR #64 inserts its 2026-12-10
+changelog after the 2026-12-03 section and appends on #1, #3, #6, #7, #8, #11, #15, #17,
+and #21, plus one hand-off line. Open PR #66 inserts its 2026-12-11 changelog between the
+2026-12-04 section and the 2026-12-08 heading, and inserts on #5, #8 (after LeadDev), #11
+(before Why it helps), and #19 (before Why it helps). Open PR #68 inserts its 2026-12-14
+changelog after the 2026-11-25 section, at the end of the file, and inserts on #4 before
+Why it helps, on #8 before the Qodo reading plan, on #11 before Back to the code, on #19
+before Test, and on #21 before Codex Capture. Open PR #70 inserts its 2026-12-15 changelog
+after the 2026-11-09 section and before the 2026-11-25 heading, and inserts on #7 after
+Nodeway, on #8 before LeadDev, on #11 between Glimpse and Graphify, and on #21 between
+Why it helps and Why it sits here. This sweep's lines sit clear of those anchors: #4, #8,
+#11, and #21 after each Idea bullet; #17 after Test and before Flyovers; #18 after the
+Corgi bullet; #19 after the Garden sources bullet. #7 is not edited. The cross-ref is on
+#21. The draft header is unchanged. There is no `RESEARCH.md`. Notes:
+[`notes/sweep-2026-12-16.md`](notes/sweep-2026-12-16.md).
+
+- #18 Intent map. grsp, native macOS app, open source
+  ([site](https://grsp.app/), [docs](https://grsp.app/docs),
+  [changelog](https://grsp.app/changelog)). Read-only worktree. "Runs on your Claude Code
+  or Codex subscription." No API keys. 0.1.0 on 3 Oct 2026, 0.1.1 and 0.1.2 on 8 Oct 2026,
+  0.2.0 on 9 Oct 2026. Gist: "Author says" next to "Code does", "with a callout when they
+  disagree." Evidence: `vendor`. No user numbers on the pages read.
+- #21 Before and after, and #7 blast radius. The same docs. "Every entry point whose
+  behaviour changes, and the ones the PR should have touched and didn't." Change status
+  comes from the diff, never from the model. The missed entry points are #7. #7's body is
+  unchanged.
+- #19 Five-minute path, and #4 worked example. The same docs. "Route, service, policy,
+  write, event. Each block has a note, its code, and the branch that's taken." A What if
+  offers two or three values and re-routes the chain. "Based on reading the code", not a
+  captured run. That is #4's *inferred* label.
+- #11 Grounded claims. The same docs. "Every reference the agent returns is checked
+  against the worktree. What fails is dropped." The agent never supplies code text.
+- #17 Since you last looked. 0.2.0 reviews a commit, or everything pushed to a branch
+  since you last looked. "The commit message stands in for the PR description." The item
+  stays the interdiff of hunks and notes since the last page.
+- #8 Lines to read, and #19. [@vboykis](https://x.com/vboykis/status/2132853968422498530),
+  2026-12-15. fxtwitter on 2026-12-16: 79 likes, 19 bookmarks, 6 reposts, 8 replies.
+  Inside-out order: start with one method, increase complexity. LLMs work top-down. Offer
+  the inside-out order as a choice. Garden's `bottom-up` layout, already in "Changes
+  (2026-11-20 sweep)", is the closest prior art. The 2026-12-14 sweep's @vboykis post is a
+  different status, on #4. Evidence: `practitioner` with real `engagement`.
+- #11 Diagrams, and #21 before and after. [@tldraw](https://x.com/tldraw/status/2132869306639859825),
+  2026-12-15. fxtwitter on 2026-12-16: 22 likes, 10 bookmarks. An agent in Cursor read a
+  codebase and drew the video-processing flow as 54 shapes on a tldraw canvas via the
+  tldraw MCP. Steve Ruiz, "Text is not enough", 30 Mar 2026: the canvas is editable and
+  the agent sees the edits, and a change can be shown with the old approach on the left
+  and the new approach on the right. Evidence: `vendor`, weak.
+- Test, not run. Our own idea, on #8. On one real multi-file pull request, produce the
+  same walkthrough top-down and inside-out, and time a reader answering the same three
+  `path:line` questions.
+- Hand-off. grsp's Review tab: AI findings, a verdict, post to GitHub. Code review. Not
+  added to the hand-off list.
+- Notes only. Molléri and Martini, "When Coding Outpaces Understanding: Making Cognitive
+  Debt Observable in AI-Driven SE", PROFES 2026, LNCS 17339, pp. 503–510, first online
+  28 Nov 2026
+  ([chapter](https://link.springer.com/chapter/10.1007/978-3-032-45954-1_33)). The
+  abstract argues for an "AI-induced comprehension gap" and to "treat understanding as a
+  deliverable". Position paper. The abstract reports no measurements. No item line.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-12-04 sweep)
