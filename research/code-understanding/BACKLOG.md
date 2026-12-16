@@ -2823,6 +2823,9 @@ Corgi bullet; #19 after the Garden sources bullet. #7 is not edited. The cross-r
   ([chapter](https://link.springer.com/chapter/10.1007/978-3-032-45954-1_33)). The
   abstract argues for an "AI-induced comprehension gap" and to "treat understanding as a
   deliverable". Position paper. The abstract reports no measurements. No item line.
+- Trial merges of #62, #64, #66, #68, and #70 into this branch were clean, including all
+  five on one throwaway. The throwaway was deleted. Nothing from those branches is in this
+  one.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-12-04 sweep)
