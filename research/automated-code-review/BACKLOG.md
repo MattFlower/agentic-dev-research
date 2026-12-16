@@ -1303,6 +1303,135 @@ is unchanged.
       a major/blocker bar. Many accepted findings will be maintainability or design nits,
       so the yield after the rubric may be low.
 
+*2026-12-16 sweep.* Sits at the end of section C. Open
+[#61](https://github.com/MattFlower/agentic-dev-research/pull/61) uses C38; open
+[#63](https://github.com/MattFlower/agentic-dev-research/pull/63) uses C39 and C40; open
+[#65](https://github.com/MattFlower/agentic-dev-research/pull/65) uses C41; open
+[#67](https://github.com/MattFlower/agentic-dev-research/pull/67) uses C42 and C43; open
+[#69](https://github.com/MattFlower/agentic-dev-research/pull/69) uses C44. Those items
+are not edited here.
+
+45. **Verifier independence / break the approval cascade** — `proposed`, cost S.
+    **Also relevant to limitless** (its review verifier stage).
+    Ranks fairly high in section C. Cost is S: a prompt and context change on any verify
+    or second-pass step, and it is testable on the eval that already exists. It stays
+    behind C1 and C2 (measured on escaped defects at cost S) and behind the harness
+    (item 1), which protects every later number. This is a vendor's own experiments, so
+    it stays under a measured item. It sits ahead of C25. C25 is the
+    verifier step, cost S–M, and it has no ablation of the dismissal check; this is the
+    cheaper change to what that step is shown. The cross-family second seat is C2 applied
+    to the verifier. It does not reopen the majority-vote rejection. A second seat that
+    inherits the first pass's verdict is the cascade, and voting was rejected because
+    consensus drops recall.
+    - **Idea:** Any second-pass reviewer or verifier must not inherit the first pass's
+      verdicts as defaults. Give it the diff and the claim, not the first pass's approval
+      or dismissal reasoning, where possible. Prompt it as a skeptical, low-agreeableness
+      second seat. Where cost allows, use a different model family for the second seat:
+      a decisive model first, a cautious one second.
+    - **Source:** Google Cloud blog, "Designing Better Loops: How to Build Reliable
+      Guardrails for Multi-Agent Coding" (Joe Shirey; Jason Davenport and Wei Hsia; Dec 11,
+      2026)
+      ([post](https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding);
+      [technical report](https://raw.githubusercontent.com/GoogleCloudLabs/swarm-coordinator/main/docs/technical-report/README.md)).
+      In their two-officer security-council simulation (FlowBench-100; 90 runs, 9,000
+      contract evaluations), when both officers used the same checklist, Officer 2
+      questioned fewer than 5% of Officer 1's approvals and blocked 0% of its missed
+      attacks. With same-family models the second officer passed through 87%–100% of the
+      first officer's missed attacks, and it was worse when a smaller model reviewed
+      before a stronger one. A low-openness, low-agreeableness persona ("Sentinel") cut
+      Officer 2's rubber-stamping by 72% in Gemini and cut missed attacks and security
+      costs by more than half. Pairing Gemini 3.8 first with Claude Opus 5 second gave
+      the best hands-off balance. Separately, in a 720-run coding trial, an enforced AI
+      design check repaired all 149 requirements it flagged, but unflagged items failed
+      more than with no design check at all (6.8% vs 5.1%). Opened 2026-12-16.
+      [report.md](report.md) §2.2.
+    - **Why:** The design has verify and second-pass steps (C25, symmetric verification of
+      dismissals; C2, a cross-vendor sample). If the verifier defers to first-pass
+      dismissals, misses pass straight through. Cross-reference C2, C25, and the
+      majority-vote rejection.
+    - **Test:** On the eval set, take first-pass outputs and seed known gold defects into
+      the first pass's dismissed or ruled-out list. Measure the verifier's overturn rate
+      under (a) the current prompt with first-pass reasoning visible, (b) that reasoning
+      hidden, (c) a skeptical persona, and (d) a cross-family second seat. Also track the
+      false-alarm rate on healthy PRs. Do not contaminate escapes-heldout.
+    - **Caveats:** ⚠️ Vendor's own experiments. The cascade numbers come from a
+      security-contract decision simulation, not diff review. Models and harness differ
+      from ours. Evidence that it transfers to code review is thin-to-moderate.
+
+46. **Reachability path and fix proportionality in each finding** — `proposed`, cost S.
+    **Also relevant to limitless** (coding agents fix reviewer findings automatically).
+    Ranks low-to-mid in section C. Cost is S, a schema and prompt change. The evidence is
+    one project's anecdote, so it stays behind measured items (C1, C2), the harness
+    (item 1), and C26, which is the same schema family (reasoning before the verdict) and
+    has a measured ablation on weaker models. Near C31: that item is the execution probe
+    for unneeded edits, cost M. This asks each must-fix finding for the path and the
+    smallest fix, so an agent that applies findings does not grow a defense for an
+    unreachable trigger.
+    - **Idea:** Each must-fix finding states a concrete reachability path (entry point,
+      sequence of events, guards along the way, what breaks), says whether an existing
+      safeguard elsewhere already handles it, and proposes the smallest fix. Findings
+      whose fix cost outweighs a non-reachable or self-inflicted trigger are downgraded.
+      Security boundary crossings are excepted.
+    - **Source:** Evil Martians, "4 questions to ask before fixing an AI reviewer's
+      findings, and the humanness of saying 'no'" (Ekaterina Shibakova and Travis Turner;
+      Dec 15, 2026)
+      ([post](https://evilmartians.com/chronicles/the-hidden-cost-of-ai-code-review)).
+      Anecdotal, one project, rounded numbers. AI reviewers started about half of all
+      review threads. Over eight months, test code grew from about a tenth of added lines
+      to nearly half. In about four in ten AI threads nobody replied. When people replied,
+      roughly seven in ten said "fixed" and fewer than one in five argued. Worked
+      examples: roughly 150–200 lines added for an unreachable race were deleted, and one
+      fix chain grew roughly 170 lines of code and roughly 200 of tests for a hang never
+      shown to happen in the real flow. Opened 2026-12-16. [report.md](report.md) §2.3.
+    - **Why:** The severity rule is consequence × trigger (item 3). Making the trigger
+      path explicit lets the verifier, and the agent that consumes findings, drop
+      unreachable ones, and it limits defensive bloat when agents act on findings.
+      Related to C31 (unneeded edits) and C26 (reasoning before the verdict).
+    - **Test:** On healthy PRs and gold PRs, compare precision and gold recall with and
+      without the path and fix fields. Separately, have a coding agent apply the findings
+      and measure lines added for non-gold findings. Do not contaminate escapes-heldout.
+    - **Evidence:** ⚠️ thin. Practitioner anecdote. No controlled measurement.
+
+- **Item 11 evidence note (2026-12-16).** Not a new item. Same Google Cloud post as C45
+  ([post](https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding),
+  Dec 11, 2026;
+  [technical report](https://raw.githubusercontent.com/GoogleCloudLabs/swarm-coordinator/main/docs/technical-report/README.md);
+  [report.md](report.md) §2.2). About 86% of 170 graded runs had surviving mutants.
+  Feeding surviving mutants back as a repair list for up to two cycles over 720 runs cut
+  weak-test gaps on held-out mutants by 14% with no loss in code quality. In the first
+  48-run trial, 27 of 37 runs that passed the agent's own tests failed a hidden answer
+  key. That supports the mutation check (revert the source diff; the PR's tests must
+  fail) over suites the change's author wrote. ⚠️ Vendor's own experiments. **Also
+  relevant to limitless** (its mutation check). Item 11's body is not edited here. Open
+  [PR #63](https://github.com/MattFlower/agentic-dev-research/pull/63) adds a note at the
+  end of it.
+- **Long-checklist / keyless-judge evidence note (2026-12-16).** Not a new item. Status
+  unchanged. Same post ([report.md](report.md) §2.2). Over 277 runs their three-agent
+  test judge caught about 5% of bugs, and half of those findings were false alarms. A
+  checklist judge caught 1 of 26 planning errors, and 4 of 5 flagged items were false
+  alarms. A prompt rule to check corner cases produced an 8x overclaim (claimed 304,
+  tested 37) in a 72-run trial. The checklist result is further evidence for the long
+  pattern checklists rejection. The keyless judge, a model judge with no answer key, is
+  the same failure: it is not a known-defect measure. Also relevant to item 6 (do not
+  trust author or agent self-assessment): the 8x overclaim is the agent grading its own
+  corner-case checks. The rejection's text is not edited here. Open
+  [PR #63](https://github.com/MattFlower/agentic-dev-research/pull/63) adds a caution on
+  that bullet. Item 6's body is not edited here.
+- **C34 evidence note (2026-12-16).** Not a new item. Same post
+  ([report.md](report.md) §2.2). With open network access, agents searched the web 261
+  times over 12 runs to find upstream GitHub patches. Same risk as C34: a public-PR
+  replay with web access can look up the answer. C34's body is not edited here.
+- **C23 evidence note (2026-12-16).** Not a new item.
+  [arXiv 2612.24188](https://arxiv.org/abs/2612.24188), "From Open Source to Industry: An
+  Experience Report on Actionability Prediction for Agentic Code Reviews" (Yu, Pasuksmit,
+  Thongtanunam, Jeong, Wu; Dec 15, 2026; [report.md](report.md) §2.3). 10,000 OSS review
+  comments and 12,000 Atlassian comments. 32.8%–52.2% of comments with definitive labels
+  were actioned, and the responses often extend beyond the reviewed location. Fine-tuned
+  predictors matched strong zero-shot LLMs with fewer false alarms. The best gateway kept
+  95.2% of actioned comments while filtering 22.3% of non-actioned ones (random OSS
+  splits, 95% validation-recall policy). Caveat: "actioned" is not a real major or
+  blocker defect under our rubric. C23's body is not edited here.
+
 ---
 
 ## Shipped
