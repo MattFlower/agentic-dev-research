@@ -70,6 +70,39 @@ review-stage working notes ("Notes"), and the approved labelling rubric ("Rubric
 
 ---
 
+## What is already built and measured: read before a sweep
+
+*Added 2026-12-17.* §0 below describes where things stood on 2026-10-31. Since then this report's
+design has been built and measured as **Tempest's Change Review** (`tempest review`) and ported to
+accelerate as the **`change-review` skill**. What was built, measured and dropped is in
+[Measuring Tempest's Change Review](../change-review-measurement/report.md), whose "Sources behind
+the design" table maps each decision to the section or backlog item here it came from. Before
+proposing an item, check whether it is below; new evidence for one is an evidence note on it, not a
+new item.
+
+**Built** (backlog items in brackets):
+- Two independent reviewers, Claude and Codex, findings unioned, no voting [item 2, C2].
+- Reviewers report consequence, trigger and origin; a fixed table sets severity [item 3].
+- Rules read from the base commit [C6]; reviewers never see the conversation that wrote the change
+  [item 6, C11]; the request is given, and an unmet requirement is a consequence [item 8, in part].
+- A focused Codex pass over the filters and output paths a change adds, which found 5 of 8 privacy
+  defects general review missed [related: C20, C38].
+- A checker that answers, per finding, whether it holds, whether the change caused it (or adds a new
+  route to older code), and whether something written says it is meant, with a quotation; and a
+  reading question for findings that hold only under one reading of the request [related: C13, C46].
+  Code places each finding in **Fix**, **Ask first**, **Follow-ups** or **withheld**.
+- Older problems offered as follow-ups the user decides on, remembered per repository [C8].
+- Each stage's model and effort pinned, cheaper settings taken only within the noise between two
+  runs [C27, C30]: Opus 5.5 at high, Haiku 5.5 for ordering Ask first, Codex on GPT-6.2 Astra at
+  medium.
+
+**Measured and dropped:** a verifier as the route to Must fix; two runs of one model as
+corroboration; Claude for the focused pass; Codex as the checker; Gemini 4 beside Claude; Fable as
+reviewer or checker; Sonnet or Haiku for the reading question; Codex on GPT-6.3 Astra.
+
+**Open there:** how much fixing a review's findings grows a change; judgement calls with no written
+intent that still reach Fix; pairing and matching past follow-up decisions, not measured.
+
 ## 0. Where accelerate starts
 
 - **There is no code-review skill in accelerate yet.** The repo (`MattFlower/accelerate@15bda99`)
