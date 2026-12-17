@@ -39,6 +39,8 @@ findings (§2.4). Opened 2026-12-11.*
 
 *Sweep 2026-12-15: preregistered auto-clear backtest (Amazon CRAFT, C44; §2.3), /eval-builder docs and JustMao hands-on (§2.4, item 1, C33, C43), PreMortem payoff judges (§2.4, C30). Opened 2026-12-15.*
 
+*Sweep 2026-12-16: verifier independence (Google Cloud "Designing Better Loops", C45; §2.2), reachability and fix proportionality (Evil Martians, C46; §2.3), actionability prediction (arXiv 2612.24188, C23; §2.3), Semgrep Preflight later-history replay (§2.5). Opened 2026-12-16.*
+
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
 
 *Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
@@ -49,7 +51,7 @@ findings (§2.4). Opened 2026-12-11.*
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -386,6 +388,40 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   Distinct from the rejected reproduce-or-drop filter, which only drops. The specialist
   sessions are the C16 cost/precision trade-off (PR #20), not this step.
 
+- *2026-12-16 sweep.* **Designing Better Loops**, *How to Build Reliable Guardrails for
+  Multi-Agent Coding*
+  [post](https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding)
+  (Joe Shirey; Jason Davenport and Wei Hsia; Google Cloud blog, Dec 11, 2026;
+  [technical report](https://raw.githubusercontent.com/GoogleCloudLabs/swarm-coordinator/main/docs/technical-report/README.md))
+  **[VB]**: a second reviewer that inherits the first pass's verdict rubber-stamps it.
+  In their two-officer security-council simulation (FlowBench-100; 90 runs, 9,000
+  contract evaluations), when both officers used the same checklist, Officer 2 questioned
+  fewer than 5% of Officer 1's approvals and blocked 0% of its missed attacks. With
+  same-family models the second officer passed through 87%–100% of the first officer's
+  missed attacks, and it was worse when a smaller model reviewed before a stronger one.
+  A low-openness, low-agreeableness persona ("Sentinel") cut Officer 2's rubber-stamping
+  by 72% in Gemini and cut missed attacks and security costs by more than half. Pairing
+  Gemini 3.8 first with Claude Opus 5 second, decisive model first and cautious one
+  second, gave the best hands-off balance. Separately, in a 720-run coding trial, an
+  enforced AI design check repaired all 149 requirements it flagged, but unflagged items
+  failed more than with no design check at all (6.8% vs 5.1%). About 86% of 170 graded
+  runs had surviving mutants. Feeding surviving mutants back as a repair list for up to
+  two cycles over 720 runs cut weak-test gaps on held-out mutants by 14% with no loss in
+  code quality. In the first 48-run trial, 27 of 37 runs that passed the agent's own
+  tests failed a hidden answer key. With open network access, agents searched the web 261
+  times over 12 runs to find upstream GitHub patches. Over 277 runs their three-agent
+  test judge caught about 5% of bugs, and half of those findings were false alarms. A
+  checklist judge caught 1 of 26 planning errors, and 4 of 5 flagged items were false
+  alarms. A prompt rule to check corner cases produced an 8x overclaim (claimed 304,
+  tested 37) in a 72-run trial. Backlog **C45**. The mutation numbers are an evidence
+  note on item 11. The web searches are an evidence note on **C34**. The checklist judge
+  and the keyless judge are a note on the long-checklist rejection and on item 6 (do not
+  trust author or agent self-assessment), not a new rejection. ⚠️ Vendor's own
+  experiments. The cascade numbers are a security-contract simulation, not diff review.
+  Models and harness differ from ours. Evidence that the cascade transfers to code review
+  is thin-to-moderate. **Also relevant to limitless** (its review verifier stage, and its
+  mutation check).
+
 - **Unblocked**, *Recall first: how we built Unblocked's Deep code review*
   ([blog](https://getunblocked.com/blog/recall-first-deep-code-review/), Kaihao Zhao, 2026-11-09)
   **[VB]** ⚠️ (opened 2026-11-12): harness-enforced changed-file coverage and one correction turn;
@@ -588,6 +624,29 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   ([changelog](https://github.blog/changelog/2026-11-17-track-copilot-code-review-outcomes-in-repository-insights/)).
   No accuracy data. Report-only. Relevant to how quality-review exposes effort and to the
   actioned-finding metric.
+- *2026-12-16 sweep.* **Actionability prediction**, *From Open Source to Industry: An
+  Experience Report on Actionability Prediction for Agentic Code Reviews*
+  [arXiv 2612.24188](https://arxiv.org/abs/2612.24188) (Yu, Pasuksmit, Thongtanunam,
+  Jeong, Wu; University of Melbourne and Atlassian; v1 2026-12-15) **[arXiv]**: 10,000
+  OSS review comments and 12,000 Atlassian comments. 32.8%–52.2% of comments with
+  definitive labels were actioned, and the responses often extend beyond the reviewed
+  location. Fine-tuned predictors matched strong zero-shot LLMs with fewer false alarms.
+  The best gateway kept 95.2% of actioned comments while filtering 22.3% of non-actioned
+  ones (random OSS splits, 95% validation-recall policy). Evidence note on **C23**, not
+  a new item. Caveat: "actioned" is not a real major or blocker defect under our rubric.
+  C23's body is not edited here.
+- *2026-12-16 sweep.* **Evil Martians**, *4 questions to ask before fixing an AI
+  reviewer's findings, and the humanness of saying "no"*
+  [post](https://evilmartians.com/chronicles/the-hidden-cost-of-ai-code-review)
+  (Ekaterina Shibakova and Travis Turner; Dec 15, 2026) **[X]**: anecdotal, one project,
+  rounded numbers. AI reviewers started about half of all review threads. Over eight
+  months, test code grew from about a tenth of added lines to nearly half. In about four
+  in ten AI threads nobody replied. When people replied, roughly seven in ten said
+  "fixed" and fewer than one in five argued. Worked examples: roughly 150–200 lines
+  added for an unreachable race were deleted, and one fix chain grew roughly 170 lines
+  of code and roughly 200 of tests for a hang never shown to happen in the real flow.
+  Backlog **C46**. ⚠️ Thin: practitioner anecdote, no controlled measurement. **Also
+  relevant to limitless** (coding agents fix reviewer findings automatically).
 - **Automated Code Review in Practice (Beko, Qodo PR-Agent)** [arXiv 2412.18531](https://arxiv.org/abs/2412.18531):
   73.8% of bot comments labelled resolved, but mean PR closure time rose from 5h52 to 8h20 and
   re-reviews after each fix became "redundant and unhelpful". Older model (GPT-4); one company. ⚠️
@@ -1454,6 +1513,17 @@ scaling agent systems [2512.08296](https://arxiv.org/abs/2512.08296).
   Table: Plain $0.29/checkpoint, 92.0% hidden tests, erosion 0.853; Conveyor rules $0.30, 90.3%, 0.843; + reviewer (can send back up to twice) $0.44, 91.4%, 0.850; tests first $0.31, 90.3%, 0.770.
   Author: +52% cost, no measurable gain, because the specs are detailed with worked I/O examples and the plain agent ran the program on its own in 89% of checkpoints; this does not transfer to rough specs.
   ⚠️ Thin: factory-loop outcome, not reviewer recall; single run; small n. **Also relevant to limitless** (factory loop; backlog item 8, acceptance claims from the request).
+
+- *2026-12-16 sweep.* **Semgrep Preflight**
+  [post](https://semgrep.dev/blog/2026/introducing-semgrep-preflight-ai-review/)
+  (Shelley Wu and Rohit Jayaram; Dec 15, 2026) **[VB]**: replayed on more than 3,500
+  merged OSS PRs at merge time, with no access to later commits, it reported over 220
+  findings, and maintainers fixed 128 of them in later PRs. Internally, 70% of commented
+  issues were resolved before merge. A second agent tries to disprove each finding.
+  Cross-repo context was pulled on about 1 in 5 PRs. Vendor numbers about its own
+  product. The later-history check is the same idea as Cloudflare's `later.py` (C39,
+  open [PR #63](https://github.com/MattFlower/agentic-dev-research/pull/63)); that item
+  is not edited here. Report note only, no backlog item.
 
 ### 2.6 Runtime facts for a Claude Code + Codex skill [doc]
 
