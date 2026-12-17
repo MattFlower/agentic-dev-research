@@ -589,6 +589,24 @@ reading Matt Pocock's `teach`.*
   constraint-by-constraint hints, and the struggle log as the learner profile. **Our own idea** for
   the test: run `/rederive` and teach-code v1 on the same area of accelerate, then compare how well
   the reader can explain the design a day later. The generative half is #1.
+- **codebase-explainer, map under the lesson (2026-12-15).** milad-ahmd/agent-skills, page dated
+  2026-12-11
+  ([page](https://milad-ahmd.github.io/agent-skills/skills/codebase-explainer/)).
+  `scripts/code_map.py` was opened on GitHub. It computes modules, entry points, hubs, cycles,
+  and orphans from the import graph and writes Mermaid, HTML, or JSON. `--focus` draws one
+  folder on the Mermaid diagram. `--max-edges` caps the edges. The page says the diagrams come
+  from the imports in the code, not from guessing at folder names. That computed map is a
+  skeleton a lesson can be built on. The model writes the prose. Evidence: weak. No usage data.
+  The graph half is #7. See "Changes (2026-12-15 sweep)".
+- **AI Council, re-check when the code moves (2026-12-15).** The
+  [wpnews page](https://wpnews.pro/news/show-hn-ai-council-code-graph-and-file-anchored-knowledge-for-coding-agents)
+  (published 2026-12-13) restates the
+  [README](https://github.com/ai-council-io/ai-council). Decisions, notes, and conventions sit
+  on code-graph nodes. Knowledge review checks an entry again when the code under it changes.
+  That is the same drift check as Intraview on this item. A search on 2026-12-15 did not open
+  a Hacker News thread, so the Show HN label is the page's title. Evidence: weak. No measured
+  outcome. See "Changes (2026-12-15 sweep)".
+
 - **Hierarchical context, notes only (2026-11-18).** The same paper as the pointer on #9. In silico.
   It varies how much of the function, class, and module hierarchy the model sees when it writes
   documentation. [arXiv 2611.18964](https://arxiv.org/abs/2611.18964). The arXiv comment says SBQS
@@ -1151,6 +1169,16 @@ reading Matt Pocock's `teach`.*
   latest commit on 15 Nov, with test files left out." The 87 s figure is vendor-reported.
   Evidence: `vendor`. Not a new row. See "Changes (2026-11-30 sweep)".
 
+- **codebase-explainer, the script draws the graph (2026-12-15).** The same skill as #3.
+  `scripts/code_map.py` builds the import graph. The page says the model narrates that graph
+  and must not add an edge the parse did not find. Same split as the Glimpse note above: code
+  computes the structure, the model does not hand-draw it. Evidence: weak. No usage data. See
+  "Changes (2026-12-15 sweep)".
+- **AdversaryPR, architecture map (2026-12-15).** The same post as #11. Animated architecture,
+  data-flow, and data-model maps of the change. The sample's architecture map names the callers
+  of the changed function (cart screen, orders API, reorder job). Evidence: `vendor`,
+  self-built, weak. The animation and the GIF claim are #15. See "Changes (2026-12-15 sweep)".
+
 - **Archify, one hop (2026-11-26).** `archify-pr` skill for Claude Code, Codex, and Cursor
   ([repo](https://github.com/tt-a1i/archify),
   [pr-review](https://github.com/tt-a1i/archify/blob/main/archify/references/pr-review.md)).
@@ -1211,6 +1239,12 @@ reading Matt Pocock's `teach`.*
   for human-review, and the before/after steps, are our synthesis. See "Changes (2026-12-04 sweep)".
 - **Why it helps:** Readers think in behavior, not files. A decision the agent made on the reader's
   behalf shows up as a behavior change, and that change is easy to miss in a diff.
+- **AdversaryPR, paths through the change (2026-12-15).** The same post as #11. The sample
+  lists each path through the changed function and marks it covered or missing. The spoken
+  summary states the behavior before the change: one failed charge ended the checkout. It is
+  not a base-and-head step list with `file:line` on each step. The coverage figure is an
+  estimate from reading. Nothing is run. That estimate is #8. Evidence: `vendor`, self-built,
+  weak. See "Changes (2026-12-15 sweep)".
 - **Why it sits here:** Cost M, the same band as #7. A v1 that lists the surfaces and writes the
   before/after steps is S–M. The evidence is weak, so this stays under #1 through #6 and #18, which
   already sit above the structural map. #7 says what the change is wired into. This row says what each
@@ -1292,6 +1326,12 @@ reading Matt Pocock's `teach`.*
   static, 5.000 structured, and 4.932 character (Table 4, N=44). The scores sit together. The study is
   about how a short snippet appears on screen. Evidence: `measured-RCT` (lab snippets). The item stays
   at this rank.
+  **AdversaryPR, read tests first (2026-12-15).** The same post as #11. Habits in the post,
+  before any tool: sketch the flow before reading line by line ("if you can't draw it, you
+  haven't understood it yet"), read the tests first, and check the pull request against the
+  current target branch. The sample's coverage table is one row per path, estimated by reading
+  the code and the tests in the diff. The page says no tests were run. Evidence: `vendor`,
+  self-built, weak. See "Changes (2026-12-15 sweep)".
   **LeadDev, where to look (2026-11-26).** Key takeaways on
   [The AI Code Review Report 2026](https://leaddev.com/the-ai-code-review-report-2026):
   26% "fully understand the AI code they review", and 68% "don't always know which changes
@@ -1615,6 +1655,25 @@ reading Matt Pocock's `teach`.*
   data, so diagram facts cannot be hallucinated.
   Source-available (FSL-1.1-ALv2). Self-described as early, macOS and Chromium only. First-party
   claims only. Evidence: `vendor`, unverified, low. See "Changes (2026-12-03 sweep)".
+  **AdversaryPR, findings on the flowchart (2026-12-15).** Curt P, DEV, 2026-12-13
+  ([post](https://dev.to/adversary/your-team-now-opens-prs-faster-than-it-can-read-them-59ci),
+  [repo](https://github.com/bugsworthai/adversary),
+  [sample](https://adversarypr.com/sample)). The author says he works on it, and that he has
+  no measured data on speed or learning. The post is marked AI-assisted. A flowchart of how
+  the changed code works, with each finding pinned to the step where it happens. On the
+  sample, a badge on a step jumps to the finding, and the finding cites a file and a line.
+  The sample is a made-up pull request. Evidence: `vendor`, self-built, weak. Animated maps
+  are #15 and #7. Paths are #21. The coverage estimate and the reading habits are #8.
+  Comments that ship a fix as a GitHub suggested change, and approve-before-post, are handed
+  to Code Review Research Bot. See "Changes (2026-12-15 sweep)".
+  **DeeplyClear, the tour ends in a question (2026-12-15).**
+  [page](https://www.deeplyclear.com/use-cases/understand-ai-generated-code). Vendor page.
+  Claims were not checked against a run. The Clarity Tour walks an animated mind map and ends
+  on the part to inspect. In the checkout-retry example, that part is the provider's
+  idempotency contract. The page says the map "gives you a focused question to take back to
+  the code." The prompt asks for file paths, and for assumptions marked apart from verified
+  facts. The page does not show a step opening a line in a repository. Evidence: `vendor`,
+  weak. The animation is #15. See "Changes (2026-12-15 sweep)".
   **Graphify** tags each edge `EXTRACTED` or `INFERRED`, and the hosted wiki has a "How we know" panel that
   links a claim to the source files it was written from. The wiki is rebuilt with each index
   ([post, 2026-10-14](https://graphify.com/blog/auto-generated-codebase-wiki)). GitHub API at
@@ -2176,6 +2235,15 @@ numbered item. Notes:
   checkout", 7 chapters). Evidence: `vendor`. Narrated video conflicts with the preference for
   skimmable, code-linked text. Worth testing only as this gated view. Re-render on new commits
   is #17. See "Changes (2026-11-25 sweep)".
+- **AdversaryPR, one step at a time (2026-12-15).** The same post as #11. Animated
+  architecture, data-flow, and data-model maps play the change one step at a time. The post
+  says a map can be saved as a GIF. The sample page, read 2026-12-15, shows those three maps,
+  a Play control on the summary, and Save PNG. A GIF file was not downloaded. Evidence:
+  `vendor`, self-built, weak. See "Changes (2026-12-15 sweep)".
+- **DeeplyClear, Clarity Tour (2026-12-15).** The same page as #11. An animated mind map of
+  the project, and a tour that walks the explanation one part at a time and ends on the
+  question to take back to the code. Evidence: `vendor`, unverified, weak. See
+  "Changes (2026-12-15 sweep)".
 - **Codex Capture (2026-12-08).** OpenAI plugin, launched 2026-12-07 20:27 UTC
   ([X](https://x.com/OpenAIDevs/status/2130036423755780118)). fxtwitter at 2026-12-08T13:34:38Z:
   5,144 likes, 303 reposts, 345 quotes, 284 replies, 2,502 bookmarks, 396,139 views. X API
@@ -3594,6 +3662,61 @@ so it can merge with open PR #13, which rewrites that header for the 2026-11-06 
   job is a rule on the decision log plus a lesson stop. A new number would shift the items PR #13 cites.
 - Left off the ranked list: Kiln's codebase-onboard line (0 likes, 25 views on the same mirror read).
   Already covered by the onboarding skills on #3.
+
+## Changes (2026-12-15 sweep)
+
+This section sits after the 2026-11-09 changelog and before the 2026-11-25 changelog. Open
+PR #62 inserts its 2026-12-09 changelog after the 2026-12-08 section and appends at the ends
+of #3, #7, #8, and #11. Open PR #64 inserts its 2026-12-10 changelog after the 2026-12-03
+section and appends at the ends of #15 and #21. Open PR #66 inserts its 2026-12-11 changelog
+between the 2026-12-04 section and the 2026-12-08 heading, and inserts on #8 after the
+LeadDev sentence. Open PR #68 inserts its 2026-12-14 changelog after the 2026-11-25 section,
+at the end of the file, and inserts on #3 after the hierarchical-context bullet. This sweep's
+lines sit above those anchors. The draft header is unchanged. There is no `RESEARCH.md`.
+Notes: [`notes/2026-12-15.md`](notes/2026-12-15.md).
+
+- #11 Grounded claims. AdversaryPR, Curt P, DEV, 2026-12-13
+  ([post](https://dev.to/adversary/your-team-now-opens-prs-faster-than-it-can-read-them-59ci),
+  [repo](https://github.com/bugsworthai/adversary),
+  [sample](https://adversarypr.com/sample)). The author says he builds it and has no measured
+  data. A flowchart of the changed code, with each finding pinned to the step where it
+  happens. On the sample, a badge jumps to the finding, and the finding cites a file and a
+  line. The sample is a made-up pull request. Evidence: `vendor`, self-built, weak.
+- #15 Animated explainer. The same post. Architecture, data-flow, and data-model maps play
+  the change one step at a time. The post says a map can be saved as a GIF. The sample page
+  showed Save PNG and a Play control. A GIF was not downloaded. DeeplyClear's Clarity Tour
+  is the other animated walk on this item
+  ([page](https://www.deeplyclear.com/use-cases/understand-ai-generated-code)). Vendor,
+  unverified, weak.
+- #7 Blast radius. codebase-explainer's `scripts/code_map.py` computes the import graph. The
+  model narrates it and must not add an edge the parse did not find. Same split as Glimpse.
+  AdversaryPR's architecture map names the callers of the changed function. Evidence: weak.
+- #21 Before and after. AdversaryPR's sample lists each path through the changed function,
+  covered or missing, and the summary states the behavior before the change. Not a
+  base-and-head `file:line` step list. The coverage number is an estimate. Nothing is run.
+- #8 Lines to read. The post's habits: sketch the flow before reading line by line, read the
+  tests first, check the pull request against the current target branch. The sample's
+  per-path coverage is estimated by reading. Nothing is run.
+- #3 teach-code. codebase-explainer's computed map (modules, entry points, hubs, cycles,
+  orphans) is a skeleton a lesson can be built on. Page dated 2026-12-11. No usage data. AI
+  Council anchors decisions and conventions to code-graph nodes and checks an entry again
+  when the code under it changes. Same drift check as Intraview. The
+  [wpnews page](https://wpnews.pro/news/show-hn-ai-council-code-graph-and-file-anchored-knowledge-for-coding-agents)
+  restates the [README](https://github.com/ai-council-io/ai-council). A Hacker News thread
+  was not opened. Evidence: weak.
+- #10 and #13 were not edited. AI Council's conventions are not a rules file the explanation
+  page must satisfy, and the source does not name who to ask. The re-check is the #3 note.
+- Notes only. Codeview, Show HN 2026-12-13
+  ([HN](https://news.ycombinator.com/item?id=50879844),
+  [repo](https://github.com/AbakahAlexander/codeview)). The HN page showed 2 points and 2
+  comments. The brief said 1 point. Local SCIP index. Open from entry points and expand
+  callers and callees. No backlog line.
+- Notes only. [@OmniConflux](https://x.com/OmniConflux/status/2132712701101027565), a reply
+  to @simonw. fxtwitter on 2026-12-15: 0 likes, 1 view. A recorded walkthrough gives a
+  reviewer something concrete to check against the spec. Weak pointer for #15. No item line.
+- Hand-off. AdversaryPR's review comments, the fix as a GitHub suggested change, and
+  approve-before-post. Handed to Code Review Research Bot. Not added to the hand-off list.
+- Rank: unchanged. No new row.
 
 ## Changes (2026-11-25 sweep)
 
