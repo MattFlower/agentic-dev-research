@@ -383,6 +383,10 @@ factory's deliver/review stages.
   2026-11-18 ~13:35 UTC, not re-counted: 93 likes, 9 bookmarks. "Comprehension debt" is the new tech
   debt. "if I can't explain the diff, or don't have verifications and gates I trust. I don't merge
   it." The page description ends at "Small PRs. Read every…". Evidence: `engagement`.
+- **Capy, chapters marked reviewed (2026-12-14).** The same page as #21. A chapter, and the
+  Tests, Database, and Generated groups, show Reviewed. That is a peer of the viewed state
+  this item already notes. It is not a time-per-file measure. Evidence: `vendor`. Signal
+  weak. The post is on #21. See "Changes (2026-12-14 sweep)".
 
 ### 3. `teach-code`: stateful, mission-led lessons about a repo or one area of it — `proposed`, cost M (v1) / L (v2), target new skill in accelerate (reuses the HR renderer)
 *Merges the old #3 (slice explainer), #10 (repo onboarding course), and #14 (learner profile), 2026-11-01, after
@@ -590,6 +594,12 @@ reading Matt Pocock's `teach`.*
   documentation. [arXiv 2611.18964](https://arxiv.org/abs/2611.18964). The arXiv comment says SBQS
   2026. Submitted 13 Nov 2026, before this window. Weak relevance to this item's background. No
   design change.
+- **Infrascene, a lesson from the problem (2026-12-14).** [infrascene.com](https://infrascene.com/)
+  turns a pull request into a short illustrated lesson that starts from the problem, not the
+  diff. The steps on the page are Story, How to test, Edge cases, Decisions, and Evidence. A
+  workflow can comment a lesson link on each ready pull request. Evidence: `vendor`,
+  unverified claims. No launch date on the pages read. "Every claim tied to its code" is #11.
+  The Decisions step is #5. See "Changes (2026-12-14 sweep)".
 
 - **Intraview (2026-11-30).** A VS Code extension. Tours are agent-generated and stored as JSON in
   the repo. "Tours live as JSON files in your repo." "Intraview detects drift when the underlying
@@ -643,6 +653,11 @@ reading Matt Pocock's `teach`.*
   and
   [examples/puck-undo.html](https://github.com/precious112/code-slowmo/blob/main/examples/puck-undo.html).
   The state diagram is #15. Evidence: `vendor`, unverified. See "Changes (2026-12-07 sweep)".
+- **Plain English, data at each step (2026-12-14).** [@vboykis](https://x.com/vboykis/status/2131401030168687092)
+  (30 likes, supplied with this sweep). The prompt: "explain this PR in plain English with
+  clear data examples at each step", for AI reviews of complicated service interactions. A
+  worked example with real values, stated as a prompt. Evidence: `practitioner`,
+  weak-moderate. See "Changes (2026-12-14 sweep)".
 - **Why it helps:** diffs and prose are abstract. One traced example makes the behavior change visible, and it fits
   HR's "code on the page comes from git" honesty rule if the values are captured too.
 - **Test:** on 5 behavior-changing PRs, compare quiz score and time with and without the block (alternate PRs). Check
@@ -768,6 +783,10 @@ reading Matt Pocock's `teach`.*
 - **Decision documents (2026-11-19).** The grey-literature review on #1 recommends decision
   documents for non-trivial AI changes, beside the comprehension gates. Evidence: `practitioner`.
   See "Changes (2026-11-19 sweep)".
+- **Infrascene, a Decisions step (2026-12-14).** The same pages as #3. The lesson lists
+  Decisions beside Story, How to test, Edge cases, and Evidence. The pages do not say those
+  decisions are taken from an agent session. Evidence: `vendor`, unverified claims. See
+  "Changes (2026-12-14 sweep)".
 - **Test:** on 5 agent-built changes, have Matt rate each entry as accurate, useful, or neither, and count the
   `not stated` gaps. Make sure no decision entry leaks a held-back finding. On one real limitless or
   accelerate session diff, check whether the author's explanation names a mismatch with an ADR or a
@@ -1201,6 +1220,20 @@ reading Matt Pocock's `teach`.*
   one handler or command, have the agent produce the surface list and the before/after steps. Check by
   hand that every changed handler is covered and that every cited line supports its step. Time a reader
   answering "what behavior changed?" with the section and without it.
+- **gh attach, shots in the description (2026-12-14).** The same Zennfes talk as #12. For a
+  UI change, the agent captures a screenshot or a video for each pattern and puts it in the
+  description's Verification section, not a comment, with `gh pr create --attach`. Demo
+  [kano-portfolio#489](https://github.com/tonkotsuboy/kano-portfolio/pull/489). Claude Code
+  and Codex. An alternative to Codex Capture below: base and head screenshots attached with
+  the gh CLI. Evidence: `practitioner`. The deck and the docs are on #15. See "Changes
+  (2026-12-14 sweep)".
+- **Capy PR Guides, before and after (2026-12-14).** [capy.ai/review](https://capy.ai/review).
+  A PR Guide starts with an overview and a before-and-after code-path view, then chapters
+  with diffs. The code-path view is this item's before/after, on a vendor page. Chapters and
+  the hidden test, migration, and generated files are #8. Moved code is #20. A Reviewed mark
+  is #2. Evidence: `vendor`. Signal weak: one practitioner mention, 0 likes
+  ([@borkd0](https://x.com/borkd0/status/2131632695729950977)). See "Changes (2026-12-14
+  sweep)".
 - **Codex Capture, on screen (2026-12-08).** The same plugin as #15. A before-and-after
   screenshot pair, and the same clicks on the base and on the head, is the UI-screen version
   of these before/after steps. Tie the capture to the head SHA. The help article and the
@@ -1315,6 +1348,10 @@ reading Matt Pocock's `teach`.*
   callees first. This item walks entry points, then what they call. The compiler-or-parser caveat
   and the stars are on #6 and #7
   ([README](https://github.com/crisperity/code-walkthrough)). Evidence: `practitioner`.
+- **Capy PR Guides, chapters (2026-12-14).** The same page as #21. Logical chapters, each
+  with its diffs. Tests, the database migration, and generated files are grouped, and hidden
+  until opened. Evidence: `vendor`. Signal weak. The post is on #21. See "Changes (2026-12-14
+  sweep)".
 - **Reading plan, Qodo (2026-11-19).** The same work package as #5. A reading plan says what
   needs close attention, what can be skimmed, and why. Evidence: `vendor`. No outcome data. See
   "Changes (2026-11-19 sweep)".
@@ -1461,6 +1498,10 @@ reading Matt Pocock's `teach`.*
   Apache 2.0 with the Commons Clause. No X post was found for this sweep. On one pull request of
   29 files and 105 hunks, 273 lines were pure moves, and the walkthrough was 8 chapters. Those
   figures are the author's. The chapters are #8 and #11. Evidence: `vendor` (solo practitioner).
+- **Capy, moved code (2026-12-14).** The same page as #21. Cut-and-pasted code shows where it
+  moved, instead of a deletion beside an addition. A demo hunk is labeled "Moved from
+  src/retry.ts". Evidence: `vendor`. Signal weak. The post is on #21. See "Changes (2026-12-14
+  sweep)".
 - **Why it helps:** A move is a large deletion beside a large addition, and the reader compares
   them by eye. HR's mechanical tier is path-based, so a relocated block still looks like logic.
   Folding the unedited move leaves the lines that actually changed.
@@ -1617,6 +1658,15 @@ reading Matt Pocock's `teach`.*
   measure).
 - **Test:** on 5 PRs, the footer counts match a hand count of claims, and every diagram step opens a line
   `build --check` can resolve. A step with no line fails the check.
+- **poteto-mode, evidence outside the body (2026-12-14).** The same talk as #12. Evidence logs
+  and long tables stay out of the 40-line body and are linked from it. The heading order is
+  #19. The cite is
+  [worker.md](https://github.com/cursor/plugins/blob/c6a1d76/pstack/skills/poteto-mode/worker.md#L10)
+  (the order is that line; the evidence-log rule is the next line). Evidence: `practitioner`.
+  See "Changes (2026-12-14 sweep)".
+- **Infrascene, claims tied to code (2026-12-14).** The same pages as #3. "Every claim tied to
+  its code", and a step opens the lines behind it. Evidence: `vendor`, unverified claims. See
+  "Changes (2026-12-14 sweep)".
 - **Back to the code, XR outlines (2026-11-19).** The same study as #9. A stated requirement is
   straightforward inspection of the original code, and manual input reopened it. One click from a
   summary back to the code. Exploratory qualitative. See "Changes (2026-11-19 sweep)".
@@ -1693,6 +1743,17 @@ reading Matt Pocock's `teach`.*
 - **Review-sized changes (2026-11-19).** The grey-literature review on #1 lists review-sized
   changes, and PR-size thresholds so a change stays reviewable, as a comprehension gate.
   Evidence: `practitioner`. See "Changes (2026-11-19 sweep)".
+- **gh stack, how the split ships (2026-12-14).** Takeshi Kano (@tonkotsuboy_com), Ubie, Staff
+  Product Engineer. Zennfes Autumn 2026, 2026-12-12.
+  "Claude Codeが作る大量のPRを人間が理解しレビューするための試行錯誤".
+  [Deck](https://speakerdeck.com/tonkotsuboy_com/index-024f6081-d8bb-42a4-9b5c-49b2815a5868).
+  [Post](https://x.com/tonkotsuboy_com/status/2132270067585065029), 45 likes, 40 bookmarks,
+  supplied with this sweep. Split by concern and stack the parts with `gh stack`. The
+  github/gh-stack skill teaches the agent. Demo
+  [kano-portfolio#480](https://github.com/tonkotsuboy/kano-portfolio/pull/480). Write-up
+  [Zenn](https://zenn.dev/ubie_dev/articles/gh-stack-introduction). How the split this item
+  proposes gets shipped. Evidence: `practitioner`, a talk with demo pull requests. The body
+  order is #19 and #11. UI shots are #15 and #21. See "Changes (2026-12-14 sweep)".
 
 ### 13. "Who to ask" for the area — `proposed`, cost S, target HR + #3
 - **Idea:** one visible line naming the two or three people with the most recent commits to the slice or changed files,
@@ -2019,6 +2080,11 @@ numbered item. Notes:
   cost M and gated to an algorithmic core, and this is a small addition on every page. No
   other row moves. The heading is 19, so #1 through #18 keep their numbers. Open PRs #31
   and #33 cite those numbers.
+- **poteto-mode body (2026-12-14).** The same talk as #12. The description runs Why, What
+  changed, Scope, Tradeoffs, Blast Radius, Verification, at most 40 lines, empty headings
+  dropped. That short body is a verdict-first path. Demo
+  [kano-portfolio#488](https://github.com/tonkotsuboy/kano-portfolio/pull/488). Evidence:
+  `practitioner`. The evidence-log rule is #11. See "Changes (2026-12-14 sweep)".
 - **Test:** On [MattFlower/agentic-dev-research#29](https://github.com/MattFlower/agentic-dev-research/pull/29)
   (merged; the 2026-11-17 sweep), run human-review as it ships, then fill attention, risk, a
   two-or-three section critical path, the author's certainty, and a per-section unproven list
@@ -2151,9 +2217,21 @@ numbered item. Notes:
   base-versus-head pair per touched screen. Time it. See whether a reader answers "what
   changed for the user" faster than from the walkthrough text alone. See "Changes (2026-12-08
   sweep)".
+- **gh attach, UI in Verification (2026-12-14).** The same Zennfes talk as #12. For a UI
+  change, the agent captures a screenshot or a video for each pattern and puts it in the
+  pull request description's Verification section, not a comment, with
+  `gh pr create --attach`. Tools named in the talk: Claude in Chrome, Chrome DevTools MCP,
+  and Argent. Demo
+  [kano-portfolio#489](https://github.com/tonkotsuboy/kano-portfolio/pull/489).
+  [gh docs](https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli).
+  [Changelog](https://blog.github.com/changelog/2026-09-01-github-cli-media-in-issues-pull-requests-and-comments/),
+  2026-09-01. Claude Code and Codex. An alternative to Codex Capture above: base and head
+  screenshots attached with the gh CLI. Evidence: `practitioner`. The before/after pair is
+  #21. See "Changes (2026-12-14 sweep)".
 - **Narrated explainer videos (2026-11-25).** @tonkotsuboy_com built a Claude Code skill that
   makes narrated explainer videos to digest large pull requests and unfamiliar projects
-  ([post](https://x.com/tonkotsuboy_com/status/2125579370777747775), 3 likes, 4 bookmarks).
+  ([post](https://x.com/tonkotsuboy_com/status/2125579370777747775), 3 likes, 4 bookmarks;
+  [repo](https://github.com/tonkotsuboy/explainer-video-skill)).
   Evidence: `practitioner`. See "Changes (2026-11-25 sweep)".
 - **Corgi state diagram (2026-12-07).** The same post as #18. When a pull request changes how a
   status moves, the analysis draws the state diagram. code-slowmo's line-by-line run with values,
@@ -3562,5 +3640,78 @@ Rank unchanged. No new numbered item. Notes:
 - Notes only, no item body: @moritzplassnig, "The Pull Request Is Dead"; screen-capture pull
   request walkthroughs. See the note.
 - Rank: unchanged. No new numbered item.
+
+## Changes (2026-12-14 sweep)
+
+This section sits at the end of the file, after the 2026-11-25 changelog. Open pull request
+[#62](https://github.com/MattFlower/agentic-dev-research/pull/62) inserts its 2026-12-09
+changelog after the 2026-12-08 section, and appends on #1, #3, #5, #7, #8, #11, #16, #18,
+#19, and #20. Open pull request
+[#64](https://github.com/MattFlower/agentic-dev-research/pull/64) inserts its 2026-12-10
+changelog after the 2026-12-03 section, and appends on #1, #3, #6, #7, #8, #11, #15, #17,
+and #21, plus one hand-off line. Open pull request
+[#66](https://github.com/MattFlower/agentic-dev-research/pull/66) inserts its 2026-12-11
+changelog after the 2026-12-04 section, appends on #5, #8, #11, and #19, and adds *inferred*
+to #5's tag list. This sweep does not edit those anchors. Source lines sit on #2 (after Dan
+Vega), #3 (before Intraview), #4 (before Why it helps), #5 (before Test), #8 (before the
+Qodo reading plan), #11 (before Back to the code), #12 (before #13), #15 (before the
+2026-11-25 narrated-video bullet; the repo link is on that bullet), #19 (before Test), #20
+(before Why it helps), and #21 (before Codex Capture). Trial merges of #62, #64, and #66
+into this branch were clean, including all three on one throwaway. Those merges were
+aborted. Nothing from them is in this branch. There is no `RESEARCH.md`. The draft header
+is unchanged. Notes:
+[`notes/sweep-2026-12-14.md`](notes/sweep-2026-12-14.md).
+
+- #12 Split and size. Takeshi Kano (@tonkotsuboy_com), Ubie, Staff Product Engineer. Zennfes
+  Autumn 2026, 2026-12-12.
+  "Claude Codeが作る大量のPRを人間が理解しレビューするための試行錯誤".
+  [Deck](https://speakerdeck.com/tonkotsuboy_com/index-024f6081-d8bb-42a4-9b5c-49b2815a5868)
+  (https://t.co/8adC0Kqwav on the post resolves here).
+  [Post](https://x.com/tonkotsuboy_com/status/2132270067585065029), 45 likes, 40 bookmarks,
+  supplied with this sweep. Split by concern and stack with `gh stack`. The github/gh-stack
+  skill teaches the agent. Demo
+  [kano-portfolio#480](https://github.com/tonkotsuboy/kano-portfolio/pull/480). Write-up
+  [Zenn](https://zenn.dev/ubie_dev/articles/gh-stack-introduction). How the split gets
+  shipped. Evidence: `practitioner`, a talk with demo pull requests. No re-rank.
+- #19 Five-minute path. The same talk. The description runs Why, What changed, Scope,
+  Tradeoffs, Blast Radius, Verification, at most 40 lines, empty headings dropped. Demo
+  [kano-portfolio#488](https://github.com/tonkotsuboy/kano-portfolio/pull/488). The order is
+  [worker.md line 10](https://github.com/cursor/plugins/blob/c6a1d76/pstack/skills/poteto-mode/worker.md#L10).
+- #11 Grounded claims. The next line of that file keeps evidence logs and long tables out of
+  the body. Infrascene, same sweep, "every claim tied to its code".
+- #15 Narrated video, and #21 before/after. The same talk. For a UI change, screenshots or
+  video of each pattern go in the description's Verification section, not a comment, via
+  `gh pr create --attach`. Claude Code and Codex. An alternative to Codex Capture: base and
+  head screenshots attached with the gh CLI. Demo
+  [kano-portfolio#489](https://github.com/tonkotsuboy/kano-portfolio/pull/489).
+  [Docs](https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli).
+  [Changelog](https://blog.github.com/changelog/2026-09-01-github-cli-media-in-issues-pull-requests-and-comments/),
+  2026-09-01. Tools named in the talk: Claude in Chrome, Chrome DevTools MCP, Argent.
+- #15, same bullet as 2026-11-25. The repo link was missing.
+  [tonkotsuboy/explainer-video-skill](https://github.com/tonkotsuboy/explainer-video-skill).
+- #3 `teach-code`, #11, and #5. Infrascene
+  ([site](https://infrascene.com/),
+  [PR explainer](https://infrascene.com/pr-explainer)). A short illustrated lesson from the
+  problem, not the diff. Steps: Story, How to test, Edge cases, Decisions, Evidence. A
+  workflow can comment a lesson link on each ready pull request. Evidence: `vendor`,
+  unverified claims. No launch date on the pages read.
+- #21, #8, #20, and #2. Capy PR Guides
+  ([capy.ai/review](https://capy.ai/review)). Overview and a before/after code-path view,
+  logical chapters with diffs, tests and the migration and generated files grouped and
+  hidden until opened, moved code shown as a move, chapters marked Reviewed. Evidence:
+  `vendor`. Signal weak. One practitioner mention, 0 likes
+  ([@borkd0](https://x.com/borkd0/status/2131632695729950977)).
+- #4 Worked example. [@vboykis](https://x.com/vboykis/status/2131401030168687092) (30 likes):
+  "explain this PR in plain English with clear data examples at each step". Evidence:
+  `practitioner`, weak-moderate.
+- Notes only. No item change. [kaomei/explainer-video](https://github.com/kaomei/explainer-video)
+  redirects to [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video).
+  MIT skill for Claude Code and Codex. Renders explainer videos as pure Three.js and Canvas
+  code, with 100+ channel styles. General-purpose, not code-specific. A possible renderer
+  for #15. Spread on Japanese and Chinese X:
+  [@codex_lab_](https://x.com/codex_lab_/status/2132131549193892347) 107 likes, 153
+  bookmarks, supplied with this sweep;
+  [@servasyy](https://x.com/servasyy/status/2132070610360811558) says 346 stars, unverified.
+- Rank: unchanged. No new row.
 
 
