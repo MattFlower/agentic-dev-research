@@ -27,6 +27,8 @@
 
 *Sweep 2026-12-08: documented-error-path check (Green CI swallowed errors, C37; §2.5), reviewer-effort v2 (§2.4, C30 and item 2), QuantLib spec census (§2.5). Opened 2026-12-08.*
 
+*Sweep 2026-12-09: guard-completeness check (SteelYourHeart, C38; §2.5), ReviewBench volume inflation (Qodo; §2.4, item 1), Anthropic outcome-based eval and risk routing (§2.3, item 1 and C12), StrixBench White (§2.5). Opened 2026-12-09.*
+
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
 
 *Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
@@ -37,7 +39,7 @@
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -421,6 +423,34 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   [PR #12](https://github.com/MattFlower/agentic-dev-research/pull/12)). No new item. On the
   Claude Code team, merged PRs more than doubled June–September while the reverted share fell
   by more than 40%, with review as one layer of a broader process. Confounded, vendor.
+- *2026-12-09 sweep.* Mohamed Hegazy, "Our PRs doubled every 45 days. Here's how code review
+  kept up."
+  [post](https://claude.dev/blog/our-prs-doubled-every-45-days/) (claude.dev, Dec 8, 2026)
+  **[VB]**: the next chapter of the Claude Approvals and Claude Code team process above. They
+  abandoned review comments as eval ground truth (subjective, inconsistent, not exhaustive)
+  and built the eval from 12 months of outcomes: user-impacting incidents traced to the
+  changes that caused them, trending public issues, all reverts, fix-forwards, and failed
+  CLI canary promotions. By the end of September, Code Review caught "close to 80%" of real
+  incidents in that eval (their own suite, unpublished). That supports the outcome-based gold
+  rubric (item 1). Risk routing: a multi-vector decision tree (risky files, risk analysis,
+  the change, and size) had fine recall and poor precision, because it flagged too many safe
+  changes. What worked was simpler. Describe the system, where the risks and the costly-to-fix
+  areas are, and let an LLM classifier decide whether a change needs more human input. Tuned
+  and tested on historic PRs with a held-out set before production. Direct design evidence for
+  C12. Reviewer behaviour they kept: skip drafts, give feedback on the pattern instead of on
+  every instance of it, focus on important issues rather than nits or pre-existing issues, and
+  on later rounds look at the new changes without reopening closed findings. The pattern-level
+  comment is the contrast for item 1's matcher: a per-file match would penalize it. Outcomes:
+  reverts per 1,000 merged changes fell from 4.9 in June to 1.6 in October (fix-forwards not
+  counted); by early November, 96% of changes landed with one human or fewer, and about a
+  third with none where policy allows. The October post this one points back to, first cited
+  here: "How the Claude Code team does code review"
+  [post](https://claude.dev/blog/solving-code-review-at-anthropic/) (Addy Osmani, Morgan
+  Westlee Lunt, and Qing Wang; claude.dev, Oct 15, 2026). Its eval is past incident PRs with
+  their fix-forwards and reverts, each bug confirmed by engineers who know the code, and the
+  reviewer runs against that set daily. ⚠️ Vendor's own numbers about products it sells,
+  confounded with other process changes, eval set not published. Evidence notes on item 1 and
+  on C12. **Also relevant to limitless.**
 - **Orus** (same [post](https://backstage.orus.eu/code-review-at-orus/) as §2.2) **[X]**: point
   out the problem and leave the fix to the author (proposed fixes were often subtly wrong and
   applied blindly). Only problems introduced or exposed by the diff. Never blocks (approve or
@@ -553,6 +583,20 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   Itamar Friedman's Martian-bias note (2026-11-18 sweep,
   [PR #30](https://github.com/MattFlower/agentic-dev-research/pull/30)). Third-party analysis,
   not peer reviewed. No new backlog item.
+- *2026-12-09 sweep.* **Qodo on ReviewBench**, "How Much Should a Code Reviewer Say?"
+  [post](https://www.qodo.ai/blog/how-much-should-a-code-reviewer-say-qodo-on-githubs-reviewbench/)
+  (Uzi Smadja; Qodo; Dec 8, 2026) **[VB]**: local runs with ReviewBench's own judge. A
+  report-everything config (~27 entries/PR vs default ~6) scored high-severity grounded F1
+  86.4 against the top leaderboard row's 83.0. Repeating each finding on every affected file
+  (~10 extra entries/PR) drove that lead. With one entry per finding, the same reviews scored
+  80.3 / 74.7 / 62.9 (high / high+medium / all), below the top row in every view.
+  Round-to-round spread was about 5 points on high severity (84.6, 84.7, 89.9). They tuned on
+  all 219 public PRs, including the 25-PR test split. For our harness (item 1): score per
+  logical issue, deduping repeated instances; print findings-per-PR next to recall; and treat
+  a single-run delta under about 5 points as noise, consistent with the noise notes in §1.2
+  and on item 1. Anthropic's Code Review "gives feedback on the pattern, instead of on every
+  instance of it" (§2.3), which a per-file matcher would penalize. ⚠️ Vendor, self-run, not
+  leaderboard entries. Evidence note on item 1.
 - *CodeHealth Predicts the Token Cost of Agentic Code Review: A Pre-Registered Study of 465
   Agent-Authored Pull Requests* [arXiv 2610.21914](https://arxiv.org/abs/2610.21914) **[arXiv]**:
   465 agent-authored PRs, 246 repos, a frozen five-agent review-and-fix pipeline, three LLMs.
@@ -944,6 +988,32 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   acceptance). ⚠️ One paper. Attacks are constructed, not organic. The prompt ablation is
   PR-Agent only. No public code or data link on the arXiv page; availability unconfirmed.
   Backlog **C35**. **Also relevant to limitless** (security recall 0/12, §1.2).
+- *2026-12-09 sweep.* **SteelYourHeart**, *Catching LLMs Taking Shortcuts in Vulnerability
+  Detection* [arXiv 2612.05531](https://arxiv.org/abs/2612.05531) (Run Hao and Zhuoran Tan)
+  **[arXiv]**: 195 incomplete security fixes from 136 repos. Each case is the code after an
+  initial fix, and the reference is a documented bypass that a follow-up patch closed. Four
+  LLMs. Both settings give the model the vulnerability class and the relevant code; patch
+  review also shows the initial diff as a proposed fix. In detection, 36.4–71.3% of responses
+  correctly flag the code exploitable and explain the reference bypass. Verdict-only scoring
+  inflates these by 7.7–23.6 points. In patch review, reference-matched rates are 65.6–77.9%.
+  In 22 of 421 model–case pairs answered correctly in detection, the same model approves the
+  incomplete patch in review. When a diff adds or relies on a guard (sanitizer, auth check,
+  path or URL canonicalization), the security lens should ask how that guard could be
+  bypassed, and a hit should require the explanation to match the bypass. ⚠️ Preprint. The
+  class and the relevant code are given, which is easier than a real review. Four models
+  only. Backlog **C38**. **Also relevant to limitless** (security recall 0/12, and
+  "canonicalize then check" / "one guard every path", §1.2).
+- *2026-12-09 sweep.* **StrixBench White**
+  [post](https://www.strix.ai/blog/strixbench-fireworks-specialized-intelligence-index)
+  (Strix; Alex Schapiro; Dec 3, 2026) **[VB]**: 210 hand-curated code changes, 94 graded
+  high/critical issues, and a control group of changes with no serious vulnerability, so false
+  alarms are measured. Detection is averaged over 3 runs; false alarms over 2. Top of the
+  posted table: DeepSeek V4.1 Flash 64.3% (±9.4) detection, 0.4% false alarms, $1.11/PR;
+  Kimi K3.1 Pro 62.6%, 5.3%, $27.84; GLM 5.3 61.1%, 1.9%, $13.05. The judge is DeepSeek
+  V4.1 Flash, checked against GLM 5.3 (they agreed on 96% of the findings both judged).
+  ⚠️ Vendor benchmark. The post gives no public dataset link;
+  availability unverified. Report-only, no backlog item. A possible external slice for the
+  security lens if the set is released.
 - *2026-11-26 sweep.* **CyberDual**, *AI Attackers versus AI Code Reviewers in Real-World
   Software Maintenance* [arXiv 2610.34435](https://arxiv.org/abs/2610.34435) (Yang, Lee et al.;
   UIUC / ASU; submitted 2026-10-25; not previously in this repo) **[arXiv]**: attacker agents
