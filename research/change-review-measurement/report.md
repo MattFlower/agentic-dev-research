@@ -4,8 +4,10 @@
 
 Tempest's Change Review (`tempest review`, branch `code-review-skill` of tempest3) runs two headless
 agents over a change before a pull request, has them report facts (consequence, trigger, origin) and
-no severity, and lets code decide what is shown: **Must fix** (both reviewers, major or worse),
-**Worth a look** (one reviewer, at most five) and **withheld**. It was designed from
+no severity, and lets code decide what is shown. As first measured here the lists were **Must fix**
+(both reviewers, major or worse), **Worth a look** (one reviewer, at most five) and **withheld**; the
+intent check below replaced them with **Fix**, **Ask first**, **Follow-ups** and **withheld**. Accelerate's
+`change-review` skill is a port of it. It was designed from
 [automated code review](../automated-code-review/report.md). This topic records what measuring it on
 Limitless's review cases showed. Most of what we learned is about the measuring, not the tool.
 
@@ -14,6 +16,28 @@ replay, and `labels.json` with every judgement and both judges' evidence. They a
 machine (`~/tempest/change-review-eval/`) by `tools/sync-data.py`, which leaves out the cases file and
 refuses anything naming a held-out case. The harness is `crates/tempest-core/examples/review_eval.rs`
 in tempest3; `AI_DOCS/change-review.md` there describes it.
+
+## Sources behind the design
+
+What Change Review took from [automated code review](../automated-code-review/report.md) (§ is a
+section of that report; item and C numbers are its [backlog](../automated-code-review/BACKLOG.md)),
+and what it measured for itself. Where a choice came from measuring here, the section below is named.
+
+| Decision in Change Review | Came from |
+|---|---|
+| Two independent reviewers, findings unioned, no vote among them | §2.2 "Find wide, filter separately; union, don't vote"; item 2 (union of two adversarial samples, shipped in Limitless); Rejected: majority vote, multi-round debate |
+| The second reviewer from another vendor (Claude and Codex) | C2 (other-vendor sample); measured here: "Codex is the finder", and two runs of one model corroborate almost everything |
+| Reviewers report consequence, trigger and origin; code sets severity from a table | item 3 (rule-guided severity); Rejected: severity calibration by prompt wording; measured here: "Severity is the weak point" |
+| Repository rules read from the base commit, never from the change | C6 (repo rules from the base commit) |
+| Reviewers see the diff, the rules and the request, never the conversation that wrote it | item 6 (hide author self-assessment); C11 and §2.7 (same-agent review) |
+| The request goes to the reviewers, and an unmet requirement is a consequence | item 8 (acceptance claims from the request), in part: no separate claims list |
+| Withheld findings kept in the report and counted, a cap on one reviewer's unchecked findings | item 4 (two-tier channel); §2.3 (severity, caps and what developers act on) |
+| No running code to filter findings | Rejected: reproduce-or-drop filter (§2.5) |
+| Older problems offered as follow-ups, not fixed in the change | C8 (pre-existing channel); measured here: "A new route to an old weakness" and the follow-ups count in `AI_DOCS/change-review.md` |
+| The focused pass over filters and output paths, by Codex | measured here: "The missed defects, and the focused pass"; related to C38 (guard completeness) and C20 (privacy slice) |
+| The intent check and the reading question deciding Fix against Ask first | measured here: "What the owner actually needs" and "The intent check"; related to C13 (causal check for must-fix) and C46 (fix proportionality) |
+| A separate verifier as the route to Must fix: not built | measured here: "The verifier"; also Rejected: causal-attribution and cross-vendor verifiers |
+| Each stage's model and effort pinned, cheaper settings taken only within the noise between two runs | C27 (per-stage tiering within the A/A noise floor) and C30 (effort-level arm); measured in Tempest's `AI_DOCS/change-review.md`, "Models and effort", and here, "Codex model" |
 
 ## Setup
 

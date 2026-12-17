@@ -18,6 +18,11 @@ or Matt's attached docs (Report = *Fix the ruler, then widen the search*; Plan =
 10-29; RESULTS = Phase 0 RESULTS 10-29; Escapes-dev = 10-31 run; Notes = working notes; Rubric = approved
 labelling rubric 10-30). External links are in [report.md](report.md).
 
+**Built since this file was drafted.** Tempest's Change Review and accelerate's `change-review`
+skill shipped several items below; see "Shipped" at the end and
+[What is already built and measured](report.md#what-is-already-built-and-measured-read-before-a-sweep).
+Item bodies are not edited for this.
+
 **Name clash warning.** Report "Options A–G" and Plan arms T0–T9/G are *proposals*. Phase 0 eval arms
 "D", "E", "F" are different things: D = union of two adversarial samples, E = trace finder, F = AGENTS.md
 checklist. This file always writes "Option D" vs "arm D".
@@ -1933,7 +1938,25 @@ are not edited here.
 
 ## Shipped
 
-_(none yet)_
+In Tempest's Change Review (`tempest review`) and accelerate's `change-review` skill, which ports it.
+The evidence for each is in [Measuring Tempest's Change Review](../change-review-measurement/report.md).
+Item bodies above are not edited; their status reads `proposed` from before this was built.
+
+- **Item 2 / C2** — two independent reviewers unioned, as Claude and Codex rather than two samples of
+  one model; pairing says which findings are the same defect. Two runs of one model corroborated
+  almost everything, so the second reviewer is another vendor.
+- **Item 3** — consequence × trigger → severity in code; reviewers give no severity.
+- **Item 4**, changed — the two tiers became Fix, Ask first, Follow-ups and withheld, placed by a
+  checker's answers, not by corroboration; corroboration only orders.
+- **Item 5** — packaged as `/accelerate:change-review` and as Tempest's `tempest review` and MCP tools.
+- **Item 6 / C11** — reviewers see the diff, the base's rules and the request, never the conversation
+  that wrote the change.
+- **Item 8**, in part — the request is given and `unmet_requirement` is a consequence; there is no
+  separate list of acceptance claims.
+- **C6** — rules from the base commit.
+- **C8** — older problems as Follow-ups the user decides on, checked first, remembered per repository.
+- **C27 / C30** — each stage's model and effort pinned, cheaper ones taken only within the noise
+  between two runs (2026-12-12 and 2026-12-15).
 
 ## Rejected
 
