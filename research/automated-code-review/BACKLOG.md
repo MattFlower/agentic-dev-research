@@ -1724,6 +1724,82 @@ is unchanged.
       escapes-heldout.
     - **Evidence:** ⚠️ Process description only. No measured effect.
 
+*2026-12-15 sweep.*
+
+44. **Backtest any auto-clear / approval use of the reviewer's verdict against a bar fixed in advance** — `proposed`, cost S.
+    **Also relevant to limitless** (its factory review stage gates merges).
+    Ranks just above C12, as a precondition for it: a reviewer's yes/no does not clear or
+    auto-approve a change until a bar written down first is met on history.
+    - **Idea:** Before the reviewer's yes/no (or a risk classifier) is allowed to clear or
+      auto-approve any change (C12, a Fin-style approval agent, a limitless gate), write the
+      bar down first. The bar is the minimum share of changes it must clear, and that it must
+      clear zero changes a human later demanded a change on (or that caused an escape). Then
+      backtest on the historical record, in two contexts (with and without any checklist), and
+      enable it only if the best threshold meets the bar.
+    - **Source:** [arXiv 2612.20439](https://arxiv.org/abs/2612.20439) (*Scaling Fleet-Wide
+      Network Configuration Review with a Deployed Multi-Agent LLM Rule-Authoring System*;
+      Zhang et al.; Amazon; submitted 2026-12-13). Rules for CRAFT, a production engine that
+      auto-reviews matching network-config diffs, took 30–60+ min of expert time each. Their
+      deployed agent authors one in about 10 min, never merges, and two human bar raisers
+      approve its output. Over 22 weeks, rule code reviews per week more than tripled; at
+      least 51% of rule reviews carry the system's signature; auto-review coverage nearly
+      doubled. Gating the human review of authored rules on a reviewing agent's prediction of
+      human change requests failed a bar fixed before any review ran. It had to clear at least
+      17 of 81 rule reviews (one in five) and never any of the 9 where a human demanded a
+      change. With or without a review checklist, the best threshold that leaves all 9 to a
+      human cleared no more than 10. The agent's yes/no answer had sensitivity 0.88 against
+      specificity 0.20, an unusable gate. Found by backtesting on history. It retired a
+      roadmap item. Opened 2026-12-15. [report.md](report.md) §2.3.
+    - **Why:** Approval-style ideas already here (C12; the Fin auto-approval evidence note in
+      open [PR #63](https://github.com/MattFlower/agentic-dev-research/pull/63)) rest on vendor
+      before/after numbers. This is a preregistered negative result on that use: a reviewer
+      that flags nearly everything cannot clear anything safely. The test is cheap, and it
+      stops an unsafe gate from shipping.
+    - **Test:** Take merged PRs from the eval repos with known outcomes (human change
+      requests, reverts, escapes). Fix the bar in this item before running. Run the reviewer
+      verdict, or the classifier, per PR, in both contexts (with and without any checklist).
+      Sweep thresholds. Report the max clear rate with zero cleared defective PRs, plus
+      sensitivity and specificity with Wilson CIs. Enable the gate only if it clears the bar.
+      Do not contaminate escapes-heldout.
+    - **Evidence:** moderate for the negative result, thin for generality. One company.
+      Network-config rules, not app code. n=81 with 9 positives. Anthropic's `/eval-builder`
+      (the item 1 note in this sweep) also offers a classifier eval on past PRs for Claude
+      Approvals, so the vendor tooling assumes this kind of backtest too. ⚠️
+
+- **Item 1 evidence note (2026-12-15).** Not a new item. Anthropic shipped `/eval-builder` in
+  Claude Code (public beta, v2.1.346+;
+  [docs](https://code.claude.com/docs/en/eval-builder)). It finds PRs that introduced a
+  later-fixed bug, plus similar healthy PRs, and runs `/code-review` on each as merged, by
+  default three times at high effort. A bug counts as caught only when more than half of its
+  PR's reviews rate it "important". Noise is comments per review of a healthy PR, and how many
+  of those are important. The docs advise at least 20 bug-introducing PRs and as many healthy
+  ones. Once there are 20, about a third is held out and only aggregate scores are shown. Run
+  the eval twice before a `REVIEW.md` change to see run-to-run variance; then it reports
+  whether a change beat chance.
+  Item 1 already has the two matching conventions. The two runs before a change are the A/A
+  noise floor (drift stays below the effect sizes we care about). The held-out split is
+  escapes-heldout, left untouched. Deltas worth adopting: a majority-of-3 catch rule
+  (more than half of the three reviews rate the bug important); a healthy-PR noise metric
+  (comments per review, and how many are important), beside the clean must-fix rate; a
+  hidden third for rule tuning, with only aggregate scores, so a rule is not fit to the bugs
+  it is judged on. ⚠️ Vendor tool, no published accuracy numbers. The classifier eval on past
+  PRs is C44, not a harness change. Item 1's body is not edited here.
+  [report.md](report.md) §2.4.
+- **C33 / C43 evidence note (2026-12-15).** Not a new item. An independent hands-on test
+  (JustMao, 2026-12-15,
+  [post](https://justmao.com/en/posts/claude-code-eval-builder/)) on honojs/hono: about 70
+  leads yielded only 11 bug PRs a reviewer could spot in the diff, and most of the rest
+  predated the PR. `/code-review` caught 10 of 11. Single repo, small n, the blogger's own
+  run. That supports C43's discoverability gate (open
+  [PR #67](https://github.com/MattFlower/agentic-dev-research/pull/67); that item is not
+  edited here) and shows the yield of mined candidates (C33) is low.
+  [report.md](report.md) §2.4.
+- **C21 evidence note (2026-12-15).** Not a new item. Caution only. In the Amazon backtest
+  (C44, [arXiv 2612.20439](https://arxiv.org/abs/2612.20439);
+  [report.md](report.md) §2.3), adding a review checklist did not rescue the gate. The best
+  threshold that leaves all 9 human-change reviews to a human cleared no more than 10 of 81,
+  with the checklist and without it. C21's body is not edited here.
+
 ---
 
 ## Shipped

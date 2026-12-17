@@ -37,6 +37,8 @@ findings (§2.4). Opened 2026-12-11.*
 
 *Sweep 2026-12-14: Roblox path-targeted exemplar sub-agents and discoverability gate (C42, C43; §2.4), Kurokawa parallel lenses (§2.2). Opened 2026-12-14.*
 
+*Sweep 2026-12-15: preregistered auto-clear backtest (Amazon CRAFT, C44; §2.3), /eval-builder docs and JustMao hands-on (§2.4, item 1, C33, C43), PreMortem payoff judges (§2.4, C30). Opened 2026-12-15.*
+
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
 
 *Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
@@ -47,7 +49,7 @@ findings (§2.4). Opened 2026-12-11.*
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -656,6 +658,27 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   not edited here. ⚠️ Very thin: three single-file repairs, in CPython, NumPy and
   HBase. Report note only.
 
+- *2026-12-15 sweep.* **CRAFT rule authoring**, *Scaling Fleet-Wide Network Configuration
+  Review with a Deployed Multi-Agent LLM Rule-Authoring System*
+  [arXiv 2612.20439](https://arxiv.org/abs/2612.20439) (Zhang et al.; Amazon; submitted
+  2026-12-13) **[arXiv]** **[VB]**: rules for CRAFT, a production engine that auto-reviews matching
+  network-config diffs, took 30–60+ min of expert time each. The deployed agent authors one
+  in about 10 min, never merges, and two human bar raisers approve its output. Over 22 weeks,
+  rule code reviews per week more than tripled; at least 51% of rule reviews carry the
+  system's signature; auto-review coverage nearly doubled. Gating the human review of those
+  authored rules on a reviewing agent's prediction of human change requests failed a bar
+  fixed before any review ran. The gate had to clear at least 17 of 81 rule reviews (one in
+  five) and never any of the 9 where a human demanded a change. With or without a review
+  checklist, the best threshold that leaves all 9 to a human cleared no more than 10. The
+  agent's yes/no had sensitivity 0.88 against specificity 0.20. It flags nearly everything,
+  so it cannot clear anything safely. Found by backtesting on history; the result retired a
+  roadmap item. Backlog **C44**. The checklist arm is a caution for **C21**, not a new item.
+  The Fin auto-approval note (open
+  [PR #63](https://github.com/MattFlower/agentic-dev-research/pull/63)) is vendor
+  before/after; this is a preregistered negative on that use. ⚠️ One company, network-config
+  rules not app code, n=81 with 9 positives. Moderate for the negative result, thin for
+  generality. **Also relevant to limitless** (its factory review stage gates merges).
+
 ### 2.4 Benchmarks and eval method
 
 - **GitHub ReviewBench** [blog](https://github.blog/ai-and-ml/github-copilot/reviewbench-an-open-benchmark-for-ai-code-review/),
@@ -1123,6 +1146,39 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   subagent plus a bug-fix workflow raised merge-ready from 23% to 49% on seven Vue
   tasks. ⚠️ Thin: n=7, one setup, and the reviewer and the workflow changed
   together. Report note only, no backlog item. **Also relevant to limitless.**
+
+- *2026-12-15 sweep.* **`/eval-builder`**, *Test and tune code review with /eval-builder*
+  [docs](https://code.claude.com/docs/en/eval-builder) (Anthropic; Claude Code public beta,
+  v2.1.346+) **[doc]**: finds PRs that introduced a later-fixed bug, plus similar healthy
+  PRs, and runs `/code-review` on each as merged, by default three times at high effort. A
+  bug counts as caught only when more than half of its PR's reviews rate it "important".
+  Noise is comments per review of a healthy PR, and how many of those are important. The
+  docs advise at least 20 bug-introducing PRs and as many healthy ones. Once there are 20,
+  about a third is held out and only aggregate scores are shown. Run the eval twice before a
+  `REVIEW.md` change to see run-to-run variance; then it reports whether a change beat
+  chance. The two runs are item 1's A/A noise floor. The held-out split is already
+  escapes-heldout. The deltas worth adopting are a majority-of-3 catch rule, a healthy-PR
+  noise metric, and a hidden third for rule tuning. The same command runs a classifier eval
+  on past PRs for Claude Approvals (backlog **C44**). ⚠️ Vendor tool, no published accuracy
+  numbers. Evidence note on item 1, not a new item.
+- *2026-12-15 sweep.* **JustMao**, *Claude Code /eval-builder Hands-On: 10 of 11 Bugs Caught*
+  [post](https://justmao.com/en/posts/claude-code-eval-builder/) (2026-12-15) **[X]**: on
+  honojs/hono, about 70 leads yielded only 11 bug PRs a reviewer could spot in the diff, and
+  most of the rest predated the PR. `/code-review` caught 10 of 11. Single repo, small n,
+  the blogger's own run. That supports C43's discoverability gate (open
+  [PR #67](https://github.com/MattFlower/agentic-dev-research/pull/67); that item is not
+  edited here) and shows the yield of mined candidates (C33) is low. Evidence note on
+  C33 and C43, not a new item.
+- *2026-12-15 sweep.* **PreMortem**, *Predicting the Payoff of Agentic Code Changes*
+  [arXiv 2612.21234](https://arxiv.org/abs/2612.21234) (Pandit et al.; Salesforce AI
+  Research; submitted 2026-12-13) **[arXiv]**: 448 agent-proposed changes across 62 tasks.
+  12 LLM judges predict whether a change improves the target metric. Pointwise, with plans,
+  within-task AUROC is 0.602–0.728. Pairwise reaches 0.753 with diffs, and 0.671 at most
+  once near-ties are included. All judges favor changes that build on earlier accepted ones.
+  More reasoning effort, web search, and unweighted judge ensembles gave no significant
+  gains. Context for **C30** (effort) and for the rejection of majority vote
+  ([BACKLOG.md](BACKLOG.md) Rejected). This predicts a performance payoff, so the evidence
+  for defect review is indirect. Report note only, no backlog item.
 
 - *2026-12-07 sweep.* **ReviewBench-M** [arXiv 2612.07307](https://arxiv.org/abs/2612.07307)
   ([repo](https://github.com/PeiYangLiu/ReviewBench-M)) **[arXiv]**: 100 code-review
