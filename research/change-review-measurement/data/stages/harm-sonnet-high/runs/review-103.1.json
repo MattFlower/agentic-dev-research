@@ -1,0 +1,39 @@
+{
+  "report": "review-103.1",
+  "case": "review-103",
+  "runs": [
+    {
+      "asked": [
+        "F8",
+        "F10",
+        "F11",
+        "F13",
+        "F16",
+        "F18",
+        "F19"
+      ],
+      "printed": "{\"duration_api_ms\":17724,\"stop_reason\":\"end_turn\",\"session_id\":\"8d8225e4-d43e-44ec-9b4f-7a95aead2aca\",\"total_cost_usd\":0.280966,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":60804,\"cache_read_input_tokens\":139580,\"output_tokens\":2378,\"output_tokens_details\":{\"thinking_tokens\":1449},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":60804,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":944,\"cache_read_input_tokens\":68002,\"cache_creation_input_tokens\":4849,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4849},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":6,\"outputTokens\":2378,\"cacheReadInputTokens\":139580,\"cacheCreationInputTokens\":60804,\"webSearchRequests\":0,\"costUSD\":0.280966,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1449,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":60804,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F8\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"A credential suffix can reach gate results, but it takes a long escape sequence placed inside the credential, cut at exactly the 64,000-character boundary, with enough trailing output to keep the suffix in the final tail.\\\"},{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A reversibly encoded credential reaches events and model feedback, but a gate must first obtain a secret that its environment strips, the secret must contain characters that get encoded, and a tool must print it that way.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"Part of a credential survives only when colour codes split the value and the output length is arranged so the raw cut falls just inside it.\\\"},{\\\"key\\\":\\\"F13\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A surviving suffix is sent on to the API and model, but only for an old run whose earlier tail cut happened to fall inside a registered credential.\\\"},{\\\"key\\\":\\\"F16\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A now-registered credential is copied raw into new artifacts and events, but only if a cached passing baseline already held it before a configuration change registered it and the cache entry is then reused.\\\"},{\\\"key\\\":\\\"F18\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The events API and SSE backlog would return the whole credential, but only if stored event data used that credential as a JSON property name, which is a very odd shape.\\\"},{\\\"key\\\":\\\"F19\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The artifact endpoint still serves a known credential suffix, but only from a legacy row whose old 6,000-character cut landed inside the credential.\\\"}]}\",\"ttft_ms\":1642,\"type\":\"result\",\"duration_ms\":18848,\"uuid\":\"f635af7e-2b87-4f49-8db0-79e243a04875\",\"ttft_stream_ms\":388,\"time_to_request_ms\":44,\"first_content_frame_ms\":388,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 19999,
+      "cost": {
+        "usd": 0.280966,
+        "inputTokens": 6,
+        "outputTokens": 2378,
+        "cacheReadTokens": 139580,
+        "cacheWriteTokens": 60804,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "serious",
+    "F11": "serious",
+    "F13": "serious",
+    "F16": "serious",
+    "F18": "serious",
+    "F19": "serious",
+    "F8": "serious"
+  }
+}

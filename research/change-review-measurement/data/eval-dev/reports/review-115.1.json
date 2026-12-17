@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a243995194-d86e-22",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-115.1",
+  "baseName": "main",
+  "base": "e5115c435b77ce8cc1f6a8b507bc4fe3db2f2007",
+  "head": "0be69302f635837a36ad6f2e028d4781aaec05f9",
+  "createdAtMs": 1796430451092,
+  "filesChanged": 2,
+  "additions": 88,
+  "deletions": 2,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed inspection in src/git/command.ts. I traced which factory git operations run concurrently in the same worktree: holdout's exportCommit runs alongside implement's commitAll, per authorHoldout and runImplementLoop in engine.ts. For each, I checked which top-level admin entries it removes or renames. I could not run the new test file because the checkout has no node_modules (zod missing), so its pass or fail status and whether Bun's spyOn on the fs namespace reaches command.ts's named import are unverified.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the concurrent holdout export and implementation commit through the Git wrapper, checked both Git ref backends, and reviewed the regression tests at 0be6930. This was a read-only review. The supplied change contains no pre-fix stage or event dump, 30-run result, or full pipeline contention result, so I could not confirm which race caused the reported deploy failure.",
+      "reported": 3
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "commitAll deletes the worktree's top-level `index` file, and that file is not in the tolerated set, so the race the comment describes still makes inspection throw ENOENT",
+      "file": "src/git/command.ts",
+      "line": 60,
+      "failureScenario": "While the holdout stage runs exportCommit (two worktreeGit calls, each running trustedEnv's inspect over the admin dir), the implement round calls commitAll. Its first step is `rmSync(resolve(cwd, index...), { force: true })`, which removes `<admin>/index`, and the index only reappears after a later `git read-tree HEAD`. If inspect's readdirSync lists `index` before the rmSync and lstatSync runs after it, the call throws ENOENT, because only `HEAD.lock`, `ORIG_HEAD.lock` and `index.lock` may vanish. The holdout export then fails and so does the run. This is the same concurrent pair (holdout export and implement commit) and the same listing-to-lstat window the change says it fixes, so the flaky `environment verification retry` failure can still recur under load.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "const disposable = /^(?:HEAD|ORIG_HEAD|index)\\.lock$/;\n  const inspect = (path: string) => {\n    const lock = dirname(path) === admin && disposable.test(basename(path));\n    const stat = lstatSync(path, { throwIfNoEntry: !lock });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "An ordinary commit can release AUTO_MERGE.lock during the holdout inspection",
+      "file": "src/git/command.ts",
+      "line": 60,
+      "failureScenario": "While the holdout exports its snapshot, commitAll finishes a commit. Git's post-commit cleanup requests deletion of AUTO_MERGE even after an ordinary commit. The files backend takes a worktree-local AUTO_MERGE.lock for that transaction. If the holdout lists the lock just before Git releases it, lstatSync still throws ENOENT and the holdout fails. The regression test exercises HEAD.lock only. [Git commit cleanup](https://github.com/git/git/blob/v2.54.0/sequencer.c#L2782-L2807) and [files-backend locking](https://github.com/git/git/blob/v2.54.0/refs/files-backend.c#L2499-L2525).",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "const disposable = /^(?:HEAD|ORIG_HEAD|index)\\.lock$/;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "The lock exception weakens the administration check the request requires preserving",
+      "file": "src/git/command.ts",
+      "line": 64,
+      "failureScenario": "When a listed HEAD.lock, ORIG_HEAD.lock, or index.lock disappears, the wrapper now accepts the inspection without establishing what happened to that entry. In particular, a rename can put it at a destination the traversal has already checked. The exclusive-create property cited in the comment governs creation of another lock at the old name. It provides no validation of the rename destination. The previous check stopped the command in this state, and the request explicitly requires preserving that check.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const stat = lstatSync(path, { throwIfNoEntry: !lock });\n    if (!stat) return;",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Concurrent reftable updates still abort snapshot export",
+      "file": "src/git/command.ts",
+      "line": 62,
+      "failureScenario": "In a linked worktree using reftable, Git updates the worktree's ref stack under admin/reftable. The inspector can list tables.list.lock just before Git publishes tables.list, or list an old table just before compaction removes it. Both paths are nested, so lstatSync throws ENOENT and the factory fails a valid run. The new negative test explicitly preserves that failure for a nested entry. [Git reftable stack implementation](https://github.com/git/git/blob/v2.54.0/reftable/stack.c).",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "const lock = dirname(path) === admin && disposable.test(basename(path));\n    const stat = lstatSync(path, { throwIfNoEntry: !lock });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Other admin entries that factory git removes during a run (rebase-merge/ state, REBASE_HEAD, AUTO_MERGE) can still vanish between the listing and lstat",
+      "file": "src/git/command.ts",
+      "line": 63,
+      "failureScenario": "A conflict round calls rebaseOnto and then `git rebase --abort` in the run worktree while the holdout's exportCommit is still inspecting the same admin directory. The abort removes the `rebase-merge/` directory and its files (plus AUTO_MERGE / REBASE_HEAD). An entry listed by readdirSync and then removed before lstatSync, or a directory removed before its own readdirSync, still throws ENOENT. The concurrent-factory-command fix therefore covers only plain commits and resets, not every factory write path.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const stat = lstatSync(path, { throwIfNoEntry: !lock });\n    if (!stat) return;\n    assert(path === admin || !/\\/config(?:\\.worktree)?$/.test(path), unsafe);\n    assert(stat.isDirectory() || (stat.isFile() && stat.nlink === 1), unsafe);\n    if (stat.isDirectory()) for (const name of readdirSync(path)) inspect(join(path, name));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

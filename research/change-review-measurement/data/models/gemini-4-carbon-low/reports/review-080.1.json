@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c12fdc1-17017",
+  "worktree": "~/tempest/change-review-eval/models/gemini-4-carbon-low/work/review-080.1/repo",
+  "repository": "~/tempest/change-review-eval/models/gemini-4-carbon-low/work/review-080.1/repo",
+  "baseName": "main",
+  "base": "55da5d9db2704a26328803f16924f2ea0e021058",
+  "head": "edb1c72c8cec3cde9743d2c62964670633560434",
+  "createdAtMs": 1797109658985,
+  "filesChanged": 2,
+  "additions": 18,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I traced `modeRequiresAllowance` from where `diffSince` builds it (src/git/repos.ts:561) through the `binaryPaths` filter into `auditDiff` (src/gates/audit.ts:280). For each case I checked whether the remaining branch (`matches` / `afterText.raw` / `headPointers` / `inert`) still flags it: executable opaque binaries (ELF, Mach-O and PE are classed as forbidden formats in textAt), executable non-media files with image bytes, executable LFS pointers, mode-only changes to binaries, renames to and from media paths, and file-to-symlink type changes. I also searched for other consumers of `binaryPaths` and for docs that describe the executable rule. Opaque executables are still caught by the `!inert` branch, and `binaryPaths` has no other consumer. I did not run the tests because the session was read-only. I judged the new test from the code: on main it would flag edited.sh, added.sh and flipped.sh, which is 3 paths rather than the 5 the request reports.",
+      "reported": 1,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed the binary-path mode filter in `src/git/repos.ts`, its callers and interactions across `diffSince`, `attributeInfo`, `auditDiff`, and `src/gates/media.ts`, and the new test in `test/git-integrity.test.ts`. Traced additions, edits, renames, symlinks, gitlinks, LFS pointers, and mode-only transitions across text files, opaque binaries, and inert media extensions; could not run the test suite or linter directly due to the read-only review environment.",
+      "reported": 1,
+      "model": "gemini-4-carbon-low"
+    }
+  ],
+  "checker": "Claude",
+  "request": "#382 (d38da5e) set \\`modeRequiresAllowance\\` for every path whose new mode is 100755 and put it first in \\`binaryPaths\\`, so **any** edit to an executable text script (e.g. \\`scripts/land-pr.sh\\`) is reported as \\`[binary-content] … binary bytes, such as a NUL\\` and needs \\`Allow: binary\\`. #382's request and its test (\\`executable image additions and mode-only changes need a binary allowance\\`, all \\`.png\\`) are about executable *media* passing as inert. Run <run-id> (#376) spent three implementation rounds hunting NUL bytes that weren't there (verified: no NUL or control bytes; git's numstat treats the files as text).\n\nFix: the mode condition applies only to paths matching \\`INERT_MEDIA_PATH\\` (where it removes the inert-media exemption). Opaque binaries already need the allowance through the existing \\`!inert\\` branch; text files, executable or not, are diffed and reviewed like any other text.\n\nTests: new \\`text scripts may be executable, edited, added or chmodded without a binary allowance\\` (fails on main with 5 flagged paths, passes now); the existing executable-image test still passes; \\`test/git-integrity.test.ts\\` 188/188.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Mode-only changes on non-media opaque binaries bypass the binary allowance check",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A repository already contains a non-executable opaque binary without an inert-media extension (for example `payload.bin`, `script.wasm`, or an ELF/Mach-O binary `tool` at mode `100644`), and a change runs `chmod +x` on it without altering its bytes (`100644 -> 100755`, `oldOid === newOid`). In `diffSince` (`src/git/repos.ts:561`), `modeRequiresAllowance` is `true`, and `changes` includes the file. However, in `textAt` (`src/git/repos.ts:768-792`), `scratchGit` diffs `HEAD` against the empty tree using `--raw --numstat`, wait—Wait: `textAt` resets the scratch index to `tree` (`HEAD`) for `literal(changes.map(c => c.path))` and diffs against the empty tree, NOT against `base`!",
+      "consequence": "bypassable_check",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "the check could not confirm that the code does this",
+      "withheldAs": "unconfirmed",
+      "check": {
+        "holds": "no",
+        "cause": "change",
+        "intent": "required_otherwise",
+        "quote": "Opaque binaries already need the allowance through the existing `!inert` branch; text files, executable or not, are diffed and reviewed like any other text.",
+        "source": "request",
+        "quoteFound": false,
+        "why": "I traced a chmod +x on an unchanged `payload.bin` from 100644 to 100755. It is still flagged through the second branch at src/git/repos.ts:961-963, because `textAt(\"HEAD\", …)` diffs the whole HEAD blob against the empty tree. That diff is deliberate (it classifies full content, not just the delta). The numstat reports `-`, so the path is in `matches` but not in `afterText.raw`. `beforeText.text` lacks `from`. `.bin` fails `INERT_MEDIA_PATH`, so the file is never added to `inert`, `!inert.has(path)` is true, and the path stays in `binaryPaths`; the finding's own scenario breaks off mid-reasoning without showing a bypass.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "unrated",
+        "harmWhy": ""
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Executable text files at media paths are still reported as binary (\"binary bytes, such as a NUL\"), contrary to the new comment and the request",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A change adds or chmods a plain-text file whose name matches INERT_MEDIA_PATH, for example `notes.png` with mode 100755 and content `hello\\n`. `afterText.raw` contains the path, so the content branch correctly treats it as text. The mode branch is `modeRequiresAllowance && INERT_MEDIA_PATH.test(path)`, which checks only the name, not whether the content would have passed as inert media. So the path still goes into `binaryPaths`. The audit then blocks with `[binary-content] notes.png: binary bytes, such as a NUL, hide the content from review` and asks for `Allow: binary`, even though there are no binary bytes and the diff is fully visible. This is the misdiagnosis the request set out to remove. The new comment says the executable bit 'only matters where content would otherwise pass as inert media' and that text 'executable or not, is diffed and reviewed like any other text', but the code does not do that. Tying the condition to `inert.has(path)` would match the comment.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "// The executable bit only matters where content would otherwise pass as inert media.\n          // A text script, executable or not, is diffed and reviewed like any other text.\n          (modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

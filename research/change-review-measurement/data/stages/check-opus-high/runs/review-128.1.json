@@ -1,0 +1,33 @@
+{
+  "report": "review-128.1",
+  "case": "review-128",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F5"
+      ],
+      "printed": "{\"duration_api_ms\":49468,\"stop_reason\":\"end_turn\",\"session_id\":\"b1937ac6-f1e8-46de-ab8a-63ec5e9e66ed\",\"total_cost_usd\":0.698407,\"usage\":{\"input_tokens\":16,\"cache_creation_input_tokens\":62125,\"cache_read_input_tokens\":474915,\"output_tokens\":5318,\"output_tokens_details\":{\"thinking_tokens\":2858},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":62125,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1922,\"cache_read_input_tokens\":72699,\"cache_creation_input_tokens\":1474,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1474},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":16,\"outputTokens\":5318,\"cacheReadInputTokens\":474915,\"cacheCreationInputTokens\":62125,\"webSearchRequests\":0,\"costUSD\":0.698407,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2858,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":62125,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":8,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"This change leaves src/integrations/mcp-status.ts:104-115 untouched, and that code already labels every latest round (conflict rounds included) only by its run status as \\\\\\\"Review changes …\\\\\\\". Before the change, a `ci` row made `reviewRounds` throw. Now it comes through as data, so a queued `ci` round reads \\\\\\\"Review changes in progress\\\\\\\" and a failed one reads \\\\\\\"Review changes failed\\\\\\\". The wrong code is older and the change opens a new way to reach it.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"Recheck it only when the poller observes a change on that PR: no longer draft, a new head, or closed.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"`pendingConflictTriggers` (src/db/store.ts:1111-1116) now returns only `pending` rows. The only thing that moves a 'PR is draft' row back to pending is `recheckDraftConflictTriggers`, and only the poller calls it (github-poller.ts:373-374). With `[github] poll = false`, neither the land queue's startup call (queue.ts:132) nor its later call (queue.ts:303) to `processConflictTriggers` ever rechecks the deferred trigger, so it stays skipped. The request asked for poller-only rechecks, so the author should decide.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new engine.ts:376-377 puts the stored kind into the error text with only `redactCredentials`. That function matches literal and JSON-escaped variants only (proc.ts:656-671), so a percent-encoded secret survives and reaches the log at engine.ts:285 and the stored error at engine.ts:345. AGENTS.md says \\\\\\\"decode before you redact\\\\\\\", and nothing states this behaviour is intended.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"the engine refuses to execute or deliver a round of an unknown kind, failing it with a clear reason, without throwing in readers.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"In the state described, engine.ts:1952 now reads the row without throwing, because the change removed `validateRoundKind`. Line 1958 then checks the earlier `review.kind === \\\\\\\"conflict\\\\\\\"` and runs `--disable-auto` before `stored()` catches the kind change. No code ever updates `review_rounds.kind` after the INSERT (store.ts:1219), and the request explicitly asked readers to stop throwing, so the author should decide.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1684,\"type\":\"result\",\"duration_ms\":51231,\"uuid\":\"a57d37c2-2439-46ba-af63-ef1b46623a78\",\"ttft_stream_ms\":815,\"time_to_request_ms\":54,\"first_content_frame_ms\":816,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 52428,
+      "cost": {
+        "usd": 0.698407,
+        "inputTokens": 16,
+        "outputTokens": 5318,
+        "cacheReadTokens": 474915,
+        "cacheWriteTokens": 62125,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "ask",
+    "F2": "ask",
+    "F3": "fix",
+    "F5": "ask"
+  }
+}

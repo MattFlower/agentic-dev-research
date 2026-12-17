@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a24484416b-e5e3-7",
+  "worktree": "~/tempest/change-review-eval/arms/codex-antigravity/work/review-080.1/repo",
+  "baseName": "main",
+  "base": "95149cb886cd5c018a0c28706f7d277663aa22da",
+  "head": "e88fcb32e7fc0629b48405a048798faf65929623",
+  "createdAtMs": 1796445847915,
+  "filesChanged": 2,
+  "additions": 18,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Codex",
+      "summary": "I traced Git’s raw mode records through `diffSince`, blob classification, and `auditDiff`, and inspected the script and image regression tests. The change fixes ordinary executable scripts, but I found two cases where an opaque executable can pass without an allowance and one where executable text still gets flagged. This was a read-only review, and I did not run the tests.",
+      "reported": 3
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed the binary-path mode check in src/git/repos.ts against diffSince, textAt, inert-media validation in src/gates/media.ts, and auditDiff in src/gates/audit.ts, plus the new and surrounding tests in test/git-integrity.test.ts. Verified binary, LFS-pointer, opaque-format, symlink, mode-change, and text-file truth-table combinations by code inspection; could not execute bun test or biome/tsc under the read-only shell restrictions.",
+      "reported": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Mode-change check filters by media extension instead of binary or inert content, flagging executable or mode-changed text files with image extensions",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A change adds or edits a plain-text file with mode 100755, or makes a mode-only change (such as chmod +x, chmod -x, or a regular-file/symlink typechange keeping the same blob OID) on a plain-text file whose path matches INERT_MEDIA_PATH (e.g. .png, .jpg, .jpeg, .gif, .webp, .ico). Even though textAt classifies the file as plain text (afterText.raw.has(path) is true, headPointers.has(path) is false, and inert.has(path) is false) and its diff is fully visible, line 960 matches (modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) outside the binary-content check and puts the path into binaryPaths, causing auditDiff to block with '[binary-content] ... binary bytes, such as a NUL, hide the content from review' unless Allow: binary is granted. Gating modeRequiresAllowance on inert.has(path) or placing it inside the (!afterText.raw.has(path) || headPointers.has(path)) branch avoids judging text files by extension.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An executable binary with a non-UTF-8 filename can escape classification",
+      "file": "src/git/repos.ts",
+      "line": 961,
+      "failureScenario": "On Linux, a commit adds a mode-100755 binary whose filename contains an invalid UTF-8 byte and ends in `.bin`. Subprocess stdout defaults to UTF-8, so the raw diff path contains a replacement character. The scratch-index query uses that decoded name as a literal pathspec and finds no blob. `matches.has(path)` is false, and the narrowed mode check no longer flags the uninspected executable. The audit reports neither a binary finding nor an inspection error.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "NUL-free opaque executables can pass as text",
+      "file": "src/git/repos.ts",
+      "line": 962,
+      "failureScenario": "A commit adds an executable raw PBM bitmap named `icon.pbm`. A valid all-black bitmap can contain an ASCII header followed entirely by 0xff pixel bytes. Git reports numeric numstat for this NUL-free blob, and the whole-blob check recognizes neither PBM nor the pixel bytes as binary. The path stays in `afterText.raw`, so the audit accepts the opaque image without a binary allowance. The previous mode check caught this executable.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "New script-mode test omits chmod -x (100755 to 100644), leaving the mode-only downgrade disjunct untested for text files",
+      "file": "test/git-integrity.test.ts",
+      "line": 3022,
+      "failureScenario": "modeRequiresAllowance (src/git/repos.ts:561) has two disjuncts: newMode === \"100755\" and (oldMode !== `:${newMode}` && oldOid === newOid). All three files in the new test (edited.sh, added.sh, flipped.sh) end with mode 100755, so none exercises a mode-only downgrade (chmod 0o644 on an existing 0o755 text script, mirroring downgrade.png above). A regression that only exempted newMode === \"100755\" for text files while leaving the mode-only disjunct unguarded would still pass this test.",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "test(\"text scripts may be executable, edited, added or chmodded without a binary allowance\", async () => {\n  await factory(\"config\", \"core.filemode\", \"true\");\n  writeFileSync(join(work, \"edited.sh\"), \"#!/usr/bin/env bash\\necho one\\n\", { mode: 0o755 });\n  writeFileSync(join(work, \"flipped.sh\"), \"#!/usr/bin/env bash\\necho two\\n\");\n  await commitAll(work, \"scripts base\");\n  const revision = await headSha(work);\n  writeFileSync(join(work, \"edited.sh\"), \"#!/usr/bin/env bash\\necho one changed\\n\");\n  writeFileSync(join(work, \"added.sh\"), \"#!/usr/bin/env bash\\necho three\\n\", { mode: 0o755 });\n  chmodSync(join(work, \"flipped.sh\"), 0o755);\n  await commitAll(work, \"script edits and modes\");\n  const diff = await diffSince(work, revision);\n  expect(diff.binaryPaths ?? []).toEqual([]);\n  expect(auditDiff(diff, { taskClass: null, protectedPaths: [] })).toEqual([]);\n});",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

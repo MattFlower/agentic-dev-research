@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244b95503-612e-d",
+  "worktree": "~/tempest/change-review-eval/arms/claude-codex/work/review-116.1/repo",
+  "baseName": "main",
+  "base": "59eaee433a79e588af60df3e30484c7e581bc4a0",
+  "head": "c2d866afa3035a7477db0f0aa3a2b9c871fa35f2",
+  "createdAtMs": 1796449326339,
+  "filesChanged": 1,
+  "additions": 11,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the whole diff in test/land-queue.test.ts: the shared fake check in beforeEach, the two stop tests and the other tests that depend on the check finishing. I also read how the land queue's stop() aborts in-flight checks (src/land). The release mechanism fixes the reported flake, because in both stop tests 'end' can now only appear after the test creates the release file. Two smaller problems remain. I did not run the tests or try the stop() mutation.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the fake gate through both stop tests, the restart assertions, `LandQueue.stop()`, and fixture teardown. This was a read-only review, so I did not run the file-writing tests or temporarily change `stop()`.",
+      "reported": 3
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "An already released gate still sleeps for 300 ms on every invocation",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "Most tests create the release file before starting the queue. Even in that state, the shell sleeps before it checks the file. The three-entry test therefore spends at least 900 ms in fixed sleeps, and the overlap test still relies on a 300 ms window. The request explicitly calls for replacing that sleep with the release condition.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "`[gates]\\nchecks = [{ name = \"land\", run = \"echo start >> '${gateLogPath()}'; sleep 0.3; while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'\" }]\\n`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The fake check now polls forever if the release file never appears, so a stop() regression or an early failure in a stop test leaves a process running on the shared machine",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "In either stop test, the release file is deleted at the start. Suppose stop() fails to kill the running check, for example the regression the request says to test by making stop() wait for the check. Then stop() hangs, the test times out after 30 s, and afterEach removes `root` with rmSync. The shell loop `while [ ! -e release ]; do sleep 0.05; done` can now never end, because the file's directory is gone. It keeps running after the test run is over. The old check was `sleep 0.3` and always exited on its own. On the shared machine or CI runner, each such failure leaves another endless poller.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "run = \"echo start >> '${gateLogPath()}'; sleep 0.3; while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'\"",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The 'stopping mid-check' test detects a check that survived stop() with a fixed 800 ms sleep, a timing assumption that can miss a regression and slows every run",
+      "file": "test/land-queue.test.ts",
+      "line": 688,
+      "failureScenario": "Suppose stop() regresses so that it aborts the queue's controller and returns, but the gate's shell is not killed, or is killed late. After stop() the test creates the release file and waits only 800 ms before checking the log. On a loaded runner (the issue cites 0.3 s windows being missed on CI), the surviving check may still be in its `sleep 0.3` or its 50 ms poll when the log is read. In that case 'end' is not there yet, the test passes, and the regression goes unnoticed. The same window can open in the second test's `settle()` loop. The request asked for a release-based design instead of fixed sleeps. Every run of this test also now pays 800 ms of idle wait.",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "// A check that survived the stop would now finish its 0.3 s sleep and 50 ms poll and log \"end\".\n  writeFileSync(gateReleasePath(), \"\");\n  await Bun.sleep(800);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

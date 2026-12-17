@@ -1,0 +1,35 @@
+{
+  "report": "review-097.1",
+  "case": "review-097",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "printed": "{\"duration_api_ms\":17550,\"stop_reason\":\"end_turn\",\"session_id\":\"9b8524c5-7a79-4210-baea-336c9f09d325\",\"total_cost_usd\":0.4870488,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":52796,\"cache_read_input_tokens\":131084,\"output_tokens\":1922,\"output_tokens_details\":{\"thinking_tokens\":727},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":52796,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1191,\"cache_read_input_tokens\":60211,\"cache_creation_input_tokens\":4633,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4633},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":6,\"outputTokens\":1922,\"cacheReadInputTokens\":131084,\"cacheCreationInputTokens\":52796,\"webSearchRequests\":0,\"costUSD\":0.4870488,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":727,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":52796,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F4\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"When a job log returns 404, the new fallback at ci-classifier.ts:373/:94 puts the check text or summary into the excerpt, and emit() at :200 stores it in the feed without redactCredentials; a registered credential in that text stays readable in feed data, but this needs a check summary that contains a secret and a missing log at the same time.\\\"},{\\\"key\\\":\\\"F3\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"This is the same unredacted path as F4 (the 404 fallback copies check output into an excerpt that is stored unredacted), so the credential leak is as bad, but it still needs a secret in the check output and a log that 404s.\\\"},{\\\"key\\\":\\\"F5\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Before the change, a 404 log stopped inspection; now a cancelled job whose security failure appears only in a Markdown-formatted summary line gets past securityFailure and is rerun automatically, which can turn a reported security failure into a pass, though it needs that exact formatting, a missing log and a transient conclusion together.\\\"},{\\\"key\\\":\\\"F1\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Two same-named checks with the same runner label and 404 logs get the same signature from the synthetic first line, so one of the two excerpts is dropped, but a needs-fix item is still posted, so the failure is not hidden; it also needs a name collision across workflows plus two missing logs.\\\"},{\\\"key\\\":\\\"F6\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A timeout reported only in output.summary while output.text is set produces a needs-fix item instead of the rerun, which the user sees and can act on, and it needs a log 404 on a job whose conclusion is plain failure.\\\"}]}\\n```\",\"ttft_ms\":1683,\"type\":\"result\",\"duration_ms\":18587,\"uuid\":\"ec87def7-5edc-42cc-8ba5-f70f0feb3830\",\"ttft_stream_ms\":615,\"time_to_request_ms\":49,\"first_content_frame_ms\":615,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 19719,
+      "cost": {
+        "usd": 0.4870488,
+        "inputTokens": 6,
+        "outputTokens": 1922,
+        "cacheReadTokens": 131084,
+        "cacheWriteTokens": 52796,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "limited",
+    "F3": "serious",
+    "F4": "serious",
+    "F5": "serious",
+    "F6": "limited"
+  }
+}

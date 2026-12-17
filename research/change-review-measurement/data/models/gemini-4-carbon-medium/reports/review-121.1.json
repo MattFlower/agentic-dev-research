@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c375bc8-17018-d",
+  "worktree": "~/tempest/change-review-eval/models/gemini-4-carbon-medium/work/review-121.1/repo",
+  "repository": "~/tempest/change-review-eval/models/gemini-4-carbon-medium/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "94acf1ed7e715ae496ecb1d447b588d8a4d27f78",
+  "head": "1e23a29714afe1b98e83eef9cc5f62745bb310c9",
+  "createdAtMs": 1797112449999,
+  "filesChanged": 3,
+  "additions": 66,
+  "deletions": 8,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I traced `headMoved` and the new `approvedSha` argument through `inspectCi` and `ciDecision` in `src/integrations/ci-classifier.ts`, and through `awaitCi`, `ciWake`, `observe` and `process` in `src/land/queue.ts`. I also checked the store's `recordCiFailure` and `claimCiRerun` (insert-or-ignore, then one claim per head), the poller's `ciDecision` caller (it passes no `approvedSha`, so it behaves exactly as before), and the new test against the fake clock and observer helpers. When GitHub's REST read still shows the approved head, the classifier now returns pending without requesting a rerun or reporting a failure. The recorded failure keeps outcome `failed`, so a later pass can still claim its single rerun once the pushed head shows up, and any other head still returns `head_moved` and blocks. The lag wait is bounded by the CI deadline and nothing new is persisted, so a restart has nothing extra to resume. The test's waits match the queue's two fake timers (heartbeat plus `ciWake`), and both cases would fail without the change. I did not run the tests, lint or typecheck, because this session was read-only.",
+      "reported": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed the headMoved extraction and approvedSha plumbing across src/integrations/ci-classifier.ts and src/land/queue.ts, tracing all callers (including concurrent GitHubPoller and LandQueue inspections, multi-check failures, cancellations, and daemon restarts) as well as the new test cases in test/land-queue.test.ts. Static analysis covered types, state transitions, and persistence compatibility; live test execution and build commands were not run per review constraints.",
+      "reported": 2,
+      "model": "gemini-4-carbon-medium"
+    }
+  ],
+  "request": "## Problem\nFollow-up to #448 / #449. After the landing queue pushes its own base merge, GitHub can briefly still report the approved head. #449 made every explicit head check in `awaitCi` (`src/land/queue.ts`) tolerate that lag, but one path still doesn't: when CI **fails** on the pushed merge and the transient-failure rerun preflight runs, `ciDecision` (`src/integrations/ci-classifier.ts:434`) returns `head_moved` for any head other than the pinned SHA, including the approved SHA, and `awaitCi` (`src/land/queue.ts:450`) treats `head_moved` as fatal. The entry then blocks with `head moved after approval` instead of waiting for GitHub to catch up and re-running the transient failure. A review reproduced it: failed CI on the pushed merge plus a lagging preflight read leaves the entry `blocked` where `waiting_ci` is expected.\n\nIt fails closed (it never merges), but a transient CI failure right after a base merge loses its one rerun.\n\n## Change\nLet the classifier's result distinguish \"the reported head is the approved SHA\" (lag: pending, no rerun requested yet) from \"some other head\" (blocks, as today), using the same rule as #449's `headMoved` helper. Keep one implementation of the rule.\n\n## Tests\n- Failed CI on the pushed merge with a lagging approved-head read stays `waiting_ci`, then reruns once when GitHub reports the pushed head.\n- A head that is neither still blocks with `head moved after approval`.\n- Each test fails without the change.\n\n## Budget\nSmall.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "New test waits on real gh and git subprocess spawns inside waitWithoutClock's 1-second busy-spin window",
+      "file": "test/land-queue.test.ts",
+      "line": 1036,
+      "failureScenario": "Because advanceBase() runs at line 1022 and queue() at line 1024 has no injected client, LandQueue.land() updates the entry to waiting_ci with pushedSha = pinned (pinned !== approved) while github_prs still holds approved. waitFor at line 1025 returns as soon as state === \"waiting_ci\" is written, while awaitCi's first this.observe() misses saved.head === sha and spawns getGitHubPr (a real bun subprocess running fakeGh, which synchronously spawns /usr/bin/git rev-parse). Line 1036 then calls waitWithoutClock, which busy-spins setImmediate with a hardcoded 1,000 ms wall-clock deadline waiting for those subprocesses to finish and ciDecision to read pulls/1; under parallel suite CPU load (for which this file sets a 30 s timeout), subprocess startup can exceed 1 s and fail the assertion.",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const entry = await queue().request({ target: pr.run.id });\n    await waitFor(() => store.getLandEntry(entry.id)?.state === \"waiting_ci\");\n    const pinned = store.getLandEntry(entry.id)?.pushedSha ?? \"\";\n    expect(pinned).not.toBe(approved);\n    workflow(pinned, 1, \"failure\");\n    let remote = approved;\n    let reads = 0;\n    github.responses.set(`repos/${SLUG}/pulls/1`, () => {\n      reads++;\n      return respond(200, { head: { sha: remote }, state: \"open\" });\n    });\n    observe(1, pinned, \"FAILURE\", [\"network\"]);\n    await waitWithoutClock(\n      () => reads === 1 && (clock.pending > 1 || store.getLandEntry(entry.id)?.state === \"blocked\"),\n    );",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Bare await tick() after rerun request is a no-op that never wakes awaitCi to verify duplicate rerun suppression",
+      "file": "test/land-queue.test.ts",
+      "line": 1052,
+      "failureScenario": "Line 1023 sets ci = () => null and queue() uses the default 15,000 ms ciPollMs. After ciDecision requests the rerun and awaitCi parks in ciWake, line 1052 calls await tick() with no argument: plan evaluates to null (so no PR observation is published) and clock.advance(100) advances only 100 ms (firing neither the 10,000 ms heartbeat timer nor the 15,000 ms ciWake fallback timer). awaitCi stays asleep in ciWake throughout tick(), so line 1053 re-checks the rerun count without ever waking awaitCi on a stale red observation while the rerun is in flight.",
+      "consequence": "test_gap",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "await waitWithoutClock(() => landLog.some((l) => l.includes(\"transient CI failure\")));\n      expect(store.getLandEntry(entry.id)?.state).toBe(\"waiting_ci\");\n      await tick();\n      expect(github.rest().filter((c) => c.path.endsWith(\"/rerun\"))).toHaveLength(1);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,31 @@
+{
+  "report": "review-050.1",
+  "case": "review-050",
+  "runs": [
+    {
+      "asked": [
+        "F8",
+        "F9",
+        "F10"
+      ],
+      "printed": "{\"duration_api_ms\":21477,\"stop_reason\":\"end_turn\",\"session_id\":\"1efc76ff-7abf-4698-91d5-66c7e0530f44\",\"total_cost_usd\":0.48197639999999997,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":50244,\"cache_read_input_tokens\":178062,\"output_tokens\":2219,\"output_tokens_details\":{\"thinking_tokens\":1167},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":50244,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":628,\"cache_read_input_tokens\":60448,\"cache_creation_input_tokens\":1844,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1844},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":8,\"outputTokens\":2219,\"cacheReadInputTokens\":178062,\"cacheCreationInputTokens\":50244,\"webSearchRequests\":0,\"costUSD\":0.48197639999999997,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1167,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":50244,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F8\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"On resume (engine.ts:178-186), `recordWorktree` trusts whatever the agent-writable `.git` file points at and never checks it against the run's repository. That defeats the sidecar check meant to stop a tampered checkout from redirecting factory Git to another repository's objects and refs, but it only happens if someone deliberately forged the `.git` file and backlink in a legacy checkout.\\\"},{\\\"key\\\":\\\"F9\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Delivery fails loudly with 'Missing trusted Git paths' when `worktreeOwner(repo.localPath)` runs on a user source repository that is itself a linked checkout, which is an uncommon setup. The run's work stays in its worktree and the user sees the error, and this line already behaved this way before the change.\\\"},{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It needs a repository path that contains a literal newline, and the result is a visible failure while recording the legacy worktree, with no data loss; such a run already failed closed before the change.\\\"}]}\",\"ttft_ms\":2037,\"type\":\"result\",\"duration_ms\":22681,\"uuid\":\"881adfd0-0077-4237-a30e-400df5602388\",\"ttft_stream_ms\":620,\"time_to_request_ms\":41,\"first_content_frame_ms\":620,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 23747,
+      "cost": {
+        "usd": 0.4819764,
+        "inputTokens": 8,
+        "outputTokens": 2219,
+        "cacheReadTokens": 178062,
+        "cacheWriteTokens": 50244,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "limited",
+    "F8": "serious",
+    "F9": "limited"
+  }
+}

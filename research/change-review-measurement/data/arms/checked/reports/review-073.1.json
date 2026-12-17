@@ -1,0 +1,834 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a24c44cdae-13fce-6",
+  "worktree": "~/tempest/change-review-eval/arms/checked/work/review-073.1/repo",
+  "baseName": "main",
+  "base": "39c06016d574604037dfdc72437a77e9eedf3cd3",
+  "head": "5f9312e0766741ff434f12a3d62034bbc370bf14",
+  "createdAtMs": 1796575907246,
+  "filesChanged": 24,
+  "additions": 1680,
+  "deletions": 26,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the diff and traced the code around it: the new privacy layer (`private-output.ts`, the `privateMatches` rewrite and its callers in the publication gates), how the MCP server wraps tool output, the stdio proxy entry point, the digest's filters for what counts as actionable, the inputs to the status tool, and `loadConfig` and credential registration. I did not run the test suite or `bun run check`.",
+      "reported": 7
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the MCP calls through both backends, compared digest and status decisions with the feed producers and persisted run state, and checked the generated hook and upgrade paths. `bun run check` stopped at lint because the checkout has no installed Biome executable, so typechecking and tests did not run. I changed no files.",
+      "reported": 28
+    }
+  ],
+  "checker": "Claude",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "fix",
+      "severity": "blocker",
+      "title": "The stdio MCP process does not load the credentials its output filter needs",
+      "file": "src/util/private-output.ts",
+      "line": 11,
+      "failureScenario": "A fresh `limitless mcp` process goes directly to `startStdio` without calling `loadConfig`. Provider credentials registered by the daemon are process-local. If a raw HTTP result contains a configured provider credential in an error, question, or land reason, the stdio filter has no registration for it and returns it to the agent. The proxy tests register the credential in the same process as the client, masking this difference.",
+      "consequence": "secret_leak",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const protectedEntries = [...entries, ...registeredCredentials().map((value) => ({ value, entry: 0 }))];",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "In src/cli/main.ts the `mcp` case calls startStdio(BASE) without loadConfig, so registeredCredentials() is empty and the privacy filter this change added to MCP tool output cannot match provider credentials in the stdio process, which also serves the new review, land and status tools; the digest case does call loadConfig({ readOnly: true })."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "fix",
+      "severity": "major",
+      "title": "The Codex skill reads Claude's feed cursor",
+      "file": "integrations/codex/.agents/skills/limitless/SKILL.md",
+      "line": 32,
+      "failureScenario": "Claude and Codex have separate consumer cursors, as supported by the feed. Following the Codex skill's literal session-start command reads `claude`. Codex can therefore miss items already acknowledged by Claude or repeatedly see items Codex itself handled.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "At session start, `limitless digest --consumer claude`",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The change added `limitless digest --consumer claude` to the Codex SKILL.md. test/integrations-install.test.ts:171 only requires the two skills to be identical, not that Codex use the claude cursor, so the fix is neutral wording such as `<name>`."
+      }
+    },
+    {
+      "id": "F3",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Digest lists a PR as awaiting review while its requested-changes round is still running",
+      "file": "src/cli/digest.ts",
+      "line": 104,
+      "failureScenario": "A reviewer submits `limitless_review` with verdict `changes`, which starts a review round. The run.pr_opened item is still in the feed and the PR has no approval. The digest's PR condition ignores `review.rounds`, so the PR appears under \"PRs awaiting review\" while the factory is still working on the findings. `limitless_status` reports \"Review changes in progress\" for the same PR, so the two contradict each other.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "? !handled &&\n              !!run.prUrl &&\n              pr?.state !== \"CLOSED\" &&\n              (!approval || approval.stale || approval.sha !== pr?.headRefOid) &&",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The digest's PR condition checks only approval, PR state and land state, never review.rounds, so a PR with an active changes round and no approval still counts as awaiting review, while mcp-status.ts:114-115 reports \"Review changes in progress\" for the same PR."
+      }
+    },
+    {
+      "id": "F4",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Digest errors can print unquoted multiline daemon text",
+      "file": "src/cli/digest.ts",
+      "line": 30,
+      "failureScenario": "The daemon or a proxy returns an error body with newlines or terminal controls and no matching private string, for example a multiline service-unavailable page. The CLI's API helper includes the body in the exception. The digest applies the privacy filter but no quoting or line bound, and the CLI prints it verbatim to stderr.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "? privacy(error instanceof Error ? error.message : String(error))",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "digestCommand rethrows privacy(error.message) with no quote() and no line bound, so a multiline daemon error body with no private match goes verbatim to stderr. The request says untrusted text is quoted and output is at most 20 lines."
+      }
+    },
+    {
+      "id": "F5",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Acknowledging an approval can hide the next head that needs review",
+      "file": "src/cli/digest.ts",
+      "line": 52,
+      "failureScenario": "A consumer handles and acknowledges an approval. A later push makes it stale, and the poller emits a new-head `pr.ci_passed` or `pr.ci_failed` item. Neither event seeds the review group, so the digest never checks that PR and reports zero reviews. The stale-approval test leaves the original approval after the cursor, which avoids this failure.",
+      "consequence": "silent_failure",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "kinds: [\"run.pr_opened\", \"review.round_delivered\", \"review.approved\"],",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The review group is seeded only from run.pr_opened, review.round_delivered and review.approved. If those are acknowledged and only a later new-head pr.ci_* item follows, the PR is never checked and the count is 0; the stale-approval test keeps the approval after the cursor."
+      }
+    },
+    {
+      "id": "F6",
+      "tier": "fix",
+      "severity": "major",
+      "title": "The digest reads and retains full run histories before printing any session output",
+      "file": "src/cli/digest.ts",
+      "line": 89,
+      "failureScenario": "A fresh consumer with 1,000 candidate runs makes 1,000 sequential run-detail requests and up to another 1,000 sequential land requests. Each detail includes stages, invocations, artifacts, and review history, and the map retains them all, including for candidates later discarded. At 50 ms per request, the hook takes 50–100 seconds before it prints its first line, even though at most 20 lines can be shown.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const detail = await deps.api<RunDetail>(`/api/runs/${encodeURIComponent(item.runId)}`);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "printDigest awaits one /api/runs/<id> request and possibly one /api/land request per grouped run, one after another, keeps every RunDetail in the `current` map, and only prints once all of them finish, even though output is capped at 20 lines."
+      }
+    },
+    {
+      "id": "F7",
+      "tier": "fix",
+      "severity": "major",
+      "title": "The digest assigns unrelated land entries to runs when talking to the previous daemon",
+      "file": "src/cli/digest.ts",
+      "line": 93,
+      "failureScenario": "During a client-first upgrade, the previous daemon ignores `?run=` and returns its global list of up to 100 land entries. Digest sorts that response and attaches the newest entry to every queried PR without checking the run ID or PR URL. One unrelated queued or landed entry can remove every awaiting-review PR from the summary.",
+      "consequence": "compat_break",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "state = { detail, land: lands.sort((a, b) => b.id - a.id)[0] };",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "Before this change GET /api/land ignored query params and returned up to 100 global entries. Digest sorts the response and takes [0] without checking runId or prUrl, so against the previous daemon an unrelated active or landed entry hides awaiting-review PRs."
+      }
+    },
+    {
+      "id": "F8",
+      "tier": "fix",
+      "severity": "major",
+      "title": "The digest treats verification-only runs as reviewable factory PRs",
+      "file": "src/cli/digest.ts",
+      "line": 105,
+      "failureScenario": "A verification or existing-branch delivery run records the URL of the PR it inspected. The database emits `run.pr_opened` when that URL is first set, even for an existing PR. Digest accepts the URL and lists the run for review. `submitReview` rejects existing-branch delivery runs, and the poller deliberately excludes verification-only PRs, so waiting for more observations does not repair the suggested workflow.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "!!run.prUrl &&",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "Verification and existing-branch delivery runs set `prUrl` (src/pipeline/engine.ts:1835-1837 and 2010-2013). The new digest review branch checks only `!!run.prUrl`, so it lists these runs for review, even though `submitReview` refuses any run with `deliveryBranch` (src/pipeline/review-round.ts:164-174)."
+      }
+    },
+    {
+      "id": "F9",
+      "tier": "fix",
+      "severity": "major",
+      "title": "The digest misses a recorded PR closure when there is no poller snapshot",
+      "file": "src/cli/digest.ts",
+      "line": 106,
+      "failureScenario": "GitHub reconciliation observes a succeeded run's PR closed and sets `run.prClosedUnmerged`. Its snapshot update only updates an existing `github_prs` row. If no snapshot was saved, the digest still lists the closed PR because it checks only `pr.state` for closure. Status likewise reports the state as unknown.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "pr?.state !== \"CLOSED\" &&",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "`observeGithubPrState` runs only `UPDATE github_prs`, so a PR with no saved snapshot stays at `prSnapshot` null. The new digest checks only `pr?.state !== \"CLOSED\"` and ignores `run.prClosedUnmerged`, and status falls through to 'PR state unknown'."
+      }
+    },
+    {
+      "id": "F10",
+      "tier": "fix",
+      "severity": "major",
+      "title": "The digest counts an approved PR as awaiting review when its snapshot lags",
+      "file": "src/cli/digest.ts",
+      "line": 107,
+      "failureScenario": "An agent approves the live head before the first poll, or immediately after a push that the poller has not saved yet. Review verifies and records that head in `pr_heads`, but does not update `github_prs.data`. Digest compares the fresh approval with a missing or older snapshot and lists the PR for another review, sometimes under an item whose own title says `Approved`.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "(!approval || approval.stale || approval.sha !== pr?.headRefOid) &&",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "`submitReview` records the head through `observePrHead`/`recordApproval` and never touches `github_prs.data`. The new digest condition `approval.sha !== pr?.headRefOid` is therefore true whenever the snapshot is missing or lagging, and no test pins that case."
+      }
+    },
+    {
+      "id": "F11",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Blocked lands remain actionable in the digest after the run is dealt with",
+      "file": "src/cli/digest.ts",
+      "line": 109,
+      "failureScenario": "The latest queue attempt blocked, then the run was resolved as `wont_do` or its PR was merged outside the queue. When the snapshot is missing or still OPEN, the blocked-land branch ignores the already-computed `handled` flag and continues to count the historical blocker at every session start.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": ": state.land?.state === \"blocked\" && pr?.state !== \"MERGED\" && pr?.state !== \"CLOSED\";",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The blocked-lands branch at digest.ts:109 never uses the `handled` flag computed at line 98. A resolved run, or one with `run.merged` set, still counts as a blocked land when its snapshot is missing or OPEN."
+      }
+    },
+    {
+      "id": "F12",
+      "tier": "fix",
+      "severity": "major",
+      "title": "The generated init hook can contact a different daemon from the registered MCP server",
+      "file": "src/cli/setup.ts",
+      "line": 333,
+      "failureScenario": "An operator configures a nondefault `server.port` and runs init. Init registers MCP with `LIMITLESS_URL` set to `d.url`, but generates the hook using only the app directory. In a later Claude session without an exported port, the CLI builds its base URL with port 7400. The digest either fails to connect or summarizes a different daemon while MCP operates on the configured one.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "sessionStart: sessionStartInstructions(d.appDir),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "Init registers MCP with `LIMITLESS_URL=${d.url}`, which uses `config.port` (setup.ts:355, 400). `sessionStartInstructions(d.appDir)` builds a hook command with no URL or port, and the CLI's BASE defaults to 7400 when neither environment variable is set (main.ts:79)."
+      }
+    },
+    {
+      "id": "F13",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Status overlooks a confirmed merge recorded on the run",
+      "file": "src/integrations/mcp-status.ts",
+      "line": 59,
+      "failureScenario": "Direct delivery or `resolveMergedRun` records `merged: true` on a succeeded run without setting a merged resolution or creating a land entry. With polling disabled or a lagging OPEN snapshot, status reports unknown, requests review, or recommends landing a PR the factory already knows merged. The status schema strips `run.merged` before making this decision.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (pr?.state === \"MERGED\" || run.resolution?.kind === \"merged\" || land?.state === \"landed\")",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "For a succeeded run, `resolveMergedRun` and direct delivery set only `merged: true`, with no resolution kind. `statusDetailSchema` drops `run.merged`, so the merged check at line 59 can miss it when there is no snapshot or the snapshot is OPEN, even though the digest does treat `run.merged` as handled."
+      }
+    },
+    {
+      "id": "F14",
+      "tier": "fix",
+      "severity": "major",
+      "title": "A historical blocked land overrides a closed PR or a manually resolved run",
+      "file": "src/integrations/mcp-status.ts",
+      "line": 61,
+      "failureScenario": "After landing blocks, the operator closes the PR or resolves the run as `wont_do`. The blocked entry remains in history. Status checks it before the closed and resolved cases and tells the agent to request landing again. For a saved CLOSED PR, the queue will refuse that exact action.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (land?.state === \"blocked\")",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The `land?.state === \"blocked\"` check at line 61 runs before the cancelled, resolved and PR-closed checks. A latest blocked entry therefore wins over a closed PR or a `wont_do` resolution, and the tests only cover a blocked entry on an otherwise open run."
+      }
+    },
+    {
+      "id": "F15",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Status points an active review round back to its own status",
+      "file": "src/integrations/mcp-status.ts",
+      "line": 115,
+      "failureScenario": "The parent status directs the agent to inspect a running child. The child's detail contains the same PR-wide list of rounds, including itself. Calling status on that child again produces the same instruction to inspect the same child, without giving the agent a next action such as waiting for delivery.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "return result(\"Review changes in progress\", `Inspect review round ${round.runId} with limitless_status.`);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "A review-round child run gets the parent's prUrl (store.createReviewRound passes prUrl: review.prUrl), so its detail contains the same rounds, itself included. When the child is running, explainStatus picks itself as the latest round at line 115 and tells the agent to inspect itself with limitless_status. The test only checks the parent case ('round1' in the action) and says nothing that makes this loop intended."
+      }
+    },
+    {
+      "id": "F16",
+      "tier": "fix",
+      "severity": "major",
+      "title": "MCP approvals are recorded as human reviews",
+      "file": "src/integrations/mcp.ts",
+      "line": 264,
+      "failureScenario": "An agent approves a PR through either transport. The tool omits reviewer attribution, so `submitReview` defaults the persisted reviewer to `human`. The approval feed then tells other consumers that a human approved the commit. The existing CLI explicitly supplies its reviewer identity.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "async ({ run, ...input }) => backend.review(run, ReviewVerdictSchema.parse(input)),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "reviewSchema is strict and has no reviewer field, so ReviewVerdictSchema.parse(input) has no reviewer and submitReview stores reviewer = parsed.data.reviewer ?? \"human\". The CLI sends reviewer: process.env.USER ?? \"cli\", and nothing written says MCP approvals should be attributed to a human."
+      }
+    },
+    {
+      "id": "F17",
+      "tier": "ask",
+      "severity": "major",
+      "title": "Status loses both the state and next action when the privacy file is unreadable",
+      "file": "src/integrations/mcp-status.ts",
+      "line": 50,
+      "failureScenario": "For a failed run with no land or open questions, an unreadable policy produces exactly the same successful status result as for a running or completed run: null land and zero open questions. Even the fixed, generated state and action are omitted, so the result cannot tell the agent what happened or what to do.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "return {\n        land: land ? { id: land.id, state: land.state } : null,\n        openQuestions: questions.filter((q) => q.answer === null).length,\n      };",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "// Only validated enum values and counts are safe without the privacy policy.",
+        "source": "src/integrations/mcp-status.ts:49",
+        "quoteFound": true,
+        "why": "Without a policy, `result` returns only land and openQuestions. The comment marks this as deliberate, and test/mcp-proxy.test.ts asserts exactly `{ land: {id, state: \"blocked\"}, openQuestions: 1 }` for unreadable policies."
+      }
+    },
+    {
+      "id": "F18",
+      "tier": "ask",
+      "severity": "major",
+      "title": "Status instructs the agent to wait for an observation that may never arrive",
+      "file": "src/integrations/mcp-status.ts",
+      "line": 125,
+      "failureScenario": "With GitHub polling disabled, a newly delivered PR can have no saved snapshot indefinitely. The review endpoint verifies the head live and can accept a verdict immediately. Status nevertheless says to await a saved observation before reviewing. It gives the same instruction after a successful live approval even though landing with the recorded approval does not require a saved snapshot.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "\"Inspect the PR and await a saved observation before reviewing or landing.\",",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "Reports unknown PR observations without claiming readiness; use get_run for evidence.",
+        "source": "src/integrations/mcp.ts:274",
+        "quoteFound": true,
+        "why": "Only the GitHub poller writes github_prs, so with github.poll off prSnapshot stays null and status returns 'PR state unknown … await a saved observation' at line 125. That check comes before the approval check, so it is returned even after an approval, although land.request accepts a null observation. The tool description says this conservative handling of unknown observations is deliberate."
+      }
+    },
+    {
+      "id": "F19",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "New decode-round limit blocks publication even when no private strings are configured",
+      "file": "src/gates/private.ts",
+      "line": 64,
+      "failureScenario": "`privateMatches` now returns the entry-0 marker whenever text still changes after 5 rounds of %XX and \\uXXXX decoding, even when the denylist is empty. `checkPrivateText` runs on PR bodies, commit messages and published content (`repos.ts`, `engine.ts`, `queue.ts`). A repository file or commit that legitimately contains deeply nested percent- or \\u-escaped text (test fixtures, encoded URLs) now blocks delivery or landing for every user, including users with no private-strings.txt. This change was not requested.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "// Entry zero marks unsafe decoding, including when the denylist is empty.\n  return [{ value: \"\", entry: 0 }];",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F20",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "MCP executes mutations even when it already knows it will discard their receipts",
+      "file": "src/integrations/mcp.ts",
+      "line": 383,
+      "failureScenario": "With an unreadable or invalid UTF-8 private-strings file, `limitless_create_run` still creates the run and returns a successful MCP result containing only the withholding message. The caller loses the new ID, and `limitless_list_runs` is withheld as well. Retrying the create can submit the work twice. Review-round creation and feed acknowledgement also take effect without their expected receipts.",
+      "consequence": "lost_work",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": ": params.name === \"limitless_status\"\n          ? result\n          : { message: \"Tool output withheld; privacy policy unavailable.\" };",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F21",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Output privacy matches credentials of any length as substrings, skipping the existing 8-character minimum",
+      "file": "src/util/private-output.ts",
+      "line": 11,
+      "failureScenario": "`redactCredentials` only matches substrings for secrets of 8 or more characters, so common short strings are not redacted. `loadOutputPrivacy` passes every registered credential to `privateMatches`, which does a case-insensitive substring match with no length limit. A short secret, such as a configured port or a short env value registered as a credential, then turns every MCP output field and digest field containing that substring into \"[withheld: private text]\".",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "return privateMatches(text, protectedEntries).length\n        ? \"[withheld: private text]\"\n        : redactCredentials(text);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F22",
+      "tier": "withheld",
+      "severity": "blocker",
+      "title": "Landing a review-round run takes the gate configuration from the PR branch",
+      "file": "src/land/queue.ts",
+      "line": 165,
+      "failureScenario": "The digest identifies a delivered round by its child run ID. An agent reviews and lands that ID. Review resolves the child to the original owner, but land uses the child directly. A round's `baseBranch` is the PR head branch, so the queue fetches that branch as the integration base, detects gates from PR-controlled content, and checks an empty base-to-head range when the approved head is the branch tip. The actual target branch and its gate configuration are skipped.",
+      "consequence": "boundary_break",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "baseBranch: run.baseBranch ?? repo.defaultBranch,",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "the check could not confirm that the code does this",
+      "withheldAs": "unconfirmed",
+      "check": {
+        "holds": "unsure",
+        "cause": "before",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "LandQueue.request (baseBranch: run.baseBranch ?? repo.defaultBranch) is unchanged by this diff. The new MCP land tool only forwards to that existing API, which the request explicitly asks for, so any child-run handling is pre-existing."
+      }
+    },
+    {
+      "id": "F23",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Digest redaction omits configured secrets that are not provider API keys",
+      "file": "src/util/private-output.ts",
+      "line": 11,
+      "failureScenario": "A question or failure message contains a configured Discord bot token or GitHub webhook secret. `loadConfig` loads those values into `config.secrets` but calls `registerCredential` only for catalog providers' `apiKeySecret`. Unless the operator has also copied the value into the private-strings file, the session digest prints it.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const protectedEntries = [...entries, ...registeredCredentials().map((value) => ({ value, entry: 0 }))];",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "the check found the code behaved this way before the change",
+      "withheldAs": "pre_existing",
+      "check": {
+        "holds": "yes",
+        "cause": "before",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "config.ts:174-182 loads DISCORD_BOT_TOKEN and GITHUB_WEBHOOK_SECRET into secrets but calls registerCredential only for providers' apiKeySecret, so the digest's privacy filter misses those values. That registration gap and redactCredentials are unchanged from main and affect every existing output path; the request does not ask for secret redaction."
+      }
+    },
+    {
+      "id": "F24",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The session-start hook runs Bun with the opened project's runtime configuration",
+      "file": "src/integrations/install.ts",
+      "line": 9,
+      "failureScenario": "An operator installs the suggested global hook and opens Claude Code in a checkout with a Bun preload or project `.env`. The absolute script path selects the Limitless entry point, but Bun still starts in the opened project. Project configuration can execute code in the hook process or redirect the digest to a different daemon. The existing `scripts/land-pr.sh` explicitly disables both sources when launching its trusted checker.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const command = `bun ${shellQuote(join(root, \"src/cli/main.ts\"))} digest --consumer claude`;",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F25",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Status treats an old daemon's truncated land history as proof that no entry exists",
+      "file": "src/integrations/mcp-status.ts",
+      "line": 45,
+      "failureScenario": "A new stdio server queries an older daemon that ignores the run filter. If 100 newer entries displace the target PR's blocked or still-active entry, the local filter returns no match and status can say `Approved; landing not queued`. Repeating the request can retry a blocked land or receive an already-queued refusal.",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": ".filter((entry) => entry.runId === run.id || (run.prUrl && entry.prUrl === run.prUrl))",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F26",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Without approval and round timestamps, status lets an older failed round override a later approval",
+      "file": "src/integrations/mcp-status.ts",
+      "line": 103,
+      "failureScenario": "The new proxy talks to a daemon from the previous release. That daemon's run detail has no `approvedAt` and no round `createdAt`, so `approvalIsLatest` is always false and the latest round is used. A PR that had a failed or cancelled round and was approved later is reported as \"Review changes failed\" instead of \"Approved; landing not queued\".",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "review?.approvedAt !== undefined &&\n    latestRound?.createdAt !== undefined &&\n    review.approvedAt >= latestRound.createdAt;\n  const round = approvalIsLatest ? undefined : latestRound;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F27",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Status can report a PR ready to land while a review round is still changing it",
+      "file": "src/integrations/mcp-status.ts",
+      "line": 103,
+      "failureScenario": "After a changes verdict starts a round, another reviewer approves the still-current head before the child pushes. `submitReview` accepts that approval and does not cancel the child. Status drops the active round because the approval is newer and recommends landing, although the child is still working on the same PR.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const round = approvalIsLatest ? undefined : latestRound;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F28",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Review and land report success for malformed JSON result shapes",
+      "file": "src/integrations/mcp.ts",
+      "line": 264,
+      "failureScenario": "A skewed backend or proxy returns HTTP 200 with valid JSON such as `null` or an error envelope instead of an approval, round, or queue entry. Both new mutation handlers return it directly, so MCP reports success without evidence that the requested action occurred. The malformed-response tests cover invalid JSON syntax only.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "async ({ run, ...input }) => backend.review(run, ReviewVerdictSchema.parse(input)),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F29",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An invalid MCP run ID can enqueue a different repository's PR",
+      "file": "src/integrations/mcp.ts",
+      "line": 270,
+      "failureScenario": "An agent passes `run: \"42\"` or `run: \"#42\"`. The tool forwards this as the land API's polymorphic target. When there is no such run ID, `runForPr` selects the newest matching PR number across all repositories. If that PR has an approval, it gets queued even though the caller did not identify its run or repository.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "async ({ run, sha }) => backend.land({ target: run, ...(sha === undefined ? {} : { sha }) }),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

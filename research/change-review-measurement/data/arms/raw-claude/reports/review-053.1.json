@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a24440062c-1b5c-2",
+  "worktree": "~/tempest/change-review-eval/arms/raw-claude/work/review-053.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "claude /code-review",
+      "summary": "",
+      "reported": 10
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Transient failures are almost never retried, because the `security` regex is run against the whole job log. Almost every Actions log contains a match: the 'Set up job' step's GITHUB_TOKEN permissions list includes `SecurityEvents: ...`, and `npm install` prints `found 0 vulnerabilities`. So `unsafe` is true, `recordCiFailure` is skipped and no rerun is claimed. The same full-log test is in the rerun-resolution path (line 406, the evidence includes `log`). Fix: test only the check or step names and the annotations, or the log lines that actually failed, not the whole log.",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 491,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "If the rerun POST isn't confirmed, the failure stays pending forever. The row is claimed as `rerun_requested` before the POST. When the POST returns null (cooldown or stop), a non-201 status, or the process crashes before `finishCiFailure`, no new run attempt ever appears. The resolution loop then hits `run_attempt <= origin.attempt` and continues every time, and `pendingRerun` stays true. From then on, classifyCi returns false on every poll: ciPending never clears, REST inspection repeats on each cycle, and `prior.some(pending)` suppresses ci.needs_fix, so nobody is told the PR is failing. Fix: give pending reruns a deadline. A `rerun_requested` row with no new attempt after N minutes should become `failed_again` (or similar) and emit needs_fix, without allowing a second rerun.",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 533,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F3",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "One PR's CI inspection error stops observation of every later PR in the same repo. classifyCi throws on many routine conditions: a 5xx from REST, a cooldown (`paused`), `Incomplete failing check` while a rerun is in progress, `Outdated CI check completion`, an ambiguous job. The throw leaves `record`, which runs inside the `observe` loop, so the remaining PRs in the batch are never recorded, and the `setGithubAccess` cleanup at the end of observe never runs. ciPending is already saved as true, so the same PR throws again on each cycle and, being first in the same order, keeps starving the others (no merge or closed detection, no feed). Fix: catch classifyCi errors inside `record` (log them, keep ciPending, return null) so the loop continues with the other PRs.",
+      "file": "src/integrations/github-poller.ts",
+      "line": 711,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F4",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "`ciCall` raises false access-problem alerts and can block the whole repo for errors that have nothing to do with access. Every 404 from a CI REST read is turned into a `not_found` access problem ('The gh token cannot see o/r') via setGithubAccess, for example expired job logs, a deleted run, or annotations for a status. A 403 from the rerun POST, which GitHub returns for 'job cannot be re-run', goes through `call()`, which blocks all polling of the repo with backoff and raises a `forbidden` alert. Fix: in ciCall, don't map REST 404/403 responses from CI endpoints to repo access problems; treat them as inspection failures for that PR only.",
+      "file": "src/integrations/github-poller.ts",
+      "line": 706,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F5",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "While a review round is pushing, the poller now saves nothing for the PR. `record` used to ignore observePrHead's result and still save the snapshot. Now it returns early when observePrHead refuses (push in progress, or the epoch moved on), so the save, the feed items (pr.merged/closed/review/comment), `settled`, and the mergeability nudge are all skipped for that cycle. The guard was only meant to stop the head from being rewound. Fix: skip only the head write and the CI inspection when the observation is refused; still save the non-head state, or check that dropping it is intended and tested.",
+      "file": "src/integrations/github-poller.ts",
+      "line": 283,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F6",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "A rerun that fails again while the default branch is red for that check is never resolved. The `else continue` keeps the row `rerunning`, and its new job id is not added to `resolved`. If main never goes green for that check, the PR stays pending: classifyCi returns false on every poll and neither failed_again nor needs_fix is ever recorded. Fix: when the rerun completed failing and main is red, still mark it finished (for example failed_again) and let the main_red pause path handle notification.",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 411,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "A `cancelled` conclusion is treated as transient, so cancelled jobs get an automatic paid rerun. A human cancel or a concurrency cancel-in-progress triggers a rerun the user explicitly stopped. The default-branch logic excludes cancelled from 'red', which is inconsistent. Fix: drop 'cancelled' from the transient list, or only rerun cancelled jobs when there is a runner timeout diagnostic.",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 510,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The signature line is often a command line rather than the actual error. The `\\bfail(?:ed|ure)?\\b` pattern matches hyphenated tokens such as `--no-fail-fast` or `fail-fast: false`, so the first matching line is often the echoed `Run ...` command. Distinct failures then share a signature, and the rerun dedup and needs_fix keys collapse them. Fix: anchor on `##[error]` or the timeout diagnostics first, and exclude `##[group]Run` lines.",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 197,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The branch ships two migrations for one new table. The second only adds `rerun_job` to the table the first creates, and neither has shipped yet. Separately, `rerun_marker` is written by claimCiRerun but never read. Fix: fold the column into the CREATE TABLE migration before release, and drop the unused marker, or use it.",
+      "file": "src/db/migrations/20261005T084754-ci-rerun-job.sql",
+      "line": 1,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F10",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The new `[github] ci_reruns` option is on by default, so the daemon spends paid CI reruns without the user opting in. docs/GUIDE.md documents the other `[github]` keys (for example poll_seconds) but not this one. Fix: document the option in GUIDE.md, and consider defaulting it to off.",
+      "file": "src/config.ts",
+      "line": 367,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    }
+  ],
+  "notes": []
+}

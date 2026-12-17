@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a24388ba14-d86e-10",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-080.1",
+  "baseName": "main",
+  "base": "7fdd91febe0ef8ef7e88ed8564d10cc856f02583",
+  "head": "9fc4e16b0320717724c56e8bbeb405e44e0b0571",
+  "createdAtMs": 1796429363732,
+  "filesChanged": 2,
+  "additions": 18,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I traced the changed `binaryPaths` predicate in `src/git/repos.ts`. That meant following where `modeRequiresAllowance` is computed (from the new mode, or from a mode change where the blob stays the same), how `matches`, `afterText.raw`, `headPointers` and `inert` are built in `attributeInfo`, and how `INERT_MEDIA_PATH` is used both there and in the `eligible`/`inert` filter. I checked these cases: executable and chmodded text scripts, executable opaque binaries and LFS pointers on non-media paths, renames between media and non-media names, mode downgrades, and symlink and gitlink modes. Opaque binaries and pointers are still flagged through the `!inert` branch, because `inert` only ever holds media paths. Executable or chmodded media is still flagged, and text files are no longer flagged. The audit has no other symlink handling, so the change doesn't open a new path for symlinks. I did not run the test suite, because this session is read-only.",
+      "reported": 0
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the raw Git changes through blob classification, patch generation, and `auditDiff`, and compared the new regression test with the executable-image test. This was a read-only review. I did not run the tests because their setup writes temporary repositories.",
+      "reported": 5
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Replacing a binary with an executable script can leave the script out of review",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A contributor replaces a tracked native binary at `bin/tool` with an executable shell script. Git reports a binary difference because the old blob is binary, so the patch contains none of the new script's lines. The classifier sees text at HEAD and drops the path from `binaryPaths`. The audit can pass even though neither the reviewer reading the patch nor the checks scanning added lines see the replacement script.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&\n            (beforeText.text.has(from ?? \"\") || !inert.has(path))),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Executable plain text with an image suffix still gets a binary-content finding",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A contributor edits an executable text fixture named `sample.png`. Git produces a textual patch and the blob classifier identifies the file as text. The suffix check nevertheless makes the predicate true before either classification or inert-media eligibility is considered. The audit still reports that binary bytes hide this reviewable edit and demands `Allow: binary`.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A binary executable with a non-UTF-8 filename can escape classification",
+      "file": "src/git/repos.ts",
+      "line": 961,
+      "failureScenario": "On Linux, a committed executable binary can have a filename containing a byte that is invalid in UTF-8. The raw diff is decoded into a JavaScript string, so the literal pathspec passed to `textAt` contains a replacement character. The scratch index then has no matching entry. `matches.has(path)` is false, and the narrowed mode check no longer flags the executable. An ordinary binary outside the media extensions can therefore pass without inspection or a binary allowance.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "NUL-free opaque binary files can pass when committed as executable",
+      "file": "src/git/repos.ts",
+      "line": 962,
+      "failureScenario": "A contributor adds a mode-100755 binary PPM file whose pixel bytes contain no zero byte. Git gives it a numeric numstat, PPM has no signature in `isForbiddenFormat`, and the complete-blob check leaves it in `afterText.raw`. Its `.ppm` suffix misses the mode check, and membership in `raw` short-circuits the expression before `!inert` is evaluated. The audit accepts opaque binary content without the requested allowance.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&\n            (beforeText.text.has(from ?? \"\") || !inert.has(path))),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The test can pass without exercising an executable addition or edit",
+      "file": "test/git-integrity.test.ts",
+      "line": 3024,
+      "failureScenario": "If the test process has a umask that removes the owner execute bit, the creation mode used for both `edited.sh` and `added.sh` produces non-executable files. Only `flipped.sh` gets an explicit chmod. The assertions can then pass even with a regression specific to editing or adding executable text.",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "writeFileSync(join(work, \"edited.sh\"), \"#!/usr/bin/env bash\\necho one\\n\", { mode: 0o755 });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,62 @@
+{
+  "report": "review-078.1",
+  "case": "review-078",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":111663,\"stop_reason\":\"end_turn\",\"session_id\":\"1a33966d-807c-40df-a0b4-37409aab8a28\",\"total_cost_usd\":0.7506779999999998,\"usage\":{\"input_tokens\":20,\"cache_creation_input_tokens\":123587,\"cache_read_input_tokens\":961300,\"output_tokens\":16016,\"output_tokens_details\":{\"thinking_tokens\":11168},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":123587,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1700,\"cache_read_input_tokens\":134510,\"cache_creation_input_tokens\":1124,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1124},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":20,\"outputTokens\":16016,\"cacheReadInputTokens\":961300,\"cacheCreationInputTokens\":123587,\"webSearchRequests\":0,\"costUSD\":0.7506779999999998,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":11168,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":123587,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":16,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"**Check-then-act across an await.** State can change while you wait on a push, a poll or a GitHub call. Re-read it afterwards and make the write conditional\\\",\\n      \\\"source\\\": \\\"AGENTS.md:166\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The added origin check in createRun runs before resolveRepo (which awaits `gh repo view` for an unknown slug), a runtime-model patch can change origin during that wait, and the run is then persisted without a second check.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"The Router treats an excluded model as ineligible on every route: policy cells, out-of-cell fallbacks, the free-first and vendor-avoidance fallbacks, escalation, panel and verifier selection, and models added at runtime\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"Resume reuses the stored chain and nextImplementTarget takes the first higher tier, so the newly added throw in toTarget ends the trial without trying a later allowed tier; skip the excluded entry at selection rather than rewriting the chain, which is kept on purpose as part of the cache key (runner.ts:181).\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"new_path\\\", \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is stored: logs, events, errors\\\",\\n      \\\"source\\\": \\\"AGENTS.md:142\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The unredacted printing is in the older reportChecks and formatRow code, and the change newly feeds configured model IDs into it through `--models`; it only matters if a model ID equals a registered key.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is stored: logs, events, errors\\\",\\n      \\\"source\\\": \\\"AGENTS.md:142\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The added chat failure text includes skipped model IDs and is stored and published unredacted, then reused in later prompts; the trigger is contrived because a model ID has to equal a registered key.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new origin throw in toTarget fires before the trial's try block, so it fails the whole run and marks unstarted eligible trials skipped; the comment at runner.ts:500 covers unexpected failures, not an exclusion that should be recorded against its own trial.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"The Router treats an excluded model as ineligible on every route: policy cells, out-of-cell fallbacks, the free-first and vendor-avoidance fallbacks, escalation, panel and verifier selection, and models added at runtime\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"This is the same defect as F2: the resume check uses resolveFor, which ignores origin, and the saved chain bypasses the new policyTargets filter, so the trial stops at the excluded tier; fix the two together.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"The skip reason in the run log and in `routing preview` reads `origin excluded (<origin>; baseOrigin=<baseOrigin>)`.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The added `exclusions` array is read only when every listed verifier is excluded, and routing with `only` considers just the chosen target, so a partly excluded list leaves no reason in the run log.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"new_path\\\", \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"At work, CN-origin models must never be called.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The HTTP harness resends after a 400 or 422 without rechecking origin, but that retry loop is older, unchanged code, and closing this narrow mid-request catalog-edit race means extending the check into the harness, which is the author's call.\\\"\\n    }\\n  ]\\n}\",\"ttft_ms\":3933,\"type\":\"result\",\"duration_ms\":113730,\"uuid\":\"5add08c3-0a65-4c8a-bab3-586058f51afe\",\"ttft_stream_ms\":411,\"time_to_request_ms\":43,\"first_content_frame_ms\":411,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 114992,
+      "cost": {
+        "usd": 0.7506779999999998,
+        "inputTokens": 20,
+        "outputTokens": 16016,
+        "cacheReadTokens": 961300,
+        "cacheWriteTokens": 123587,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F11"
+      ],
+      "printed": "{\"duration_api_ms\":56451,\"stop_reason\":\"end_turn\",\"session_id\":\"02de6a11-5a4e-4934-8cf3-a5f58b35c6fa\",\"total_cost_usd\":0.5670970000000001,\"usage\":{\"input_tokens\":18,\"cache_creation_input_tokens\":102877,\"cache_read_input_tokens\":741530,\"output_tokens\":8140,\"output_tokens_details\":{\"thinking_tokens\":4639},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":102877,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":592,\"cache_read_input_tokens\":113173,\"cache_creation_input_tokens\":1751,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1751},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":18,\"outputTokens\":8140,\"cacheReadInputTokens\":741530,\"cacheCreationInputTokens\":102877,\"webSearchRequests\":0,\"costUSD\":0.5670970000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":4639,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":102877,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":15,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F9\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is\\\\n  stored: logs, events, errors, PR comments, digests, MCP results, commit metadata, branch names\\\\n  and tags, and text sent to a model.\\\",\\n      \\\"source\\\": \\\"AGENTS.md:142\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new `excludeOrigins` fields in both snapshots return the raw array, and neither the HTTP `json`/`handle` helpers, the two CLI printers nor Setup.tsx redacts it, so a registered key pasted into the list is shown (only after that operator mistake); the request asks for the list to be shown but says nothing about showing it unredacted.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F11\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"when a subscription provider its roster, fallbacks or verifier can route to has headroom\\\\nof 0.1 or less, or unknown headroom\\\",\\n      \\\"source\\\": \\\"docs/GUIDE.md:689\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The change makes the router skip an excluded pin and fall back to policy, and filters `policyTargets`, but the unaltered pin list at review-shadow.ts:51-55 still counts that pin's provider, so its low or unknown headroom skips the whole panel, against the request's rule that excluded models are ineligible for panel and verifier selection.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":2834,\"type\":\"result\",\"duration_ms\":58234,\"uuid\":\"dc8ed0e3-bc2a-4570-968a-0c5d04bccc2b\",\"ttft_stream_ms\":373,\"time_to_request_ms\":57,\"first_content_frame_ms\":373,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 59425,
+      "cost": {
+        "usd": 0.5670970000000001,
+        "inputTokens": 18,
+        "outputTokens": 8140,
+        "cacheReadTokens": 741530,
+        "cacheWriteTokens": 102877,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "fix",
+    "F11": "ask",
+    "F2": "fix",
+    "F3": "ask",
+    "F4": "fix",
+    "F5": "fix",
+    "F6": "fix",
+    "F7": "fix",
+    "F8": "ask",
+    "F9": "fix"
+  }
+}

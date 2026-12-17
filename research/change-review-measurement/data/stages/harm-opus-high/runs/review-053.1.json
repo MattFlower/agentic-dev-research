@@ -1,0 +1,39 @@
+{
+  "report": "review-053.1",
+  "case": "review-053",
+  "runs": [
+    {
+      "asked": [
+        "F24",
+        "F25",
+        "F26",
+        "F30",
+        "F31",
+        "F36",
+        "F38"
+      ],
+      "printed": "{\"duration_api_ms\":19206,\"stop_reason\":\"end_turn\",\"session_id\":\"ad5ff48b-ef98-42b6-be32-274aa5ae5f13\",\"total_cost_usd\":0.4179314,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":45773,\"cache_read_input_tokens\":65857,\"output_tokens\":1928,\"output_tokens_details\":{\"thinking_tokens\":1102},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":45773,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1690,\"cache_read_input_tokens\":53809,\"cache_creation_input_tokens\":4012,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4012},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":1928,\"cacheReadInputTokens\":65857,\"cacheCreationInputTokens\":45773,\"webSearchRequests\":0,\"costUSD\":0.4179314,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1102,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":45773,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"If a job fails or times out while other jobs in the same run are still going, GitHub usually refuses the job rerun; the claim then stays stuck as rerun_requested, so the PR's CI failure is never sent to ci.needs_fix and is never retried, and nothing tells the user.\\\"},{\\\"key\\\":\\\"F25\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"While main stays red, each poll repeats the same REST and log reads for every affected PR; this wastes API calls and rate limit but loses nothing and reports nothing wrong.\\\"},{\\\"key\\\":\\\"F26\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Timeout messages from common runners outside the three listed formats go straight to ci.needs_fix with no rerun; the failure is still reported, so the cost is fix work that may not have been needed.\\\"},{\\\"key\\\":\\\"F30\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A failure is left out of the ledger only if the PR head changes while main is red; the PR's next CI result is still classified, so the record is incomplete but nothing the user relies on is skipped.\\\"},{\\\"key\\\":\\\"F31\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Under the default matrix fail-fast, the cancelled sibling job gets a pointless rerun that costs CI minutes, while the leg that really failed is still reported through needs_fix.\\\"},{\\\"key\\\":\\\"F36\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Two jobs only collide when their error lines share the same first 500 characters, and the skipped job's failure comes up again on a later inspection once the first claim is resolved.\\\"},{\\\"key\\\":\\\"F38\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The PR needs more than 100 check contexts, it is already red with a reported failure, and the next push changes the head and re-inspects everything, so the extra failure is only delayed.\\\"}]}\\n```\",\"ttft_ms\":1228,\"type\":\"result\",\"duration_ms\":20236,\"uuid\":\"f47971c6-b7bb-423f-b5dd-dca81fa3d123\",\"ttft_stream_ms\":741,\"time_to_request_ms\":43,\"first_content_frame_ms\":741,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 21304,
+      "cost": {
+        "usd": 0.4179314,
+        "inputTokens": 4,
+        "outputTokens": 1928,
+        "cacheReadTokens": 65857,
+        "cacheWriteTokens": 45773,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F24": "serious",
+    "F25": "limited",
+    "F26": "limited",
+    "F30": "limited",
+    "F31": "limited",
+    "F36": "limited",
+    "F38": "limited"
+  }
+}

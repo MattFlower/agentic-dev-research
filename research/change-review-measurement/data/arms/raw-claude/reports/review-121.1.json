@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2444bfb4a-1b5c-e",
+  "worktree": "~/tempest/change-review-eval/arms/raw-claude/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "claude /code-review",
+      "summary": "",
+      "reported": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "While GitHub still shows the approved head, a real CI failure on the pinned commit is reported as 'pending' instead of 'failed'. The new `if (remote.head.sha !== snap.headRefOid) return false;` exits the whole check loop the first time a transient failure reaches the rerun preflight. Any non-transient failures in later checks never reach `needsFix()`/`onFailure`, so `ciDecision` reports pending, and every later round stops at the same spot until the lag clears. Fix: skip only this check's rerun (`continue` plus a flag that keeps the result incomplete) and keep classifying the rest, or defer the head read until all checks are classified.",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 440,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "If the remote head stays at the approved sha, the land waits out the whole CI timeout instead of noticing that the push of the pinned commit didn't stick. The lag case is treated as 'try again later' with no limit and no stop condition of its own. Each ciWake re-runs the full REST inspection (job pages, logs, pulls read) until the deadline, then blocks with the misleading 'CI did not finish'. Fix: bound how long the approved head may lag (a short grace period or a count of observations), then block with a precise reason such as 'pushed head not visible on GitHub'.",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 440,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    }
+  ],
+  "notes": []
+}

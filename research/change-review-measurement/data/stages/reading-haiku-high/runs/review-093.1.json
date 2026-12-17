@@ -1,0 +1,33 @@
+{
+  "report": "review-093.1",
+  "case": "review-093",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F8",
+        "F13"
+      ],
+      "printed": "{\"duration_api_ms\":47635,\"stop_reason\":\"end_turn\",\"session_id\":\"59087b6c-44ea-49d1-a1f8-e196045c8752\",\"total_cost_usd\":0.016879480000000002,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":55042,\"cache_read_input_tokens\":71868,\"output_tokens\":10304,\"output_tokens_details\":{\"thinking_tokens\":9070},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":55042,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":9430,\"cache_read_input_tokens\":59820,\"cache_creation_input_tokens\":7270,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":7270},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":4,\"outputTokens\":10304,\"cacheReadInputTokens\":71868,\"cacheCreationInputTokens\":55042,\"webSearchRequests\":0,\"costUSD\":0.016879480000000002,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":9070,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":55042,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\": [{\\\"key\\\": \\\"F1\\\", \\\"reading\\\": \\\"open\\\", \\\"quote\\\": \\\"Cap it: at most 40 lines per failure, the first 10 failures, about 8,000 characters in total, and say when something was left out.\\\", \\\"source\\\": \\\"request\\\", \\\"other_reading\\\": \\\"The request sets size caps but does not say which end of an over-long block to keep. Keeping the head of a block that exceeds the character cap is a valid truncation, and the code does report omissions.\\\", \\\"why\\\": \\\"Traced `runOne` through `FailureExcerpts.observe`: the 40-line buffer keeps the last 39 lines, but `block.slice(0, room)` at line 22 keeps the head when a block exceeds about 8,000 characters, so the `error:` and `(fail)` lines at the end are dropped.\\\"}, {\\\"key\\\": \\\"F2\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"`output` stays the tail, unchanged.\\\", \\\"source\\\": \\\"request\\\", \\\"other_reading\\\": \\\"\\\", \\\"why\\\": \\\"The land log call passes a 9,000 budget to `formatGateOutput`, but that function always slices the tail to 1,000 characters (`result.output.slice(-1_000)`), so a failing check's log loses output the previous 6,000-character tail kept, and the request only asks for a shorter tail in `formatGateFeedback`.\\\"}, {\\\"key\\\": \\\"F8\\\", \\\"reading\\\": \\\"open\\\", \\\"quote\\\": \\\"for each bun `(fail)` line and each TAP `not ok` line (ANSI control sequences stripped, as `formatGateFeedback` already does), the lines before it back to the previous test result line or file header\\\", \\\"source\\\": \\\"request\\\", \\\"other_reading\\\": \\\"The request names each bun `(fail)` line as an extraction trigger, and bun's end-of-run summary repeats failed test names as `(fail)` lines. Under that literal reading the code is right, and de-duplicating summary lines is an unrequested addition.\\\", \\\"why\\\": \\\"`observe` at line 17 treats every `(fail)` line as a failure, so summary repeats become one-line excerpts that consume the 10-failure cap and can set the false-positive `OMITTED` note.\\\"}, {\\\"key\\\": \\\"F13\\\", \\\"reading\\\": \\\"open\\\", \\\"quote\\\": \\\"excerpts first, then a shorter tail, within a similar total size\\\", \\\"source\\\": \\\"request\\\", \\\"other_reading\\\": \\\"A fixed 1,000-character tail reservation is what \\\\\\\"a shorter tail\\\\\\\" literally describes and keeps the total within the budget, so clipping the excerpt to the remaining room is intended behaviour.\\\", \\\"why\\\": \\\"`formatGateOutput` at line 55 always reserves 1,000 characters for the tail plus the note, so an excerpt of about 1,980 characters is clipped to about 1,938 even when the actual tail is short and the pair would fit in 3,000.\\\"}]}\",\"ttft_ms\":3151,\"type\":\"result\",\"duration_ms\":48623,\"uuid\":\"3dacf2b8-3259-488e-b5b3-34eb5f2598d6\",\"ttft_stream_ms\":799,\"time_to_request_ms\":50,\"first_content_frame_ms\":799,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 49666,
+      "cost": {
+        "usd": 0.016879480000000002,
+        "inputTokens": 4,
+        "outputTokens": 10304,
+        "cacheReadTokens": 71868,
+        "cacheWriteTokens": 55042,
+        "models": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "open",
+    "F13": "open",
+    "F2": "one",
+    "F8": "open"
+  }
+}

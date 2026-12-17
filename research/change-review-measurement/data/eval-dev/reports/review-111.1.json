@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a243971c01-d86e-1e",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-111.1",
+  "baseName": "main",
+  "base": "733a660228178a2b8d28d659c9e0a9fbd564153a",
+  "head": "599eee99c1cc8177da0bb9e3a32d3d86b8224153",
+  "createdAtMs": 1796430306305,
+  "filesChanged": 4,
+  "additions": 22,
+  "deletions": 9,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the diff alongside `runConfined` (`src/harness/sandbox.ts`), `scratchEnv` and the other scratch helpers, the Claude and Codex harnesses that call `scratchEnv`, `agentEnv`, `preview.ts` and the implement-eval runner, and I searched every place that sets TMPDIR. `TMPPREFIX` is now set from one helper. In `runConfined` it overrides the caller's environment, and the Claude and Codex agent environments get it whenever a scratch directory is set. Because zsh treats `TMPPREFIX` as a filename prefix, the temp files land inside the scratch directory, which already exists. The tests assert this, and the confined zsh probe runs with and without `TMPPREFIX`. I did not run anything. I could not check whether the Claude CLI's or Codex's own sandboxes pass `TMPPREFIX` through to the shells they start. `preview.ts` still sets only TMPDIR, but preview commands run without confinement and were not named in the request.",
+      "reported": 0
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the scratch environment through runConfined, both agent launchers, and the preview pipeline. The preview launcher still omits TMPPREFIX, and the new regression test can pick up the operator’s zsh startup files. I checked the zsh error locally, but the review sandbox denied nested Seatbelt, so I could not run the confined probe end to end.",
+      "reported": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Preview commands still use a zsh temp prefix outside their private scratch",
+      "file": "src/pipeline/preview.ts",
+      "line": 174,
+      "failureScenario": "startPreview creates private scratch and sets TMPDIR for build, seed, and serve commands, but constructs their environment without the shared helper. If a preview command invokes zsh with no inherited TMPPREFIX, its here-document uses zsh’s system temp prefix. An inherited or configured TMPPREFIX pointing elsewhere also survives.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "Object.assign(env, {\n      HOME: scratch,\n      TMPDIR: scratch,\n      TMP: scratch,\n      TEMP: scratch,\n      LIMITLESS_NO_SCHEDULER: \"1\",\n    });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An inherited ZDOTDIR can make the unfixed control pass",
+      "file": "test/sandbox.test.ts",
+      "line": 112,
+      "failureScenario": "On a Mac with ZDOTDIR exported, agentEnv() passes it through. The login zsh reads startup files from that directory even though runConfined resets HOME. If the operator’s .zshenv supplies TMPPREFIX=\"$TMPDIR/zsh\" when TMPPREFIX is unset, the negative control restores a writable prefix after the outer shell unsets it. The here-document succeeds and the test fails at line 117 despite the production fix working.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const command = \"/bin/zsh -lc 'cat <<EOF\\nhere-doc\\nEOF'\";\n  const opts = { command, cwd: work, env: agentEnv() };\n  const fixed = await runConfined(opts);\n  expect(fixed.exitCode).toBe(0);\n  expect(fixed.stdout).toBe(\"here-doc\\n\");\n  const unfixed = await runConfined({ ...opts, command: `unset TMPPREFIX; ${command}` });\n  expect(unfixed.exitCode).not.toBe(0);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

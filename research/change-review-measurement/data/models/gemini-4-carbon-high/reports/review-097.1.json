@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c27bb25-17019-7",
+  "worktree": "~/tempest/change-review-eval/models/gemini-4-carbon-high/work/review-097.1/repo",
+  "repository": "~/tempest/change-review-eval/models/gemini-4-carbon-high/work/review-097.1/repo",
+  "baseName": "main",
+  "base": "e19b19c7224bcaa5cde9edaf00a9ec7ca78dbc8e",
+  "head": "bc90042cd278e1d67d64fd40052290a6ed81ced7",
+  "createdAtMs": 1797111642416,
+  "filesChanged": 3,
+  "additions": 172,
+  "deletions": 11,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the whole classifier (`inspectCi` and `ciDecision`), the poller's `call`, `ciCall`, `accessProblem` and `observe` paths, the land queue's second `ciDecision` entry point, the store's CI-failure claim, record and finish methods, `setGithubAccess`, and the fake `gh` harness. I traced 404, 403, 500 and paused responses through both log reads (first inspection and rerun resolution), across restarts, and through signature, dedupe and needs-fix emission. The 404 exemption is limited to the two `/logs` reads. SSO and IP-allow-list 404s are still blocked by the base `call`. Signatures and feed keys stay stable across the rerun path, the main path and a restart. I could not run the tests or Biome: in this checkout `bun test` fails at import (`floors.prefault is not a function`, a zod version mismatch in `node_modules`), and Biome is not installed, so test results and formatting were checked by reading only.",
+      "reported": 1,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed the diff across src/integrations/ci-classifier.ts, src/integrations/github-poller.ts, and test/ci-classifier.test.ts by tracing both ciDecision consumers (poller and LandQueue), Store persistence and feed deduplication in src/db/store.ts, access-problem episode lifecycles, security/timeout classification, and daemon restart/upgrade/rollback states. Also checked strict TypeScript types and Biome formatting rules manually against tsconfig.json and biome.json. Could not execute bun test, tsc, or biome check because running tests and builds is disabled in this review shell.",
+      "reported": 2,
+      "model": "gemini-4-carbon-high"
+    }
+  ],
+  "request": "## Problem\nWhen a CI job hits its workflow `timeout-minutes`, GitHub cancels it, and the job's log is never uploaded. `GET /repos/{owner}/{repo}/actions/jobs/{id}/logs` then returns 404 (`BlobNotFound`). The CI classifier (`src/integrations/ci-classifier.ts`) downloads the log of every failed job that started. The GitHub poller's generic handling turns any 404 into an access problem (`accessProblem` in `src/integrations/github-poller.ts`: \"The gh token cannot see <repo>\"). So the classifier emits `github.access_problem` and stops, and it never reaches its own rule that reruns a `cancelled` or `timed_out` job once.\n\nThis happened twice on 2026-10-08, on factory PRs #408 (run 37725010065) and #415 (run 37725905014). Each emitted `pr.ci_failed`, then `github.access_problem` (reason `not_found`) although the token could read the repository and the rate limits were full. Neither job was rerun until the orchestrator reran it by hand, and both reruns passed. This affects any repository whose CI job can time out.\n\n## Change\n1. In the classifier, a 404 on the log of a job it has just read counts as \"log unavailable\", not as an access problem. Classification continues without the log, so a `cancelled` or `timed_out` job is still transient and gets its one rerun under the existing rules. Keep this narrow: a 404 on the repository, the PR, the run or the job itself is still an access problem.\n2. Record in the failure (signature or line) that the log was unavailable, so a later `ci.needs_fix` says so instead of quoting nothing.\n\n## Tests (fake `gh` fixtures)\n- A cancelled job after `timeout-minutes` whose log endpoint returns 404 gets exactly one rerun and emits no `github.access_problem`. If the rerun times out the same way, the result is `ci.needs_fix` noting the missing log, with no second rerun.\n- A 404 on the PR or the repository still emits `github.access_problem` with reason `not_found`.\n- A job log that returns 200 is classified exactly as before.\n\n## Budget\nAbout 20 net source lines, plus tests.\n\n## Out of scope\n- Making this repository's hung CI runs visible (#416).\n- Changing the rerun policy.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Classifier 404 access-problem test covers job, run, and PR, but omits a repository 404",
+      "file": "test/ci-classifier.test.ts",
+      "line": 893,
+      "failureScenario": "The request asks for fake-`gh` fixture coverage verifying that a 404 on the PR or the repository still emits `github.access_problem` with reason `not_found` while keeping the classifier's 404 log exemption narrow against repository, PR, run, and job 404s. `test/ci-classifier.test.ts` parameterizes `test.each([\"job\", \"run\", \"PR\"])` over `actions/jobs/{id}`, `actions/runs/1`, and `pulls/1`, but does not test a 404 on a repository read inside `ciCall` (such as `repos/o/r/commits/main` or `repos/o/r/commits/{sha}/check-runs`; `test/github-poller.test.ts` only tests 404s on `graphql` and initial PR node lookup before `ciCall` runs). A regression in `ciCall` that ignored 404s on `commits/*` repository endpoints would pass the test suite.",
+      "consequence": "test_gap",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "test.each([\"job\", \"run\", \"PR\"])(\"a %s 404 remains a CI access problem\", async (part) => {\n...\n  const path =\n    part === \"job\"\n      ? `repos/o/r/actions/jobs/${f.job.id}`\n      : part === \"run\"\n        ? \"repos/o/r/actions/runs/1\"\n        : \"repos/o/r/pulls/1\";",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Same-name checks with unavailable logs collide on signature and silently drop unrerun failures",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 401,
+      "failureScenario": "A PR head has two GitHub Actions jobs whose check runs share the same name and runner label (for example, two workflows that both define a `test` job on `ubuntu-latest`), and both jobs fail with HTTP 404 logs (even with different conclusions or distinct `check_run.output` summaries). Because `read` prepends `\"error: Job log unavailable (HTTP 404)\"` (which matches `/\\berror\\b/i` in `ciSignature`) ahead of `fallback`, both jobs now produce the identical signature `[\"test\",\"error: Job log unavailable (HTTP 404)\",\"ubuntu-latest\"]`. Job A claims the head's single rerun (`outcome: \"rerunning\"`), while job B matches job A in `prior` via `p.signature === f.signature` and hits `if (prior.some(pending)) ... continue` without emitting `ci.needs_fix`. If job A's rerun then passes (`outcome: \"failed_then_passed\"`) while job B in the other workflow remains failed at `run_attempt: 1`, line 401 sees `p.outcome === \"failed_then_passed\" && p.rerunJob && job.run_attempt <= p.rerunJob.attempt` without verifying that `p.rerunJob` belongs to `job`, skips job B, returns `complete: true` without calling `onFailure()`, clears `ciPending` in the poller without ever emitting `ci.needs_fix`, and leaves `LandQueue` in `pending` until its 60-minute `CI did not finish` timeout.",
+      "consequence": "silent_failure",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "if (\n        job &&\n        prior.some(\n          (p) => p.outcome === \"failed_then_passed\" && p.rerunJob && job.run_attempt <= p.rerunJob.attempt,\n        )\n      )\n        continue;\n      if (prior.some(pending)) {\n        const refused = prior.find((p) => pending(p) && p.rerunRetryAt != null);\n        if (!refused) continue;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

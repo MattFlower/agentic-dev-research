@@ -1,0 +1,31 @@
+{
+  "report": "review-050.1",
+  "case": "review-050",
+  "runs": [
+    {
+      "asked": [
+        "F8",
+        "F9",
+        "F10"
+      ],
+      "printed": "{\"duration_api_ms\":8090,\"stop_reason\":\"end_turn\",\"session_id\":\"df29aa49-247f-4bee-880d-4f54a23fde59\",\"total_cost_usd\":0.3733438,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":43130,\"cache_read_input_tokens\":64139,\"output_tokens\":773,\"output_tokens_details\":{\"thinking_tokens\":248},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":43130,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":554,\"cache_read_input_tokens\":52091,\"cache_creation_input_tokens\":3087,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3087},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":773,\"cacheReadInputTokens\":64139,\"cacheCreationInputTokens\":43130,\"webSearchRequests\":0,\"costUSD\":0.3733438,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":248,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":43130,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F8\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"The `.git-paths` sidecar is a security check that keeps factory Git from following an agent-writable checkout's `.git` file, but on resume engine.ts:184 records whatever that file points to, so a planted pointer would send later factory Git work to another repository's objects and refs; this only happens if someone deliberately crafts the `.git` file and the matching backlinked admin dir in a parked legacy run.\\\"},{\\\"key\\\":\\\"F9\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It only affects a pre-upgrade run whose source path is itself a linked checkout, the code predates the change, and delivery stops with a visible 'Missing trusted Git paths' error the user can act on rather than failing silently or corrupting anything.\\\"},{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It needs a repository path with a literal newline in it, the newline-split recording code predates the change, and the run fails with a visible error instead of losing or corrupting data.\\\"}]}\",\"ttft_ms\":1079,\"type\":\"result\",\"duration_ms\":9068,\"uuid\":\"f0725d4c-8a2f-48c1-9eab-91ddffc50298\",\"ttft_stream_ms\":655,\"time_to_request_ms\":49,\"first_content_frame_ms\":655,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 10184,
+      "cost": {
+        "usd": 0.3733438,
+        "inputTokens": 4,
+        "outputTokens": 773,
+        "cacheReadTokens": 64139,
+        "cacheWriteTokens": 43130,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "limited",
+    "F8": "serious",
+    "F9": "limited"
+  }
+}

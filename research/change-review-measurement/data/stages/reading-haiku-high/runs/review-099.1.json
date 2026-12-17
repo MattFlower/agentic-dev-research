@@ -1,0 +1,41 @@
+{
+  "report": "review-099.1",
+  "case": "review-099",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":140437,\"stop_reason\":\"end_turn\",\"session_id\":\"7587c421-d483-46a6-8290-1811630ad9f2\",\"total_cost_usd\":0.13109258,\"usage\":{\"input_tokens\":22,\"cache_creation_input_tokens\":115099,\"cache_read_input_tokens\":979752,\"output_tokens\":30263,\"output_tokens_details\":{\"thinking_tokens\":25654},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":115099,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":3048,\"cache_read_input_tokens\":125133,\"cache_creation_input_tokens\":2014,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2014},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":22,\"outputTokens\":30263,\"cacheReadInputTokens\":979752,\"cacheCreationInputTokens\":115099,\"webSearchRequests\":0,\"costUSD\":0.13109258,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":25654,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":115099,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":15,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`reset --all` enumerates `layers.operator`, which `runtime-policy.ts:29-31` builds only from live groups, so a retired-only SQLite row is never deleted and comes back when the model is restored.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`local.ts:81` resolves the omlx key from the configured `apiKeySecret` (the `api_key_env` mapping in `config-catalog.ts:197` swaps in `LAN_MLX_KEY`), but `local.ts:89` hard-codes the text `missing OMLX_API_KEY`.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\", \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"Up/down update enablement only for a configured provider whose endpoint matches the remote host.\\\",\\n      \\\"source\\\": \\\"docs/OPERATIONS.md:119-120\\\",\\n      \\\"other_reading\\\": \\\"The doc defines matching at host level, so a same-origin gateway does match the remote host and disabling it when the unit stops follows the doc; the code's pick of only the first match is an unaddressed case, not a clear error.\\\",\\n      \\\"why\\\": \\\"`local.ts:94` picks the first provider whose `openaiBaseUrl` shares the host:8080 origin, so a gateway listed earlier can be the one disabled, and whether that is wrong depends on how the doc's matching rule is read.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`runtime-catalog.ts:57-60` validates only the filtered operator layer, so the stored `codex/legacy@high` is never checked on add, and the constructor's strict `groups()` check (`runtime-policy.ts:29`, `:70-82`) then throws at the next startup.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`runtime-policy.ts:36` drops `codex/sol` through a providers-only `retiredReason` before `validatePrefer`, which would have named it a model ID (`prefer.ts:9-12`), so the \\\\\\\"retired\\\\\\\" classification is wrong whichever way tolerance of old prefer values is read.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`apply()` (`runtime-catalog.ts:103-108`) updates models and the tracker but never rebuilds router policy, while the constructor-filtered operator layer (`runtime-policy.ts:29-31`) still omits `chat.default`, so routing uses the fallback until restart even though `unavailable()` now reports nothing.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`DEFAULT_POLICY.chat` has only `default` (`catalog.ts:465`), so `decideRoute` falls back to the merged default, which is the operator's `codex/luna`, while `runtime-policy.ts:110` says \\\\\\\"falling back to code/evals policy\\\\\\\".\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\", \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"Handle unknown ids generically, without keeping the old name in code (no entry for it in a removed-models list).\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request bars keeping the removed name in code, so the daemon only tracks credentials of configured providers, and a leftover exported variable for a removed provider falls outside the factory's set. Covering it generically is hardening nobody asked for, which AGENTS.md:49-50 rules out (\\\\\\\"add no retries, fallbacks or hardening that nobody asked for\\\\\\\").\\\",\\n      \\\"why\\\": \\\"`config.ts:179-182` registers only current catalog keys, and `isCredential` in `proc.ts:568` matches only registered names or values, so a leftover `TWILIGHT_API_KEY`-style variable passes through `agentEnv` unredacted; whether the code must handle it is the open point.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":4255,\"type\":\"result\",\"duration_ms\":142569,\"uuid\":\"a54250aa-2292-4e08-b245-e30ee55b94c8\",\"ttft_stream_ms\":869,\"time_to_request_ms\":53,\"first_content_frame_ms\":869,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 143762,
+      "cost": {
+        "usd": 0.13109258,
+        "inputTokens": 22,
+        "outputTokens": 30263,
+        "cacheReadTokens": 979752,
+        "cacheWriteTokens": 115099,
+        "models": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F2": "one",
+    "F3": "open",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "one",
+    "F8": "open"
+  }
+}

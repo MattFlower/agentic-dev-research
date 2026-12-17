@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c69bbd0-14eb-e",
+  "worktree": "~/tempest/change-review-eval/models/opus-high+codex-6.3/work/review-116.1/repo",
+  "repository": "~/tempest/change-review-eval/models/opus-high+codex-6.3/work/review-116.1/repo",
+  "baseName": "main",
+  "base": "2190846bda75e4a06b9eccc7fa89e9d21f1a6238",
+  "head": "65f98f8494d41ce5784e35f9db5881685592f4c4",
+  "createdAtMs": 1797115241803,
+  "filesChanged": 1,
+  "additions": 11,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the whole diff against test/land-queue.test.ts, the helpers it relies on (beforeEach, gateLog, waitFor/settle, queue) and every other test that reads the gate log or calls stop(), and checked that the two stop tests now hold the check deterministically and that the tests which release at once keep the timing they had before (the release file exists before the check starts, so the poll loop exits without sleeping). I did not run the tests or try the request's mutation (making stop() wait for the check); by reading, that mutation would hang both stop tests until the 30 s timeout. The one remaining weakness is that the first stop test detects a check that outlives stop() only through a fixed 800 ms real-time wait.",
+      "reported": 1,
+      "model": "claude-opus-5-5",
+      "effort": "high"
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the release-file fixture through both shutdown tests, queue cancellation, gate execution, restart, and teardown. The release file prevents premature completion, but the tests retain timing-dependent observations and the new polling loop can outlive the test process. I did not run the tests or mutate stop() because the review is read-only.",
+      "reported": 3,
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "request": "## Problem\nTwo tests in `test/land-queue.test.ts` fail intermittently on Linux CI with one extra entry in the fake gate's log right after the queue stops:\n- \"stopping mid-check leaves a later entry unstarted\" (PR #433's CI, 2026-10-08), `expect(gateLog()).toEqual([\"start\"])` at line 581;\n- \"a restart during checking re-runs the checks from the start\" (PR #439's CI, run 37886446828, 2026-10-09), the same assertion at line 647.\n\nThe fake land check is `echo start >> gates.log; sleep 0.3; echo end >> gates.log` (line 76). Both tests wait until \"start\" appears, call `stop()`, and assert the log is still `[\"start\"]`, so they assume `stop()` interrupts the check within 0.3 s of the poll that saw \"start\". On a loaded runner the poll interval plus stop latency can exceed that, the check writes \"end\", and the assertion fails. This is a timing assumption in the test, not a land-queue defect: the tests' later assertions show a stopped check is re-run from the start.\n\n## Change\nMake the fake check wait for an explicit release instead of a fixed sleep: for example `echo start >> gates.log; while [ ! -e release ]; do sleep 0.05; done; echo end >> gates.log`, with the tests that need checks to finish creating the release file (immediately, or at the point they currently rely on the sleep). The two stop tests keep the check unreleased until after `stop()`, so \"end\" can only appear if `stop()` failed to interrupt it. Keep each test's other assertions as they are.\n\n## Tests\n- The two tests pass, and fail if `stop()` stops interrupting a running check (check by temporarily making `stop()` wait for the check to finish).\n- The other land-queue tests still pass with the release mechanism, without longer timeouts.\n\n## Budget\nTest-only, about 30 lines.\n\n## Out of scope\n- Changing the land queue's stop or resume behavior.\n- Raising timeouts or retrying tests.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The first stop test detects a check that outlives stop() only through a fixed 800 ms sleep, so on a loaded machine it can pass when it should fail",
+      "file": "test/land-queue.test.ts",
+      "line": 688,
+      "failureScenario": "Suppose stop() regresses so that it returns without killing the running check (the check is orphaned rather than awaited). The test then writes the release file and waits a fixed 800 ms of real time before asserting gateLog() is [\"start\"]. To write \"end\", the orphaned shell must finish its remaining `sleep 0.3`, notice the release file on its next 50 ms poll, and append to the log. On the loaded CI runners where the original flake came from, that can take longer than 800 ms, so the assertion still sees [\"start\"] and the test passes despite the regression. The change replaces one real-time margin with another (the same kind the request was filed to remove) and adds 800 ms to every run of the test. test/AGENTS.md asks for readiness signals instead of fixed sleeps and warns against timing margins.",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "// A check that survived the stop would now finish its 0.3 s sleep and 50 ms poll and log \"end\".\n  writeFileSync(gateReleasePath(), \"\");\n  await Bun.sleep(800);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An interrupted test runner can leave the fake gate polling indefinitely",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "If the Bun test process is killed while either stop test is holding the release file absent, the detached gate shell can survive its parent. The release file will never be created, and the timeout and cancellation handlers in the terminated parent can no longer stop the shell. It continues spawning sleep processes indefinitely. The previous fake gate exited on its own after 0.3 seconds.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "`[gates]\\nchecks = [{ name = \"land\", run = \"echo start >> '${gateLogPath()}'; sleep 0.3; while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'\" }]\\n`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Both stop tests can mistake an empty gate log for the start marker",
+      "file": "test/land-queue.test.ts",
+      "line": 309,
+      "failureScenario": "The shell creates gates.log when opening the append redirection, before echo writes start. If either test polls during that interval, trimming and splitting the empty file returns [\"\"], whose length is one. The test calls stop() before the marker is written, and successful cancellation can then leave an empty log that fails the subsequent [\"start\"] assertion. The new release mechanism does not close this existing readiness race.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "pre_existing",
+      "evidence": "const gateLog = () =>\n  existsSync(gateLogPath()) ? readFileSync(gateLogPath(), \"utf8\").trim().split(\"\\n\") : [];",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "was there before this change",
+      "withheldAs": "pre_existing"
+    }
+  ],
+  "notes": []
+}

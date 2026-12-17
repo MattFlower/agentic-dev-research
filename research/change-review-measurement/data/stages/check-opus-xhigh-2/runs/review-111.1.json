@@ -1,0 +1,27 @@
+{
+  "report": "review-111.1",
+  "case": "review-111",
+  "runs": [
+    {
+      "asked": [
+        "F1"
+      ],
+      "printed": "{\"duration_api_ms\":38784,\"stop_reason\":\"end_turn\",\"session_id\":\"1441894e-59c4-49c6-aa1e-f5a64e980145\",\"total_cost_usd\":0.6215906,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":57327,\"cache_read_input_tokens\":398193,\"output_tokens\":4164,\"output_tokens_details\":{\"thinking_tokens\":2738},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":57327,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1203,\"cache_read_input_tokens\":68965,\"cache_creation_input_tokens\":410,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":410},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":14,\"outputTokens\":4164,\"cacheReadInputTokens\":398193,\"cacheCreationInputTokens\":57327,\"webSearchRequests\":0,\"costUSD\":0.6215906,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2738,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":57327,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":7,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"before\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"drop\\\",\\n      \\\"why\\\": \\\"startPreview (src/pipeline/preview.ts:172-178) still sets only HOME/TMPDIR/TMP/TEMP, so a zsh here-doc in a preview command puts its temp file under zsh's default prefix outside the preview scratch. But the change did not touch preview.ts, and preview commands go through an unconfined /bin/sh -c or spawn, so the here-doc works and the result is the same as before the change. The request names only runConfined and the Codex/Claude agent environments (\\\\\\\"Use one helper so the two can't drift apart\\\\\\\"), so it does not ask for the preview path to be changed. Nothing says preview was left out on purpose.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":2152,\"type\":\"result\",\"duration_ms\":40265,\"uuid\":\"e7af7712-a3e3-4034-a921-593a691e0bd1\",\"ttft_stream_ms\":920,\"time_to_request_ms\":55,\"first_content_frame_ms\":920,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 41473,
+      "cost": {
+        "usd": 0.6215906,
+        "inputTokens": 14,
+        "outputTokens": 4164,
+        "cacheReadTokens": 398193,
+        "cacheWriteTokens": 57327,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "follow_up"
+  }
+}

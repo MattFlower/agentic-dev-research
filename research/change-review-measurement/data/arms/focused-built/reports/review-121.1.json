@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a24d5eb749-16725-e",
+  "worktree": "~/tempest/change-review-eval/arms/focused-built/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "dc018ec7cb25a761afdd6a4782cd04578a05a05e",
+  "head": "9d0d098fb7749a7c7fa7d5e65d9e850fb2f7cfbf",
+  "createdAtMs": 1796594382665,
+  "filesChanged": 3,
+  "additions": 66,
+  "deletions": 8,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed preflight in inspectCi and ciDecision (src/integrations/ci-classifier.ts), awaitCi in src/land/queue.ts and the other caller in src/integrations/github-poller.ts, which passes no approvedSha, so its behaviour is unchanged. I also read the new test next to the existing tests for a moved head and a stalled read. With the lag, the preflight returns false, so the result is pending and no rerun is requested. The recorded 'failed' row is filtered out of `prior`, so the next inspection still requests the one rerun. Any other head still returns head_moved and blocks, and both test cases fail without the change. I did not run the tests. The only difference I found between the two copies of the rule is the queue wrapper's `!!head` guard against an empty head, which GitHub's REST head.sha never produces, so I did not report it.",
+      "reported": 0
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced approved, pushed, and unrelated head reads through both classifier callers and the persisted rerun claim. I found one ordering defect when the pushed commit has multiple failing checks. I reviewed the new tests statically and did not run them.",
+      "reported": 1
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 1
+  },
+  "checker": "Claude",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Approved-head lag can hide a separate non-transient CI failure",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 440,
+      "failureScenario": "The pushed commit has a timed-out job and a failed build. If the classifier visits the timeout first and the rerun preflight reports the approved SHA, it returns from the entire inspection before classifying the build. The entry stays in waiting_ci. With the same checks in reverse order, the build sets the failed flag first and the queue blocks immediately. If the lag lasts through the deadline, the first ordering reports `CI did not finish` even though the build failure was already available for the pinned commit.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "if (remote.head.sha !== snap.headRefOid) return false;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The new `if (remote.head.sha !== snap.headRefOid) return false;` at ci-classifier.ts:440 leaves inspectCi entirely, so whether the result is pending or failed depends on check order. If the build comes first, `needsFix` sets `failed` through onFailure (line 194) and the land blocks. If the timed-out job comes first, the build is never classified, ciDecision maps the `false` to pending, and the queue keeps waiting, possibly until `CI did not finish`. Before the change this path always returned head_moved. The request says lag should be pending with no rerun yet, but it says nothing about skipping other failures.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": ""
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "ask",
+      "severity": "major",
+      "title": "A real move back to the approved commit is reported as a CI timeout",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 439,
+      "failureScenario": "Input: The approved SHA is 1111111111111111111111111111111111111111. The factory pushes 2222222222222222222222222222222222222222, and the poller saves a timed-out check on that commit. Before rerun preflight, the PR branch is reset to 1111111111111111111111111111111111111111 and stays there.\nsrc/land/queue.ts:645 uses the saved observation of the pushed SHA. src/integrations/ci-classifier.ts:439 exempts the approved SHA returned by REST, and line 440 returns false before claiming a rerun. Line 517 maps that result to pending. Once subsequent observations also show the approved SHA, src/land/queue.ts:405 accepts it and line 426 skips CI inspection because it differs from the pinned SHA. Line 505 eventually throws 'CI did not finish'.\nThe queue can spend its full one-hour CI wait on a superseded commit and give the operator the wrong reason for blocking. The exact-SHA check still prevents a rerun on the wrong head.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "Let the classifier's result distinguish \"the reported head is the approved SHA\" (lag: pending, no rerun requested yet) from \"some other head\" (blocks, as today), using the same rule as #449's `headMoved` helper.",
+        "source": "request",
+        "quoteFound": true,
+        "why": "Before the change, the preflight returned head_moved for the approved SHA and the land blocked at once. Now `headMoved` at line 439 lets the approved SHA through, line 440 returns false, and the result is pending. queue.ts:405 then accepts the approved head and line 426 skips inspection, so a real reset to the approved commit runs until `CI did not finish`. The request asked for exactly this approved-SHA tolerance, so the author should decide.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": ""
+      }
+    }
+  ],
+  "notes": []
+}

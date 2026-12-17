@@ -1,0 +1,29 @@
+{
+  "report": "review-121.1",
+  "case": "review-121",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":33729,\"stop_reason\":\"end_turn\",\"session_id\":\"17d57639-d4f0-4771-971f-2265c5aa28d3\",\"total_cost_usd\":0.4164219,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":86620,\"cache_read_input_tokens\":223259,\"output_tokens\":4760,\"output_tokens_details\":{\"thinking_tokens\":3389},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":86620,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":3586,\"cache_read_input_tokens\":89072,\"cache_creation_input_tokens\":9595,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":9595},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":8,\"outputTokens\":4760,\"cacheReadInputTokens\":223259,\"cacheCreationInputTokens\":86620,\"webSearchRequests\":0,\"costUSD\":0.4164219,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":3389,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":86620,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":7,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new `return false` at ci-classifier.ts:440 leaves the whole check loop, so a timeout visited before a failed build yields `pending` (and `CI did not finish` if the lag outlasts the deadline), while the reverse order has already set `failed` and blocks; the request's \\\\\\\"pending, no rerun requested yet\\\\\\\" covers the lagging rerun, not skipping classification of the other checks.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"Let the classifier's result distinguish \\\\\\\"the reported head is the approved SHA\\\\\\\" (lag: pending, no rerun requested yet) from \\\\\\\"some other head\\\\\\\" (blocks, as today), using the same rule as #449's `headMoved` helper.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"A preflight read of the approved SHA now returns pending, later approved-head observations pass queue.ts:400 and :405 and skip inspection at :426, and the wait ends at :505 with `CI did not finish`; before the change this preflight blocked as a moved head, but the request asks for the approved SHA to be treated as lag.\\\"\\n    }\\n  ]\\n}\",\"ttft_ms\":2444,\"type\":\"result\",\"duration_ms\":34971,\"uuid\":\"2a6b7f7a-00fd-4d28-8f1b-1cb435ab722c\",\"ttft_stream_ms\":380,\"time_to_request_ms\":57,\"first_content_frame_ms\":380,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 36069,
+      "cost": {
+        "usd": 0.4164219,
+        "inputTokens": 8,
+        "outputTokens": 4760,
+        "cacheReadTokens": 223259,
+        "cacheWriteTokens": 86620,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "fix",
+    "F2": "ask"
+  }
+}

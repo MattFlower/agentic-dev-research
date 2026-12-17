@@ -1,0 +1,41 @@
+{
+  "report": "review-099.1",
+  "case": "review-099",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":62892,\"stop_reason\":\"end_turn\",\"session_id\":\"62dbaeab-a740-47e3-b0ed-ccc7e9ab10b0\",\"total_cost_usd\":0.7893446000000001,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":70074,\"cache_read_input_tokens\":439383,\"output_tokens\":7041,\"output_tokens_details\":{\"thinking_tokens\":4442},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":70074,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1574,\"cache_read_input_tokens\":80754,\"cache_creation_input_tokens\":1368,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1368},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":14,\"outputTokens\":7041,\"cacheReadInputTokens\":439383,\"cacheCreationInputTokens\":70074,\"webSearchRequests\":0,\"costUSD\":0.7893446000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":4442,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":70074,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":7,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The constructor in src/router/runtime-policy.ts:29 now leaves cells whose models are all retired out of `operator`, while their SQLite rows stay. `reset --all` in src/cli/routing.ts:57 only deletes the cells listed in `layers.operator`, so it misses those rows and still prints \\\\\\\"all operator overrides\\\\\\\". That contradicts the command's own promise, with no request wording behind it.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`token(\\\\\\\"omlx\\\\\\\")` in src/cli/local.ts:79-81 now reads `apiKeySecret` from the configured catalog passed by main.ts:330, but line 89 always prints \\\\\\\"missing OMLX_API_KEY\\\\\\\". When the key name is overridden, the message is wrong by the code's own logic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`remoteProvider` in src/cli/local.ts:93-94 is the first provider whose `openaiBaseUrl` origin equals `http://host:8080`, ignoring the path. A gateway listed earlier on the same origin wins and is the one passed to `setEnabled` at :133. That is a matching bug in the code itself; the request does not say how to pick the provider.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`affected()` in src/router/runtime-catalog.ts:55-66 first drops references that are not in the old `this.models`, so a stored reference to the re-added id is never checked against `next`. On restart that reference is no longer filtered, and `RuntimePolicy.groups` → `validatePolicy` rejects the unsupported effort and stops startup. The code contradicts its own claim that only references valid before the edit can be invalidated.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"Line 36 of src/router/runtime-policy.ts drops every prefer entry that is not a provider id before `validatePrefer` runs. A live model id such as codex/sol is therefore never caught by prefer.ts:9-13, and `unavailable()` at :114 calls it \\\\\\\"not in the catalog\\\\\\\", which is false. The code is wrong by its own logic, not because of how the request is read.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`RuntimeCatalog.apply` updates the models without rebuilding the `operator` overlay that RuntimePolicy built in its constructor (:26-31). `unavailable()` (:101-103) re-reads SQLite against the updated models, so the warning disappears while the router keeps the fallback chain until restart. The diagnostic and the actual routing disagree inside the change itself.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"Line 110 of src/router/runtime-policy.ts always reports an emptied cell as \\\\\\\"falling back to code/evals policy\\\\\\\". The merged policy, however, falls back to the cell's default, which can be an operator override. The diagnostic contradicts what the router does.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"Agent environments come from `agentEnv()`, which strips factory secrets.\\\",\\n      \\\"source\\\": \\\"AGENTS.md:117\\\",\\n      \\\"other_reading\\\": \\\"Once the provider is gone from the catalog, its environment variable is no longer a factory secret, just an unrelated variable the factory doesn't use. The request says no configuration uses the provider and requires handling it \\\\\\\"without keeping the old name in code\\\\\\\", and AGENTS.md:50 rules out hardening nobody asked for. Leaving the old key name unregistered is therefore correct under that reading.\\\",\\n      \\\"why\\\": \\\"src/config.ts:179-182, which this change did not touch, registers and strips only `apiKeySecret` values of the current catalog, and `agentEnv` (src/util/proc.ts:574) strips only registered credentials and fixed prefixes. Removing the provider stops its key from being treated as a secret. Whether that is a defect depends on whether a removed provider's key still counts as a factory secret.\\\"\\n    }\\n  ]\\n}\",\"ttft_ms\":2826,\"type\":\"result\",\"duration_ms\":64426,\"uuid\":\"a0d7dc79-3a35-41f6-9663-718e1ad3930b\",\"ttft_stream_ms\":994,\"time_to_request_ms\":41,\"first_content_frame_ms\":994,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 65519,
+      "cost": {
+        "usd": 0.7893446000000001,
+        "inputTokens": 14,
+        "outputTokens": 7041,
+        "cacheReadTokens": 439383,
+        "cacheWriteTokens": 70074,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "one",
+    "F8": "open"
+  }
+}

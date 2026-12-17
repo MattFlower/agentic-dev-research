@@ -1,0 +1,70 @@
+{
+  "report": "review-106.1",
+  "case": "review-106",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":15656,\"stop_reason\":\"end_turn\",\"session_id\":\"44aa6bf0-be76-4691-9024-32504e4769e5\",\"total_cost_usd\":0.4578006,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":50965,\"cache_read_input_tokens\":72123,\"output_tokens\":1782,\"output_tokens_details\":{\"thinking_tokens\":447},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":50965,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1488,\"cache_read_input_tokens\":60075,\"cache_creation_input_tokens\":2938,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2938},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":1782,\"cacheReadInputTokens\":72123,\"cacheCreationInputTokens\":50965,\"webSearchRequests\":0,\"costUSD\":0.4578006,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":447,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":50965,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The artifact route sends every artifact through `redactGateArtifact`, which runs `JSON.parse`, re-serializes, and strips VT control characters via `redactGateOutput`. That changes formatting, large integers and the bytes of non-gate artifacts such as patches, which is wrong whatever the request says.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`loadOutputPrivacy` now withholds the whole field whenever the text contains the literal \\\\\\\"[redacted]\\\\\\\". Ordinary text and text that was already redacted is lost, and nothing in the request or the docs asks for that.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`run.ts` builds the tail by trimming the stream-redacted output. A short credential matches only a whole value, so when it is buffered with its trailing newline it is not replaced. The trim then leaves exactly the credential in the stored tail, which defeats the change's own purpose.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The request sets a budget of \\\\\\\"About 30 net source lines\\\\\\\", and AGENTS.md says to keep to the line budget and name any overrun. The source diff adds about 200 lines across proc.ts, http.ts, output.ts, context.ts, the prompts, the report and private-output. That is plainly over budget, and no reading makes it fit.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The overlap buffering added to proc.ts holds back each stream's tail separately. Lines can then reach the shared line callbacks (the coverage parser and the excerpt collector) out of order, a regression in the code's own behaviour.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The line callback now receives redacted text, but the sandbox start-token check compares it with the raw token. If a credential overlaps the token, a sandbox that started correctly is reported as a ConfinementError, which is a logic error regardless of the request.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`context.ts` now applies `redactGateData` to the whole loaded run state, including the gate commands and worktree paths that get executed. A resumed run can therefore run a changed command, which is a correctness bug rather than a matter of reading the request.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`serialize` in http.ts redacts the title and the prompt independently. The digest's title-equals-prompt-prefix check then fails, the clipped title goes to privacy with truncated=false, and a credential prefix leaks that was withheld before. That defect follows from the code alone.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1696,\"type\":\"result\",\"duration_ms\":16723,\"uuid\":\"9fe7281a-eed0-449d-831f-fd693e79247e\",\"ttft_stream_ms\":632,\"time_to_request_ms\":55,\"first_content_frame_ms\":632,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 17875,
+      "cost": {
+        "usd": 0.4578006,
+        "inputTokens": 4,
+        "outputTokens": 1782,
+        "cacheReadTokens": 72123,
+        "cacheWriteTokens": 50965,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F14",
+        "F15"
+      ],
+      "printed": "{\"duration_api_ms\":22146,\"stop_reason\":\"end_turn\",\"session_id\":\"59472c6e-485f-4d27-843b-7679b32f59b8\",\"total_cost_usd\":0.507001,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":53882,\"cache_read_input_tokens\":136005,\"output_tokens\":2436,\"output_tokens_details\":{\"thinking_tokens\":922},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":53882,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1663,\"cache_read_input_tokens\":64397,\"cache_creation_input_tokens\":1533,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1533},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":6,\"outputTokens\":2436,\"cacheReadInputTokens\":136005,\"cacheCreationInputTokens\":53882,\"webSearchRequests\":0,\"costUSD\":0.507001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":922,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":53882,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F9\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"At src/server/http.ts:31-35, redactGateArtifact runs every artifact through redactGateData. At src/gates/output.ts:32-34, that function adds confinementError to any object that has ok and a string output, so a non-gate implementer report changes in the download; this is wrong by the code's own logic, whatever the request says.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F10\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The new per-stream holdback in the redactOutput path of proc.ts delays a short stdout write past a later stderr write. Both streams feed one FailureExcerpts, so the failure excerpt gets finalized without its diagnostic, which loses excerpt content the request wants kept.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F11\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"In the proc.ts holdback loop, overlapping matches can move the cut all the way back to zero, so nothing is emitted and the raw buffer grows with no limit. That defeats the output bound by the code's own logic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F12\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"The deploy gate in `src/cli/service.ts` builds its own tails; redact them the same way, through the same helper.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request only asks that deploy tails go through the shared redaction helper, which service.ts:448-451 now does (redactOutput plus redactGateStreams). Making the deploy CLI load config so credentials get registered (main.ts:489-497 never calls loadConfig) is a separate change the request never mentions.\\\",\\n      \\\"why\\\": \\\"Confirmed that the deploy branch in main.ts calls svc.deploy without loadConfig, so the registry is empty there. The change still redacts the tails exactly as the request words it.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F14\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"The deploy gate in `src/cli/service.ts` builds its own tails; redact them the same way, through the same helper.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The literal requirement is to route deploy tails through the same helper, and the code does that. Registering provider keys in the fresh deploy CLI process means adding config loading in main.ts, which goes beyond what the request asks.\\\",\\n      \\\"why\\\": \\\"Same defect as F12: deploy redaction is wired in, but the deploy CLI never calls loadConfig, so redactCredentials has no registered values to match.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F15\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"// Substring matches require at least 8 characters to avoid redacting common short strings.\\\",\\n      \\\"source\\\": \\\"src/util/proc.ts:623\\\",\\n      \\\"other_reading\\\": \\\"By design, redactCredentials redacts a short credential only when the whole text passed to it equals the credential. Stream text containing `abc\\\\\\\\n` is not such a text, so leaving it unredacted follows the existing policy. The request also says to redact first and truncate after, which is the order run.ts uses: redact the streams, then trim.\\\",\\n      \\\"why\\\": \\\"run.ts:88 trims the streams after redactGateStreams. Under the short-credential exact-match rule in proc.ts, `abc\\\\\\\\n` survives redaction and the trim then leaves bare `abc` in the stored output.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1464,\"type\":\"result\",\"duration_ms\":23317,\"uuid\":\"f3da7cda-22c2-433d-9d62-2bf13d96202b\",\"ttft_stream_ms\":485,\"time_to_request_ms\":44,\"first_content_frame_ms\":485,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 24584,
+      "cost": {
+        "usd": 0.507001,
+        "inputTokens": 6,
+        "outputTokens": 2436,
+        "cacheReadTokens": 136005,
+        "cacheWriteTokens": 53882,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F10": "one",
+    "F11": "one",
+    "F12": "open",
+    "F14": "open",
+    "F15": "open",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "one",
+    "F8": "one",
+    "F9": "one"
+  }
+}

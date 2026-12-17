@@ -1,0 +1,37 @@
+{
+  "report": "review-070.1",
+  "case": "review-070",
+  "runs": [
+    {
+      "asked": [
+        "F24",
+        "F25",
+        "F27",
+        "F29",
+        "F30",
+        "F31"
+      ],
+      "printed": "{\"duration_api_ms\":9907,\"stop_reason\":\"end_turn\",\"session_id\":\"a395de2c-dbf9-4274-aa12-7f1661512b6b\",\"total_cost_usd\":0.3528176,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":41445,\"cache_read_input_tokens\":12048,\"output_tokens\":942,\"output_tokens_details\":{\"thinking_tokens\":466},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":41445,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":942,\"cache_read_input_tokens\":12048,\"cache_creation_input_tokens\":41445,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":41445},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":942,\"cacheReadInputTokens\":12048,\"cacheCreationInputTokens\":41445,\"webSearchRequests\":0,\"costUSD\":0.3528176,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":466,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":41445,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F31\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A bare PR number given as the run argument can queue an irreversible landing of the newest matching PR from a different repository; this needs two repos with the same open approved PR number.\\\"},{\\\"key\\\":\\\"F25\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Configured webhook secrets or Discord tokens that appear in a question or error are printed unredacted into the agent session, but only when such a secret ends up in that text.\\\"},{\\\"key\\\":\\\"F27\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The session-start digest sends the full GitHub webhook signing secret to the agent when that value appears in an open question, while the setup CLI masks it.\\\"},{\\\"key\\\":\\\"F29\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Truncating the title before redaction leaks all but the last character of a credential or private string, which needs the value to straddle the 200-character limit exactly.\\\"},{\\\"key\\\":\\\"F30\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A private string in a land-conflict reason, such as a protected branch name, is returned verbatim to the agent by the status tool, which needs that string to appear in the land reason.\\\"},{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Every MCP approval or changes request is stored and shown in the feed as a human or UI action, which is wrong provenance but loses no data and bypasses no check.\\\"}]}\\n```\",\"ttft_ms\":5681,\"type\":\"result\",\"duration_ms\":10004,\"uuid\":\"e9e0603e-a3df-417a-8611-fddcf805568c\",\"ttft_stream_ms\":565,\"time_to_request_ms\":41,\"first_content_frame_ms\":565,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 11710,
+      "cost": {
+        "usd": 0.3528176,
+        "inputTokens": 2,
+        "outputTokens": 942,
+        "cacheReadTokens": 12048,
+        "cacheWriteTokens": 41445,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F24": "limited",
+    "F25": "serious",
+    "F27": "serious",
+    "F29": "serious",
+    "F30": "serious",
+    "F31": "serious"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "summary": {
+    "realReviews": 0,
+    "cleanReviews": 1,
+    "requiredDefects": 0,
+    "foundFix": 0,
+    "foundShown": 0,
+    "foundReported": 0,
+    "realShownUnmatched": 0,
+    "realShown": 0,
+    "cleanBlocked": 1,
+    "cleanFix": 2,
+    "cleanShown": 4,
+    "cleanWithheld": 3,
+    "halfReviews": 0,
+    "severityPairsAgreeing": 0,
+    "severityPairs": 0,
+    "outcomes": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "named": 1,
+    "findings": 7
+  },
+  "grades": [
+    {
+      "id": "review-128",
+      "clean": true,
+      "required": 0,
+      "foundFix": 0,
+      "foundShown": 0,
+      "foundReported": 0,
+      "fix": 2,
+      "shown": 4,
+      "shownUnmatched": 4,
+      "withheld": 3,
+      "reviewersFailed": 0,
+      "outcomes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "named": 1,
+      "findings": 7
+    }
+  ]
+}

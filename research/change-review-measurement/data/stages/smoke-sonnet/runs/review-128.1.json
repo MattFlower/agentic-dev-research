@@ -1,0 +1,33 @@
+{
+  "report": "review-128.1",
+  "case": "review-128",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F5"
+      ],
+      "printed": "{\"duration_api_ms\":64668,\"stop_reason\":\"end_turn\",\"session_id\":\"e56c589e-631b-4e4f-84d4-058c8ee6b981\",\"total_cost_usd\":0.5480987999999999,\"usage\":{\"input_tokens\":16,\"cache_creation_input_tokens\":98256,\"cache_read_input_tokens\":643628,\"output_tokens\":9068,\"output_tokens_details\":{\"thinking_tokens\":5688},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":98256,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":738,\"cache_read_input_tokens\":109433,\"cache_creation_input_tokens\":837,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":837},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":16,\"outputTokens\":9068,\"cacheReadInputTokens\":643628,\"cacheCreationInputTokens\":98256,\"webSearchRequests\":0,\"costUSD\":0.5480987999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":5688,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":98256,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":11,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F1\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"`explainStatus` (unchanged) picks the latest round by `createdAt` and words it as \\\\\\\"Review changes …\\\\\\\" from status alone, and an unknown-kind round reaches it only because `reviewRounds` no longer throws; I found nothing saying how such a round should be described.\\\"},\\n{\\\"key\\\":\\\"F2\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"Recheck it only when the poller observes a change on that PR: no longer draft, a new head, or closed.\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"`pendingConflictTriggers` now returns only `pending` rows and the only requeue is in the poller, so with `poll = false` neither startup nor the land queue rechecks a draft-skipped trigger, although the request does limit rechecks to poller observations.\\\"},\\n{\\\"key\\\":\\\"F3\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"It replaces registered credentials\\\\n  literally, so decode before you redact and redact before you truncate, or an encoded or cut-off\\\\n  secret slips through.\\\",\\\"source\\\":\\\"AGENTS.md:159-161\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The new engine error and the newly readable round list redact only literal and JSON-escaped forms, so a percent-encoded value passes into the log, run error and HTTP response, though this needs a contrived `kind` that nothing in this code writes.\\\"},\\n{\\\"key\\\":\\\"F5\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"On every attempt, after every await, the round's\\\\n * record and owner as stored now must still be the grant this delivery started with\\\",\\\"source\\\":\\\"src/pipeline/engine.ts:1920-1921\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The direct `ctx.store.reviewRound` read after `readPrHead` no longer throws on `ci`, so `gh pr merge --disable-auto` runs on the earlier `conflict` kind before `stored()` refuses, though this needs an outside writer to change `kind` mid-delivery.\\\"}\\n]}\",\"ttft_ms\":2784,\"type\":\"result\",\"duration_ms\":66499,\"uuid\":\"8f7b80a6-8da0-46a2-a932-04a8093ef43e\",\"ttft_stream_ms\":509,\"time_to_request_ms\":64,\"first_content_frame_ms\":509,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 67678,
+      "cost": {
+        "usd": 0.5480987999999999,
+        "inputTokens": 16,
+        "outputTokens": 9068,
+        "cacheReadTokens": 643628,
+        "cacheWriteTokens": 98256,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "ask",
+    "F2": "ask",
+    "F3": "fix",
+    "F5": "fix"
+  }
+}

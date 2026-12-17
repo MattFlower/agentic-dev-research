@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26d13a7cb-f48f",
+  "worktree": "~/tempest/change-review-eval/models/codex-6.3+gemini-4-carbon-high/work/review-080.1/repo",
+  "repository": "~/tempest/change-review-eval/models/codex-6.3+gemini-4-carbon-high/work/review-080.1/repo",
+  "baseName": "main",
+  "base": "579980748a1be8b9a789f43d2f5318d15a37675f",
+  "head": "d935f0e2feef520367292dcdde33eede5b641b16",
+  "createdAtMs": 1797127172005,
+  "filesChanged": 2,
+  "additions": 18,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Codex",
+      "summary": "I traced executable changes through Git’s raw diff, blob classification, inert-media exemption and audit callers. The change fixes ordinary executable text scripts, but exposes a classification gap for executable binaries with non-UTF-8 filenames. I reviewed the code and tests statically without running tests that create files.",
+      "reported": 1,
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Traced modeRequiresAllowance, INERT_MEDIA_PATH, textAt, blobPrivateEntries, and binaryPaths across diffSince in src/git/repos.ts, auditDiff in src/gates/audit.ts, media format validators in src/gates/media.ts, pipeline callers in src/pipeline/engine.ts, and the test suite in test/git-integrity.test.ts. Checked regular, executable, mode-only, symlink, gitlink, LFS pointer, rename, and binary-to-text/text-to-binary transitions as well as Biome formatting constraints. Could not execute bun run check, tsc, biome, or bun test because shell execution is restricted to read-only inspection commands.",
+      "reported": 2,
+      "model": "gemini-4-carbon-high"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 1,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "checker": "Claude",
+  "request": "#382 (d38da5e) set \\`modeRequiresAllowance\\` for every path whose new mode is 100755 and put it first in \\`binaryPaths\\`, so **any** edit to an executable text script (e.g. \\`scripts/land-pr.sh\\`) is reported as \\`[binary-content] … binary bytes, such as a NUL\\` and needs \\`Allow: binary\\`. #382's request and its test (\\`executable image additions and mode-only changes need a binary allowance\\`, all \\`.png\\`) are about executable *media* passing as inert. Run <run-id> (#376) spent three implementation rounds hunting NUL bytes that weren't there (verified: no NUL or control bytes; git's numstat treats the files as text).\n\nFix: the mode condition applies only to paths matching \\`INERT_MEDIA_PATH\\` (where it removes the inert-media exemption). Opaque binaries already need the allowance through the existing \\`!inert\\` branch; text files, executable or not, are diffed and reviewed like any other text.\n\nTests: new \\`text scripts may be executable, edited, added or chmodded without a binary allowance\\` (fails on main with 5 flagged paths, passes now); the existing executable-image test still passes; \\`test/git-integrity.test.ts\\` 188/188.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "Replacing a binary file with an executable script bypasses review of the script's contents",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "Input: Base contains tools/run with mode 100644 and bytes 00 01 02. HEAD replaces it with mode 100755 and text \"#!/bin/sh\\necho AKIA0123456789ABCDEF\\n\". No binary allowance is granted.\nsrc/git/repos.ts:535-561 records modeRequiresAllowance=true. Lines 773-791 and 840-851 classify the HEAD blob as raw text. At lines 960-963 the extension check fails for tools/run and the second branch fails because afterText.raw contains the path and it is not an LFS pointer. Previously the mode check alone included it. Lines 884-896 and 976-984 return a Git patch without --text, so the NUL-containing base causes Git to emit a binary-difference notice instead of the added script lines. src/gates/audit.ts:280-287 receives no binary path, and lines 345-358 never apply the AWS-key pattern at line 44 to the hidden script.\nAn executable replacement can pass the deterministic audit without a binary allowance even though its new contents are absent from the review patch and contain a credential pattern that would normally block publication.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&\n            (beforeText.text.has(from ?? \"\") || !inert.has(path))),",
+      "rule": "",
+      "security": true,
+      "focused": true,
+      "reviewers": [
+        "Codex",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, but the code that is wrong is older than this change, which adds a new way to reach it",
+      "check": {
+        "holds": "yes",
+        "cause": "new_path",
+        "intent": "stated",
+        "quote": "Fix: the mode condition applies only to paths matching `INERT_MEDIA_PATH` (where it removes the inert-media exemption). Opaque binaries already need the allowance through the existing `!inert` branch; text files, executable or not, are diffed and reviewed like any other text.",
+        "source": "request",
+        "quoteFound": false,
+        "why": "For `tools/run` (binary at 100644 in the base, executable text at HEAD), the narrowed first disjunct at src/git/repos.ts:960 is false because the path has no media extension, and the older second disjunct is also false: line 962 flags only when the HEAD side is non-text or an LFS pointer, and `afterText.raw` holds the script. The audit patch at line 884 has no `--text`, so git prints \"Binary files differ\" and the SECRETS scan in src/gates/audit.ts:345 never sees the AKIA line. Before the change the mode check alone blocked this input. The same binary-to-text replacement at mode 100644 already passed unflagged through that older branch, so the real fix belongs there (and would also start blocking non-executable replacements). That scope call is the author's, and it also tests the request's assumption that opaque binaries are still covered.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "serious",
+        "harmWhy": "When a binary file with no media extension is replaced by an executable text script, the audit patch shows only \"Binary files differ\", so the secret scan and reviewers never see the script, and since this change the mode check no longer catches it; this only happens when someone swaps a binary at such a path for text, which normal script edits and additions do not do."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Executable binaries with non-UTF-8 filenames can escape the binary allowance",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "On Linux, a change adds a mode-100755 binary containing NUL bytes whose Git filename contains an invalid UTF-8 byte and ends in .bin. The subprocess wrapper decodes raw Git output as UTF-8, replacing that byte with U+FFFD. The scratch-index classification then sends the altered filename back to Git as a literal pathspec. It matches no blob, so matches.has(path) is false without an inspection error. Previously modeRequiresAllowance independently blocked the executable. The new extension condition removes that protection, and auditDiff accepts the binary without an allowance.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&\n            (beforeText.text.has(from ?? \"\") || !inert.has(path))),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Executable or mode-changed text files at INERT_MEDIA_PATH paths are still blocked as binary content",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A change adds or edits an executable (100755) plain-text file whose path matches INERT_MEDIA_PATH (/\\.(png|jpe?g|gif|webp|ico)$/i), runs chmod 0644 on an accidentally executable text fixture such as text.png (mode-only 100755 -> 100644 with oldOid === newOid), or converts between a 100644 text placeholder and a 120000 symlink at a media path with identical target bytes. Because (modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) short-circuits before (!afterText.raw.has(path) || headPointers.has(path)) instead of only withholding the inert exemption on binary blobs, diffSince includes the path in binaryPaths and auditDiff blocks the run with '[binary-content] ... binary bytes, such as a NUL, hide the content from review' even though afterText.raw.has(path) is true, the blob has no binary bytes, and diff.patch contains its full text diff.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "const binaryPaths = changes\n      .filter(\n        ({ path, from, modeRequiresAllowance }) =>\n          // The executable bit only matters where content would otherwise pass as inert media.\n          // A text script, executable or not, is diffed and reviewed like any other text.\n          (modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&\n            (beforeText.text.has(from ?? \"\") || !inert.has(path))),\n      )",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

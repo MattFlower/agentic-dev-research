@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2443f64b2-1b5c-1",
+  "worktree": "~/tempest/change-review-eval/arms/raw-claude/work/review-044.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "claude /code-review",
+      "summary": "",
+      "reported": 8
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "One bad saved routing row stops the daemon from starting. The RuntimePolicy constructor re-checks every routing_cells row and the routing_prefer row against the current catalog and providers, and any failure throws out of the Factory constructor. Fix: when a saved row fails the check, log a warning and skip it (or mark it stale) so the daemon still starts.",
+      "file": "src/router/runtime-policy.ts",
+      "line": 734,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Any routing edit, even to an unrelated role or cell, aborts every queued slot wait and every invocation about to start, across all runs. `Router.invalidateRouting` replaces one global AbortController on every setPolicy or setPreferProviders call. Fix: tie the revision to the role/cell (or the decision) the call routed on, or re-route and keep the wait when the target is unchanged.",
+      "file": "src/pipeline/context.ts",
+      "line": 515,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F3",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Router.changedCells only grows; nothing ever removes an entry. Once a cell has been edited (including a reset back to the original chain, or the startup load of operator cells), every route on it drops a sticky implementer that isn't listed with exactly the same effort. Fix: compare the current cell with the policy the implementer was chosen under, or clear the key when the cell matches the base again, and match on modelId where the explicit effort is still supported.",
+      "file": "src/router/router.ts",
+      "line": 590,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F4",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "`limitless eval policy` now diffs against the live policy, which includes operator overrides. `Factory.policy` became a getter on `router.getPolicy()`, and `evalPolicy()` returns it as the diff baseline that `src/cli/eval.ts:75` compares with `overlayPolicy(DEFAULT_POLICY, proposed)`. Fix: give evalPolicy the code+eval overlay (`overlayPolicy(routing.code, routing.evals)`), not the effective policy.",
+      "file": "src/app.ts",
+      "line": 179,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The admission `.catch` now drops any error once a routing edit has happened, not just the abort the edit caused. Fix: return null only when the error is the abort from the revision signal (for example, check the error identity or that only `revision` fired) and rethrow anything else.",
+      "file": "src/pipeline/context.ts",
+      "line": 525,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Resetting a cell that has no operator override is still recorded as a change. It writes a history row (old=null, new=null), publishes an SSE `routing` event, and calls `router.setPolicy`, which invalidates every in-flight wait. Fix: if the cell has no override and the request is a reset, return the snapshot without writing or publishing.",
+      "file": "src/router/runtime-policy.ts",
+      "line": 817,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Every change in the routing audit history is attributed to the literal 'operator'. The HTTP handlers never pass `by`, so setCell and setPrefer always use the default. Fix: pass the signed-in session identity (or 'cli'/'ui' depending on how the request was authenticated) as `by`.",
+      "file": "src/server/http.ts",
+      "line": 867,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "routingHistory() returns the whole routing_history table, unpaged and with no cap. Every GET /api/routing response, and every PUT/DELETE response through `snapshot()`, carries the full history. Fix: add a LIMIT (for example the last 100 rows) or a paged history endpoint.",
+      "file": "src/db/store.ts",
+      "line": 382,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    }
+  ],
+  "notes": []
+}

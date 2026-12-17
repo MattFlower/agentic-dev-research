@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2445fc487-120e5-d",
+  "worktree": "~/tempest/change-review-eval/arms/codex-codex/work/review-116.1/repo",
+  "baseName": "main",
+  "base": "4f8053063c213d3ec6f7e69cfed3f5e7d8bf06bd",
+  "head": "e6c33d9dd30e3de2aa69532fa93c90b3ba939959",
+  "createdAtMs": 1796443456647,
+  "filesChanged": 1,
+  "additions": 11,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Codex 1",
+      "summary": "I traced the shared gate fixture, both stop tests, teardown, and the queue’s worker and gate timeout paths. The release file prevents the original premature `end`, but the fixture retains the fixed delay and the shutdown checks still have timing and cleanup gaps. This was a read-only review, so I did not run the fixture-writing tests or mutate `stop()`.",
+      "reported": 3
+    },
+    {
+      "agent": "Codex 2",
+      "summary": "I traced the fake gate through both stop tests, the restart assertions, `LandQueue.stop()`, gate execution, and teardown. This was a read-only review. I did not run the tests or the temporary `stop()` mutation because both require filesystem writes.",
+      "reported": 3
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "An already released check still sleeps for 300 ms",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "Setup creates the release file before ordinary checks run, but each check sleeps before inspecting it. For example, the three-entry test still spends at least 900 ms sleeping across its three serial checks. The requested replacement of the fixed sleep only takes effect after that sleep has elapsed.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "`[gates]\\nchecks = [{ name = \"land\", run = \"echo start >> '${gateLogPath()}'; sleep 0.3; while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'\" }]\\n`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The requested stop regression leaves teardown waiting for the unreleased gate",
+      "file": "test/land-queue.test.ts",
+      "line": 89,
+      "failureScenario": "With the requested mutation that makes `stop()` wait for the running check to finish, both tests await `stop()` before writing the release file. The gate therefore waits for the test and the test waits for the gate. Bun’s 30-second test deadline reports a failure, but teardown calls `stop()` again before releasing the gate or restoring shared fixture state. That worker can remain pending until the gate runner’s separate 900-second timeout.",
+      "consequence": "crash",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "for (const q of queues) await q.stop().catch(() => undefined);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The mid-check test can pass with a gate process still alive",
+      "file": "test/land-queue.test.ts",
+      "line": 688,
+      "failureScenario": "If shutdown returns while the gate shell is still alive, creating the release file makes the shell eligible to finish. It does not guarantee the shell runs before the assertion. A shell delayed past the 800 ms wait and the subsequent event-loop turns leaves the log at `[\"start\"]`, so the test passes despite the cancellation regression. A healthy run also pays the full 800 ms.",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "writeFileSync(gateReleasePath(), \"\");\n  await Bun.sleep(800);\n  expect(store.getLandEntry(1)?.state).toBe(\"checking\");\n  for (let i = 0; i < 20; i++) await settleIdle();\n  expect(store.getLandEntry(2)?.state).toBe(\"queued\");\n  expect(gateLog()).toEqual([\"start\"]);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

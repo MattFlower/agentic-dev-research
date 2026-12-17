@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26bfa04d6-1847a",
+  "worktree": "~/tempest/change-review-eval/models/gemini-4-carbon-high/work/review-050.1/repo",
+  "repository": "~/tempest/change-review-eval/models/gemini-4-carbon-high/work/review-050.1/repo",
+  "baseName": "main",
+  "base": "c3f770ba32db7dbfbe356785f3bd165a3318ba73",
+  "head": "f2d77ad4f9478a09951c369008ebcdcceb11d573",
+  "createdAtMs": 1797108614752,
+  "filesChanged": 2,
+  "additions": 59,
+  "deletions": 3,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I traced the new resume block in executeScopedRun against everything that reaches a run's worktree through the hardened wrapper: the needs_human draft-delivery restart path, the reuse branch of createWorktree in prepare, removeWorktree, GC, review-shadow and pushBranch. I also checked the sandbox write roots, to test the claim that a missing record means a pre-#323 worktree. I did not run the test suite.",
+      "reported": 2,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "I traced executeScopedRun resume ordering, prepare/createWorktree checkpointing, needs_human draft delivery recovery, recordWorktree/trustedEnv/writeRoots invariants, worktree cleanup/GC, and the new test in test/pipeline.test.ts. I also checked the diff statically against tsconfig.json, biome.json, AGENTS.md, and test/AGENTS.md. I could not run bun run check or execute the test suite because build and test commands are disallowed in this review environment.",
+      "reported": 2,
+      "model": "gemini-4-carbon-high"
+    }
+  ],
+  "checker": "Claude",
+  "request": "# Resume: record trusted Git paths for worktrees created before #323\n\n## What happened (2026-10-04, deploying #323)\nAfter the restart onto #323, every run whose worktree had been created by the previous release failed on its next git call with `Missing trusted Git paths`:\n- 3 fix runs failed;\n- 1 needs_human run failed at delivery after its work was done.\n\n#323's hardened wrapper (`trustedEnv`, src/git/command.ts) refuses a linked worktree without a `<worktree>.git-paths` record. Only `createWorktree` writes that record, so worktrees made before the upgrade never get one. The same check broke `scripts/land-pr.sh`'s private check in linked worktrees; that is fixed on #316's branch.\n\nThe work wasn't lost: the commits sat in the worktrees and were salvaged by hand.\n\n## Fix\n- When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`). Log that this happened.\n  - An agent confined by #323 can't delete the record, because the record sits outside the writable checkout. So a missing record means the worktree predates the upgrade.\n  - The resumed run gets no less trust than it had before the upgrade.\n- Alternatively, record every existing worktree from a migration step at daemon start.\n\n## Acceptance\n- A run whose worktree has no record is parked, then resumed under the new code. It finishes, with exactly one \"recorded legacy worktree\" log line.\n- A worktree whose record exists but no longer matches still fails closed (\"Unsafe worktree Git administration\").\n\nBudget: ≤ 20 changed source lines plus a test. Low priority: on this machine every affected run has been handled. It matters for the next install that upgrades with runs in flight.\n\nTracking issue: #357.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "fix",
+      "severity": "major",
+      "title": "A needs_human run resuming its draft delivery throws before the new record block, so delivery still fails with 'Missing trusted Git paths'",
+      "file": "src/pipeline/engine.ts",
+      "line": 178,
+      "failureScenario": "Under the previous release, a run reaches a needs-human verdict. needsHumanReason is saved and the draft PR delivery starts. The daemon is restarted onto the new code; the shutdown abort re-queues the run, or the scheduler re-queues it because it was 'running'. On resume, executeScopedRun throws NeedsHumanError at line 173 because ctx.state.needsHumanReason is set. That is before the new recordWorktree block at line 178, so the worktree never gets a record. The catch block then calls deliverVerifiedDraft or deliver(ctx, false). Both call worktreeGit on the worktree (findPullRequest, checkPublication, pushBranch), and trustedEnv throws 'Missing trusted Git paths'. The run ends needs_human with 'Could not open draft PR: Missing trusted Git paths' and its finished work stays unpublished in the worktree. This is the '1 needs_human run failed at delivery after its work was done' from the incident, and the change does not fix it.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "if (ctx.state.needsHumanReason) throw new NeedsHumanError(ctx.state.needsHumanReason);\n    ctx.state.flow ??= \"build\";\n    await ctx.save();\n    if (ctx.state.flow === \"verify-change\" && ctx.state.phase !== \"prepare\" && !ctx.state.verification)\n      throw new Error(\"Verification state is missing its recorded PR revisions\");\n    const worktree = ctx.state.worktreePath;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "required_otherwise",
+        "quote": "When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`). Log that this happened.",
+        "source": "request",
+        "quoteFound": true,
+        "why": "A resumed run with `needsHumanReason` set throws `NeedsHumanError` at engine.ts:173, before the new record block at 178–186, so the catch block's `deliverVerifiedDraft`/`deliver(ctx, false)` reaches `pushBranch` and the other `worktreeGit` calls, where `trustedEnv` (command.ts:46–48) throws 'Missing trusted Git paths' for the unrecorded linked worktree (findPullRequest itself uses plain `sh`, but the push does not); this resume path exists, per the stage-recovery migration's comment 'A terminal verdict remains authoritative when an operator resumes its draft delivery', and nothing marks the placement as deliberate.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "unrated",
+        "harmWhy": ""
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Legacy worktree is not recorded when resuming prepare before worktreePath is saved",
+      "file": "src/pipeline/engine.ts",
+      "line": 178,
+      "failureScenario": "A pre-#323 run in phase 'prepare' creates its linked worktree on disk at join(cfg.paths.work, ctx.run.id) in createWorktree (line 389), assigns ctx.state.worktreePath only in memory (line 398), and is interrupted by daemon shutdown or crash before await ctx.save() at line 449 (for example during checkout, mergeReviewBase's remote fetchBase, resetTo, discardChanges, exportCommit, or readFileAt; graceful shutdown's cancelled() also re-queues the run without saving ctx.state). On resume under the new code, ctx.state.worktreePath is still undefined while the unrecorded worktree directory exists on disk, so lines 178-186 skip recordWorktree; prepare(ctx) then calls createWorktree, enters its existsSync(path) reuse branch (src/git/repos.ts:299-301), and runs worktreeGit(['git', 'rev-parse', 'HEAD'], { cwd: path }), failing the run with 'Missing trusted Git paths'.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "if (existsSync(path)) {\n    // Resuming an interrupted run: reuse the worktree as-is.\n    const head = await worktreeGit([\"git\", \"rev-parse\", \"HEAD\"], { cwd: path });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

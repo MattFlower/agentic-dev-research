@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244b8a2a0-612e-c",
+  "worktree": "~/tempest/change-review-eval/arms/claude-codex/work/review-111.1/repo",
+  "baseName": "main",
+  "base": "a9bb3e59b7231397b022c568943333f65ada4826",
+  "head": "38a1ef048dee2bc09fc0976a2784f53a2749d955",
+  "createdAtMs": 1796449280672,
+  "filesChanged": 4,
+  "additions": 22,
+  "deletions": 9,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the diff against the code around it: scratchEnv's callers in claude.ts (spawn env, plus the CLAUDE_CODE_TMPDIR mapping for editors and readers), codex.ts (both agentEnv(scratchEnv(spec)) call sites), runConfined in sandbox.ts, and the other place that sets TMPDIR (preview.ts, which runs unconfined through runProcess). I also checked that agentEnv lets TMPPREFIX through and that the existing tests still pass. zsh appends random characters to TMPPREFIX, so `<scratch>/zsh` puts here-doc files directly in the writable scratch and no subdirectory needs to exist. The 'unset TMPPREFIX' half of the new test brings back the default `/tmp/zsh`, which confinement denies, so it does fail without the fix. Running `bun test test/sandbox.test.ts` filtered to the affected tests gave 4 passing; I did not confirm whether the Seatbelt/zsh test actually ran or was skipped in this environment. I also could not check from this repository whether Claude Code's internal sandbox or Codex's shell environment policy pass TMPPREFIX on to the agent's commands. I found no defects.",
+      "reported": 0
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced scratch environment construction through confined commands, both agent adapters, and preview startup. The preview path still omits `TMPPREFIX`, and the new regression test depends on inherited zsh startup configuration. I confirmed the here-document error with an unusable prefix, but nested Seatbelt was unavailable and I did not run the file-writing test suite.",
+      "reported": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Preview commands still use zsh’s temp prefix outside their private scratch",
+      "file": "src/pipeline/preview.ts",
+      "line": 174,
+      "failureScenario": "A preview build, seed, or serve command invokes zsh with a here-document. `startPreview` sets `TMPDIR` directly and leaves `TMPPREFIX` inherited or unset. With the default prefix, zsh uses the system temp directory even though the factory assigned private scratch. With an inherited prefix pointing into a removed scratch directory, the here-document fails.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "Object.assign(env, {\n      HOME: scratch,\n      TMPDIR: scratch,\n      TMP: scratch,\n      TEMP: scratch,\n      LIMITLESS_NO_SCHEDULER: \"1\",\n    });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An inherited zsh login profile can invalidate the regression test’s negative control",
+      "file": "test/sandbox.test.ts",
+      "line": 116,
+      "failureScenario": "On an unconfined Mac with an exported `ZDOTDIR`, `agentEnv()` passes that directory through even though `runConfined` changes `HOME`. If its `.zshenv` sets `TMPPREFIX=\"$TMPDIR/zsh\"` when the variable is absent, the login shell restores the prefix after the outer shell unsets it. The negative control then prints the here-document and exits zero, failing the test on a working implementation.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const command = \"/bin/zsh -lc 'cat <<EOF\\nhere-doc\\nEOF'\";\n  const opts = { command, cwd: work, env: agentEnv() };\n  const fixed = await runConfined(opts);\n  expect(fixed.exitCode).toBe(0);\n  expect(fixed.stdout).toBe(\"here-doc\\n\");\n  const unfixed = await runConfined({ ...opts, command: `unset TMPPREFIX; ${command}` });\n  expect(unfixed.exitCode).not.toBe(0);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

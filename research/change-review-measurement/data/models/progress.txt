@@ -1,0 +1,42 @@
+gemini-4-carbon-low stopped
+gemini-4-carbon-medium stopped
+gemini-4-carbon-high stopped
+gemini stopped (restarted with more workers)
+gemini-4-carbon-low exit 0
+codex-6.3+gemini-4-carbon-high exit 143
+gemini-4-carbon-medium exit 0
+gemini-4-carbon-high exit 0
+gemini done
+opus-high+codex-6.3 exit 0
+opus-xhigh+codex-6.3 exit 0
+opus-xhigh+codex-6.2 exit 0
+reviewer arms done
+check-opus-high exit 0
+fable-xhigh+codex-6.3 exit 0
+check-opus-xhigh-1 exit 0
+check-opus-xhigh-2 exit 0
+check replays done
+check-opus-medium exit 0
+check-sonnet-high exit 0
+check-fable-xhigh exit 0
+fable done
+gemini-4-carbon-low retry exit 0
+gemini-4-carbon-medium retry exit 0
+gemini-4-carbon-high retry exit 0
+codex-6.3+gemini-4-carbon-high retry exit, gemini retry done
+reading-opus-medium exit 0
+reading-opus-high exit 0
+reading-sonnet-high exit 0
+reading-opus-xhigh-2 exit 0
+reading-haiku-high exit 0
+reading-opus-xhigh-1 exit 0
+harm-opus-medium exit 0
+harm-opus-high exit 0
+harm-sonnet-high exit 0
+harm-haiku-high exit 0
+harm-opus-xhigh-1 exit 0
+harm-opus-xhigh-2 exit 0
+questions done
+opus-xhigh+codex-6.3-run2 exit 0
+opus-xhigh+codex-6.2-run2 exit 0
+codex repeat done

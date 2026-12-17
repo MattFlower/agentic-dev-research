@@ -1,0 +1,31 @@
+17 reports to replay, 1 at a time.
+review-044.1: asked (0 batches failed)
+review-050.1: asked (0 batches failed)
+review-053.1: asked (0 batches failed)
+review-057.1: asked (0 batches failed)
+review-070.1: asked (0 batches failed)
+review-073.1: asked (0 batches failed)
+review-078.1: asked (0 batches failed)
+review-080.1: asked (0 batches failed)
+review-093.1: asked (0 batches failed)
+review-097.1: asked (0 batches failed)
+review-099.1: asked (0 batches failed)
+review-103.1: asked (0 batches failed)
+review-106.1: asked (0 batches failed)
+review-111.1: asked (0 batches failed)
+review-116.1: asked (0 batches failed)
+review-121.1: asked (0 batches failed)
+review-128.1: asked (0 batches failed)
+17 reports, 17 batches (0 failed)
+                             serious   limited   unratedunanswered
+Serious defect                     5         1         0         0
+Small defect                       4         4         0         0
+Real, not from the change          3         2         0         0
+Judgement call                    13        28         0         0
+Not a defect                       7         3         0         0
+Not judged                         0         0         0         0
+serious: 32; a defect the change brought: 9 (28% of 32 judged)
+limited: 38; a defect the change brought: 5 (13% of 38 judged)
+unrated: 0; a defect the change brought: 0 (0% of 0 judged)
+unanswered: 0; a defect the change brought: 0 (0% of 0 judged)
+Cost: $0.26 over 17 priced batches; 89145 output tokens; 28 s a batch; models {"claude-haiku-5-5"}

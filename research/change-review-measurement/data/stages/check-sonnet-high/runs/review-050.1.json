@@ -1,0 +1,62 @@
+{
+  "report": "review-050.1",
+  "case": "review-050",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":74199,\"stop_reason\":\"end_turn\",\"session_id\":\"77c41b2b-05a5-4bee-abc2-d3e1eb8ff0aa\",\"total_cost_usd\":0.4769295,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":81450,\"cache_read_input_tokens\":472315,\"output_tokens\":10387,\"output_tokens_details\":{\"thinking_tokens\":7020},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":81450,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1166,\"cache_read_input_tokens\":89785,\"cache_creation_input_tokens\":3712,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3712},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":14,\"outputTokens\":10387,\"cacheReadInputTokens\":472315,\"cacheCreationInputTokens\":81450,\"webSearchRequests\":0,\"costUSD\":0.4769295,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":7020,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":81450,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":10,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F1\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`).\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`engine.ts:173` throws before the new block at 178–186, so a run interrupted after saving `needsHumanReason` and re-queued by the scheduler reaches `deliver` or `deliverVerifiedDraft` with no record, and `trustedEnv` rejects it.\\\"},\\n{\\\"key\\\":\\\"F2\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`).\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`docs/ARCHITECTURE.md:252` still says unrecorded linked worktrees must be recreated, which this change made false for resumed runs.\\\"},\\n{\\\"key\\\":\\\"F3\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The new `recordWorktree` call can make Git echo the `.git` target in a `CommandError`, which the older, unchanged catch block logs and stores without redaction, whereas before this change the missing record produced a fixed message.\\\"},\\n{\\\"key\\\":\\\"F4\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The new `ctx.log` line includes the full worktree path, and neither `ctx.log` nor `store.addEvent` redacts it; the request asks for a log line but says nothing about including the path.\\\"},\\n{\\\"key\\\":\\\"F5\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`).\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"If the old daemon stopped before `worktreePath` was saved, the new block is skipped and `createWorktree` finds the existing checkout and fails in `trustedEnv` on `rev-parse HEAD`.\\\"},\\n{\\\"key\\\":\\\"F6\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"record it once (`recordWorktree`). Log that this happened.\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"A hard stop between the sidecar write and the event insert makes the next resume skip the block, so the event is never logged, although the window is very small.\\\"},\\n{\\\"key\\\":\\\"F7\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`).\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"This is the same defect as F5: registration depends on `state.worktreePath`, while `prepare` finds the checkout at `paths.work/runId`.\\\"},\\n{\\\"key\\\":\\\"F8\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"The resumed run gets no less trust than it had before the upgrade.\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"`recordWorktree` records whatever Git discovers from `.git` without comparing it to the run's repository, which the request accepts as pre-upgrade trust; a check against the cache alone would also reject legacy local worktrees still attached to their source (`docs/ARCHITECTURE.md:243`).\\\"}\\n]}\",\"ttft_ms\":3369,\"type\":\"result\",\"duration_ms\":75806,\"uuid\":\"d2137caa-898c-433f-9c75-e54ba21d3329\",\"ttft_stream_ms\":619,\"time_to_request_ms\":40,\"first_content_frame_ms\":619,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 77010,
+      "cost": {
+        "usd": 0.4769295,
+        "inputTokens": 14,
+        "outputTokens": 10387,
+        "cacheReadTokens": 472315,
+        "cacheWriteTokens": 81450,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10"
+      ],
+      "printed": "{\"duration_api_ms\":44131,\"stop_reason\":\"end_turn\",\"session_id\":\"fb2eb8f6-569c-490a-9e53-e2e318a3f2b3\",\"total_cost_usd\":0.383766,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":73628,\"cache_read_input_tokens\":289840,\"output_tokens\":6025,\"output_tokens_details\":{\"thinking_tokens\":4372},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":73628,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2236,\"cache_read_input_tokens\":83015,\"cache_creation_input_tokens\":2660,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2660},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":10,\"outputTokens\":6025,\"cacheReadInputTokens\":289840,\"cacheCreationInputTokens\":73628,\"webSearchRequests\":0,\"costUSD\":0.383766,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":4372,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":73628,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":7,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F9\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"before\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"drop\\\",\\\"why\\\":\\\"`pushBranch` calls `worktreeOwner(repo.localPath)` through the hardened wrapper, which throws for a linked checkout with no sidecar, but that unchanged delivery path was already reachable by a new run from such a checkout when its cache clone existed (and the old resumed run failed earlier with the same error); the request only covers recording the run's own worktree.\\\"},{\\\"key\\\":\\\"F10\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The unchanged `recordWorktree` (src/git/command.ts:35-37) splits `rev-parse` output on every newline, so `realpathSync('/srv/team')` throws before the sidecar is written, and the change's new resume call in engine.ts is what brings a legacy worktree with a user-controlled common directory to it.\\\"}]}\",\"ttft_ms\":3420,\"type\":\"result\",\"duration_ms\":45586,\"uuid\":\"93e8ff79-4e63-4aad-89e3-d5d1af68541a\",\"ttft_stream_ms\":700,\"time_to_request_ms\":47,\"first_content_frame_ms\":700,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 46702,
+      "cost": {
+        "usd": 0.383766,
+        "inputTokens": 10,
+        "outputTokens": 6025,
+        "cacheReadTokens": 289840,
+        "cacheWriteTokens": 73628,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "fix",
+    "F10": "ask",
+    "F2": "fix",
+    "F3": "ask",
+    "F4": "fix",
+    "F5": "fix",
+    "F6": "fix",
+    "F7": "fix",
+    "F8": "ask",
+    "F9": "follow_up"
+  }
+}

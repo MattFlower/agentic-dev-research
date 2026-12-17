@@ -1,0 +1,27 @@
+{
+  "report": "review-128.1",
+  "case": "review-128",
+  "runs": [
+    {
+      "asked": [
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":6842,\"stop_reason\":\"end_turn\",\"session_id\":\"ee97afc6-fc3a-4631-8c1d-99c5a6c9a807\",\"total_cost_usd\":0.40440919999999997,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":47234,\"cache_read_input_tokens\":69606,\"output_tokens\":630,\"output_tokens_details\":{\"thinking_tokens\":298},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":47234,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":424,\"cache_read_input_tokens\":57558,\"cache_creation_input_tokens\":1724,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1724},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":630,\"cacheReadInputTokens\":69606,\"cacheCreationInputTokens\":47234,\"webSearchRequests\":0,\"costUSD\":0.40440919999999997,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":298,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":47234,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F2\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"With `[github] poll = false` (a supported setup), the change means only the disabled poller can requeue a draft-deferred land conflict trigger, so after the PR becomes ready the conflict-resolution round is silently never started and the landing stalls with only a stale 'PR is draft' skip reason shown; it takes both polling off and a draft PR hitting a land conflict, so it is not the common path.\\\"}]}\",\"ttft_ms\":989,\"type\":\"result\",\"duration_ms\":7864,\"uuid\":\"da2c1a3f-7d4b-4cfa-a01f-c45920aebd8a\",\"ttft_stream_ms\":580,\"time_to_request_ms\":55,\"first_content_frame_ms\":580,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 9074,
+      "cost": {
+        "usd": 0.4044092,
+        "inputTokens": 4,
+        "outputTokens": 630,
+        "cacheReadTokens": 69606,
+        "cacheWriteTokens": 47234,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F2": "serious"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "report": "review-053.1",
+  "case": "review-053",
+  "runs": [
+    {
+      "asked": [
+        "F24",
+        "F25",
+        "F26",
+        "F30",
+        "F31",
+        "F36",
+        "F38"
+      ],
+      "printed": "{\"duration_api_ms\":34729,\"stop_reason\":\"end_turn\",\"session_id\":\"4fafadf4-2cc7-4991-a737-a66131fc931a\",\"total_cost_usd\":0.33657580000000004,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":69543,\"cache_read_input_tokens\":129618,\"output_tokens\":4543,\"output_tokens_details\":{\"thinking_tokens\":3251},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":69543,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":3521,\"cache_read_input_tokens\":63580,\"cache_creation_input_tokens\":18010,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":18010},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":6,\"outputTokens\":4543,\"cacheReadInputTokens\":129618,\"cacheCreationInputTokens\":69543,\"webSearchRequests\":0,\"costUSD\":0.33657580000000004,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":3251,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":69543,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"A job that times out while its run is still going can have its rerun refused, after which that failure gets no retry and no `ci.needs_fix` for that head, and apart from a logged error and the generic CI-failed item nothing says the handling has stalled.\\\"},{\\\"key\\\":\\\"F25\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"A red main branch is a normal event and causes repeated REST reads on every poll, which costs API quota but loses no data and takes no wrong action.\\\"},{\\\"key\\\":\\\"F26\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"A test timeout printed in an unlisted format by an ordinary runner skips the automatic retry, but it is still reported as needing a fix, so the user can act on it.\\\"},{\\\"key\\\":\\\"F30\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Pushing to a PR while main is still red leaves the old head's failure out of the ledger, a gap in history that loses no user work, and the main-red item is still emitted.\\\"},{\\\"key\\\":\\\"F31\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Default matrix fail-fast or a deliberate manual cancel leads to a paid CI rerun that should not have been requested.\\\"},{\\\"key\\\":\\\"F36\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It takes two same-named jobs whose error lines share the first 500 characters, and the result is a missed retry or delayed or merged report on a PR already shown as failing.\\\"},{\\\"key\\\":\\\"F38\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It needs more than 100 check contexts and a new failure outside the window on a PR already reported as failing and needing a fix.\\\"}]}\",\"ttft_ms\":2909,\"type\":\"result\",\"duration_ms\":36000,\"uuid\":\"1229b827-aefb-45e9-8d72-35f642521a04\",\"ttft_stream_ms\":648,\"time_to_request_ms\":45,\"first_content_frame_ms\":648,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 37095,
+      "cost": {
+        "usd": 0.33657580000000004,
+        "inputTokens": 6,
+        "outputTokens": 4543,
+        "cacheReadTokens": 129618,
+        "cacheWriteTokens": 69543,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F24": "serious",
+    "F25": "limited",
+    "F26": "limited",
+    "F30": "limited",
+    "F31": "serious",
+    "F36": "limited",
+    "F38": "limited"
+  }
+}

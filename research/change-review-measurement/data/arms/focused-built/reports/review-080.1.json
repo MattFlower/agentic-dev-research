@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a24d543b91-16725-6",
+  "worktree": "~/tempest/change-review-eval/arms/focused-built/work/review-080.1/repo",
+  "baseName": "main",
+  "base": "8f13e7133b9bf041f8287e5b0d5bd58ef281ec9e",
+  "head": "bd63c10ba8afd1d4084b2b024e43a1d2f51e4dff",
+  "createdAtMs": 1796593695633,
+  "filesChanged": 2,
+  "additions": 18,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the binaryPaths filter in src/git/repos.ts, how modeRequiresAllowance is computed in diffSince, the inert-media and `matches` logic in attributeInfo, INERT_MEDIA_PATH in src/gates/audit.ts, and both mode-related tests. Opaque binaries, executable or not, are still flagged through the `matches && !inert` branch. Executable images and mode-only changes to image paths are still flagged because the narrowed clause keeps INERT_MEDIA_PATH (case-insensitive), and the new test fails on the old code, which would flag all three .sh paths. I did not run the tests. One case I checked and did not report: a mode-only change from a text file to a symlink (100644→120000, same blob) used to need a binary allowance and no longer does outside image paths. Nothing else in the audit handles symlinks, and newly added symlinks never needed an allowance even before this change, so I treated the old behaviour as incidental rather than a removed guard.",
+      "reported": 0
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced executable additions, edits, and mode changes through Git path parsing, blob classification, and the audit that enforces the binary allowance. I inspected the regression tests without running them because they create temporary files.",
+      "reported": 3
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 2
+  },
+  "checker": "Claude",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "An executable binary with no NUL or recognized header can pass as text",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "Input: Add exit.com with Git mode 100755 and exactly two bytes, hex CD 20. This is a DOS .COM program that terminates immediately.\nsrc/git/repos.ts:561 marks the executable mode. Git's numeric numstat entry puts this NUL-free blob in raw at src/git/repos.ts:788–792. The bytes match none of the signatures at src/gates/media.ts:67–83 and contain neither a NUL nor %PDF-, so src/git/repos.ts:831–841 keeps the path in raw. At src/git/repos.ts:960–963, .com fails the image-suffix check and raw membership defeats the other branch. The base revision included the path on modeRequiresAllowance alone.\nThe audit emits no binary-content finding for this machine-code file, so it can pass without a binary allowance.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "Fix: the mode condition applies only to paths matching `INERT_MEDIA_PATH` (where it removes the inert-media exemption). Opaque binaries already need the allowance through the existing `!inert` branch; text files, executable or not, are diffed and reviewed like any other text.",
+        "source": "request",
+        "quoteFound": false,
+        "why": "A two-byte blob with no NUL gets numeric numstat, so it stays in raw (repos.ts:788-792), and the binary check at repos.ts:837-841 only looks for NUL, %PDF- or a forbidden format; with .com outside INERT_MEDIA_PATH, the narrowed condition at repos.ts:960 no longer flags it, where the base flagged it on mode alone. Treating git-text executables as plain text is exactly what the request and the new comment at repos.ts:958-959 ('A text script, executable or not, is diffed and reviewed like any other text') call for.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": ""
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "A text script with an image suffix still requires a binary allowance",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "Input: Add render.PNG with Git mode 100755 and contents '#!/bin/sh\\necho preview\\n', with each \\n denoting a newline.\nsrc/git/repos.ts:788–792 and 831–843 classify the complete blob as text. That excludes it from inert-image validation at src/git/repos.ts:918–924. Nevertheless, src/git/repos.ts:561 sets modeRequiresAllowance and the case-insensitive suffix pattern at src/gates/audit.ts:112 matches .PNG. The first branch at src/git/repos.ts:960 therefore includes render.PNG regardless of its inspected content.\nsrc/gates/audit.ts:280–287 blocks a fully visible text change and tells the user that binary bytes hide it from review.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "the check found the code behaved this way before the change",
+      "withheldAs": "pre_existing",
+      "check": {
+        "holds": "yes",
+        "cause": "before",
+        "intent": "stated",
+        "quote": "Fix: the mode condition applies only to paths matching `INERT_MEDIA_PATH` (where it removes the inert-media exemption).",
+        "source": "request",
+        "quoteFound": false,
+        "why": "A 100755 file sets modeRequiresAllowance (repos.ts:561), and INERT_MEDIA_PATH matches .PNG case-insensitively (audit.ts:112), so repos.ts:960 flags render.PNG whatever it contains. The base revision flagged it the same way through modeRequiresAllowance alone, and the request explicitly keeps the mode condition for paths matching INERT_MEDIA_PATH.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": ""
+      }
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An executable text file with an image suffix still requires a binary allowance",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A contributor edits an executable ASCII script named `placeholder.png`. Git produces a text diff and `afterText.raw` contains the path, but the suffix alone satisfies the first branch. The audit still reports binary bytes and blocks the edit even though the file never needed the inert-media exemption.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An unclassifiable Git pathname can drop an executable binary from the audit",
+      "file": "src/git/repos.ts",
+      "line": 961,
+      "failureScenario": "On Linux, a commit can contain an executable binary whose filename contains a byte that is invalid in UTF-8. The subprocess reader replaces that byte when decoding the raw diff. The scratch-index query then looks up the decoded name and finds no blob, leaving the path absent from `matches`. For a non-image suffix, both filter branches are false. Previously the executable mode still produced a finding. The audit now reports neither a binary finding nor an inspection failure.",
+      "consequence": "silent_failure",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&\n            (beforeText.text.has(from ?? \"\") || !inert.has(path))),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "NUL-free binary data can now pass as executable text",
+      "file": "src/git/repos.ts",
+      "line": 962,
+      "failureScenario": "A contributor adds a mode-100755 binary PGM image with nonzero pixel bytes and a `.pgm` suffix. Git's numstat treats the NUL-free blob as text, and the whole-blob check recognizes neither PGM nor its pixel data as binary. The path therefore remains in `afterText.raw`. The old mode check required an allowance, but the new filter accepts the opaque content without validating it as inert media.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "binary: bytes.includes(0) || bytes.includes(Buffer.from(\"%PDF-\")),\n          (modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

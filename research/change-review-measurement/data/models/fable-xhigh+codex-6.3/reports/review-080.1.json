@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c682f9b-7f1c-7",
+  "worktree": "~/tempest/change-review-eval/models/fable-xhigh+codex-6.3/work/review-080.1/repo",
+  "repository": "~/tempest/change-review-eval/models/fable-xhigh+codex-6.3/work/review-080.1/repo",
+  "baseName": "main",
+  "base": "cf9c43e50fbd6f46b046e2409a28443f9e8c5a02",
+  "head": "c4683e160f004d3c79f3d09faa7fd74840ecb103",
+  "createdAtMs": 1797115547935,
+  "filesChanged": 2,
+  "additions": 18,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I traced the changed filter in `attributeInfo` (src/git/repos.ts) through how `modeRequiresAllowance`, `matches`, `afterText.raw`, `headPointers` and `inert` are built, and through its only consumer, `auditDiff`. I found no case where content hidden from review now escapes the allowance: opaque binaries, LFS pointers, forbidden formats and executable or mode-flipped media are still flagged, and `inert` can only hold media-named paths. I could not run the tests (the checkout has no `node_modules`), so the test's pass and fail-without-fix behaviour is from reading only; by that reading the new test fails on main with 3 flagged paths, not the 5 the request states. The two findings are minor.",
+      "reported": 2,
+      "model": "claude-fable-5-2",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced executable-mode changes through diffSince, blob classification, media validation and auditDiff, and inspected the regression tests and pipeline callers. The change fixes ordinary executable scripts but removes the previous safeguard for two cases where binary classification misses content. This was a read-only review, so I did not run the tests.",
+      "reported": 2,
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 2,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "checker": "Claude",
+  "request": "#382 (d38da5e) set \\`modeRequiresAllowance\\` for every path whose new mode is 100755 and put it first in \\`binaryPaths\\`, so **any** edit to an executable text script (e.g. \\`scripts/land-pr.sh\\`) is reported as \\`[binary-content] … binary bytes, such as a NUL\\` and needs \\`Allow: binary\\`. #382's request and its test (\\`executable image additions and mode-only changes need a binary allowance\\`, all \\`.png\\`) are about executable *media* passing as inert. Run <run-id> (#376) spent three implementation rounds hunting NUL bytes that weren't there (verified: no NUL or control bytes; git's numstat treats the files as text).\n\nFix: the mode condition applies only to paths matching \\`INERT_MEDIA_PATH\\` (where it removes the inert-media exemption). Opaque binaries already need the allowance through the existing \\`!inert\\` branch; text files, executable or not, are diffed and reviewed like any other text.\n\nTests: new \\`text scripts may be executable, edited, added or chmodded without a binary allowance\\` (fails on main with 5 flagged paths, passes now); the existing executable-image test still passes; \\`test/git-integrity.test.ts\\` 188/188.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "Executable binary blobs with non-UTF-8 filenames escape classification",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "Input: Add a mode-100755 file whose Git pathname bytes are 62 69 6e 2f ff 2e 62 69 6e (bin/<0xff>.bin) and whose contents are 00 01 02. No file named bin/�.bin exists.\nsrc/util/proc.ts:433 decodes Git stdout as UTF-8, replacing the invalid filename byte with U+FFFD. src/git/repos.ts:535,549-561 records that decoded path with modeRequiresAllowance=true. Lines 877-889 and 765-775 pass the replacement-character spelling back to Git as a literal pathspec. The scratch index therefore contains no matching blob, so lines 779-793 never add the path to matches. At lines 960-963 the .bin suffix fails INERT_MEDIA_PATH and matches.has(path) is false. The previous unconditional modeRequiresAllowance branch would have caught it. src/gates/audit.ts:276-287 receives neither an inspection error nor a binary path.\nAn executable containing unequivocally binary bytes can pass the binary audit without an allowance because a failed pathname round trip is treated as an exemption.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "",
+      "rule": "",
+      "security": true,
+      "focused": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "// The executable bit only matters where content would otherwise pass as inert media.",
+        "source": "src/git/repos.ts:958",
+        "quoteFound": true,
+        "why": "The raw diff output is decoded as UTF-8 (proc.ts:433), so 0xff in the path becomes U+FFFD; the literal pathspec at repos.ts:877-889 then matches nothing, `matches.has(path)` is false, and `bin/<ff>.bin` fails INERT_MEDIA_PATH. Before the change, the unconditional `modeRequiresAllowance` flagged it; now nothing does. The defect at the root is the older pathname round trip, which already let non-executable binaries with such names through, and the narrowing that removed the backstop is deliberate.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "serious",
+        "harmWhy": "Someone has to commit an executable whose filename contains bytes that aren't valid UTF-8, but once they do, a real binary with NUL bytes (an ELF, say) gets past the binary-content audit with no allowance, because the executable bit was the only check still catching it after the filename lookup failed."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "ask",
+      "severity": "major",
+      "title": "NUL-free opaque executable content now passes as ordinary text",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "Input: Add a mode-100755 file named program.com containing the four bytes b4 4c cd 21, a DOS COM executable that exits via interrupt 21h.\nsrc/git/repos.ts:561 sets modeRequiresAllowance=true. Git's numstat treats this NUL-free blob as text, so lines 788-792 add it to raw. src/gates/media.ts:7-23,68-83 does not recognize headerless COM executables. src/git/repos.ts:831-841 finds neither a NUL nor a PDF marker and retains the blob in raw despite its invalid UTF-8 bytes. At lines 960-963 the .com suffix fails the new mode condition, and afterText.raw.has(path) suppresses the content condition. Previously the executable mode alone selected this path. src/gates/audit.ts:280-287 consequently emits no binary-content finding.\nThe relaxation for executable text also admits actual binary executables whose bytes evade Git's text heuristic and the recognized-format list. Their contents cannot be represented faithfully in the UTF-8 review patch.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "",
+      "rule": "",
+      "security": true,
+      "focused": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "text files, executable or not, are diffed and reviewed like any other text.",
+        "source": "request",
+        "quoteFound": true,
+        "why": "The bytes b4 4c cd 21 contain no NUL, so Git's numstat counts the file as text and it goes into `raw`. `isForbiddenFormat`/`executable()` in media.ts has no headerless COM check, and the NUL/%PDF test at repos.ts:834 misses it, so it stays in `afterText.raw`. That blocks the content branch, and `program.com` fails the new INERT_MEDIA_PATH mode condition, so no binary-content finding is raised. The request and the comment at line 959 say that content classified as text, executable or not, should pass.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "limited",
+        "harmWhy": "Getting through needs hand-made executable content with no NUL bytes in an unrecognised format; real macOS and Linux executables always contain NULs and are still caught, and the code comment says text-classified content should pass whether or not it is executable, so all this loses is the executable-bit backstop on a classification that non-executable files already rely on."
+      }
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Mode-triggered media findings still report \"binary bytes, such as a NUL\" and never mention the mode",
+      "file": "src/gates/audit.ts",
+      "line": 286,
+      "failureScenario": "An implementer adds a valid PNG with the executable bit, or only chmods an existing image in either direction. The path enters `binaryPaths` solely through the mode condition and the audit blocks with the NUL-bytes message. The file is a validated inert image that would pass without the mode change, and nothing tells the implementer that the mode is the cause. This is the same misdiagnosis the request describes for scripts, still present for media paths.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "pre_existing",
+      "evidence": "detail: `${file}: binary bytes, such as a NUL, hide the content from review. ${allowHint(\"binary\")}`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "was there before this change",
+      "withheldAs": "pre_existing"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Executable opaque binaries without NUL bytes can pass as text",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A change adds an executable binary PPM file named image.ppm containing the ASCII header P6\\n1 1\\n255\\n followed by three 0xff bytes. Git reports text because there is no NUL, and the whole-blob classifier recognizes neither this format nor invalid UTF-8 as binary. The path remains in afterText.raw, so the second branch cannot flag it. Previously the executable mode independently required an allowance. The change therefore allows unvalidated binary content through without Allow: binary.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "binary: bytes.includes(0) || bytes.includes(Buffer.from(\"%PDF-\")),\n        });\n        at = end + size + 2;\n      }\n      if (at !== result.stdout.length) throw new Error(\"Unexpected blob batch output\");\n    }\n    for (const { path, oid } of sized) {\n      if (contents.get(oid)?.forbidden || contents.get(oid)?.binary || /\\.pdf$/i.test(path)) raw.delete(path);\n    }\n    const text = new Set(raw);\n\n          (modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&\n            (beforeText.text.has(from ?? \"\") || !inert.has(path))),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Executable binaries with non-UTF-8 Git filenames escape inspection",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "On Linux, a commit adds a mode-100755 file whose filename contains a raw 0xff byte and ends in .bin, with NUL-containing binary content. The raw Git diff is decoded as UTF-8, replacing the invalid filename byte. The literal pathspec subsequently sent to the scratch index names a different file, so the actual blob is absent from the classification output and matches.has(path) is false. The old unconditional mode check still caught this executable. The narrowed check now lets it pass without either a binary finding or an inspection error.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "child.stdout.setEncoding(opts.encoding ?? \"utf8\");\n\n    diff(\"--raw\", \"-z\", \"--no-renames\", \"--no-abbrev\", range),\n\n    const path = entries[i + 1] ?? \"\";\n\n    const literal = (paths: (string | undefined)[]) =>\n      paths.flatMap((p) => (p === undefined ? [] : [`:(literal)${p}`]));\n\n      textAt(\"HEAD\", literal(changes.map((c) => c.path))),\n\n          (modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&\n            (beforeText.text.has(from ?? \"\") || !inert.has(path))),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "nit",
+      "title": "Eval-runner fixture keeps an `Allow: binary` workaround that the change makes dead",
+      "file": "test/evals-implement-runner.test.ts",
+      "line": 680,
+      "failureScenario": "The multi-round retry/effort/switch test chmods the text file `overwrite` to 0o751 and adds `Allow: binary` to the prompt only because the old rule flagged any executable path. `overwrite` is not a media path, so it is no longer flagged. The allowance and its comment are now a stale workaround, and the fixture also suppresses any real binary-content block in that test.",
+      "consequence": "style",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "// This recovery fixture intentionally preserves an executable-mode change.\n      f.item.prompt += \"\\nAllow: binary\";",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "style",
+      "withheldAs": "nit"
+    }
+  ],
+  "notes": []
+}

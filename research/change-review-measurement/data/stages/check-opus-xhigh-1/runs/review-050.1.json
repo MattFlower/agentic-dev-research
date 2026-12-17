@@ -1,0 +1,62 @@
+{
+  "report": "review-050.1",
+  "case": "review-050",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":177688,\"stop_reason\":\"end_turn\",\"session_id\":\"c329913f-96ea-4624-a198-58b1cfccd2e6\",\"total_cost_usd\":1.2346042000000002,\"usage\":{\"input_tokens\":30,\"cache_creation_input_tokens\":80100,\"cache_read_input_tokens\":1051821,\"output_tokens\":19166,\"output_tokens_details\":{\"thinking_tokens\":14345},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":80100,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":5199,\"cache_read_input_tokens\":89357,\"cache_creation_input_tokens\":2791,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2791},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":30,\"outputTokens\":19166,\"cacheReadInputTokens\":1051821,\"cacheCreationInputTokens\":80100,\"webSearchRequests\":0,\"costUSD\":1.2346042000000002,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":14345,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":80100,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":17,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new recording block at engine.ts:178-186 runs after line 173 throws NeedsHumanError for a run with needsHumanReason (the migration 20260928T035256 says operators resume such runs for draft delivery). So the catch at 301-313 calls deliver(ctx,false), whose git calls (commitAll/headSha through worktreeGit to trustedEnv) still throw 'Missing trusted Git paths'. That is exactly the incident's needs_human case, which the request asks to fix.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"docs/ARCHITECTURE.md:252 still says pre-existing linked worktrees without a record 'fail closed and must be recreated', but the change now records them on an ordinary resume (engine.ts:178-186). The change did not touch the docs, so this sentence is now stale because of the change.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"With no sidecar and a bogus gitdir pointer, the new call to recordWorktree runs `sh git rev-parse`. Git's 'not a git repository: <gitdir>' stderr goes into the CommandError message (proc.ts:262-269), and the older catch logs it and stores it as the run error with no redaction (engine.ts:274, 327). Before the change, trustedEnv threw a fixed message for the same input.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"before\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"drop\\\",\\n      \\\"why\\\": \\\"The new log line at engine.ts:185 does interpolate the full path, and ctx.log/addEvent never redact. But a credential inside LIMITLESS_HOME was already returned unredacted by the existing run-detail API (http.ts:422-423 returns worktreePath = join(paths.work, run.id)), so the same input already exposed it.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The check only looks at ctx.state.worktreePath (engine.ts:178). That field is set at line 398 and first saved during prepare. Before that save, an existing legacy checkout at paths.work/runId takes createWorktree's reuse branch, where worktreeGit rev-parse (repos.ts:301) hits trustedEnv's missing-record throw (command.ts:46-48). So the request's 'record it on resume' is not met in this case.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"recordWorktree writes the sidecar synchronously and ctx.log runs after it. The next resume skips the block whenever the sidecar exists, so an abrupt kill between the two leaves zero 'recorded legacy worktree' events. A graceful shutdown cannot land there because nothing is awaited between the two, so only a hard kill in that tiny window triggers it.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"Same gap as F5: a run interrupted in prepare before worktreePath was persisted skips the new block (engine.ts:178-180). prepare then calls createWorktree on the existing path, and its worktreeGit rev-parse throws 'Missing trusted Git paths' before engine.ts:398 is reached.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"The resumed run gets no less trust than it had before the upgrade.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"engine.ts:181-182 checks only that .git is a file and the sidecar is missing. recordWorktree then records whatever directories git reports from the checkout, and nothing compares the common dir with the run's repository. The request deliberately accepts giving a missing-record worktree the trust it had before the upgrade.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":2005,\"type\":\"result\",\"duration_ms\":180290,\"uuid\":\"5aeb5538-bae9-4985-862d-c6b8986c6011\",\"ttft_stream_ms\":673,\"time_to_request_ms\":51,\"first_content_frame_ms\":673,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 181415,
+      "cost": {
+        "usd": 1.2346042000000002,
+        "inputTokens": 30,
+        "outputTokens": 19166,
+        "cacheReadTokens": 1051821,
+        "cacheWriteTokens": 80100,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10"
+      ],
+      "printed": "{\"duration_api_ms\":63647,\"stop_reason\":\"end_turn\",\"session_id\":\"569b11d7-fc2d-4c92-8db6-dcf8f6d569d6\",\"total_cost_usd\":0.7376778,\"usage\":{\"input_tokens\":18,\"cache_creation_input_tokens\":61618,\"cache_read_input_tokens\":519209,\"output_tokens\":7041,\"output_tokens_details\":{\"thinking_tokens\":5088},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":61618,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1721,\"cache_read_input_tokens\":72883,\"cache_creation_input_tokens\":783,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":783},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":18,\"outputTokens\":7041,\"cacheReadInputTokens\":519209,\"cacheCreationInputTokens\":61618,\"webSearchRequests\":0,\"costUSD\":0.7376778,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":5088,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":61618,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":9,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F9\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"before\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"drop\\\",\\n      \\\"why\\\": \\\"When `repo.localPath` is a linked checkout with no `.git-paths` sidecar, `pushBranch` (src/git/repos.ts:955, unchanged since c30994e) calls `worktreeOwner(repo.localPath)`, and `trustedEnv` throws `Missing trusted Git paths`; ordinary new runs from such a checkout already failed the same way before the change, either in `refreshCache` (repos.ts:222, when the cache is first created) or at this same delivery call, so the failure is not specific to resumed legacy runs.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F10\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"`recordWorktree` (src/git/command.ts:34-39, not touched by the change) splits git's raw rev-parse output on every newline and calls `realpathSync` on each piece, so a common dir such as `/srv/team\\\\\\\\narchive/repo.git` throws ENOENT on `/srv/team`; the change's new call at src/pipeline/engine.ts:184 reaches it for legacy worktrees, which can be attached to a user's source repo path, and fixing it means changing the older helper.\\\"\\n    }\\n  ]\\n}\",\"ttft_ms\":1714,\"type\":\"result\",\"duration_ms\":65419,\"uuid\":\"82b3aece-cb74-42c3-9e47-902719325976\",\"ttft_stream_ms\":389,\"time_to_request_ms\":55,\"first_content_frame_ms\":389,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 66566,
+      "cost": {
+        "usd": 0.7376778,
+        "inputTokens": 18,
+        "outputTokens": 7041,
+        "cacheReadTokens": 519209,
+        "cacheWriteTokens": 61618,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "fix",
+    "F10": "ask",
+    "F2": "fix",
+    "F3": "ask",
+    "F4": "follow_up",
+    "F5": "fix",
+    "F6": "fix",
+    "F7": "fix",
+    "F8": "ask",
+    "F9": "follow_up"
+  }
+}

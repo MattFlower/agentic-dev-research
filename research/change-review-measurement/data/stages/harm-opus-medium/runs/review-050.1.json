@@ -1,0 +1,31 @@
+{
+  "report": "review-050.1",
+  "case": "review-050",
+  "runs": [
+    {
+      "asked": [
+        "F8",
+        "F9",
+        "F10"
+      ],
+      "printed": "{\"duration_api_ms\":7062,\"stop_reason\":\"end_turn\",\"session_id\":\"160a7e6a-2331-492a-87f9-246abd55ff65\",\"total_cost_usd\":0.36423239999999996,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":42196,\"cache_read_input_tokens\":64142,\"output_tokens\":691,\"output_tokens_details\":{\"thinking_tokens\":195},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":42196,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":451,\"cache_read_input_tokens\":52094,\"cache_creation_input_tokens\":2150,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2150},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":691,\"cacheReadInputTokens\":64142,\"cacheCreationInputTokens\":42196,\"webSearchRequests\":0,\"costUSD\":0.36423239999999996,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":195,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":42196,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F8\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"On resume, the trusted Git paths are taken from a `.git` file inside a checkout the agent could write to, and nothing compares them with the run's own repository. Something that rewrote that file could point later factory Git operations, including pushes, at another repository's objects and refs, so a safety check that used to refuse such checkouts now lets them through.\\\"},{\\\"key\\\":\\\"F9\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Delivery from a user source path that is itself a linked checkout stops with a visible 'Missing trusted Git paths' error the user can act on. The line involved is not touched by the change, so the same failure already happened before it.\\\"},{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It needs a newline inside a repository directory name. The result is a visible registration failure for that one legacy run, the same failure those runs already hit before the change, with no data lost.\\\"}]}\",\"ttft_ms\":1357,\"type\":\"result\",\"duration_ms\":8048,\"uuid\":\"eea1460f-6e47-4fea-a52a-25b0bd556efe\",\"ttft_stream_ms\":741,\"time_to_request_ms\":39,\"first_content_frame_ms\":741,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 9274,
+      "cost": {
+        "usd": 0.3642324,
+        "inputTokens": 4,
+        "outputTokens": 691,
+        "cacheReadTokens": 64142,
+        "cacheWriteTokens": 42196,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "limited",
+    "F8": "serious",
+    "F9": "limited"
+  }
+}

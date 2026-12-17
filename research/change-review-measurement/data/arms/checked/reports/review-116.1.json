@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a24c4a02b0-13fce-b",
+  "worktree": "~/tempest/change-review-eval/arms/checked/work/review-116.1/repo",
+  "baseName": "main",
+  "base": "7fbc87a6f914a1146bee30bfef2449bf6b61238c",
+  "head": "51170e8382de2c2dbb400969ec68e4f0d1c1ba9b",
+  "createdAtMs": 1796576248496,
+  "filesChanged": 1,
+  "additions": 11,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the whole diff of test/land-queue.test.ts: the fake land check and its setup in beforeEach/afterEach, the two stop tests, the other tests that read gateLog(), and LandQueue.stop() in src/land/queue.ts, which aborts in-flight controllers and then awaits its workers. I did not run the tests, and I did not try the requested check of making stop() wait for the check to finish. The main fix works: with the release file absent, \"end\" cannot be written before stop(). Two smaller defects remain in how the stop test detects a check that survived, and in what happens to such a check.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the fake gate through both stop tests, the queue’s worker shutdown, the restart assertions, and fixture teardown. The release file prevents the original early `end`, but fixed sleeps remain and teardown can stall under the requested shutdown regression. This was a static review. I did not run the tests or modify `stop()`.",
+      "reported": 3
+    }
+  ],
+  "checker": "Claude",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "An already-released check still waits 300 ms",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "The fixture creates `release` before ordinary tests start, but every check sleeps before examining it. The three-entry landing test therefore still spends at least 900 ms in fixed sleeps, even though all three checks are released immediately. The requested replacement of the fixed sleep is incomplete.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "`[gates]\\nchecks = [{ name = \"land\", run = \"echo start >> '${gateLogPath()}'; sleep 0.3; while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'\" }]\\n`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "// Keep the overlap window even when the release file already exists.",
+        "source": "test/land-queue.test.ts:75",
+        "quoteFound": true,
+        "why": "The new check still runs `sleep 0.3` before it polls for `release`, so even a released check takes at least 300 ms. That goes against the request's \"wait for an explicit release instead of a fixed sleep\". But the comment the change added says the sleep was kept on purpose, so the overlapping land checks the log is meant to show stay visible, and the author should decide."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "If a check is never released, the fake check polls forever and the test process leaks it",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "The old fake check always ended after 0.3 s. The new one loops until the release file exists. Take the verification the request asks for: make stop() wait for the check to finish. Then `await q.stop()` / `await first.stop()` never returns, because the release is written only after stop(). The test fails by its 30 s timeout rather than by an assertion. afterEach calls stop() again on the same queue, which also waits on that worker. Once root is torn down (or if it never is), nothing creates the release file, so the shell keeps running `sleep 0.05` loops after the test ends. The same leak happens whenever stop() fails to kill a check in a test that removed the release file and then fails before writing it back (for example at line 758 or 759). The result is an orphaned process on a shared machine that nothing in the test stops.",
+      "consequence": "nuisance",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "`[gates]\\nchecks = [{ name = \"land\", run = \"echo start >> '${gateLogPath()}'; sleep 0.3; while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'\" }]\\n`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Stop test waits a fixed 800 ms after the release to see whether a surviving check writes \"end\"",
+      "file": "test/land-queue.test.ts",
+      "line": 688,
+      "failureScenario": "Suppose stop() regresses so that it returns without killing the gate subprocess. The test then writes the release file and sleeps 800 ms, and expects any surviving check to have logged \"end\" by then. On a loaded Linux runner, the check may not get to run its poll, see the release and append \"end\" within 800 ms plus the settleIdle turns. In that case the final `expect(gateLog()).toEqual([\"start\"])` passes and the regression goes undetected. This is the same kind of timing assumption the change was meant to remove, now on the detection side. It also adds a fixed 0.8 s to every run of the test. The restart test catches the same regression through its later assertions without any sleep.",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "// A check that survived the stop would now finish its 0.3 s sleep and 50 ms poll and log \"end\".\n  writeFileSync(gateReleasePath(), \"\");\n  await Bun.sleep(800);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

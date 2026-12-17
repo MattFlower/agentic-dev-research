@@ -1,0 +1,27 @@
+{
+  "report": "review-116.1",
+  "case": "review-116",
+  "runs": [
+    {
+      "asked": [
+        "F1"
+      ],
+      "printed": "{\"duration_api_ms\":7431,\"stop_reason\":\"end_turn\",\"session_id\":\"44b6abfb-278e-446f-a7df-e0c1328a1bf2\",\"total_cost_usd\":0.41397280000000003,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":47996,\"cache_read_input_tokens\":70544,\"output_tokens\":794,\"output_tokens_details\":{\"thinking_tokens\":425},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":47996,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":622,\"cache_read_input_tokens\":58496,\"cache_creation_input_tokens\":1548,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1548},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":794,\"cacheReadInputTokens\":70544,\"cacheCreationInputTokens\":47996,\"webSearchRequests\":0,\"costUSD\":0.41397280000000003,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":425,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":47996,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"// Keep the overlap window even when the release file already exists.\\\",\\n      \\\"source\\\": \\\"test/land-queue.test.ts:75\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The change rewrote the fake check line and kept `sleep 0.3` before the release-file loop, so a check that is already released still sleeps 300 ms. The comment the change added says this is on purpose, to keep the overlap window the overlap tests depend on, but the request asked for the release to replace the fixed sleep, so the author has to choose between the two.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1032,\"type\":\"result\",\"duration_ms\":8420,\"uuid\":\"275fd72c-335c-4183-8de9-af1bb5e8e504\",\"ttft_stream_ms\":599,\"time_to_request_ms\":61,\"first_content_frame_ms\":599,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 10733,
+      "cost": {
+        "usd": 0.4139728,
+        "inputTokens": 4,
+        "outputTokens": 794,
+        "cacheReadTokens": 70544,
+        "cacheWriteTokens": 47996,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "ask"
+  }
+}

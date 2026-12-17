@@ -1,0 +1,29 @@
+{
+  "report": "review-080.1",
+  "case": "review-080",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":24947,\"stop_reason\":\"end_turn\",\"session_id\":\"a2843f41-d6ed-4111-b3b3-ce9c0da0a3d4\",\"total_cost_usd\":0.5531474,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":56183,\"cache_read_input_tokens\":258717,\"output_tokens\":2595,\"output_tokens_details\":{\"thinking_tokens\":1495},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":56183,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1008,\"cache_read_input_tokens\":67183,\"cache_creation_input_tokens\":1048,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1048},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":10,\"outputTokens\":2595,\"cacheReadInputTokens\":258717,\"cacheCreationInputTokens\":56183,\"webSearchRequests\":0,\"costUSD\":0.5531474,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1495,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":56183,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F1\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"The file still shows up as text in the reviewed diff, and real macOS and Linux executables (ELF, Mach-O) can't avoid NUL bytes or their recognized headers, so the only way past the check is a hand-made, NUL-free blob like a DOS .COM that these hosts can't even run.\\\"},{\\\"key\\\":\\\"F2\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"An executable text script named like an image is an odd file to have, and the base code already blocked it the same way; the result is a false block with a misleading 'binary bytes' message that the user can clear by granting the binary allowance.\\\"}]}\\n```\",\"ttft_ms\":1866,\"type\":\"result\",\"duration_ms\":26142,\"uuid\":\"27c9b3f7-c10d-4e25-b516-2a15ed449d0f\",\"ttft_stream_ms\":799,\"time_to_request_ms\":70,\"first_content_frame_ms\":799,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 27178,
+      "cost": {
+        "usd": 0.5531474,
+        "inputTokens": 10,
+        "outputTokens": 2595,
+        "cacheReadTokens": 258717,
+        "cacheWriteTokens": 56183,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "limited",
+    "F2": "limited"
+  }
+}

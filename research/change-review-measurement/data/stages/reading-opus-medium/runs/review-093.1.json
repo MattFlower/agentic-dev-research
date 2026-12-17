@@ -1,0 +1,33 @@
+{
+  "report": "review-093.1",
+  "case": "review-093",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F8",
+        "F13"
+      ],
+      "printed": "{\"duration_api_ms\":23988,\"stop_reason\":\"end_turn\",\"session_id\":\"9b441ab3-6342-4ea8-accc-108cf9e918f6\",\"total_cost_usd\":0.4844616,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":52233,\"cache_read_input_tokens\":71108,\"output_tokens\":2618,\"output_tokens_details\":{\"thinking_tokens\":1451},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":52233,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2342,\"cache_read_input_tokens\":59060,\"cache_creation_input_tokens\":5221,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":5221},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":2618,\"cacheReadInputTokens\":71108,\"cacheCreationInputTokens\":52233,\"webSearchRequests\":0,\"costUSD\":0.4844616,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1451,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":52233,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"FailureExcerpts keeps the last 39 lines before each `(fail)` line, which are the ones nearest the failure, but then cuts the joined block with `block.slice(0, room)` (and `formatGateOutput` with `failures.slice(0, room)`), which keeps the start. A long block therefore loses its `error:` line, its diff and its `(fail)` name. That contradicts the helper's own line window and the request's whole purpose, and it does not depend on how the request is read.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"In queue.ts the land log callback used to write all of `r.output`; it now writes `formatGateOutput(r, 9_000)`, which keeps only the last 1,000 characters of the tail. The request says the land log should use \\\\\\\"the excerpts before the tail\\\\\\\" and asks for a \\\\\\\"shorter tail\\\\\\\" only for `formatGateFeedback`, so cutting the log's tail is not what it asks for.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"for each bun `(fail)` line and each TAP `not ok` line (ANSI control sequences stripped, as `formatGateFeedback` already does), the lines before it back to the previous test result line or file header\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request literally asks for an excerpt for every `(fail)` line, so the one-line excerpts for bun's end-of-run summary lines follow its wording. Under that reading, `(fail)` lines past the cap of 10 really were left out, so the note is accurate.\\\",\\n      \\\"why\\\": \\\"The regex in `observe` matches every trimmed line that starts with `(fail)`, including the summary repeats, and counts each one toward the cap of 10 and the 8,000-character budget. The request's wording says \\\\\\\"each\\\\\\\" `(fail)` line and never asks for deduplication.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F13\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"`formatGateFeedback` (excerpts first, then a shorter tail, within a similar total size)\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"A fixed split meets the request: about 1,940 characters of excerpts plus the omission note, then a 1,000-character tail, within the old 3,000. The request does not ask for space to be shared dynamically between excerpts and tail.\\\",\\n      \\\"why\\\": \\\"`formatGateOutput` always sets aside 1,000 characters for the tail plus the note's length, and clips excerpts above about 1,940 characters even when the actual tail is shorter. That is exactly a fixed \\\\\\\"shorter tail\\\\\\\" within a \\\\\\\"similar total size\\\\\\\"; the finding wants more than the wording requires.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1374,\"type\":\"result\",\"duration_ms\":25040,\"uuid\":\"6212f596-6904-4b57-928b-12f00e718914\",\"ttft_stream_ms\":606,\"time_to_request_ms\":73,\"first_content_frame_ms\":606,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 26370,
+      "cost": {
+        "usd": 0.4844616,
+        "inputTokens": 4,
+        "outputTokens": 2618,
+        "cacheReadTokens": 71108,
+        "cacheWriteTokens": 52233,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F13": "open",
+    "F2": "one",
+    "F8": "open"
+  }
+}

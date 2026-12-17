@@ -1,0 +1,33 @@
+{
+  "report": "review-093.1",
+  "case": "review-093",
+  "runs": [
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12"
+      ],
+      "printed": "{\"duration_api_ms\":24485,\"stop_reason\":\"end_turn\",\"session_id\":\"b919c155-091b-4927-8738-8fe8c51d8b6f\",\"total_cost_usd\":0.01754974,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":62024,\"cache_read_input_tokens\":272194,\"output_tokens\":4844,\"output_tokens_details\":{\"thinking_tokens\":3326},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":62024,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":893,\"cache_read_input_tokens\":71258,\"cache_creation_input_tokens\":2814,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2814},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":10,\"outputTokens\":4844,\"cacheReadInputTokens\":272194,\"cacheCreationInputTokens\":62024,\"webSearchRequests\":0,\"costUSD\":0.01754974,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":3326,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":62024,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F10\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A registered credential printed early in a failing test's assertion is now kept in the gate artifact, the model feedback, and the land log, all written without `redactCredentials`, and the early copy used to be dropped by the 6,000-character tail, so it reaches storage and the model only when a test prints a secret in its failure message.\\\"},{\\\"key\\\":\\\"F9\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Any failing deploy gate with test output can add up to about 8,000 characters of excerpt outside the 4,000-byte budget, which makes the deploy error larger and noisier but exposes no secret and stops nothing.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Losing or misattributing a TAP diagnostic block only changes which excerpt a reader sees, and it needs a TAP-style reporter, which is configuration-dependent, while pass/fail still comes from the exit code.\\\"},{\\\"key\\\":\\\"F12\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A `.spec.ts` or `.test.js` header not ending the block only makes an excerpt show the previous file's output, which is already in the same gate output, and it needs a failure in a later file after enough preceding text in a repo that uses those extensions.\\\"}]}\",\"ttft_ms\":4091,\"type\":\"result\",\"duration_ms\":25923,\"uuid\":\"dedb510e-0c8a-4a18-b718-d124e12064b3\",\"ttft_stream_ms\":741,\"time_to_request_ms\":42,\"first_content_frame_ms\":741,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 27007,
+      "cost": {
+        "usd": 0.01754974,
+        "inputTokens": 10,
+        "outputTokens": 4844,
+        "cacheReadTokens": 272194,
+        "cacheWriteTokens": 62024,
+        "models": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F10": "serious",
+    "F11": "limited",
+    "F12": "limited",
+    "F9": "limited"
+  }
+}

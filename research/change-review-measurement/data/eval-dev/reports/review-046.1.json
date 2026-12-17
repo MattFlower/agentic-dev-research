@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a243707c60-1205a-2",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-pilot/work/review-046.1",
+  "baseName": "main",
+  "base": "eb7fc4f5a45f093370270faacbd22aabd0e361c5",
+  "head": "8e44bd2880c208138156da3ceaae2168c2c7816f",
+  "createdAtMs": 1796427775072,
+  "filesChanged": 26,
+  "additions": 922,
+  "deletions": 32,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed code paths in context: ctx.invoke's routing loop, the router's chain handling, implement escalation, the review panel finder/verifier wiring, the verify environment retry, validation, persistence, the HTTP/CLI/MCP surfaces and the UI api client. I traced how the new `chain` constraint changes exclusions, the last-resort answer, and the warnings. I did not run the test suite.",
+      "reported": 4
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced creation and retry through the CLI, HTTP, MCP, database, router, and pipeline, including parallel review, verification retries, and daemon recovery. I also checked the UI and migration tests. `bun run check` stopped at lint because the checkout has no installed dependencies and `biome` was unavailable, so typechecking and tests were not verified.",
+      "reported": 17
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A blocked verification retry runs the same checkpoint again",
+      "file": "src/pipeline/context.ts",
+      "line": 480,
+      "failureScenario": "With verify chain [A, B], A reports that the environment blocked verification. The engine passes A in excludeModels specifically so the reserved retry uses a different checkpoint. The override clears that exclusion and selects A again. If A stays blocked, the run goes to needs_human without trying available B.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "...(chain ? { chain, ...(opts.role === \"verify\" ? { excludeModels: undefined } : {}) } : {}),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "the reviewers disagree on how much it matters: needs an unusual input or timing"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Panel verifier warnings attribute the finder's vendor to the implementer",
+      "file": "src/pipeline/context.ts",
+      "line": 638,
+      "failureScenario": "An Anthropic implementer is reviewed by an OpenAI finder. The pinned panel verifier uses a different OpenAI checkpoint. Its avoidVendor constraint refers to the finder, but the warning says the verifier used the implementer's vendor/checkpoint and identifies it as OpenAI. The panel artifact can also claim no other vendor was available even when a later chain entry was eligible.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "`${opts.role} used ${opts.role === \"holdout\" ? \"the spec author's\" : \"the implementer's\"} vendor/checkpoint (${target.vendor}, ${target.targetId ?? target.modelId}) because this run pinned it`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "the reviewers disagree on how much it matters: a cosmetic or diagnostic cost"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Valid configured model IDs containing delimiters cannot be entered",
+      "file": "src/core/run-models.ts",
+      "line": 8,
+      "failureScenario": "Configured catalog IDs may contain equals signs and commas. For a valid target `lab/model=v2`, the CLI rejects `--model implement=lab/model=v2` because it splits every equals sign. For `lab/model,v2`, both CLI and New Run split one valid ID into two groups. The API accepts either ID as one entry, but the corresponding text surfaces cannot express it.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const [role, chain, ...extra] = flag.split(\"=\");\n    if (!RUN_ROLES.includes(role as RunRole) || chain === undefined || extra.length)",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F4",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A rejected private holdout target is reported merely as an error",
+      "file": "src/pipeline/context.ts",
+      "line": 786,
+      "failureScenario": "A pinned holdout provider rejects the model, or its CLI fails read confinement. Holdout uses privateOutput, so both failures are stored as the same status string, `error`. The exhaustion question uses that string in preference to the routing reason. The operator cannot distinguish model rejection from a confinement failure, although both reasons can be named without disclosing private output.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "opts.privateOutput\n            ? result.status",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F5",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A pinned holdout can exhaust while the run keeps spending implementation rounds",
+      "file": "src/pipeline/engine.ts",
+      "line": 802,
+      "failureScenario": "On a standard run with a disabled holdout chain, the background holdout posts its exhaustion question immediately. The loop converts the exception to a promise value and only checks that value after gates and review pass. Repeated gate failures can consume all remaining rounds and finish with an implementation-round error; a foreground failure can even leave the run failed despite the outstanding holdout blocker.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "if (holdout) await holdout;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F6",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "An escalated implementer can fall back to the implementer it replaced",
+      "file": "src/pipeline/engine.ts",
+      "line": 923,
+      "failureScenario": "A uses its two rounds, then escalation selects B from [A, B]. If B's first round fails gates and B is unavailable on the following round, that round supplies only a preference for B. The exclusions applied during escalation have disappeared, so A gets another implementation attempt even though both entries have already been tried.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "constraints = ctx.run.models?.implement\n            ? { exclude: ctx.state.triedImplementers }",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F7",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A pinned local finder can stop the run at its deadline without a recovery question",
+      "file": "src/pipeline/engine.ts",
+      "line": 1309,
+      "failureScenario": "A local finder waits for the pinned provider's occupied slot until its deadline. The deadline path throws NoCapacityError directly, before the branch that asks a question. The changed catch propagates that exception for a pinned production review, so the run reaches needs_human with neither a chain question nor the candidate breakdown.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if ((shadow || (finder?.local && !ctx.run.models?.review)) && error instanceof NoCapacityError)\n                throw new FinderSkipped(error.message);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Review logs claim another vendor was unavailable when the chain chose otherwise",
+      "file": "src/pipeline/engine.ts",
+      "line": 1374,
+      "failureScenario": "The implementer is OpenAI and the review chain lists a healthy OpenAI reviewer before a healthy Anthropic reviewer. Routing honors the chain and emits the pin warning. The stage then logs a second warning saying no other vendor was available, contradicting both the routing decision and the available fallback.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "if (sameVendor) ctx.log(\"Review done by the implementer's vendor (no other vendor available)\", \"warn\");",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "A local-only panel finder can send its review to a paid provider",
+      "file": "src/router/router.ts",
+      "line": 257,
+      "failureScenario": "A production panel includes a local finder and the review chain starts with a metered model. The finder still requests free_only, but the presence of a chain makes paid zero for every candidate. The local finder therefore invokes the metered model, even if a free candidate follows it.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const paid = !c.chain && c.billing !== undefined && m.billing !== \"free\" ? 1 : 0;\n        if (paid && c.billing === \"free_only\") continue;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F10",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Interrupted stage summaries lose pinned-chain provenance",
+      "file": "src/scheduler.ts",
+      "line": 31,
+      "failureScenario": "A daemon restarts after a pinned invocation starts but before its stage finishes. The provenance exists only in the old RunContext's map. Startup closes the interrupted stage with a generic summary, so its history no longer says that this attempt used a pinned chain.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "this.deps.store.finishStage(stage.id, \"cancelled\", \"Daemon interrupted stage\");",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F11",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The New Run form shows a model validation error twice, and repeats the full multi-role message under each role it names",
+      "file": "ui/pages/NewRun.tsx",
+      "line": 139,
+      "failureScenario": "The operator enters invalid chains for implement and review. validateRunModels joins the issues with '; ', and the error text contains both 'models.implement entry' and 'models.review entry'. The whole message appears in an alert under implement, again under review, and a third time in the existing global error box below the form. Even with a single bad role, the same error still appears twice.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "<Show when={error()?.includes(`models.${role} entry `)}>\n                  <span class=\"error-box\" role=\"alert\">\n                    {error()}\n                  </span>",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F12",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A new client can silently launch an unpinned experiment on a previous-release daemon",
+      "file": "src/cli/main.ts",
+      "line": 322,
+      "failureScenario": "An operator updates the CLI before the daemon and runs with --model. The previous create endpoint accepts the extra JSON field, ignores it, and returns a normal created run. The CLI reports success. The same skew affects retry because the previous retry endpoint ignores the body entirely. The operator's experiment runs against the old policy.",
+      "consequence": "silent_failure",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "models: parseRunModels(values.model),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F13",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Malformed stored chain JSON silently enables policy fallback",
+      "file": "src/db/store.ts",
+      "line": 179,
+      "failureScenario": "If a stored experiment's models_json contains malformed JSON, the shared parse helper catches the parse error and returns an empty map. Resuming or retrying then executes the policy and removes all visible indication of the broken pin.",
+      "consequence": "silent_failure",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "models: parse(r.models_json, {}),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F14",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A rollback executes already-queued experiments under the default policy",
+      "file": "src/db/store.ts",
+      "line": 978,
+      "failureScenario": "A pinned run is queued or parked when deployment rolls back. The previous daemon can open the additive schema, reads the row as an ordinary run, and resumes it without reading models_json. When the new release returns, the database still labels that run as pinned even though the previous worker could invoke models outside its chain.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "json(req.models ?? {}),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F15",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "With a pinned chain, an 'unsure' declined answer from the chain is thrown away and the run goes to needs_human",
+      "file": "src/pipeline/context.ts",
+      "line": 490,
+      "failureScenario": "A run pins triage (or another decision role) to one model. That model declines with decline.lastResort set, so the code stores it in lastResort and tries the next candidate. The chain has no other candidate. Before this change, invoke returned the declined answer through useLastResort. Now `!chain` blocks that, so invoke asks a question and throws NoCapacityError, and the run goes to needs_human. The declined answer came from the pinned model itself, so using it is not a fallback to the policy, yet strictness discards it.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "if (!target && lastResort && !chain)\n        return useLastResort(lastResort, `No other model for ${opts.role}`);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F16",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Capacity questions can strand a resumed spec in waiting_input",
+      "file": "src/pipeline/context.ts",
+      "line": 495,
+      "failureScenario": "The spec chain is exhausted and the daemon stops after the question insert but before the engine persists needs_human. Recovery requeues the running run. On resuming spec, the engine sees an unanswered question and waits for a clarification before routing, even if capacity has recovered. The question tells the operator to retry or resolve, although resolution is unavailable in waiting_input.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "store.askQuestion(this.run.id, message);\n          throw new NoCapacityError(message);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F17",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Parallel panel finders post duplicate exhaustion questions",
+      "file": "src/pipeline/context.ts",
+      "line": 495,
+      "failureScenario": "A standard panel starts two finders with the same disabled review chain. Both independently insert the same question before the panel collects their failures. The operator receives two open questions and two feed items for one routing decision.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "store.askQuestion(this.run.id, message);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F18",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The migration test does not exercise previous-release startup",
+      "file": "test/migrations.test.ts",
+      "line": 51,
+      "failureScenario": "The rollback check opens a raw SQLite connection and issues hand-written SQL. It bypasses the previous release's Store constructor and migration runner, so it would still pass if that release refused to start against the upgraded database.",
+      "consequence": "test_gap",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const previous = new Database(path);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "report": "review-057.1",
+  "case": "review-057",
+  "runs": [
+    {
+      "asked": [
+        "F14",
+        "F17",
+        "F18",
+        "F21",
+        "F23",
+        "F24",
+        "F26"
+      ],
+      "printed": "{\"duration_api_ms\":46277,\"stop_reason\":\"end_turn\",\"session_id\":\"1b137128-39cb-4959-bacc-35004e98c050\",\"total_cost_usd\":0.6325042,\"usage\":{\"input_tokens\":12,\"cache_creation_input_tokens\":59510,\"cache_read_input_tokens\":312081,\"output_tokens\":4698,\"output_tokens_details\":{\"thinking_tokens\":3056},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":59510,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":926,\"cache_read_input_tokens\":65933,\"cache_creation_input_tokens\":5625,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":5625},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":12,\"outputTokens\":4698,\"cacheReadInputTokens\":312081,\"cacheCreationInputTokens\":59510,\"webSearchRequests\":0,\"costUSD\":0.6325042,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":3056,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":59510,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"I checked the named code against the diff. Here are the classifications:\\n\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F18\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"If it happened, a key from secrets.env would be stored for good in served_models and shown through /api/catalog, the provider status and smoke output, but the only providers that discover models are local servers (oMLX, vLLM, llama.cpp) listing their own model IDs, so it takes a server built to echo the bearer token back as a model ID.\\\"},{\\\"key\\\":\\\"F14\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Anyone using the requested `catalog add` form hits it every time, but the CLI stops before contacting the daemon with a clear `--base-origin is required` message and a usage line, and the user can add the flags and retry.\\\"},{\\\"key\\\":\\\"F17\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The endpoints that do discovery are local OpenAI-compatible servers whose /v1/models doesn't page; if one did, the router would skip the model with a recorded 'not served by' reason and use another candidate, and the provider card and smoke check would show it as missing.\\\"},{\\\"key\\\":\\\"F26\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It needs the user to type their own API key into a free-text notes field, and the result is that the note goes back to the same user through their local daemon API, which /api/models on main already did.\\\"},{\\\"key\\\":\\\"F23\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It needs a runtime entry's backend PATCHed to a different model while keeping the same id, and the result is a policy recommendation the user still has to review and apply, not an automatic routing change.\\\"},{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Already true before this change: an eval aimed at a model the local server has not loaded records a failed trial the user can see; the providers involved are local and free, so nothing is spent or lost.\\\"},{\\\"key\\\":\\\"F21\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Smoke-testing a runtime or config-added model through the unchanged `--models` path fails at once with an 'unknown model ID' error the user can see, and config additions already behaved this way before this change.\\\"}]}\",\"ttft_ms\":2033,\"type\":\"result\",\"duration_ms\":47783,\"uuid\":\"8a6ff116-7a21-4b64-8f6a-0bc7275c86cd\",\"ttft_stream_ms\":850,\"time_to_request_ms\":54,\"first_content_frame_ms\":850,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 48909,
+      "cost": {
+        "usd": 0.6325042,
+        "inputTokens": 12,
+        "outputTokens": 4698,
+        "cacheReadTokens": 312081,
+        "cacheWriteTokens": 59510,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F14": "limited",
+    "F17": "limited",
+    "F18": "serious",
+    "F21": "limited",
+    "F23": "limited",
+    "F24": "limited",
+    "F26": "limited"
+  }
+}

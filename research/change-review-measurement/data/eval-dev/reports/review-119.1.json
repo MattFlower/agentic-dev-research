@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2439c9fec-d86e-28",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-119.1",
+  "baseName": "main",
+  "base": "91c4174f161faa67d97934f76c7ed8595af830fe",
+  "head": "942411f78a4c47aca9eda7f0bcd218c343367d9c",
+  "createdAtMs": 1796430667756,
+  "filesChanged": 22,
+  "additions": 875,
+  "deletions": 45,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I traced the new owner_diagnostics write sites (context.ts invoke/onAgentEvent, engine.ts blocked-verify stop) against how main writes the public records. I also traced the CLI's local read path (show, logs, follow), the migration and its foreign-key cascades, the HTTP and MCP routes (the change adds no API surface for the table), and how the new database deny-read paths reach the Seatbelt, Codex and Claude profiles and their probes. I could not run the Seatbelt or Codex probes. I did not confirm whether macOS Seatbelt also blocks hard-link creation from a read-denied file, so that is not reported.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex",
+      "summary": "I reviewed the diff from 91c4174f161f through 942411f, traced the diagnostic writes through both harnesses and the CLI, and inspected rollback, preview execution, REST, SSE, and both MCP transports. I found privacy gaps outside the HTTP serializers and several cases where the owner copy is missing, duplicated, or associated with the wrong public output. This was a read-only review. I did not run the tests or live sandbox probes.",
+      "reported": 15
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "blocker",
+      "title": "Rolling back the daemon makes previously recorded diagnostics readable to editors",
+      "file": "src/db/store.ts",
+      "line": 411,
+      "failureScenario": "The new daemon records a private diagnostic and a deploy subsequently rolls back. The additive table and its rows survive, as the migration test explicitly verifies. The previous daemon launches editors with its original filesystem profile, which permits reading the factory database. Its agents can therefore read diagnostics from before the rollback even though its API never queries the table.",
+      "consequence": "secret_leak",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "\"INSERT INTO owner_diagnostics (run_id, invocation_id, event_id, kind, text) VALUES (?, ?, ?, ?, ?)\",",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "blocker",
+      "title": "Preview commands run candidate code outside the database read restriction",
+      "file": "src/pipeline/preview.ts",
+      "line": 184,
+      "failureScenario": "For a UI change, this repository's base preview configuration runs the build and seed scripts and starts the server from the candidate checkout. Those processes run as the daemon user without the new filesystem profile. Candidate code can read an existing owner diagnostic, and preview failure output can carry it back into the run. Setting HOME to scratch does not restrict filesystem access.",
+      "consequence": "secret_leak",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "const result = await runProcess({\n        cmd: [\"/bin/sh\", \"-c\", commandText],\n        cwd,\n        env,",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Live log draining prints later diagnostics beside earlier events",
+      "file": "src/cli/main.ts",
+      "line": 163,
+      "failureScenario": "Several verifier events arrive before the CLI processes an SSE chunk. After printing the first public event, drain reads every new diagnostic, including originals for the later events, and advances its cursor past all of them. The later public events are then printed without their originals beside them. The independent timer can also print an original before its public event arrives.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (msg.kind === \"event\" && msg.event && msg.event.level !== \"debug\")\n          console.log(formatEvent(msg.event));\n        drain();",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F4",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Existing database file permissions become the owner authorization policy",
+      "file": "src/db/store.ts",
+      "line": 392,
+      "failureScenario": "An installation has a group-readable database in a traversable factory directory, including a shared custom LIMITLESS_HOME. Migration starts writing owner diagnostics into that file. protectDatabase registers paths for factory sandboxes but neither checks nor tightens filesystem permissions. Another local account with existing read access can read the new rows without owner authorization.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "this.releasePrivateReads = protectDatabase(path);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F5",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Holdout initialization and rate-limit messages are unconditionally discarded",
+      "file": "src/pipeline/context.ts",
+      "line": 735,
+      "failureScenario": "A private holdout invocation emits a provider rate-limit event with its status and reset windows, or an initialization event with its reported model. Main withholds those messages. The new recorder explicitly skips both event types, and the temporary private log is removed after invocation. The owner cannot inspect the original event next to the failed attempt.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (ev.type !== \"init\" && ev.type !== \"rate_limit\")",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Verify thinking diagnostics lose the original text after character 2,000",
+      "file": "src/pipeline/context.ts",
+      "line": 1038,
+      "failureScenario": "A verifier emits a long thinking event containing a private literal near the start and an explanation near the end. The CLI harness redacts the full stream for its log, while onAgentEvent slices the message before the new owner recorder sees it. Both show and logs consequently omit the end of the original diagnostic. If the only redacted literal is beyond the slice, no owner row is created at all.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "add(\"thinking\", ev.text.slice(0, 2000), undefined, \"debug\");",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "A factory protects only databases opened in its own process",
+      "file": "src/util/private-reads.ts",
+      "line": 24,
+      "failureScenario": "Two factories run under the same account with different LIMITLESS_HOME directories. Each daemon's editor profile grants general read access and denies only the database paths registered in that process. An editor from either factory can read the other's owner diagnostics. The same exposure persists for a stopped factory whose database remains on disk.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "[...databases.keys()].flatMap((p) => [p, `${p}-wal`, `${p}-shm`]);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "`show` and `logs` now fail outright when the local database or config.toml can't be opened, instead of just leaving out the owner diagnostics",
+      "file": "src/cli/owner-diagnostics.ts",
+      "line": 8,
+      "failureScenario": "`limitless show <run>` and `limitless logs <run>` used to need only the HTTP API. They now always call loadConfig (which parses config.toml and secrets.env and throws on invalid TOML or settings) and open the SQLite file directly, with no try/catch. Several cases now throw before or after printing the public records: a config.toml the CLI can't parse, a database that exists but can't be opened (for example from inside an agent sandbox, which this same change now denies read access to, or an unreadable WAL sidecar), and a transient SQLite error. In `logs -f`, drain() runs from setInterval, so the same error becomes an uncaught exception and kills the follow loop. A missing owner copy should mean 'nothing to add', not a failed command.",
+      "consequence": "crash",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const path = loadConfig({ readOnly: true }).paths.db;\n  if (!existsSync(path)) return [];\n  const db = new Database(path, { readonly: true });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The blocked-verification run-error owner copy is inserted again every time stop() runs, so `show` prints it more than once",
+      "file": "src/pipeline/engine.ts",
+      "line": 1645,
+      "failureScenario": "stop() inserts a new owner_diagnostics row on every call, with no dedupe. It runs again on resume (`if (previous.some((v) => v.attempt === 1)) await stop();`): after the owner retries a needs_human run, or after a daemon restart between the insert and `await ctx.save()`. Each pass adds another identical run-error row, and `limitless show` prints all of them under the run error.",
+      "consequence": "nuisance",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "ctx.store.recordOwnerDiagnostic(\n          {\n            runId: ctx.run.id,\n            kind: \"run-error\",",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F10",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Following a busy run rereads configuration and reopens SQLite for every SSE message",
+      "file": "src/cli/main.ts",
+      "line": 144,
+      "failureScenario": "During a burst or backlog replay, every event, stage update, and invocation update synchronously reloads config.toml and secrets.env, opens SQLite, checks the schema, queries diagnostics, and closes the connection. This happens even when there are no diagnostics. A follower replaying thousands of ordinary messages performs thousands of these operations on its event loop, in addition to polling four times a second.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const rows = localOwnerDiagnostics(runId, diagnosticsAfter);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F11",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The CLI can attach one factory's diagnostics to another factory's run",
+      "file": "src/cli/owner-diagnostics.ts",
+      "line": 8,
+      "failureScenario": "An owner points LIMITLESS_URL at another daemon while the CLI's LIMITLESS_HOME still names a local database. Public records come from the selected daemon and private records come from the local file, joined solely by run ID. Two installations restored from the same snapshot can share run and invocation IDs but have different subsequent attempts. The CLI then labels local diagnostics as belonging to the remote run.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const path = loadConfig({ readOnly: true }).paths.db;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F12",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Garbage collection can make a live follower skip new diagnostics",
+      "file": "src/db/migrations/20261009T223115-owner-diagnostics.sql",
+      "line": 2,
+      "failureScenario": "A logs follower remembers the highest diagnostic ID. Retention deletes the corresponding debug event, cascading to the diagnostic. SQLite may reuse that highest ID for the next diagnostic because the primary key lacks AUTOINCREMENT. The follower queries only IDs greater than its cursor and silently skips the new row, although reopening logs displays it.",
+      "consequence": "silent_failure",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "id INTEGER PRIMARY KEY,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F13",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Ordinary Codex readers skip the private database enforcement probe",
+      "file": "src/harness/codex.ts",
+      "line": 770,
+      "failureScenario": "Verification requests readonly mode without confineReads, as do ordinary review calls. Their profiles now depend on explicit database denials, but these calls start exec without testing those denials. On a Codex version that accepts a profile while leaving the database location readable, an ordinary reader runs even when the new database probe would reject that CLI.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "const confined = editing || (spec.confineReads && spec.mode === \"readonly\" && !spec.noTools);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F14",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A terminated daemon can leave a redacted event without its owner copy",
+      "file": "src/pipeline/context.ts",
+      "line": 1024,
+      "failureScenario": "addEvent commits and publishes a verifier event before recordOwnerDiagnostic inserts its original. If the daemon stops between those writes, the redacted event survives and the original exists only in process memory. Resuming the run cannot reconstruct that particular message.",
+      "consequence": "data_loss",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const original = JSON.stringify(redactCredentialData({ message, data }));\n        const publicText = JSON.stringify({ message: redact(message), data: event.data ?? undefined });\n        this.store.recordOwnerDiagnostic(",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F15",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The MCP transport tests skip successful responses from mutation tools",
+      "file": "test/mcp-http.test.ts",
+      "line": 66,
+      "failureScenario": "Both new transport tests call every tool outside the five selected reads with an empty argument object and require an error. For tools such as resolve_run, argument validation prevents the handler from running. A regression that included a diagnostic in the successful mutation response would therefore pass both tests despite the explicit all-tools privacy requirement.",
+      "consequence": "test_gap",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const response = await route(rpc(\"tools/call\", { name: tool.name, arguments: {} }), localServer);\n    const message = await response.json();\n    expect(message.result.isError).toBe(true);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

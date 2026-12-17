@@ -1,0 +1,39 @@
+{
+  "report": "review-050.1",
+  "case": "review-050",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "printed": "{\"duration_api_ms\":94610,\"stop_reason\":\"end_turn\",\"session_id\":\"4f80880c-bc4a-4ea8-8caf-26f382f86240\",\"total_cost_usd\":0.03058082,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":79854,\"cache_read_input_tokens\":443362,\"output_tokens\":20350,\"output_tokens_details\":{\"thinking_tokens\":16769},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":79854,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":3086,\"cache_read_input_tokens\":85952,\"cache_creation_input_tokens\":5950,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":5950},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":14,\"outputTokens\":20350,\"cacheReadInputTokens\":443362,\"cacheCreationInputTokens\":79854,\"webSearchRequests\":0,\"costUSD\":0.03058082,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":16769,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":79854,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":10,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"Line 173 throws NeedsHumanError before the recording block at 178-186, and the request's incident explicitly lists the needs_human run whose delivery failed, so the request's 'When a run resumes ... record it once' rule plainly covers it.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\", \\\"reading\\\": \\\"open\\\", \\\"quote\\\": \\\"Budget: ≤ 20 changed source lines plus a test.\\\", \\\"source\\\": \\\"request\\\", \\\"other_reading\\\": \\\"The request scopes the deliverable to source lines and a test and names no documentation update, so the stale ARCHITECTURE.md sentence can be left for a separate change; no doc in the repo requires docs to track behaviour.\\\",\\n      \\\"why\\\": \\\"docs/ARCHITECTURE.md:252 says pre-existing linked worktrees 'must be recreated', which is false for resumed worktrees the fix now records, but nothing in the request or AGENTS.md requires this doc to be updated.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"Git stderr from recordWorktree's unredacted `sh` call is persisted via the run error and ctx.log, while the harness path applies redactCredentials, and no request or doc passage exempts engine diagnostics from the credential registry.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The recorded-legacy log line at engine.ts:185 interpolates the worktree path, which the request does not require, and no passage excuses a registered credential in LIMITLESS_HOME from reaching run events.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\", \\\"reading\\\": \\\"open\\\", \\\"quote\\\": \\\"When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`).\\\", \\\"source\\\": \\\"request\\\", \\\"other_reading\\\": \\\"'Its worktree' means the worktree the run recorded in state (worktreePath), which is the only thing the guard checks; a run that never saved worktreePath has no worktree of record, and the request's alternative daemon-start migration would be the place for that case.\\\",\\n      \\\"why\\\": \\\"If the daemon stops after createWorktree but before worktreePath is saved, the migration skips the run and prepare's hardened rev-parse at worktree reuse throws, so the request's rule is not applied to a checkout that exists at paths.work/runId.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\", \\\"reading\\\": \\\"open\\\", \\\"quote\\\": \\\"A run whose worktree has no record is parked, then resumed under the new code. It finishes, with exactly one \\\\\\\"recorded legacy worktree\\\\\\\" log line.\\\", \\\"source\\\": \\\"request\\\", \\\"other_reading\\\": \\\"The acceptance describes a graceful park-then-resume, not a crash between two statements; a restart in that gap is outside what the acceptance specifies.\\\",\\n      \\\"why\\\": \\\"recordWorktree writes the sidecar at line 185 before ctx.log at line 186, so a crash between them leaves a record that makes the next resume skip the log line entirely.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\", \\\"reading\\\": \\\"open\\\", \\\"quote\\\": \\\"When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`).\\\", \\\"source\\\": \\\"request\\\", \\\"other_reading\\\": \\\"'Its worktree' is the worktree recorded in run state; a run interrupted in prepare before saving worktreePath has no recorded worktree, so the guard's state-based check correctly skips it.\\\",\\n      \\\"why\\\": \\\"createWorktree's reuse path (repos.ts:299-302) runs hardened git on an existing unrecorded checkout at paths.work/runId before returning, so this run fails even though the checkout is genuine and legacy.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":3601,\"type\":\"result\",\"duration_ms\":96288,\"uuid\":\"9a9c3393-a969-4fad-9219-cdd58bdc90ef\",\"ttft_stream_ms\":1213,\"time_to_request_ms\":55,\"first_content_frame_ms\":1213,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 97419,
+      "cost": {
+        "usd": 0.03058082,
+        "inputTokens": 14,
+        "outputTokens": 20350,
+        "cacheReadTokens": 443362,
+        "cacheWriteTokens": 79854,
+        "models": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F2": "open",
+    "F3": "one",
+    "F4": "one",
+    "F5": "open",
+    "F6": "open",
+    "F7": "open"
+  }
+}

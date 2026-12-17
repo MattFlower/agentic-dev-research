@@ -1,0 +1,26 @@
+1 reviews to run, 1 at a time.
+review-128 #1: reviewed
+review-128   clean required 0 | under fix 0 shown 0 reported 0 || fix 2 shown 4 (at nothing known 4) withheld 3
+
+1 of 7 findings are matched to recorded defects by what they claim, the rest by where they point.
+Changes with known defects: 0 reviews
+  Required defects under Fix:        n/a
+  Required defects shown at all:     n/a
+  Required defects reported at all:  n/a
+  Shown, at no known defect:         n/a
+Clean changes: 1 reviews
+  Reviews with anything under Fix:   1/1 (100%)
+  Findings shown:                    4.0 per review (4 in 1)
+  Findings withheld:                 3.0 per review (3 in 1)
+Same severity for the same defect across repeats: n/a
+Findings, by what they turned out to be (1 of the 4 shown are judged):
+                                  Fix     Ask  Withheld
+  Serious defect                    0       0         0
+  Small defect                      1       0         0
+  Real, not from the change         0       0         0
+  Judgement call                    0       0         0
+  Not a defect                      0       0         0
+  Not judged                        1       2         3
+  Under Fix and a defect the change brought:  1/1 (100%) of those under Fix that are judged
+  Under Fix where there is no defect:         0/1 (0%) of those under Fix that are judged
+  Defects the change brought, not under Fix:  0/1 (0%) of those reported

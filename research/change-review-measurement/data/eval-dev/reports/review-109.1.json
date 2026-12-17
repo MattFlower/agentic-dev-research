@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a24395d2e8-d86e-1c",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-109.1",
+  "baseName": "main",
+  "base": "01273ee069ed9c4c5d31ef0548ec7a8d3ec7d771",
+  "head": "23474731c76be30a359d798736ec4dba7aae7c1c",
+  "createdAtMs": 1796430222056,
+  "filesChanged": 1,
+  "additions": 4,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed `docs/PLAN.md`: the 'Now and next' list and the milestone table, with the M5, M6 and M6.5 rows around the new M6.2 row. I checked that `docs/research/13-cloud-workers.md` exists and refers to #165 as the LAN-worker design, and compared each point in the request with the new text: LAN workers that are switched on when needed and lease whole runs from today's daemon as coordinator, Macs first, x86 Linux only after equivalent confinement, quota owned by the account, and the multi-Mac demo with the throughput each added machine buys. The renumbering, table order, link target and wording match the request and the surrounding style, and the change has no code, config or test impact, so I found no defects.",
+      "reported": 0
+    },
+    {
+      "agent": "Codex",
+      "summary": "I checked the diff against the base commit and read the surrounding milestones and the cited worker research. The change is confined to the plan and covers the requested worker design and demo, but its rationale makes a throughput claim that conflicts with the research.",
+      "reported": 1
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Faster tests can increase completed runs per day when gate slots are saturated",
+      "file": "docs/PLAN.md",
+      "line": 22,
+      "failureScenario": "An operator uses the plan to decide how to clear a backlog. The cited research records runs waiting for two gate slots while subscription quota went unused. In that state, shortening each suite frees a slot for the next run sooner, so the same machine can finish more runs per day. The plan incorrectly rules out that gain.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "5. **M6.2 Throughput**, later: more machines raise how much work finishes per day, which no test\n   speed-up does. Speed still matters when something must ship quickly or blocks other work.",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    }
+  ],
+  "notes": []
+}

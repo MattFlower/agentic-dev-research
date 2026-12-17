@@ -1,0 +1,37 @@
+{
+  "report": "review-070.1",
+  "case": "review-070",
+  "runs": [
+    {
+      "asked": [
+        "F24",
+        "F25",
+        "F27",
+        "F29",
+        "F30",
+        "F31"
+      ],
+      "printed": "{\"duration_api_ms\":51742,\"stop_reason\":\"end_turn\",\"session_id\":\"fdf035f5-1df3-4715-ad75-e959053d1702\",\"total_cost_usd\":0.744165,\"usage\":{\"input_tokens\":16,\"cache_creation_input_tokens\":67909,\"cache_read_input_tokens\":479045,\"output_tokens\":5251,\"output_tokens_details\":{\"thinking_tokens\":3119},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":67909,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1730,\"cache_read_input_tokens\":78643,\"cache_creation_input_tokens\":1314,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1314},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":16,\"outputTokens\":5251,\"cacheReadInputTokens\":479045,\"cacheCreationInputTokens\":67909,\"webSearchRequests\":0,\"costUSD\":0.744165,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":3119,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":67909,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":8,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F27\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"If an open question contains the webhook secret, the SessionStart hook copies the whole value into the agent's model context: config.ts loads GITHUB_WEBHOOK_SECRET but never registers it, so redactCredentials can't catch it, while setup.ts masks every configured secret.\\\"},{\\\"key\\\":\\\"F25\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The same registry gap means a Discord bot token or webhook secret in a question or error goes into the new agent session in full; it only happens when such a secret ends up in run text.\\\"},{\\\"key\\\":\\\"F31\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"If limitless_land gets a bare PR number instead of a run ID, it falls back to runForPr, which matches '%/pull/N' across every repository and queues the newest match, so it can merge another repository's approved PR (an irreversible merge nobody asked for); this needs an agent to pass a number and two repositories with an approved open PR of that number.\\\"},{\\\"key\\\":\\\"F29\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The feed trigger cuts titles and summaries before the digest redacts them, so a credential or private string that crosses the 200-character limit no longer matches and most of it is printed; this needs the secret to sit exactly at the cut.\\\"},{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Every MCP approval is stored and published as 'by human', and every MCP changes round gets source 'ui', but the land queue only checks that an approval exists and is current (never the reviewer), so the result is misleading attribution with no gate passed wrongly.\\\"},{\\\"key\\\":\\\"F30\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"limitless_status returns a land reason such as a private base-branch name unredacted, but GUIDE.md says private strings only block publication (audit, delivery, land-pr.sh), and the local agent already works on that repository's branches, so this is an inconsistency with the digest rather than a leak to a forbidden place.\\\"}]}\\n```\",\"ttft_ms\":2168,\"type\":\"result\",\"duration_ms\":53458,\"uuid\":\"f3a795bc-2c84-4478-a3b8-dab79e68ebb4\",\"ttft_stream_ms\":894,\"time_to_request_ms\":44,\"first_content_frame_ms\":894,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 54647,
+      "cost": {
+        "usd": 0.744165,
+        "inputTokens": 16,
+        "outputTokens": 5251,
+        "cacheReadTokens": 479045,
+        "cacheWriteTokens": 67909,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F24": "limited",
+    "F25": "serious",
+    "F27": "serious",
+    "F29": "serious",
+    "F30": "limited",
+    "F31": "serious"
+  }
+}

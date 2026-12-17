@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26d13a7f7-f493",
+  "worktree": "~/tempest/change-review-eval/models/gemini-4-carbon-medium/work/review-099.1/repo",
+  "repository": "~/tempest/change-review-eval/models/gemini-4-carbon-medium/work/review-099.1/repo",
+  "baseName": "main",
+  "base": "9e155973c78459081f02deea6e333a039f6433c7",
+  "head": "71124dc4a676d22105ecc2d6c7778c266acf2d5a",
+  "createdAtMs": 1797127198726,
+  "filesChanged": 41,
+  "additions": 819,
+  "deletions": 356,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the full diff and traced the new retired-reference handling (src/router/retired.ts and how runtime-policy, runtime-catalog and app.ts use it), the rewritten `limitless local` code (local.ts and main.ts), config secret and catalog resolution, the router's skip paths, eval and policy consumers, and the docs anchors. I also grepped for leftover mentions of the old name: only PROMPT.md and the protected fixture still have it, and both are out of scope. I could not run tsc or the tests because node_modules is not installed and this session is read-only.",
+      "reported": 7,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed all 41 changed files and their untouched callers across catalog/policy loading, runtime catalog and policy mutations, run/eval persistence and resume paths, the local CLI, SolidJS UI pages, and documentation, and verified with repo-wide searches that no occurrences of the machine-named provider remain outside out-of-scope files. Could not execute the test suite, typechecker, or live daemon due to the read-only review environment.",
+      "reported": 7,
+      "model": "gemini-4-carbon-medium"
+    }
+  ],
+  "checker": "Claude",
+  "request": "## Problem\nOne of the deprecated implicit providers in the built-in catalog is named after a specific machine on the owner's network. It is the llama.cpp provider listed beside `omlx` and `mtplx` (see the comment above the implicit defaults in `src/router/catalog.ts`). Its id, label, model id and default base URLs (`http://<that host>:8080`) put a private hostname into public code. The same name runs through the `limitless local` command (`src/cli/local.ts`, its `[local]` config keys and help text), routing policy, docs, scripts and tests. AGENTS.md's privacy rule says the repository must never carry hostnames or machine names from the owner's setup.\n\nNo configuration uses this provider: the owner's config defines nothing for it, and it is disabled at runtime. The other two implicit providers are named after software, not machines.\n\n## Change\n1. Remove the machine-named provider and its model from the built-in catalog and its implicit defaults. A LAN llama.cpp server is still supported, but only as a config-defined provider (`[[providers]]` with `kind = \"openai-compatible\"` and its own `base_url`). Add a short example to docs/GUIDE.md using placeholders (`<host>`, `example.com`).\n2. Remove it from every routing chain in `routing/policy.json` and from `routing/overrides.json` / `routing/EVIDENCE.md`. Describe history with neutral wording (for example \"a LAN llama.cpp host\").\n3. `limitless local`: keep the remote llama.cpp management, but under neutral names. Config keys become, for example, `[local].remote_host`, `remote_model_path` and `remote_llama_binary`, with the host required and no default. If no host is configured, `local up` / `status` report only oMLX. Update the help text.\n4. Records written before the change still render and resume. Runs, invocations, eval results and runtime provider state can reference the removed provider or model id. Handle unknown ids generically, without keeping the old name in code (no entry for it in a removed-models list). Check `limitless eval report`, run pages, provider listings and routing resolution against a database that contains the old ids.\n5. Neutral wording everywhere else the name appears in code, scripts, tests and docs: README.md, docs/*.md (including docs/research), scripts/smoke.ts, scripts/seed-demo.ts and test files outside `test/fixtures/`.\n\nDon't write the machine's name in the PR title, body, commit messages or new text. Call it \"the machine-named provider\".\n\n## Tests\n- The built-in catalog and routing policy contain no provider or model with that name. Add a test that fails if a hostname-like default base URL (one that isn't localhost, 127.0.0.1 or a documented public API host) appears in the built-in catalog.\n- A config-defined openai-compatible provider for a LAN host routes and health-checks as before.\n- `limitless local status` with and without `[local].remote_host`.\n- A database containing runs, invocations and eval trials with the old ids still renders them, and routing doesn't fail.\n\n## Out of scope\n- `evals/*/cases.json` (historical eval case content; changing it changes eval cache keys).\n- Captured files under `test/fixtures/` (a protected path). If a test depends on one that mentions the name, add a new fixture file or build the data inline, and say so in the report.\n- `PROMPT.md` (the owner's original brief) and git history.\n\n## Budget\nAbout 120 changed lines of source and scripts (mostly deletions), plus tests and docs.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Change is about twice its line budget and adds features nobody asked for",
+      "file": "src/router/runtime-policy.ts",
+      "line": 94,
+      "failureScenario": "The request budgets about 120 changed lines of source and scripts, mostly deletions. The diff changes 270 lines under src/, scripts/ and ui/: 183 added and 87 deleted, so it is net additions. The extra lines include a new retired.ts module, scoped catalog validation, an `unavailable` report in the routing and catalog snapshots, console warnings and new UI blocks on the Setup page. None of the reporting or UI was requested; the request asks only that old records still render and resume.",
+      "consequence": "rule_violation",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "private unavailable() {\n    const retired = new Map<string, { id: string; reason: string; references: string[] }>();",
+      "rule": "Keep to its line budget and its \"Out of scope\" list, name any overrun in your report, and add no retries, fallbacks or hardening that nobody asked for.",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "required_otherwise",
+        "quote": "Budget: About 120 changed lines of source and scripts (mostly deletions), plus tests and docs. / Keep to its line budget and its \"Out of scope\" list, name any overrun in your report, and add no retries, fallbacks or hardening that nobody asked for.",
+        "source": "request; AGENTS.md:49-50",
+        "quoteFound": false,
+        "why": "`git diff 9e155973c784 --numstat -- src scripts ui` gives 183 added and 87 deleted lines (270 in all, mostly additions), well over the ~120 budget. The change adds things the request never asked for: the new `src/router/retired.ts`, scoped validation in `RuntimeCatalog.apply`, an `unavailable` report in the routing and catalog snapshots, a `console.warn` in `app.ts` and in the `RuntimePolicy` constructor, and two new blocks on `ui/pages/Setup.tsx`. It also drops the operator-policy reference check from `RuntimeCatalog.remove`. Item 4 of the request only asks that old records still render and resume and that routing does not fail. No comment, doc or test says the reporting or UI was meant to be in scope, while the request's budget and AGENTS.md ask for the opposite.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "unrated",
+        "harmWhy": ""
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "`docs/OPERATIONS.md` links to `#providers-1` instead of `#providers` for the LAN llama.cpp provider example",
+      "file": "docs/OPERATIONS.md",
+      "line": 119,
+      "failureScenario": "A reader following the `[GUIDE](GUIDE.md#providers-1)` link in `docs/OPERATIONS.md` for configuring a matching authenticated LAN llama.cpp provider is taken to the second `## Providers` heading at `docs/GUIDE.md:1058` (which has no LAN llama.cpp or `REMOTE_API_KEY` example) instead of the first `### Providers` heading (`#providers`) at `docs/GUIDE.md:472` where the LAN llama.cpp example was added.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "[GUIDE](GUIDE.md#providers-1), using that key for authenticated health checks. Up/down update",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "`limitless local` crashes with Invalid URL for an IPv6 or URI-form remote_host",
+      "file": "src/cli/local.ts",
+      "line": 93,
+      "failureScenario": "The owner sets `[local].remote_host = \"fe80::1\"` (ssh accepts bare IPv6 addresses) or `ssh://user@host:2222`. `new URL(`http://${host}:8080`)` throws TypeError: Invalid URL before any SSH or health step, so `local up|down|status` aborts with an uncaught error instead of a report. Before the change the host was only interpolated into a URL that the probe fetched inside try/catch, which returned 'unreachable'.",
+      "consequence": "crash",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const origin = new URL(`http://${host}:8080`).origin;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Adding a runtime model with the ID of a retired target in routing_cells skips validation and crashes the next daemon startup",
+      "file": "src/router/runtime-catalog.ts",
+      "line": 56,
+      "failureScenario": "A database has a persisted operator cell in routing_cells referencing a retired model with an explicit effort (for example `triage.default = [\"omlx/custom@high\"]`). After startup strips that retired target from in-memory `RuntimePolicy.operator`, the operator re-adds `omlx/custom` via `POST /api/catalog/models` (or Setup discovery's Add form, where `supportedEfforts` defaults to `[]`) without `\"high\"`. Because `add()` runs while `id` is absent from `this.models` and checks `this.routing.snapshot().layers.operator` rather than `store.routingCells()`, `filterRetiredTargets(groups, this.models, this.providers)` drops `id`, `affected()` returns `[]`, and the incompatible model is persisted to `runtime_models`. On the next daemon restart or deploy, `Factory` loads `runtime_models` into `this.models` before constructing `RuntimePolicy`, so `RuntimePolicy` treats `omlx/custom@high` as live and throws `Unsupported effort \"high\"` during startup. Even when the added model is compatible, `apply()` mutates `this.models` in place without rebuilding `RuntimePolicy.operator`, clearing `unavailable()` while leaving live routing without the target until restart.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "// Only references valid before this edit can be newly invalidated by it.\n    const affected = (role: string, groups: string[]) =>\n      filterRetiredTargets(groups, this.models, this.providers).flatMap((group) =>\n        group.split(\"|\").filter((ref) => {\n          if (parseTarget(ref).modelId !== id) return false;\n          try {\n            validatePolicy({ [role]: { default: [ref] } }, this.models, this.providers);\n            return true;\n          } catch {\n            return false;\n          }\n        }),\n      );",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Rewritten secrets paragraph still says TYPESAFE_API_KEY is read only from the file",
+      "file": "docs/GUIDE.md",
+      "line": 157,
+      "failureScenario": "loadConfig resolves every catalog provider key, including TYPESAFE_API_KEY, OPENROUTER_API_KEY and OMLX_API_KEY, as `fileSecrets[key] || process.env[key]`. So TYPESAFE_API_KEY is read from the environment when the file lacks it, and the environment does not override the file for provider keys. The edited paragraph keeps the incorrect 'read only from the file' claim next to the new, correct sentence about config-defined keys.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "pre_existing",
+      "evidence": "`TYPESAFE_API_KEY`, which is read only from the file. Config-defined provider keys\nuse the file first, then the environment.",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "was there before this change",
+      "withheldAs": "pre_existing"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The generated unit's default llama-server path no longer matches where OPERATIONS says the binary lives",
+      "file": "src/cli/local.ts",
+      "line": 34,
+      "failureScenario": "OPERATIONS still says the remote binary is a copy in `~/.local/share/limitless/llama-bin/`, but the default for a generated unit is now `/usr/local/bin/llama-server`. On a fresh host set up as documented, with only remote_model_path configured, `local up` writes a unit whose ExecStart points at a missing binary. Because the unit is Type=simple, `enable --now` can still return 0, so the CLI reports the service as 'active' with the endpoint 'unreachable' and no hint of the cause.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "binary = \"/usr/local/bin/llama-server\",",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "`manageLocal` builds a credentialed fallback probe URL when `remote_host` uses `user@host`, failing health checks and provider enablement",
+      "file": "src/cli/local.ts",
+      "line": 124,
+      "failureScenario": "An operator configures `[local].remote_host = \"ubuntu@example.com\"` (an SSH destination with a username) and either has no matching `[[providers]]` entry yet or configures the matching provider without optional `health_url`. Line 93 parses `new URL(\"http://ubuntu@example.com:8080\").origin` to `\"http://example.com:8080\"`, matching the provider, but line 124 falls back to `http://${host}:8080/v1/models` (`\"http://ubuntu@example.com:8080/v1/models\"`) using raw `host` instead of `origin`. WhatWG `fetch()` throws a `TypeError` on URLs with embedded credentials, which `probe` catches and turns into `false`, so `limitless local status` and `limitless local up` always report `endpoint unreachable` and `local up` skips `setEnabled(remoteProvider.id, true)`.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const remoteUrl = remoteProvider?.healthUrl ?? `http://${host}:8080/v1/models`;\n  report.remote = {\n    service: remoteService,\n    endpoint:\n      action === \"down\" || (action === \"up\" && remoteService !== \"active\")\n        ? \"unreachable\"\n        : await healthy(remoteUrl, remoteProvider?.id),\n  };",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "`limitless routing reset --all` silently skips persisted operator cells whose targets are all retired",
+      "file": "src/cli/routing.ts",
+      "line": 57,
+      "failureScenario": "A database contains an operator routing cell in `routing_cells` whose targets are all retired (for example `chat.default` naming only the removed model). `RuntimePolicy` filters `groups` to `[]` and omits the cell from `this.operator` (`snapshot().layers.operator`), while keeping the row in `routing_cells` and reporting it in `unavailable` and startup warnings. When the operator runs `limitless routing reset --all`, `routingCommand` iterates only `routing.layers.operator`, sends no `DELETE` for that cell, prints `Routing reset: all operator overrides`, and leaves the stale row in `routing_cells`.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const routing = await api<Snapshot>(\"/api/routing\");\n      for (const [role, cells] of Object.entries(routing.layers.operator) as [\n        Role,\n        Record<string, string[]>,\n      ][])\n        for (const cell of Object.keys(cells)) await api(cellPath(`${role}.${cell}`), { method: \"DELETE\" });\n      if (routing.operatorPrefer !== null) await api(\"/api/routing/prefer\", { method: \"DELETE\" });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Startup treats any prefer entry that is not a provider id as a retired reference, drops it and reports a false reason",
+      "file": "src/router/runtime-policy.ts",
+      "line": 36,
+      "failureScenario": "A database written by an older release has `routing.prefer = [\"codex/sol\"]`, a model id where a provider id belongs. The previous code refused startup with the actionable message 'is a model ID, not a provider; prefer takes provider IDs (use \"codex\")'; the test for that was deleted. Now `retiredReason(id, providers)` flags anything that is not a provider id. The entry is silently filtered, and the warning and `/api/routing` `unavailable` say 'retired reference: codex/sol is not in the catalog', which is false because codex/sol is a live catalog model. The same generic path replaces the removed-models explanation (for example the owner-decision reason for claude/fable) for stored cells with 'not in the catalog'.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "this.operatorPrefer = validatePrefer(\n        this.operatorPrefer.filter((id) => !retiredReason(id, providers)),\n        this.models,\n        this.providers,\n      );",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F10",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Setup UI displays the unavailable warning for an all-retired operator cell with no Reset button or card to clear it",
+      "file": "ui/pages/Setup.tsx",
+      "line": 352,
+      "failureScenario": "When a persisted `routing_cells` entry contains only retired targets (such as `chat.default` or `chat.small` pinned to the removed model), `Setup.tsx` renders the new `routing()?.unavailable` warning naming that cell (`no override; falling back to code/evals policy`). Because `RuntimePolicy` omitted the empty filtered cell from `this.operator`, `value()?.layer` is `\"code\"` or `\"evals\"` rather than `\"operator\"` (and for a non-default cell like `chat.small` with no code/evals entry, no cell card is rendered at all), so `Reset to recommended` is hidden and the operator cannot clear the stale override directly in the UI.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "<Show when={value()?.layer === \"operator\"}>\n                            <button\n                              type=\"button\"\n                              class=\"btn btn-sm\"\n                              disabled={busy()[key]}\n                              onClick={() => void save(role, cell, true)}\n                            >\n                              Reset to recommended\n                            </button>\n                          </Show>",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F11",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Runtime models on a retired provider remain selectable in chain pickers and show an always-failing Edit form in Setup",
+      "file": "ui/pages/Setup.tsx",
+      "line": 586,
+      "failureScenario": "When `runtime_models` contains a model whose provider was removed, `Factory` now retains it in `this.models` and `GET /api/catalog` marks it with `unavailable`. In `Setup.tsx`, the model card still renders an `Edit model` button whose `PATCH /api/catalog/models/:id` submission unconditionally fails in `runtimeModel()` with `400 unknown provider`, and both `Setup.tsx` (line 315) and `RunModelPicker.tsx` (line 70) pass `catalog.models` unfiltered into `ChainPicker`, offering the unavailable model as a normal dropdown option that fails with `400` when saved.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "<Show when={model()?.source === \"runtime\"}>\n                    <div class=\"setup-controls\">\n                      <button\n                        type=\"button\"\n                        class=\"btn\"\n                        onClick={() => setForms((old) => ({ ...old, [id]: true }))}\n                      >\n                        Edit model\n                      </button>",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

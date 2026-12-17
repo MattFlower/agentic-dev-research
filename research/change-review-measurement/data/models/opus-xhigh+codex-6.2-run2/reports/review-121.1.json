@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a27b4245e7-3ecd-f",
+  "worktree": "~/tempest/change-review-eval/models/opus-xhigh+codex-6.2-run2/work/review-121.1/repo",
+  "repository": "~/tempest/change-review-eval/models/opus-xhigh+codex-6.2-run2/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "c8bbdaf5405abcf238a3e12eb7bf0596abeec120",
+  "head": "f6892b43c215817e0fd103483d433a14184e442b",
+  "createdAtMs": 1797364523854,
+  "filesChanged": 3,
+  "additions": 66,
+  "deletions": 8,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I traced the new `headMoved` helper through the rerun preflight in `inspectCi` and `ciDecision`, and through every head check in `awaitCi`. I also checked the poller's `ciDecision` call, which passes no approved SHA and so keeps the strict rule; the shared inspection map; the idempotent `recordCiFailure` and atomic `claimCiRerun`; resume after a restart; and the new test against the fake clock, fake GitHub and the `observe` helpers. The new test reaches the classifier path, not an earlier guard: only the preflight reads `pulls/1`. Both cases fail without the change, because the first lagging read would block the entry. Biome passes on the three changed files. I did not run `bun test` or `tsc`, because the session was read-only, so whether the test passes is checked by reading the code only.",
+      "reported": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the rerun preflight through both consumers, the persisted rerun claim, and the land queue’s wake and timeout paths. The single-failure case preserves the rerun as requested, but multiple failing checks expose an ordering defect. I inspected the tests without running them because their fixtures write files.",
+      "reported": 2,
+      "model": "gpt-6.2-astra",
+      "effort": "medium"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 1,
+    "model": "gpt-6.2-astra",
+    "effort": "medium"
+  },
+  "checker": "Claude",
+  "request": "## Problem\nFollow-up to #448 / #449. After the landing queue pushes its own base merge, GitHub can briefly still report the approved head. #449 made every explicit head check in `awaitCi` (`src/land/queue.ts`) tolerate that lag, but one path still doesn't: when CI **fails** on the pushed merge and the transient-failure rerun preflight runs, `ciDecision` (`src/integrations/ci-classifier.ts:434`) returns `head_moved` for any head other than the pinned SHA, including the approved SHA, and `awaitCi` (`src/land/queue.ts:450`) treats `head_moved` as fatal. The entry then blocks with `head moved after approval` instead of waiting for GitHub to catch up and re-running the transient failure. A review reproduced it: failed CI on the pushed merge plus a lagging preflight read leaves the entry `blocked` where `waiting_ci` is expected.\n\nIt fails closed (it never merges), but a transient CI failure right after a base merge loses its one rerun.\n\n## Change\nLet the classifier's result distinguish \"the reported head is the approved SHA\" (lag: pending, no rerun requested yet) from \"some other head\" (blocks, as today), using the same rule as #449's `headMoved` helper. Keep one implementation of the rule.\n\n## Tests\n- Failed CI on the pushed merge with a lagging approved-head read stays `waiting_ci`, then reruns once when GitHub reports the pushed head.\n- A head that is neither still blocks with `head moved after approval`.\n- Each test fails without the change.\n\n## Budget\nSmall.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "A lagging preflight skips later failures that already require a fix",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 440,
+      "failureScenario": "The pushed commit has both a timed-out job and a deterministic build failure. If the timed-out job is inspected first and its preflight reports the approved SHA, the return exits the entire inspection before the build failure emits `ci.needs_fix`. The queue stays in `waiting_ci`. With the same checks in reverse order, the classifier has already marked the decision failed and the queue blocks immediately. Repeated lag can therefore make the queue report `CI did not finish` despite a known build failure.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (remote.head.sha !== snap.headRefOid) return false;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "Let the classifier's result distinguish \"the reported head is the approved SHA\" (lag: pending, no rerun requested yet) from \"some other head\" (blocks, as today)",
+        "source": "request",
+        "quoteFound": true,
+        "why": "The new `return false` at ci-classifier.ts:440 leaves the names loop before later checks call `needsFix`. With `failed` still false, `ciDecision` returns pending and awaitCi goes back to `ciWake`, until the deadline if the lag lasts. If the build failure comes first, `failed` is already true and the queue blocks with `CI failed`. So the result depends on check order, but the request explicitly asks for the lag result to be pending.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "limited",
+        "harmWhy": "Nothing merges wrongly and nothing fails silently: the failure was already recorded with outcome `failed`, so the next pass checks the head again once GitHub catches up, and at worst the queue blocks after the deadline with the visible but wrong reason `CI did not finish`; it also needs a timed-out job and a build failure on the same push, with the PR head still lagging after CI has finished."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "ask",
+      "severity": "major",
+      "title": "A branch reset to the approved commit is reported as a CI timeout",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 439,
+      "failureScenario": "Input: The approved SHA is aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa. The factory pushes bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb, and the poller records a transient CI failure on that head. Before the rerun preflight, the branch is reset to the approved SHA and stays there.\nsrc/land/queue.ts:645 uses the saved failure on the pushed SHA. src/integrations/ci-classifier.ts:436 reads the live PR head. At lines 439–440 the approved SHA produces false even for a genuine reset, so ciDecision returns pending at lines 511–519. Once subsequent observations also report the approved SHA, src/land/queue.ts:394 still exempts it, line 426 skips inspection, and line 505 eventually throws 'CI did not finish'.\nThe queue waits until its deadline, one hour by default, and records the wrong block reason. The previous REST preflight reported the head movement immediately. No rerun or merge occurs on the wrong commit.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "",
+      "rule": "",
+      "security": true,
+      "focused": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "Let the classifier's result distinguish \"the reported head is the approved SHA\" (lag: pending, no rerun requested yet) from \"some other head\" (blocks, as today), using the same rule as #449's `headMoved` helper.",
+        "source": "request",
+        "quoteFound": true,
+        "why": "Before the change, a preflight read of the approved SHA returned `head_moved` and blocked at once. Now `headMoved` exempts the approved SHA and line 440 returns false (pending). Later loops pass `unexpectedHead` (queue.ts:394/400/405), skip inspection because `seen.head !== sha` (queue.ts:426), and reach `CI did not finish` at the deadline (queue.ts:505). A real reset to the approved SHA can't be told apart from lag, and the request asks for exactly this rule.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "limited",
+        "harmWhy": "Nobody resets the branch to the approved commit in ordinary use, and when it happens queue.ts:426 still refuses to inspect or merge any head but the pushed SHA, so the cost is up to an hour's wait and the block reason `CI did not finish` instead of `head moved after approval`."
+      }
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The unrelated-head test gives real Git cleanup only one second to finish",
+      "file": "test/land-queue.test.ts",
+      "line": 1046,
+      "failureScenario": "When the preflight detects the unrelated head, `land()` awaits `discard()` before `process()` records the blocked state. That cleanup runs real Git worktree removal. On a loaded worker, cleanup taking over one second makes `waitWithoutClock` fail even though the queue detected the head change immediately and records the expected reason once cleanup finishes.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "await waitWithoutClock(() => store.getLandEntry(entry.id)?.state === \"blocked\");",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

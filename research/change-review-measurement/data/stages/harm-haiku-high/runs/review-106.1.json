@@ -1,0 +1,35 @@
+{
+  "report": "review-106.1",
+  "case": "review-106",
+  "runs": [
+    {
+      "asked": [
+        "F13",
+        "F16",
+        "F17",
+        "F19",
+        "F20"
+      ],
+      "printed": "{\"duration_api_ms\":47156,\"stop_reason\":\"end_turn\",\"session_id\":\"6de22542-8dd8-408a-b090-ffe6033cc545\",\"total_cost_usd\":0.01681714,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":56575,\"cache_read_input_tokens\":71274,\"output_tokens\":9578,\"output_tokens_details\":{\"thinking_tokens\":8664},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":56575,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":8464,\"cache_read_input_tokens\":59226,\"cache_creation_input_tokens\":9397,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":9397},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":4,\"outputTokens\":9578,\"cacheReadInputTokens\":71274,\"cacheCreationInputTokens\":56575,\"webSearchRequests\":0,\"costUSD\":0.01681714,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":8664,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":56575,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F13\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A registered multiline credential that spans the end of stdout and the start of stderr is rebuilt exactly by the inserted newline and stored in the gate result and events, which needs a value split across the stream boundary.\\\"},{\\\"key\\\":\\\"F16\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"This is the same join defect as F13 with no trailing newlines, so a credential split between stdout and stderr is reassembled whole and persisted in the result and event data.\\\"},{\\\"key\\\":\\\"F19\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A pre-change cached passing baseline that contains a credential is copied into new artifact and event rows, but the same unredacted value is already in the cache and read-time redaction covers registered values, so the change adds copies rather than a new channel.\\\"},{\\\"key\\\":\\\"F17\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Only a fragment of a credential, cut at the old tail boundary in legacy rows, escapes read-time redaction, and those rows were already served unredacted before this change.\\\"},{\\\"key\\\":\\\"F20\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A credential would have to sit in a JSON property name, which the factory's fixed gate and event shapes never produce, and HTTP responses were not redacted at all before this change.\\\"}]}\",\"ttft_ms\":3984,\"type\":\"result\",\"duration_ms\":47290,\"uuid\":\"6273449a-c47d-4e05-9463-f14c643808cc\",\"ttft_stream_ms\":739,\"time_to_request_ms\":42,\"first_content_frame_ms\":739,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 48343,
+      "cost": {
+        "usd": 0.01681714,
+        "inputTokens": 4,
+        "outputTokens": 9578,
+        "cacheReadTokens": 71274,
+        "cacheWriteTokens": 56575,
+        "models": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F13": "serious",
+    "F16": "serious",
+    "F17": "limited",
+    "F19": "limited",
+    "F20": "limited"
+  }
+}

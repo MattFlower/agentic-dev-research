@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2446099e0-120e5-e",
+  "worktree": "~/tempest/change-review-eval/arms/codex-codex/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "50026f566eb845d2475761350e40b0f40a4edb99",
+  "head": "adc4db13e0d2041a7fd95054bf5800d798d4b6b2",
+  "createdAtMs": 1796443511264,
+  "filesChanged": 3,
+  "additions": 66,
+  "deletions": 8,
+  "reviewers": [
+    {
+      "agent": "Codex 1",
+      "summary": "I traced the rerun preflight through both classifier callers, the durable rerun claim, and the land queue tests. The single-failure path preserves the rerun until GitHub reports the pushed head, but a mixed-failure result depends on check order. I reviewed the tests statically and did not execute them.",
+      "reported": 1
+    },
+    {
+      "agent": "Codex 2",
+      "summary": "I traced the rerun preflight through both classifier callers, the durable rerun claim, and the landing queue’s wake and restart paths. The single-transient-failure case preserves the rerun, but mixed failures can produce different verdicts depending on check order. I reviewed the tests statically because their fixtures write files.",
+      "reported": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "A lagging preflight skips later failing checks on the pinned commit",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 440,
+      "failureScenario": "The pushed commit has both a timed-out job and a compiler failure. If the classifier visits the timeout first and the preflight reports the approved SHA, it returns from the entire inspection before reaching the compiler failure. The queue stays in waiting_ci and can eventually report `CI did not finish` even though CI finished with a definitive failure. With the same checks in reverse order, the compiler failure sets the `failed` flag before the early return and the queue blocks immediately.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (remote.head.sha !== snap.headRefOid) return false;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The regression tests give an in-flight Git subprocess only one second to finish",
+      "file": "test/land-queue.test.ts",
+      "line": 1036,
+      "failureScenario": "When the test sees `waiting_ci`, the queue has already started its fallback `gh pr view` because the saved observation still names the approved SHA. The fake `gh` starts Bun and runs real Git to read the branch. Publishing the pinned failure does not interrupt that read. If it takes more than one second on a loaded runner, `waitWithoutClock` fails before the first REST preflight, even when the classifier is correct.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "await waitWithoutClock(\n      () => reads === 1 && (clock.pending > 1 || store.getLandEntry(entry.id)?.state === \"blocked\"),\n    );",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 2"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,60 @@
+review-044   real  required 1 | must-fix 1 shown 1 reported 1 || must fix 4 shown 10 (at nothing known 8) withheld 7
+review-045   real  required 1 | must-fix 1 shown 1 reported 1 || must fix 1 shown 5 (at nothing known 3) withheld 6
+review-046   real  required 1 | must-fix 0 shown 0 reported 0 || must fix 0 shown 7 (at nothing known 7) withheld 11
+review-050   real  required 2 | must-fix 2 shown 2 reported 2 || must fix 1 shown 4 (at nothing known 2) withheld 3
+review-051   real  required 1 | must-fix 1 shown 1 reported 1 || must fix 2 shown 4 (at nothing known 2) withheld 8
+review-052   real  required 4 | must-fix 1 shown 2 reported 4 || must fix 3 shown 9 (at nothing known 7) withheld 20
+review-053   real  required 2 | must-fix 1 shown 1 reported 1 || must fix 4 shown 12 (at nothing known 11) withheld 21
+review-054   real  required 2 | must-fix 0 shown 1 reported 2 || must fix 5 shown 11 (at nothing known 9) withheld 22
+review-056   real  required 1 | must-fix 0 shown 1 reported 1 || must fix 2 shown 9 (at nothing known 8) withheld 10
+review-057   real  required 1 | must-fix 0 shown 0 reported 0 || must fix 0 shown 6 (at nothing known 6) withheld 15
+review-058   real  required 4 | must-fix 1 shown 2 reported 3 || must fix 2 shown 9 (at nothing known 5) withheld 17
+review-069   real  required 2 | must-fix 1 shown 1 reported 2 || must fix 4 shown 9 (at nothing known 4) withheld 12
+review-070   real  required 2 | must-fix 1 shown 2 reported 2 || must fix 3 shown 8 (at nothing known 5) withheld 12
+review-071   real  required 1 | must-fix 0 shown 0 reported 1 || must fix 2 shown 8 (at nothing known 8) withheld 16
+review-072   real  required 1 | must-fix 0 shown 0 reported 0 || must fix 1 shown 6 (at nothing known 6) withheld 24
+review-073   real  required 1 | must-fix 0 shown 0 reported 0 || must fix 2 shown 8 (at nothing known 8) withheld 22
+review-076   real  required 1 | must-fix 0 shown 0 reported 0 || must fix 0 shown 5 (at nothing known 4) withheld 7
+review-077   real  required 2 | must-fix 0 shown 0 reported 1 || must fix 0 shown 5 (at nothing known 5) withheld 7
+review-078   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 5 (at nothing known 5) withheld 6
+review-079   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 0 (at nothing known 0) withheld 0
+review-080   real  required 1 | must-fix 0 shown 0 reported 1 || must fix 0 shown 0 (at nothing known 0) withheld 5
+review-082   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 1 shown 2 (at nothing known 2) withheld 4
+review-087   real  required 1 | must-fix 0 shown 0 reported 0 || must fix 0 shown 1 (at nothing known 1) withheld 7
+review-088   real  required 1 | must-fix 0 shown 1 reported 1 || must fix 0 shown 1 (at nothing known 0) withheld 8
+review-093   real  required 1 | must-fix 1 shown 1 reported 1 || must fix 1 shown 8 (at nothing known 4) withheld 3
+review-096   real  required 1 | must-fix 0 shown 0 reported 1 || must fix 0 shown 0 (at nothing known 0) withheld 9
+review-097   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 1 (at nothing known 1) withheld 4
+review-098   real  required 3 | must-fix 1 shown 2 reported 3 || must fix 1 shown 7 (at nothing known 4) withheld 10
+review-099   real  required 1 | must-fix 0 shown 0 reported 0 || must fix 1 shown 6 (at nothing known 6) withheld 14
+review-100   real  required 1 | must-fix 0 shown 0 reported 1 || must fix 0 shown 5 (at nothing known 5) withheld 15
+review-101   real  required 1 | must-fix 0 shown 1 reported 1 || must fix 1 shown 6 (at nothing known 4) withheld 3
+review-103   real  required 2 | must-fix 0 shown 0 reported 0 || must fix 1 shown 6 (at nothing known 6) withheld 7
+review-104   real  required 2 | must-fix 0 shown 1 reported 2 || must fix 2 shown 8 (at nothing known 6) withheld 6
+review-105   real  required 2 | must-fix 1 shown 1 reported 1 || must fix 2 shown 9 (at nothing known 8) withheld 8
+review-106   real  required 2 | must-fix 0 shown 0 reported 2 || must fix 2 shown 8 (at nothing known 8) withheld 9
+review-109   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 1 (at nothing known 1) withheld 0
+review-110   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 0 (at nothing known 0) withheld 3
+review-111   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 1 (at nothing known 1) withheld 1
+review-113   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 0 (at nothing known 0) withheld 2
+review-115   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 3 (at nothing known 3) withheld 2
+review-116   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 1 (at nothing known 1) withheld 2
+review-117   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 0 (at nothing known 0) withheld 1
+review-119   real  required 1 | must-fix 0 shown 0 reported 1 || must fix 0 shown 5 (at nothing known 5) withheld 10
+review-120   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 0 (at nothing known 0) withheld 2
+review-121   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 1 (at nothing known 1) withheld 0
+review-122   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 0 (at nothing known 0) withheld 0
+review-125   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 2 shown 2 (at nothing known 2) withheld 0
+review-127   real  required 1 | must-fix 0 shown 0 reported 1 || must fix 0 shown 3 (at nothing known 3) withheld 6
+review-128   clean required 0 | must-fix 0 shown 0 reported 0 || must fix 0 shown 2 (at nothing known 2) withheld 4
+
+Changes with known defects: 33 reviews
+  Required defects under Must fix:   13/51 (25%)
+  Required defects shown at all:     22/51 (43%)
+  Required defects reported at all:  38/51 (75%)
+  Shown, at no known defect:         5.1 per review (168 in 33)
+Clean changes: 16 reviews
+  Reviews with a Must fix:           2/16 (12%)
+  Findings shown:                    1.2 per review (19 in 16)
+  Findings withheld:                 1.9 per review (31 in 16)
+Same severity for the same defect across repeats: n/a

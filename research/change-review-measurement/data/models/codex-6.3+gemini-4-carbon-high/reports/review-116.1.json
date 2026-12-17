@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26d43609e-f48f-9",
+  "worktree": "~/tempest/change-review-eval/models/codex-6.3+gemini-4-carbon-high/work/review-116.1/repo",
+  "repository": "~/tempest/change-review-eval/models/codex-6.3+gemini-4-carbon-high/work/review-116.1/repo",
+  "baseName": "main",
+  "base": "a8a2379ecabc23f6ec77b95a1bbcac867fa56c94",
+  "head": "ada322e0da3344aaf64088cdf460068b644ca9cb",
+  "createdAtMs": 1797130284676,
+  "filesChanged": 1,
+  "additions": 11,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Codex",
+      "summary": "I traced the release file through fixture setup, both shutdown tests, restart, gate execution and queue cleanup. The release prevents the original premature completion, but one test still relies on a fixed observation window to detect failed interruption. I did not run the tests or mutate stop() because the review is read-only.",
+      "reported": 1,
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed the diff in test/land-queue.test.ts against the request, repository rules, and every land-queue test case, and traced gate execution, signal cancellation, and process cleanup through src/land/queue.ts, src/gates/run.ts, src/gates/slots.ts, src/harness/sandbox.ts, and src/util/proc.ts. Verified formatting and TypeScript types statically against biome.json and tsconfig.json; could not execute tests, typecheck, or the linter because the review shell disallow running builds or tests.",
+      "reported": 3,
+      "model": "gemini-4-carbon-high"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "checker": "Claude",
+  "request": "## Problem\nTwo tests in `test/land-queue.test.ts` fail intermittently on Linux CI with one extra entry in the fake gate's log right after the queue stops:\n- \"stopping mid-check leaves a later entry unstarted\" (PR #433's CI, 2026-10-08), `expect(gateLog()).toEqual([\"start\"])` at line 581;\n- \"a restart during checking re-runs the checks from the start\" (PR #439's CI, run 37886446828, 2026-10-09), the same assertion at line 647.\n\nThe fake land check is `echo start >> gates.log; sleep 0.3; echo end >> gates.log` (line 76). Both tests wait until \"start\" appears, call `stop()`, and assert the log is still `[\"start\"]`, so they assume `stop()` interrupts the check within 0.3 s of the poll that saw \"start\". On a loaded runner the poll interval plus stop latency can exceed that, the check writes \"end\", and the assertion fails. This is a timing assumption in the test, not a land-queue defect: the tests' later assertions show a stopped check is re-run from the start.\n\n## Change\nMake the fake check wait for an explicit release instead of a fixed sleep: for example `echo start >> gates.log; while [ ! -e release ]; do sleep 0.05; done; echo end >> gates.log`, with the tests that need checks to finish creating the release file (immediately, or at the point they currently rely on the sleep). The two stop tests keep the check unreleased until after `stop()`, so \"end\" can only appear if `stop()` failed to interrupt it. Keep each test's other assertions as they are.\n\n## Tests\n- The two tests pass, and fail if `stop()` stops interrupting a running check (check by temporarily making `stop()` wait for the check to finish).\n- The other land-queue tests still pass with the release mechanism, without longer timeouts.\n\n## Budget\nTest-only, about 30 lines.\n\n## Out of scope\n- Changing the land queue's stop or resume behavior.\n- Raising timeouts or retrying tests.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "Fake land check keeps the fixed 0.3 s sleep instead of replacing it with explicit release synchronization",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "The request explicitly asks to make the fake check wait for an explicit release instead of a fixed sleep, with tests creating the release file immediately or at the point they currently rely on the sleep. Line 80 keeps `sleep 0.3;` inside `.limitless.toml` and line 77 pre-creates `gateReleasePath()` in `beforeEach` for all non-stop tests without holding and releasing in the tests that rely on the check staying in flight. Consequently, every check across ~25 gate-running tests still sleeps a fixed 300 ms, and tests such as \"a push to the PR after approval blocks the entry and merges nothing\" (lines 576-580, where `q.request()` races five sequential `git` subprocesses in `pushBranch()`) and \"two queues on one database never run two checks for the same repository\" (lines 726-745) still rely on a 0.3 s wall-clock race window that fails or loses overlap detection on a loaded CI runner.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "// Keep the overlap window even when the release file already exists.\n  // Most tests release checks immediately; stop tests hold them until shutdown.\n  writeFileSync(gateReleasePath(), \"\");\n  writeFileSync(\n    join(seed, \".limitless.toml\"),\n    `[gates]\\nchecks = [{ name = \"land\", run = \"echo start >> '${gateLogPath()}'; sleep 0.3; while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'\" }]\\n`,\n  );",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "// Keep the overlap window even when the release file already exists.",
+        "source": "test/land-queue.test.ts:75",
+        "quoteFound": true,
+        "why": "The change rewrote the fake check on line 80 as `sleep 0.3; while [ ! -e release ]…` and creates the release file for every test in beforeEach (line 77), so every check still sleeps a fixed 300 ms. The request asked for a release wait \"instead of a fixed sleep\", but the comment the change added at line 75 says the sleep was kept on purpose to preserve the overlap window that tests such as \"two queues on one database…\" depend on, so removing it is the author's call.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "limited",
+        "harmWhy": "Only the test file changes and the kept 0.3 s sleep runs in every land-queue test, so the worst outcome is a slower suite and the same wall-clock race window as before, which can make a test flaky on a loaded CI runner; nothing is lost, leaked or skipped silently, and a flaky failure is visible and can be re-run."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Stop test adds a fixed 800 ms wall-clock sleep to detect an unstopped check",
+      "file": "test/land-queue.test.ts",
+      "line": 688,
+      "failureScenario": "In \"stopping mid-check leaves a later entry unstarted\", lines 687-688 write `gateReleasePath()` after `await q.stop()` and call `await Bun.sleep(800)` so a check subprocess that survived `q.stop()` without blocking it can finish `sleep 0.3` and `sleep 0.05` and write \"end\" before `expect(gateLog()).toEqual([\"start\"])` at line 692. Every passing run unconditionally stalls for 800 ms of real time, and if `q.stop()` regresses to leave the check running on a heavily loaded CI runner where the shell is delayed past 800 ms, `Bun.sleep(800)` finishes before \"end\" is logged and the test falsely passes.",
+      "consequence": "test_gap",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "writeFileSync(gateReleasePath(), \"\");\n  await Bun.sleep(800);\n  expect(store.getLandEntry(1)?.state).toBe(\"checking\");\n  for (let i = 0; i < 20; i++) await settleIdle();\n  expect(store.getLandEntry(2)?.state).toBe(\"queued\");\n  expect(gateLog()).toEqual([\"start\"]);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Unbounded release poll loop without afterEach release hangs teardown and leaks an infinite detached shell on failure or interruption",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "Lines 672 and 748 delete `gateReleasePath()`, line 80 polls `while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done` with no iteration bound inside a `detached: true` (`setsid()`) `/bin/sh` child whose timeout is only a JS `setTimeout` in the parent `bun` process (`src/util/proc.ts` lines 373 and 452), and `afterEach` (lines 88-96) calls `await q.stop()` before restoring `gateReleasePath()`. If `stop()` fails to interrupt a check (the regression these two tests target, as well as the request's manual verification step) or `bun test` is interrupted with Ctrl-C or killed mid-test, `afterEach` hangs for another 30 s and aborts before resetting `queues`, `gateSlots`, `PATH`, `store`, and `root` (cascading timeouts across all later tests in the file), and after `bun test` exits the detached `/bin/sh` process loops forever on the shared machine because `[ ! -e ... ]` produces no pipe output and remains true even after `root` is removed.",
+      "consequence": "crash",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "writeFileSync(\n    join(seed, \".limitless.toml\"),\n    `[gates]\\nchecks = [{ name = \"land\", run = \"echo start >> '${gateLogPath()}'; sleep 0.3; while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'\" }]\\n`,\n  );",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

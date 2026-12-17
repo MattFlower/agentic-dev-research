@@ -1,0 +1,72 @@
+{
+  "report": "review-057.1",
+  "case": "review-057",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":35946,\"stop_reason\":\"end_turn\",\"session_id\":\"c6493824-9036-4cc8-af32-3ca5304a9d57\",\"total_cost_usd\":0.3837682,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":78221,\"cache_read_input_tokens\":198482,\"output_tokens\":5102,\"output_tokens_details\":{\"thinking_tokens\":3013},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":78221,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":3575,\"cache_read_input_tokens\":72541,\"cache_creation_input_tokens\":20027,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":20027},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":8,\"outputTokens\":5102,\"cacheReadInputTokens\":198482,\"cacheCreationInputTokens\":78221,\"webSearchRequests\":0,\"costUSD\":0.3837682,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":3013,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":78221,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`discovery()` returns empty difference arrays when `served` is null and `main.ts` prints them as `none` without checking `served`, although `catalog list` prints `inconclusive` for the same state and the new GUIDE text calls a malformed probe inconclusive.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`modelBlocks` is keyed by catalog ID and `RuntimeCatalog.apply` never clears it, so a rejection or cooldown earned by the old backend name also skips the replacement, which is wrong without relying on any passage.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"`PATCH` and `DELETE` work only on runtime-added models; code and config entries stay read-only.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request only limits which entries PATCH may edit and never says it must be able to unset an optional field, so a merge-style PATCH is acceptable and clearing a default effort can be done by deleting and re-adding the entry.\\\",\\n      \\\"why\\\": \\\"`patch()` spreads the new fields over the old definition and the schema makes `effort` an optional enum, so omitting it keeps the old value and nothing in the request or GUIDE promises a way to clear it.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`servedIds` keeps any ID that is non-empty after trimming, including embedded newlines, and both CLI paths print it verbatim, a defect in output handling that rests on no passage.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`catalog.ts` requires the price flags but checks only for `undefined`, then `Number()` turns empty or blank strings into 0, which the nonnegative price schema accepts, defeating the code's own requirement.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"A malformed 200 response records null, which yields two empty arrays that `limitless providers` prints as `none`, indistinguishable from a verified match and inconsistent with `catalog list`.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`recordDiscovery` compares order-sensitive JSON while `notServed` only tests membership, so a reorder alone calls `invalidateRouting` and restarts queued admissions.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`probeProvider` checks `enabled` before awaiting `res.json()` and has no generation check afterwards, so a delayed older probe can overwrite the newer served list after a disable and re-enable.\\\"\\n    }\\n  ]\\n}\",\"ttft_ms\":4417,\"type\":\"result\",\"duration_ms\":37288,\"uuid\":\"0ea9e00b-c4cc-4829-9d19-d0e9d6ef0dbf\",\"ttft_stream_ms\":467,\"time_to_request_ms\":51,\"first_content_frame_ms\":467,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 39680,
+      "cost": {
+        "usd": 0.3837682,
+        "inputTokens": 8,
+        "outputTokens": 5102,
+        "cacheReadTokens": 198482,
+        "cacheWriteTokens": 78221,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F15",
+        "F16"
+      ],
+      "printed": "{\"duration_api_ms\":58108,\"stop_reason\":\"end_turn\",\"session_id\":\"8ae1c975-b911-40a8-89df-1879b4e3694a\",\"total_cost_usd\":0.5408787,\"usage\":{\"input_tokens\":12,\"cache_creation_input_tokens\":104201,\"cache_read_input_tokens\":402707,\"output_tokens\":8378,\"output_tokens_details\":{\"thinking_tokens\":5489},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":104201,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1327,\"cache_read_input_tokens\":108560,\"cache_creation_input_tokens\":7688,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":7688},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":12,\"outputTokens\":8378,\"cacheReadInputTokens\":402707,\"cacheCreationInputTokens\":104201,\"webSearchRequests\":0,\"costUSD\":0.5408787,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":5489,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":104201,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":9,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"I've traced all six findings against the diff, request and docs, and I'm now writing up the verdicts.\\n\\n{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F9\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`patch` validates only the merged effective policy (runtime-catalog.ts:928-932 in the diff view), so a shadowed eval cell can be left with an unsupported effort that a reset exposes and that startup's separate `readPolicy` check rejects.\\\"},\\n{\\\"key\\\":\\\"F10\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"`DELETE` refuses while an operator policy cell names the model, and the error names those cells.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"Only operator cells block deletion, and a stale reference in the reviewed `routing/policy.json` is left to the documented strict startup validation, as a retired id would be.\\\",\\\"why\\\":\\\"`remove` checks only `store.routingCells()`, exactly as worded, while `readPolicy` at startup does reject an eval cell naming the deleted model.\\\"},\\n{\\\"key\\\":\\\"F11\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The change's own text at docs/GUIDE.md:482 defines the effective catalog as including SQLite runtime additions, but the export instructions at line 1117 still promise that catalog and `providers export` reads only code and TOML.\\\"},\\n{\\\"key\\\":\\\"F12\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"The deploy smoke check reports a catalog model a reachable provider doesn't serve as a clear failure, naming the model and the served list.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"\\\\\\\"Reachable provider\\\\\\\" means one the daemon actually uses, so an operator-disabled provider, which the daemon neither probes nor routes to, is rightly left out of smoke.\\\",\\\"why\\\":\\\"`main` in scripts/smoke.ts drops providers with an enablement override of false before building `catalogChecks`, so no row is produced for them.\\\"},\\n{\\\"key\\\":\\\"F13\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"A stored run chain that names a deleted model is skipped with a reason, like a retired id.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"The skip applies when an existing run's stored chain is routed, whereas retry creates a new run that is validated and rejects a deleted id just as it already rejects a retired one.\\\",\\\"why\\\":\\\"`retryRun` passes `run.models` to `createRun`, whose `validateRunModels` throws on unknown or retired ids before the router's skip logic is reached.\\\"},\\n{\\\"key\\\":\\\"F15\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"Persist it in SQLite (additive migration), merge it into the Router's model map with no restart, and publish over SSE.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"The daemon only has to publish the event, and the only UI the request asks for is the provider-card warning, so a catalog table loaded on mount is acceptable.\\\",\\\"why\\\":\\\"The change publishes `{kind:\\\\\\\"catalog\\\\\\\"}`, but ui/store.ts has no branch for it and Models.tsx fetches `/api/models` only in `onMount`.\\\"},\\n{\\\"key\\\":\\\"F16\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`discoversModels` itself sets out to exclude the openrouter.ai host but compares the hostname literally, so the equivalent `openrouter.ai.` spelling under another provider id passes the check.\\\"}\\n]}\",\"ttft_ms\":3111,\"type\":\"result\",\"duration_ms\":59545,\"uuid\":\"05cc9182-af8b-41ab-812a-65c61e3f3de9\",\"ttft_stream_ms\":447,\"time_to_request_ms\":56,\"first_content_frame_ms\":447,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 61557,
+      "cost": {
+        "usd": 0.5408787,
+        "inputTokens": 12,
+        "outputTokens": 8378,
+        "cacheReadTokens": 402707,
+        "cacheWriteTokens": 104201,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F10": "open",
+    "F11": "one",
+    "F12": "open",
+    "F13": "open",
+    "F15": "open",
+    "F16": "one",
+    "F2": "one",
+    "F3": "open",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "one",
+    "F8": "one",
+    "F9": "one"
+  }
+}

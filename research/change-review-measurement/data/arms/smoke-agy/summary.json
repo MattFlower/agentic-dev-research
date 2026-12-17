@@ -1,0 +1,34 @@
+{
+  "summary": {
+    "realReviews": 1,
+    "cleanReviews": 0,
+    "requiredDefects": 1,
+    "foundMustFix": 0,
+    "foundShown": 0,
+    "foundReported": 1,
+    "realShownUnmatched": 0,
+    "realShown": 0,
+    "cleanBlocked": 0,
+    "cleanMustFix": 0,
+    "cleanShown": 0,
+    "cleanWithheld": 0,
+    "halfReviews": 0,
+    "severityPairsAgreeing": 0,
+    "severityPairs": 0
+  },
+  "grades": [
+    {
+      "id": "review-080",
+      "clean": false,
+      "required": 1,
+      "foundMustFix": 0,
+      "foundShown": 0,
+      "foundReported": 1,
+      "mustFix": 0,
+      "shown": 0,
+      "shownUnmatched": 0,
+      "withheld": 4,
+      "reviewersFailed": 0
+    }
+  ]
+}

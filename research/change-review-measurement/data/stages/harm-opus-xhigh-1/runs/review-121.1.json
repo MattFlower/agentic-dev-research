@@ -1,0 +1,27 @@
+{
+  "report": "review-121.1",
+  "case": "review-121",
+  "runs": [
+    {
+      "asked": [
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":12818,\"stop_reason\":\"end_turn\",\"session_id\":\"a7878b60-6a43-465b-86ae-50223925162d\",\"total_cost_usd\":0.5098326000000001,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":55589,\"cache_read_input_tokens\":192543,\"output_tokens\":1329,\"output_tokens_details\":{\"thinking_tokens\":524},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":55589,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":541,\"cache_read_input_tokens\":63001,\"cache_creation_input_tokens\":4636,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4636},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":8,\"outputTokens\":1329,\"cacheReadInputTokens\":192543,\"cacheCreationInputTokens\":55589,\"webSearchRequests\":0,\"costUSD\":0.5098326000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":524,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":55589,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F2\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The land is never merged on the wrong commit: the exact-SHA check still blocks the rerun and the queue still stops with LandBlocked, so the damage is up to one wasted CI-wait window and a misleading 'CI did not finish' reason instead of 'head moved after approval'. It also needs the PR branch to be force-reset to exactly the approved SHA after the factory's push, while a timed-out check is being inspected.\\\"}]}\",\"ttft_ms\":1738,\"type\":\"result\",\"duration_ms\":14037,\"uuid\":\"50d6260c-55cc-4075-9ef9-c760a16328e0\",\"ttft_stream_ms\":694,\"time_to_request_ms\":57,\"first_content_frame_ms\":694,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 15071,
+      "cost": {
+        "usd": 0.5098326000000001,
+        "inputTokens": 8,
+        "outputTokens": 1329,
+        "cacheReadTokens": 192543,
+        "cacheWriteTokens": 55589,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F2": "limited"
+  }
+}

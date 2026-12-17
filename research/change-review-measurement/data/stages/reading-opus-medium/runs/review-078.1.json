@@ -1,0 +1,41 @@
+{
+  "report": "review-078.1",
+  "case": "review-078",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":32389,\"stop_reason\":\"end_turn\",\"session_id\":\"eb69abe3-49df-44a5-ba7d-08da81b6843f\",\"total_cost_usd\":0.5146404,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":53833,\"cache_read_input_tokens\":65302,\"output_tokens\":3545,\"output_tokens_details\":{\"thinking_tokens\":1878},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":53833,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1722,\"cache_read_input_tokens\":53254,\"cache_creation_input_tokens\":12627,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":12627},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":3545,\"cacheReadInputTokens\":65302,\"cacheCreationInputTokens\":53833,\"webSearchRequests\":0,\"costUSD\":0.5146404,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1878,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":53833,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"Explicit choices are refused up front, never silently skipped: `run --model role=…` and `retry --model`\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"Refusing up front means checking the pin against the catalog when the run is submitted. If the model's origin is changed afterwards, that is a later catalog event. The router then handles it by refusing the excluded model, with no fallback to it. The request does not ask for a second check of the pin after repository resolution.\\\",\\n      \\\"why\\\": \\\"The pin is checked before `await resolveRepo` in src/app.ts and the run is created after it with no second check. So the finding depends only on a catalog edit landing during that await, a case the request's 'up front' wording does not address.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"Fresh switch chains are filtered for origin, but a restored chain is used as saved. implement.ts:319-323 takes the first higher tier, and toTarget throws on it, so a CN tier ends the trial even though an allowed higher tier remains. The code is inconsistent with its own filtering of new chains.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The change passes the configured catalog into the explicit smoke checks, which put the resolved model ID unredacted into printed check names. AGENTS.md plainly requires redactCredentials on logged text, so no other reading applies.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The router's skipped model ID goes verbatim into the concierge error text. That text is stored as a chat message, published, and can be sent to a later model, with no redaction. AGENTS.md plainly requires redaction of errors, stored text and text sent to a model.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"In the eval runner, toTarget is called before the trial's try block. When it throws on an excluded model, the whole provider worker stops and every unfinished trial gets the same interruption reason. That is wrong by the code's own logic, because exclusions found during dispatch are recorded against only the affected trial.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"On resume, the saved chain is validated with resolveFor, which checks transport but not origin, and is reused without the origin filter applied to new chains. Escalation then stops at the excluded tier instead of going on to the eligible one. Fresh and resumed runs behave differently under the same policy.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"The skip reason in the run log and in `routing preview` reads `origin excluded (<origin>; baseOrigin=<baseOrigin>)`.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The sentence fixes how the skip reason is worded where the router records skips. For the engine's local filter of listed verifiers, the reason comes out only when 'exclusions leave no candidate' and the call fails. Dropping an excluded verifier while an allowed one remains does not have to be logged.\\\",\\n      \\\"why\\\": \\\"In engine.ts, the `exclusions` array is used only when `listed` comes out empty. Otherwise excluded verifier targets are dropped without a log line, so whether this is a defect depends on how the run-log sentence is read.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"The Router treats an excluded model as ineligible on every route\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"Eligibility is checked when a route picks a target. A retry inside the harness for an invocation already in flight, after the model was edited mid-request, is not a new route. Adding mid-flight re-checks would be hardening nobody asked for, which AGENTS.md says not to add.\\\",\\n      \\\"why\\\": \\\"concierge.ts:292 checks the origin once and then calls the harness. llm.ts retries a 422 inside its own loop using the captured target, so the finding depends on treating a harness-internal retry as a route.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":16237,\"type\":\"result\",\"duration_ms\":33390,\"uuid\":\"f6544444-c1b1-4a3e-bb70-9fcf3d00493b\",\"ttft_stream_ms\":763,\"time_to_request_ms\":50,\"first_content_frame_ms\":763,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 35845,
+      "cost": {
+        "usd": 0.5146404,
+        "inputTokens": 4,
+        "outputTokens": 3545,
+        "cacheReadTokens": 65302,
+        "cacheWriteTokens": 53833,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "open",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "open",
+    "F8": "open"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a243adb1cc-1866c-c",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-122.1/repo",
+  "baseName": "main",
+  "base": "3f5fa223862a6ed9705f0e2ba0bf80e2d9d14659",
+  "head": "5bf3a6509a269e685d343972bb8cd69b45ba22d3",
+  "createdAtMs": 1796431786444,
+  "filesChanged": 1,
+  "additions": 2,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the edited test at test/pipeline-shadow.test.ts:586-643 and the default timeout in test/pipeline-support.ts, which calls setDefaultTimeout(30_000). Bun's third test argument overrides that default for this one test. The body calls outcome() six times (2 + 1 + 1 + 2), so the comment's count of six full runs is correct. Each waitFor still has its own 20 s deadline. Other test files pass per-test timeouts the same way (for example `}, 30_000);`). I did not run the test, because plan mode allows only read-only actions, so I could not confirm the 17 s timing or the 35-pass result the request reports.",
+      "reported": 0
+    },
+    {
+      "agent": "Codex",
+      "summary": "The 60-second timeout applies only to the quota-headroom test and covers all six sequential pipeline runs. I verified the timeout placement, shared default, and land-gate command by inspection. I did not run the test or measure its runtime under parallel load.",
+      "reported": 0
+    }
+  ],
+  "findings": [],
+  "notes": []
+}

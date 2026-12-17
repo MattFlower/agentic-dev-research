@@ -1,0 +1,62 @@
+{
+  "report": "review-050.1",
+  "case": "review-050",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":307236,\"stop_reason\":\"end_turn\",\"session_id\":\"215815ad-ceb6-4d56-9dc0-545def2b9c8c\",\"total_cost_usd\":2.9455514000000003,\"usage\":{\"input_tokens\":18,\"cache_creation_input_tokens\":102547,\"cache_read_input_tokens\":666877,\"output_tokens\":29282,\"output_tokens_details\":{\"thinking_tokens\":24314},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":102547,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2601,\"cache_read_input_tokens\":108577,\"cache_creation_input_tokens\":6018,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":6018},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-fable-5-2\":{\"inputTokens\":18,\"outputTokens\":29282,\"cacheReadInputTokens\":666877,\"cacheCreationInputTokens\":102547,\"webSearchRequests\":0,\"costUSD\":2.9455514000000003,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":24314,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":102547,\"canonicalModel\":\"claude-fable-5-2\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":13,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`).\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"engine.ts:173 throws NeedsHumanError before the new block at 178-186, and the catch's deliver(ctx, false) reaches commitAll -> worktreeGit -> trustedEnv, which still throws 'Missing trusted Git paths' (logged only as 'Could not open draft PR'); this is the incident's needs_human run.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"docs/ARCHITECTURE.md:252 still says such worktrees 'must be recreated', which the new resume block makes false for a parked legacy run; the diff touches only engine.ts and the test, and nothing written says the doc should stay as it is.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The new call at engine.ts:184 runs raw `sh` git discovery, whose stderr (naming the `.git` target) is embedded by CommandError (proc.ts:262-272) and written unredacted by the older catch block (engine.ts:265-276, 327); before the change this input gave the fixed 'Missing trusted Git paths' message, and I did not run git to confirm its exact wording.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new line engine.ts:185 interpolates the full worktree path (LIMITLESS_HOME/work/<runId>) into ctx.log, which goes to store.addEvent and /api/runs/:id/events with no redactCredentials call; the request asks only for a log line and the test only matches 'recorded legacy worktree', so the path is not required.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`).\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new block keys only on ctx.state.worktreePath, which prepare first saves at engine.ts:449, so a run interrupted before that skips recording and createWorktree's reuse branch (repos.ts:299-301) throws 'Missing trusted Git paths'; same defect as F7.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"It finishes, with exactly one \\\\\\\"recorded legacy worktree\\\\\\\" log line.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"recordWorktree's writeFileSync and the ctx.log insert at engine.ts:184-185 are separate writes, so a hard kill between them leaves the sidecar without the event and the next resume skips the block; the window is a single promise continuation, and reordering would trade it for a duplicate or false log line.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"required_otherwise\\\",\\n      \\\"quote\\\": \\\"When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`).\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"Duplicate of F5: with phase 'prepare' and no saved worktreePath, engine.ts:178-180 skips recording, and prepare (engine.ts:388-389) -> createWorktree (repos.ts:299-301) -> trustedEnv (command.ts:46-48) throws before engine.ts:398 assigns the path.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"The resumed run gets no less trust than it had before the upgrade.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"engine.ts:181-184 records whatever admin and common dirs git reports from the previously writable checkout, trustedEnv (command.ts:60-64) validates only against that same tuple, and nothing in the pipeline compares the common dir with the run's repo cache; the request explicitly accepts trusting a legacy worktree as it stands.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":5528,\"type\":\"result\",\"duration_ms\":309358,\"uuid\":\"8f11953a-cced-44e7-be91-9006ee28bf45\",\"ttft_stream_ms\":2764,\"time_to_request_ms\":67,\"first_content_frame_ms\":2764,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 310371,
+      "cost": {
+        "usd": 2.9455514000000003,
+        "inputTokens": 18,
+        "outputTokens": 29282,
+        "cacheReadTokens": 666877,
+        "cacheWriteTokens": 102547,
+        "models": [
+          "claude-fable-5-2"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10"
+      ],
+      "printed": "{\"duration_api_ms\":173960,\"stop_reason\":\"end_turn\",\"session_id\":\"99240ad1-36af-4690-ae85-240b379c0b34\",\"total_cost_usd\":2.0538742,\"usage\":{\"input_tokens\":20,\"cache_creation_input_tokens\":80032,\"cache_read_input_tokens\":653611,\"output_tokens\":16062,\"output_tokens_details\":{\"thinking_tokens\":13019},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":80032,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":3301,\"cache_read_input_tokens\":87788,\"cache_creation_input_tokens\":4292,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4292},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-fable-5-2\":{\"inputTokens\":20,\"outputTokens\":16062,\"cacheReadInputTokens\":653611,\"cacheCreationInputTokens\":80032,\"webSearchRequests\":0,\"costUSD\":2.0538742,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":13019,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":80032,\"canonicalModel\":\"claude-fable-5-2\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":14,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F9\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"before\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"Pre-existing linked worktrees without a trusted record fail closed and must be recreated.\\\",\\n      \\\"source\\\": \\\"docs/ARCHITECTURE.md:252\\\",\\n      \\\"hand_off\\\": \\\"drop\\\",\\n      \\\"why\\\": \\\"pushBranch (src/git/repos.ts:955) calls worktreeOwner(repo.localPath), and trustedEnv (src/git/command.ts:46-48) throws `Missing trusted Git paths` for a linked checkout with no sidecar; both are untouched by this change, any run from a linked local source already failed with that error under #323 (at cache creation or this same line), and the request only covers the run's own worktree.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F10\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"recordWorktree (src/git/command.ts:35-38, unchanged) splits the two-path rev-parse output on every newline and calls realpathSync on each fragment, so a newline in the git or common directory throws ENOENT before the sidecar is written; the change's new call site at src/pipeline/engine.ts:184 now sends legacy worktrees through that older parser, and nothing written says newline paths are unsupported (traced by reading; git's unquoted rev-parse output was not run).\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":5178,\"type\":\"result\",\"duration_ms\":176023,\"uuid\":\"12d2d831-3aec-436f-92df-c0e976ff066a\",\"ttft_stream_ms\":2276,\"time_to_request_ms\":41,\"first_content_frame_ms\":2276,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 177183,
+      "cost": {
+        "usd": 2.0538742,
+        "inputTokens": 20,
+        "outputTokens": 16062,
+        "cacheReadTokens": 653611,
+        "cacheWriteTokens": 80032,
+        "models": [
+          "claude-fable-5-2"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "fix",
+    "F10": "ask",
+    "F2": "fix",
+    "F3": "ask",
+    "F4": "fix",
+    "F5": "fix",
+    "F6": "fix",
+    "F7": "fix",
+    "F8": "ask",
+    "F9": "withheld"
+  }
+}

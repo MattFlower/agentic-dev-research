@@ -1,0 +1,62 @@
+{
+  "report": "review-078.1",
+  "case": "review-078",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":661139,\"stop_reason\":\"end_turn\",\"session_id\":\"8e68de27-f0d2-4416-8743-e7d46ea4f5d4\",\"total_cost_usd\":5.918968199999998,\"usage\":{\"input_tokens\":52,\"cache_creation_input_tokens\":184642,\"cache_read_input_tokens\":3137401,\"output_tokens\":58420,\"output_tokens_details\":{\"thinking_tokens\":51725},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":184642,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":10656,\"cache_read_input_tokens\":193845,\"cache_creation_input_tokens\":2845,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2845},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-fable-5-2\":{\"inputTokens\":52,\"outputTokens\":58420,\"cacheReadInputTokens\":3137401,\"cacheCreationInputTokens\":184642,\"webSearchRequests\":0,\"costUSD\":5.918968199999998,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":51725,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":184642,\"canonicalModel\":\"claude-fable-5-2\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":29,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F1\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"State can change while you wait on a push, a poll or a GitHub call. Re-read it afterwards and make the write conditional, so a late step never overwrites a cancel or a newer value\\\",\\\"source\\\":\\\"AGENTS.md:166\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`createRun` runs the origin check this change added (src/app.ts:288-297) before `await resolveRepo` (a `gh repo view` for an unknown slug) and persists with no re-check, while `RuntimeCatalog.apply` accepts a concurrent origin patch, so the run is stored with a now-excluded pin that routing later skips.\\\"},{\\\"key\\\":\\\"F2\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"An unavailable next target stops recovery; it never skips a tier.\\\",\\\"source\\\":\\\"docs/EVALS.md:296\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"A resume reuses the stored chain as-is (src/evals/runner.ts:183), the unaltered `nextImplementTarget` takes the first higher tier, and the origin throw this change added to `toTarget` ends the trial there without trying the higher tier; stopping rather than skipping is documented and pinned by the test at test/evals-implement-runner.test.ts:1310.\\\"},{\\\"key\\\":\\\"F3\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is stored: logs, events, errors, PR comments, digests, MCP results, commit metadata, branch names and tags, and text sent to a model.\\\",\\\"source\\\":\\\"AGENTS.md:142\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"`--models` now resolves against the configured catalog (built-in `MODELS` only before), and the older, unaltered `reportChecks`/`formatRow` print the check name with no redaction; before the change the same argument was only echoed in the `unknown model ID` error.\\\"},{\\\"key\\\":\\\"F4\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"Call `redactCredentials` at every boundary where secret-bearing text leaves the process or is stored: logs, events, errors, PR comments, digests, MCP results, commit metadata, branch names and tags, and text sent to a model.\\\",\\\"source\\\":\\\"AGENTS.md:142\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The lines this change added at src/concierge.ts:254-256 append `s.modelId` to the failure text, which line 346 throws and line 112 stores through `addChatMessage` unredacted, and `prompt()` later sends that history to a chat model.\\\"},{\\\"key\\\":\\\"F5\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`trial()` calls `router.toTarget` at src/evals/runner.ts:617 outside its try, and the origin throw this change added is the only `toTarget` failure not pre-checked with `skip()`, so it rejects the provider worker and `interruptEval` marks every queued trial, including B's, as skipped with A's reason.\\\"},{\\\"key\\\":\\\"F6\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"An unavailable next target stops recovery; it never skips a tier.\\\",\\\"source\\\":\\\"docs/EVALS.md:296\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"Same defect as F2: the older resume check (src/evals/runner.ts:245-254) uses `resolveFor`, which has no origin test, the chain is deliberately kept verbatim (comment at runner.ts:181, it is part of the cache key), and the new `toTarget` throw then stops the trial at B without considering C.\\\"},{\\\"key\\\":\\\"F7\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"The skip reason in the run log and in `routing preview` reads `origin excluded (<origin>; baseOrigin=<baseOrigin>)`.\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"In the code this change added at src/pipeline/engine.ts:1337-1347, `exclusions` is read only when every listed verifier is excluded; otherwise the excluded target is dropped before `pickVerifier` and the `only`-constrained route never visits it, so its reason never reaches the `skipped` data the run log records for other routes (src/pipeline/context.ts:659-662).\\\"},{\\\"key\\\":\\\"F8\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"before\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"drop\\\",\\\"why\\\":\\\"`assertOriginEligible` runs once before the harness and the 400/422 retry in src/harness/llm.ts:119-125 resends without it, but that loop is older, unaltered and reached the same way as before, it sent the same second request before the change, and the request scopes enforcement to routing, not to an invocation already in flight.\\\"}]}\",\"ttft_ms\":6115,\"type\":\"result\",\"duration_ms\":664893,\"uuid\":\"1564d154-8632-4af0-9f28-76e5f005df0c\",\"ttft_stream_ms\":3207,\"time_to_request_ms\":43,\"first_content_frame_ms\":3208,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 666074,
+      "cost": {
+        "usd": 5.918968199999998,
+        "inputTokens": 52,
+        "outputTokens": 58420,
+        "cacheReadTokens": 3137401,
+        "cacheWriteTokens": 184642,
+        "models": [
+          "claude-fable-5-2"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F11"
+      ],
+      "printed": "{\"duration_api_ms\":315794,\"stop_reason\":\"end_turn\",\"session_id\":\"1fbc5b22-d9ac-465b-a33d-aa3de4804c97\",\"total_cost_usd\":3.208002,\"usage\":{\"input_tokens\":22,\"cache_creation_input_tokens\":115897,\"cache_read_input_tokens\":921570,\"output_tokens\":29229,\"output_tokens_details\":{\"thinking_tokens\":24084},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":115897,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":6918,\"cache_read_input_tokens\":118114,\"cache_creation_input_tokens\":9831,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":9831},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-fable-5-2\":{\"inputTokens\":22,\"outputTokens\":29229,\"cacheReadInputTokens\":921570,\"cacheCreationInputTokens\":115897,\"webSearchRequests\":0,\"costUSD\":3.208002,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":24084,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":115897,\"canonicalModel\":\"claude-fable-5-2\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":23,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F9\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"parseExcludeOrigins (src/router/origins.ts:7) accepts any non-empty string, and the change's new excludeOrigins fields in RuntimePolicy.snapshot (runtime-policy.ts:116) and RuntimeCatalog.snapshot (runtime-catalog.ts:25) go out raw through json()/JSON.stringify (http.ts:26-27, 554, 564) to the new CLI lines and Setup paragraph with no redactCredentials call on the path, so an entry equal to a registered provider key (config.ts:179-183) is shown verbatim; the request asks for the list to be shown but nothing says showing it unredacted is deliberate.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F11\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"before\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"drop\\\",\\n      \\\"why\\\": \\\"The shadow preflight (src/pipeline/review-shadow.ts:52-58, untouched by the change) resolves roster pins unfiltered and throws NoCapacityError when a pin's subscription provider has unknown or low headroom, even though decideRoute would now skip the excluded pin and use the policy fallback; but the same roster and headroom state skipped the shadow identically at 337c8f6 through the same code, and the request does not cover the shadow preflight.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":6165,\"type\":\"result\",\"duration_ms\":318053,\"uuid\":\"f647e180-98aa-41b9-add9-c6dc630509de\",\"ttft_stream_ms\":3481,\"time_to_request_ms\":49,\"first_content_frame_ms\":3481,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 319142,
+      "cost": {
+        "usd": 3.208002,
+        "inputTokens": 22,
+        "outputTokens": 29229,
+        "cacheReadTokens": 921570,
+        "cacheWriteTokens": 115897,
+        "models": [
+          "claude-fable-5-2"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "fix",
+    "F11": "follow_up",
+    "F2": "ask",
+    "F3": "ask",
+    "F4": "fix",
+    "F5": "fix",
+    "F6": "ask",
+    "F7": "fix",
+    "F8": "follow_up",
+    "F9": "fix"
+  }
+}

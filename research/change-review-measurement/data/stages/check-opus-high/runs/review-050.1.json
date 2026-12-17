@@ -1,0 +1,62 @@
+{
+  "report": "review-050.1",
+  "case": "review-050",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":56878,\"stop_reason\":\"end_turn\",\"session_id\":\"8146ddb8-650a-4da6-ab2b-ec9fa53dd1b3\",\"total_cost_usd\":0.7230320000000001,\"usage\":{\"input_tokens\":16,\"cache_creation_input_tokens\":63139,\"cache_read_input_tokens\":474080,\"output_tokens\":6152,\"output_tokens_details\":{\"thinking_tokens\":3324},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":63139,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2314,\"cache_read_input_tokens\":73592,\"cache_creation_input_tokens\":1595,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1595},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":16,\"outputTokens\":6152,\"cacheReadInputTokens\":474080,\"cacheCreationInputTokens\":63139,\"webSearchRequests\":0,\"costUSD\":0.7230320000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":3324,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":63139,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":11,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"Line 173 throws NeedsHumanError before the new recording block at 178–186 runs, so the catch path calls deliver(ctx,false) with no record; its hardened worktreeGit calls then hit trustedEnv's 'Missing trusted Git paths'. That is the incident's needs_human case, which the request asks to fix on resume.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"docs/ARCHITECTURE.md:252 still says legacy linked worktrees without a record 'fail closed and must be recreated'. The change now records them on resume, and the diff did not update that line.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"new_path\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"The new resume call to recordWorktree runs plain sh `git rev-parse`. On a bad gitdir, the older CommandError puts stderr (including the target path) into the message, and the existing catch logs it and stores it as the run error without redaction. The faulty code is older; the change only adds a new way to reach it.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new line 185 puts the full worktree path into ctx.log. ctx.log (context.ts:364) passes it to store.addEvent unredacted, so a credential substring in the path is published.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new block only checks ctx.state.worktreePath. A run interrupted before line 398 saves that path goes to prepare, where createWorktree (repos.ts:299-301) calls hardened worktreeGit on the existing record-less checkout and throws. This is a resumed run with a record-less linked worktree, which the request covers.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"recordWorktree writes the sidecar before ctx.log adds the event. If the daemon stops in between, the next resume finds the record and skips the block, so no 'recorded legacy worktree' line is ever written, against the acceptance's 'exactly one'.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"Same trace as F5: with worktreePath unset, the check at lines 178–180 is skipped, and prepare's createWorktree reuse branch hits 'Missing trusted Git paths' at command.ts:46-48 before line 398 can set the path.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"The resumed run gets no less trust than it had before the upgrade.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"recordWorktree asks git, run inside the checkout, for its git-dir and common-dir and records whatever its .git file points to. Nothing compares that with the run's repository cache. The request accepts trusting the legacy checkout as it stood before the upgrade.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1177,\"type\":\"result\",\"duration_ms\":58320,\"uuid\":\"73d7ec24-b3fd-410b-8cd2-d28412694366\",\"ttft_stream_ms\":799,\"time_to_request_ms\":41,\"first_content_frame_ms\":799,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 59459,
+      "cost": {
+        "usd": 0.7230320000000001,
+        "inputTokens": 16,
+        "outputTokens": 6152,
+        "cacheReadTokens": 474080,
+        "cacheWriteTokens": 63139,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10"
+      ],
+      "printed": "{\"duration_api_ms\":33489,\"stop_reason\":\"end_turn\",\"session_id\":\"752c7c08-3ed6-457e-81d8-2ec695bd9463\",\"total_cost_usd\":0.5887571999999999,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":55426,\"cache_read_input_tokens\":364966,\"output_tokens\":3615,\"output_tokens_details\":{\"thinking_tokens\":2080},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":55426,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1405,\"cache_read_input_tokens\":66775,\"cache_creation_input_tokens\":699,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":699},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":14,\"outputTokens\":3615,\"cacheReadInputTokens\":364966,\"cacheCreationInputTokens\":55426,\"webSearchRequests\":0,\"costUSD\":0.5887571999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2080,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":55426,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":7,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F9\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"before\\\",\\n      \\\"intent\\\": \\\"stated\\\",\\n      \\\"quote\\\": \\\"Pre-existing linked worktrees without a trusted record fail closed and must be recreated.\\\",\\n      \\\"source\\\": \\\"docs/ARCHITECTURE.md:252\\\",\\n      \\\"hand_off\\\": \\\"drop\\\",\\n      \\\"why\\\": \\\"`pushBranch` (src/git/repos.ts:955) calls `worktreeOwner(repo.localPath)`, which goes through `worktreeGit`/`trustedEnv`. That check throws \\\\\\\"Missing trusted Git paths\\\\\\\" for a linked checkout with no sidecar. But this code is unchanged, and new runs hit the same check on the same source path (e.g. `refreshCache` at repos.ts:221 and the same delivery call), so the change didn't cause it and the request only covers the run's own worktree.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F10\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"new_path\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"ask\\\",\\n      \\\"why\\\": \\\"`recordWorktree` (src/git/command.ts:35-37, unchanged) splits the output of `rev-parse --git-dir --git-common-dir` on every newline and runs `realpathSync` on each piece, so a path containing a newline throws before the write. The change's new resume call at engine.ts:184 is a new way to reach this for legacy worktrees whose common directory (e.g. a user source repo) differs from the factory cache that `createWorktree` uses. Fixing it means changing older code.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1457,\"type\":\"result\",\"duration_ms\":34823,\"uuid\":\"7e95228a-2ad2-4b09-b690-c8b04e6c9082\",\"ttft_stream_ms\":682,\"time_to_request_ms\":52,\"first_content_frame_ms\":682,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 35899,
+      "cost": {
+        "usd": 0.5887571999999999,
+        "inputTokens": 14,
+        "outputTokens": 3615,
+        "cacheReadTokens": 364966,
+        "cacheWriteTokens": 55426,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "fix",
+    "F10": "ask",
+    "F2": "fix",
+    "F3": "ask",
+    "F4": "fix",
+    "F5": "fix",
+    "F6": "fix",
+    "F7": "fix",
+    "F8": "ask",
+    "F9": "withheld"
+  }
+}

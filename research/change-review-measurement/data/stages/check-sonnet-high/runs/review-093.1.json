@@ -1,0 +1,41 @@
+{
+  "report": "review-093.1",
+  "case": "review-093",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F8",
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13"
+      ],
+      "printed": "{\"duration_api_ms\":65556,\"stop_reason\":\"end_turn\",\"session_id\":\"165608e0-22fe-4824-811b-7635640aff87\",\"total_cost_usd\":0.4692839,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":85773,\"cache_read_input_tokens\":321819,\"output_tokens\":9399,\"output_tokens_details\":{\"thinking_tokens\":6472},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":85773,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":4572,\"cache_read_input_tokens\":93379,\"cache_creation_input_tokens\":4441,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4441},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":10,\"outputTokens\":9399,\"cacheReadInputTokens\":321819,\"cacheCreationInputTokens\":85773,\"webSearchRequests\":0,\"costUSD\":0.4692839,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":6472,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":85773,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":8,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F1\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"the gate result's excerpt contains the `error:` line and the diff, and the implementer feedback, the land log and the deploy error contain them.\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`observe` keeps up to 39 context lines and then takes `block.slice(0, room)`, and `formatGateOutput` also keeps only the head, so a long block loses its trailing `error:`, diff and `(fail)` lines.\\\"},\\n{\\\"key\\\":\\\"F2\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"When `failures` is set, the land log (limit 9,000) and the artifacts panel still keep only `output.slice(-1_000)`, dropping retained tail text that was shown before; the shorter tail is requested only for `formatGateFeedback`.\\\"},\\n{\\\"key\\\":\\\"F8\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"the first 10 failures, about 8,000 characters in total, and say when something was left out.\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"Bun's end summary repeats `(fail)` names (the request notes this) and each is counted as a new failure, so six real failures exceed the cap of 10 and trigger a false omission note; the request's \\\\\\\"for each bun `(fail)` line\\\\\\\" does not suggest duplicates should count as failures.\\\"},\\n{\\\"key\\\":\\\"F9\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"Cap it: at most 40 lines per failure, the first 10 failures, about 8,000 characters in total, and say when something was left out.\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The excerpt is added outside the byte accounting with only the tail cut to 1,000 bytes, but the request sets an excerpt cap of about 8,000 characters and tells the deploy error to use the excerpts.\\\"},\\n{\\\"key\\\":\\\"F10\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"The excerpts follow exactly the same redaction and storage path as `output` does today; don't add a second path.\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"Early credential text can now reach the artifact, land log and deploy error unredacted, as `output` is also unredacted there; AGENTS.md's redaction rule pulls the other way, so the author should decide.\\\"},\\n{\\\"key\\\":\\\"F11\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"for each bun `(fail)` line and each TAP `not ok` line (ANSI control sequences stripped, as `formatGateFeedback` already does), the lines before it back to the previous test result line or file header\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The block is closed at `not ok`, so YAML diagnostics that follow are discarded or credited to the next failure, but collecting only the preceding lines is what the request specifies.\\\"},\\n{\\\"key\\\":\\\"F12\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"the lines before it back to the previous test result line or file header (`<path>.test.ts:`)\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The regex ends a block only at `.test.ts:`, while `BunTestCoverage` recognizes `.spec` and JavaScript headers too; I read the request's parenthetical as an example of a file header, not as excluding the others.\\\"},\\n{\\\"key\\\":\\\"F13\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`room` is a fixed 3,000 minus 1,000, the note length and 3, so an excerpt of about 1,980 characters is clipped even though it fits with a full 1,000-character tail, and a short tail's unused space is never reclaimed.\\\"}\\n]}\",\"ttft_ms\":2503,\"type\":\"result\",\"duration_ms\":66976,\"uuid\":\"1c65ab61-72fd-44e2-a181-d395869deea7\",\"ttft_stream_ms\":504,\"time_to_request_ms\":41,\"first_content_frame_ms\":504,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 68101,
+      "cost": {
+        "usd": 0.4692839,
+        "inputTokens": 10,
+        "outputTokens": 9399,
+        "cacheReadTokens": 321819,
+        "cacheWriteTokens": 85773,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "fix",
+    "F10": "ask",
+    "F11": "ask",
+    "F12": "fix",
+    "F13": "fix",
+    "F2": "fix",
+    "F8": "fix",
+    "F9": "ask"
+  }
+}

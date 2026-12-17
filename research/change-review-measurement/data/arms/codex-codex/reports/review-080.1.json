@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244597e90-120e5-7",
+  "worktree": "~/tempest/change-review-eval/arms/codex-codex/work/review-080.1/repo",
+  "baseName": "main",
+  "base": "fc8f37d066a4e4a9727f736f35fc26ac4b1ed60b",
+  "head": "8ef65aa1d14a45042fb3dff613778e0f67332678",
+  "createdAtMs": 1796443045520,
+  "filesChanged": 2,
+  "additions": 18,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Codex 1",
+      "summary": "I traced the raw Git diff through blob classification, patch generation, and the audit findings, and compared the new script test with the existing executable-image test. This was a read-only review. I did not run the tests because they create and modify repository fixtures.",
+      "reported": 4
+    },
+    {
+      "agent": "Codex 2",
+      "summary": "I traced raw Git modes and paths through `diffSince`, blob classification, and `auditDiff`, and inspected both executable-mode tests. The change fixes ordinary `.sh` edits, but one text false positive remains and two executable binary cases lose the previous allowance check. I did not run the tests because their setup writes files.",
+      "reported": 3
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "NUL-free opaque binaries can now pass the audit when marked executable",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A change adds a mode-100755 `samples.raw` containing headerless 8-bit audio with no zero samples. Git reports numeric numstat counts, and the whole-blob checks find neither a recognized signature nor a NUL, so the path stays in `afterText.raw`. Both branches now exclude it from `binaryPaths` and the binary allowance is never required. The old mode check caught this executable file independently of the content heuristic.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "binary: bytes.includes(0) || bytes.includes(Buffer.from(\"%PDF-\")),\n          (modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An executable text file with an image suffix still gets a binary finding",
+      "file": "src/git/repos.ts",
+      "line": 960,
+      "failureScenario": "A contributor adds or edits an executable plain-text fixture named `fixture.png`. Git displays its text and the classifier puts it in `afterText.raw`, so it never needs the inert-media exemption. The suffix alone nevertheless satisfies the first branch, and the audit reports binary bytes and requires `Allow: binary`.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An executable binary with a non-UTF-8 Git pathname can escape classification entirely",
+      "file": "src/git/repos.ts",
+      "line": 961,
+      "failureScenario": "On Linux, a committed executable binary can have a filename containing an invalid UTF-8 byte. The subprocess reader decodes the raw pathname as UTF-8. The literal pathspec sent back to Git therefore selects a different byte sequence, so the scratch index contains no matching blob and `matches.has(path)` is false. For a non-image name, the changed predicate silently omits the binary. The previous mode check still reported it when content lookup missed.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Replacing a binary with an executable script can leave the script out of review",
+      "file": "src/git/repos.ts",
+      "line": 962,
+      "failureScenario": "A change replaces a compiled tool containing NUL bytes with a shell script at the same executable path, such as `bin/tool`. Git emits “Binary files differ” because the base blob is binary. The classifier sees text at HEAD and drops the path from `binaryPaths`. The audit therefore passes without an allowance even though its patch contains none of the new script lines for reviewers or patch-based checks to inspect.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "(modeRequiresAllowance && INERT_MEDIA_PATH.test(path)) ||\n          (matches.has(path) &&\n            (!afterText.raw.has(path) || headPointers.has(path)) &&\n            (beforeText.text.has(from ?? \"\") || !inert.has(path))),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex 1"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

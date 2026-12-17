@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2444d8cd9-1b5c-10",
+  "worktree": "~/tempest/change-review-eval/arms/raw-claude/work/review-128.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "claude /code-review",
+      "summary": "",
+      "reported": 5
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "When `[github] poll` is off, a conflict trigger skipped as 'PR is draft' is never tried again, so a land entry blocked on a draft PR stays stuck after the PR is marked ready. `pendingConflictTriggers` no longer returns draft-skipped rows, and the only code that resets them is `recheckDraftConflictTriggers`, which only the GitHub poller calls. The land queue's `processConflictTriggers` used to revive these triggers with a live `gh pr view`. Fix: give the poller-off path its own way to recheck, such as a slow live recheck of draft-skipped triggers in `processConflictTriggers` when polling is disabled, or a `ready_for_review` webhook hook, and add a test with polling off.",
+      "file": "src/db/store.ts",
+      "line": 1114,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A draft deferral that came from a live `gh` lookup can now be overridden by the poller's GraphQL snapshot, which was not true before. On every poll where the snapshot says `isDraft === false`, the trigger goes back to pending and is started right away with that snapshot. There is no fresh live lookup, even though the live lookup was what decided the PR was a draft. The removed test 'live draft status overrides the cache' covered this case. Fix: when a draft-skipped trigger is revived, leave it pending for `processConflictTriggers` to start after a live `readPrHead`, instead of starting it from the poller snapshot in the same tick.",
+      "file": "src/integrations/github-poller.ts",
+      "line": 373,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "The check for unknown round kinds moved out of `Store.reviewRound` and now exists only in the engine's local `reviewRound(ctx)`. Other callers of `store.reviewRound` still accept an unknown-kind record's owner as authority: `LandQueue.resolveBase` (src/land/queue.ts:213), `processConflictTriggers` (src/pipeline/conflict-round.ts:28) and `submitReview` (src/pipeline/review-round.ts:162). Before this change those callers threw. This breaks the AGENTS.md rule 'One guard, every path'. Fix: put the check in one shared helper and call it from every place that uses the round record for authorization, or document why the land queue and the review paths may trust unknown kinds.",
+      "file": "src/pipeline/engine.ts",
+      "line": 376,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F4",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "`failConflictLookup` still matches `(state = 'skipped' AND reason = 'PR is draft')`, but draft-skipped triggers no longer reach `processConflictTriggers`. That clause is now dead code, and it suggests to readers that draft deferrals are still looked up live. Fix: drop it so the function only matches `state = 'pending'`, the same as `pendingConflictTriggers`.",
+      "file": "src/db/store.ts",
+      "line": 1125,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F5",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "`ReviewRound.kind` is widened from `\"review\" | \"conflict\"` to `string`. The compiler can no longer catch a mistyped kind in comparisons such as `review?.kind === \"conflict\"` in engine.ts and store.ts. This breaks the AGENTS.md rule 'Keep types strict'. Fix: keep the literal kinds and allow unknown ones explicitly, for example `\"review\" | \"conflict\" | (string & {})`, or narrow the type at the single validation point.",
+      "file": "src/core/types.ts",
+      "line": 311,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    }
+  ],
+  "notes": []
+}

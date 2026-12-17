@@ -1,0 +1,27 @@
+{
+  "report": "review-097.1",
+  "case": "review-097",
+  "runs": [
+    {
+      "asked": [
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":20796,\"stop_reason\":\"end_turn\",\"session_id\":\"e64bdda7-1be4-4362-9692-ca5328703e70\",\"total_cost_usd\":0.268354,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":57050,\"cache_read_input_tokens\":129620,\"output_tokens\":2718,\"output_tokens_details\":{\"thinking_tokens\":2213},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":57050,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2537,\"cache_read_input_tokens\":59329,\"cache_creation_input_tokens\":9768,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":9768},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":6,\"outputTokens\":2718,\"cacheReadInputTokens\":129620,\"cacheCreationInputTokens\":57050,\"webSearchRequests\":0,\"costUSD\":0.268354,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2213,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":57050,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F2\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"Classification continues without the log, so a `cancelled` or `timed_out` job is still transient and gets its one rerun under the existing rules.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"\\\\\\\"Continues without the log\\\\\\\" means each path carries on with the other inputs it already had, which for rerun reconciliation are the job name, step names and annotations. Check output was never an input there, even with a 200 log. The request asks only that the failure and later `ci.needs_fix` say the log was unavailable, which the synthetic line does, so fetching the check output as substitute evidence or explanation goes beyond it.\\\",\\\"why\\\":\\\"The rerun path (ci-classifier.ts:283-304) reads the log with no fallback and never fetches the check run's output, so on a 404 `unsafeEvidence` and the excerpt get only the synthetic line plus job and annotation data, while only the first-pass path (lines 333 and 373) has check output to fall back on.\\\"}]}\",\"ttft_ms\":798,\"type\":\"result\",\"duration_ms\":21812,\"uuid\":\"f93475bb-248f-4621-b290-9db8f3d2764e\",\"ttft_stream_ms\":474,\"time_to_request_ms\":44,\"first_content_frame_ms\":474,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 22968,
+      "cost": {
+        "usd": 0.268354,
+        "inputTokens": 6,
+        "outputTokens": 2718,
+        "cacheReadTokens": 129620,
+        "cacheWriteTokens": 57050,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F2": "open"
+  }
+}

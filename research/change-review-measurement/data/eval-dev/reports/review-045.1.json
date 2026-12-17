@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2436de342-1205a",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-pilot/work/review-045.1",
+  "baseName": "main",
+  "base": "854be83d3649bd432927e112b7f6f9f75c179996",
+  "head": "863eb73a98e902eaa7ee3eb6bb40968f55321b97",
+  "createdAtMs": 1796427604802,
+  "filesChanged": 14,
+  "additions": 162,
+  "deletions": 14,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I traced the config parsing (both the table and array shapes, plus export), the tracker's headroom, availability, observeWindows and record paths, the shadow-panel gate, alert storage and expiry, and the CLI and UI display. I checked the zod version (^4) to see how defaults behave under partial(). I did not run the test suite because the session was read-only.",
+      "reported": 3
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced both config formats through catalog export, routing, shadow admission, quota alerts, persistence, and provider displays. I reproduced the non-subscription reserve failure, budget-dependent headroom, shortened rejection cooldown, and validation diagnostics with read-only Bun probes. Cached Biome passed, but `bun run check` stopped before typechecking and tests because the checkout had no installed Biome executable.",
+      "reported": 11
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Unlimited quota only skips windows in headroom() for subscription providers; free/metered unlimited providers still get window-based headroom and reserve gating",
+      "file": "src/router/providers.ts",
+      "line": 349,
+      "failureScenario": "A config-defined claude-cli or codex-cli provider (#318 shape) at work is declared `billing = \"metered\"` (or free) with `quota = \"unlimited\"`. The CLI reports a five_hour window at 99%. headroom() still walks p.windows because the bypass requires billing === \"subscription\". It returns (cap-0.99)/cap, which is <= 0 once utilization reaches the reserve. unavailableReason() then reports \"at reserve limit\", the provider shows as exhausted, and routing skips it. The request says an unlimited provider 'always has headroom 1, and reserves don't gate it', with no billing condition.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "for (const [name, w] of Object.entries(\n      p.def.billing === \"subscription\" && p.def.quota === \"unlimited\" ? {} : p.windows,\n    )) {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Switching to unlimited leaves existing window alerts active",
+      "file": "src/router/providers.ts",
+      "line": 574,
+      "failureScenario": "A subscription provider raises a window alert, then the operator switches it to unlimited and restarts. Startup refreshes the alert's routing text but retains its severity. Subsequent observations return before clearing it. The dashboard continues showing the old warning or exhaustion alongside the unlimited provider, indefinitely if the original reset was null.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (p.def.billing !== \"subscription\" || p.def.quota === \"unlimited\") return;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "the reviewers disagree on how much it matters: a cosmetic or diagnostic cost"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "The MCP provider-capacity tool strips the configured quota mode",
+      "file": "src/integrations/mcp.ts",
+      "line": 298,
+      "failureScenario": "An MCP client calls `limitless_providers` to diagnose capacity on an unlimited enterprise login with no windows. The backend returns `quota`, but the tool parses it through a Zod object that omits that field. The client receives the same quota information as for a default login with missing telemetry.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "async () => providersSchema.parse(await backend.providers()),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F4",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Non-finite TOML quota values are all diagnosed as null",
+      "file": "src/router/config-catalog.ts",
+      "line": 93,
+      "failureScenario": "Set `quota = inf`, `quota = -inf`, or `quota = nan`. Bun parses each as a number, but JSON serialization produces `null` for all three. Loading fails without naming the configured value as required.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "throw new Error(`${path}.quota: expected windows or unlimited, received ${JSON.stringify(value.quota)}`);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F5",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "OpenRouter spend reduces unlimited quota headroom even below budget",
+      "file": "src/router/providers.ts",
+      "line": 362,
+      "failureScenario": "Configure OpenRouter as unlimited with a $50 budget, $25 spent, a usable key, and no observed windows. `headroom()` returns 0.5. The router uses that value to rank interchangeable models, so it can deprioritize the provider even while both its quota and spend checks permit the call.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "min = Math.min(min, (budget - spent) / budget);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "`providers export` now writes `quota = \"windows\"` into every provider block, which the previous release rejects as an unknown field",
+      "file": "src/router/config-catalog.ts",
+      "line": 60,
+      "failureScenario": "A user runs `limitless providers export --write` on this release (the deprecation notes tell them to). providerFields() parses through providerSchema, where `quota` has `.default(\"windows\")`, so every exported [[providers]] block gets `quota = \"windows\"` even when nobody set it. If they then roll back to the previous release, its strict `definition` schema has no `quota` key. Config loading fails with `providers[N]: unknown fields quota` for every provider, so the daemon won't start until they edit config.toml by hand.",
+      "consequence": "compat_break",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "quota: quota.default(\"windows\"),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The operator guide still says every observed window enforces its reserve",
+      "file": "docs/GUIDE.md",
+      "line": 721,
+      "failureScenario": "An operator reading the quota guide for an unlimited Claude or Codex login is told that crossing a reserve stops routing. The guide also describes absent windows as unknown headroom in its shadow-review section. Both predictions are wrong for the newly supported setting.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "`codex exec`. A provider stops being routed when any window reaches its reserve fraction. The",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Formatting the quota error path can throw before provider validation",
+      "file": "src/router/config-catalog.ts",
+      "line": 155,
+      "failureScenario": "Load an array provider with `id = { toString = 1 }` and `quota = \"lots\"`. Interpolating the unvalidated ID throws “No default value” before validation runs. The diagnostic identifies neither the malformed ID nor the invalid quota. The same interpolation runs even when quota is absent.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "validateQuota(value, `${path}${identity ? `.${identity}` : \"\"}`);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A rejection persisted while a provider is disabled is lost on restart",
+      "file": "src/router/providers.ts",
+      "line": 142,
+      "failureScenario": "Disable an unlimited provider while a CLI call is running. If that call returns a quota rejection, persistence writes the future rejection deadline with display state `disabled`. Restart and re-enable the provider before reset. Restoration discards the deadline because the stored state was not `exhausted`, and unlimited mode ignores even a full persisted window, so calls resume early.",
+      "consequence": "wrong_result",
+      "trigger": "operator_action",
+      "origin": "newly_exposed",
+      "evidence": "exhaustedUntil: row?.state === \"exhausted\" && until && until > clock() ? until : null,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F10",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An out-of-order rejection can reopen an unlimited provider before its reset",
+      "file": "src/router/providers.ts",
+      "line": 639,
+      "failureScenario": "Two already-running calls receive quota rejections. The first completion reports a weekly reset, then the second reports a shorter session reset. The second assignment replaces the weekly deadline. Once the shorter deadline passes, an unlimited provider is available again even if the weekly window is still full and its rejection deadline is in the future.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "p.exhaustedUntil = detail?.exhaustedUntil ?? now + 60 * 60 * 1000;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F11",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A later rejection can extend exhaustion while its alert expires at the earlier reset",
+      "file": "src/router/providers.ts",
+      "line": 657,
+      "failureScenario": "Two in-flight calls on an unlimited subscription return quota rejections, first with a five-minute reset and then with an hour-long reset. Both use `hard_limit`. The tracker adopts the hour-long deadline, but the second alert reuses the five-minute boundary. After five minutes the scheduler clears the dashboard alert while the provider remains exhausted for another 55 minutes.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "if (existing) resetsAt = existing.resetsAt;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

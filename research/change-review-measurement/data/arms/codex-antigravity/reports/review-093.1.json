@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2448c3f07-e5e3-9",
+  "worktree": "~/tempest/change-review-eval/arms/codex-antigravity/work/review-093.1/repo",
+  "baseName": "main",
+  "base": "befbe618d040962f06c31a55392ca6917be86d15",
+  "head": "bace658e9874959eff61ed8b52734f3eab66a521",
+  "createdAtMs": 1796446371591,
+  "filesChanged": 10,
+  "additions": 246,
+  "deletions": 13,
+  "reviewers": [
+    {
+      "agent": "Codex",
+      "summary": "I traced failure output through the process runner, gate retries, artifact storage, eval schemas, land logs, deploy errors, prompts, and the UI. Read-only Bun probes confirmed the character-cap and file-header failures. I did not run the integration suite or a live deploy.",
+      "reported": 12
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed all 10 changed files and traced every caller, schema, and consumer of GateResult, runGates, formatGateFeedback, gateTable, land queue logs, deploy gates, and ArtifactsPanel, including subprocess line streaming and redaction boundaries. Could not run `bun test`, `tsc`, or `biome` due to shell restrictions.",
+      "reported": 6
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "FailureExcerpts truncates oversized failure blocks from the start, dropping the error, diff, stack, and (fail) line",
+      "file": "src/gates/failures.ts",
+      "line": 22,
+      "failureScenario": "When a failing test emits long diagnostic or log lines before asserting (for example a single 8,000+ character JSON/HTML/diff line retained by `line.slice(0, 8_000)` on line 31, or 20-39 preceding lines totaling more than the remaining `room`), `block` places the oldest lines first and the `error:` line, Expected/Received diff, stack trace, and `(fail)` line at the end. `block.slice(0, room)` keeps only the oldest prefix and discards the actual assertion failure and `(fail)` line (even on the first failure when `room` is 7,941, and on the second failure in `test/gates.test.ts:243`).",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "this.excerpts.push(block.slice(0, room));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Review and verify eval cases reject gate results carrying the new field",
+      "file": "src/evals/cases.ts",
+      "line": 70,
+      "failureScenario": "A case author uses a failed TAP gate comparison as recorded by the factory. Even if every other result field is accepted, GateResultSchema is strict and has no `failures` key. Loading the review or verify case fails validation, including when the excerpt belongs to the comparison's first attempt.",
+      "consequence": "compat_break",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const GateResultSchema = z.strictObject({\n  name: nonempty,\n  command: z.string(),\n  ok: z.boolean(),\n  exitCode: z.number().int().nullable(),\n  durationMs: z.number().finite().nonnegative(),\n  output: z.string(),\n  timedOut: z.boolean().optional(),\n  confinementError: z.boolean().optional(),\n});",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "the reviewers disagree on how much it matters: needs an unusual input or timing"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Bun file headers other than `.test.ts` do not delimit excerpts",
+      "file": "src/gates/failures.ts",
+      "line": 27,
+      "failureScenario": "A Bun suite finishes one file, prints teardown output, then starts `b.spec.ts:` and fails its first test. I confirmed that the second excerpt includes the previous file's teardown output and the new header. The adjacent Bun coverage parser already recognizes `.spec.ts`, `.test.js`, `.test.tsx`, and other Bun headers. Long teardown output can consume the excerpt budget for the next file.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (failure || /^(?:\\((?:pass|skip|todo)\\)(?:\\s|$)|ok(?:\\s|$)|.+\\.test\\.ts:$)/.test(text)) {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "the reviewers disagree on how much it matters: a cosmetic or diagnostic cost"
+    },
+    {
+      "id": "F4",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Deploy concatenates output streams in an order that can separate a failure from its diagnostics",
+      "file": "src/cli/service.ts",
+      "line": 449,
+      "failureScenario": "A test writes a diagnostic to stdout between a Bun file header and a failure marker, both written to stderr. Deploy places all stdout before the stderr file header. The header then clears the diagnostic before the parser sees the marker. With enough subsequent stdout and stderr to fill the tails, the deploy error contains only the test name.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const failures = extractFailures(`${res.stdout}\\n${res.stderr}`);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F5",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Deploy errors with excerpts exceed the existing 4,000-byte diagnostic budget",
+      "file": "src/cli/service.ts",
+      "line": 481,
+      "failureScenario": "A failing deploy test emits a 3,000-character non-ASCII diff. A probe with three-byte characters yielded a 9,014-byte excerpt before any command header or tail. Only the tail is byte-budgeted. The existing deploy size test still passes because its fixture contains no failure marker and never takes the new branch.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "...(failures ? [failures] : []),\n        ...tail,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F6",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Early gate diagnostics can persist credentials that previously fell outside the output tail",
+      "file": "src/gates/failures.ts",
+      "line": 15,
+      "failureScenario": "A failed assertion prints a registered credential from a file or subprocess response, followed by enough passing tests to push it out of the 6,000-character tail. The collector strips terminal controls but never redacts the credential before clipping. The resulting failures field goes directly into gate events, artifacts, and the land log. The deploy parser likewise inserts the excerpt into the thrown error. Redaction at a later boundary also cannot match a credential cut in half by the excerpt cap.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "const line = stripVTControlCharacters(raw);\n    const text = line.trim();",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F7",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "FailureExcerpts duplicates bun test end-of-run summary (fail) lines and falsely flags omissions at 6-10 failures",
+      "file": "src/gates/failures.ts",
+      "line": 17,
+      "failureScenario": "In a multi-file `bun test` run, Bun prints each failing test's `(fail) ...` line once in its per-file section after its diagnostics and again in the final failed-tests summary at the end of the run. `FailureExcerpts.observe` records every `(fail)` line without deduplicating or recognizing the summary section, so 1-5 failures emit duplicate bare `(fail)` excerpts at the end (consuming character budget), and 6-10 failures overflow the 10-excerpt cap and set `this.omitted = true`, emitting `[failure excerpts: diagnostic lines or failures left out]` even though no failure was omitted.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const failure = /^(?:\\(fail\\)(?:\\s|$)|not ok(?:\\s|$))/.test(text);\n    if (failure) {\n      const block = [...this.lines, line].join(\"\\n\").trim();\n      const room = 8_000 - OMITTED.length - 2 - this.size;\n      if (this.excerpts.length < 10 && room > 0) {\n        this.excerpts.push(block.slice(0, room));\n        this.size += Math.min(block.length, room) + 2;\n        this.omitted ||= this.clipped || block.length > room;\n      } else this.omitted = true;\n    }",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F8",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "TAP diagnostics following a result are attributed to the next failure",
+      "file": "src/gates/failures.ts",
+      "line": 19,
+      "failureScenario": "A TAP reporter emits `not ok 1 - first`, its YAML diagnostic, `not ok 2 - second`, and the second YAML diagnostic. The first excerpt contains only the first result. The second excerpt attaches the first assertion's expected and actual values to the second result. The second assertion is never collected if no later failure follows, and a long passing suffix removes it from the tail as well.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const block = [...this.lines, line].join(\"\\n\").trim();",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The land log loses the timeout marker when a check prints a failure before hanging",
+      "file": "src/land/queue.ts",
+      "line": 318,
+      "failureScenario": "A check reports a failed test, prints more than 1,000 characters, then times out. runOne prefixes `output` with `[timed out]`. The land logger now takes the excerpt branch, where formatGateOutput keeps only the last 1,000 characters of `output`. The blocked reason lists only the check name, so the operator loses the log's indication that the process was killed for timeout.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "appendFileSync(log, `\\n$ ${r.command}\\n${r.failures ? formatGateOutput(r, 9_000) : r.output}\\n`),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F10",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Streaming gate excerpts silently remove blank lines from assertion diffs",
+      "file": "src/util/proc.ts",
+      "line": 279,
+      "failureScenario": "A failing test prints an LF-delimited multiline expected or received value containing an empty line. runGates feeds the collector through lineSplitter, which skips empty lines. The stored excerpt and implementer feedback therefore change the displayed value without an omission note. Deploy's string parser preserves the same interior empty line, so the two paths disagree.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (line.length) onLine(line);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F11",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The reduced deploy tail can discard the entire stderr summary",
+      "file": "src/cli/service.ts",
+      "line": 450,
+      "failureScenario": "A failed check has an excerpt and ends stderr with a long multibyte line after its test counts. Even 500 copies of `é` take 1,000 bytes before the ellipsis and newline. tailLines breaks on that last line because it exceeds the new 1,000-byte allowance, returning no stderr lines at all. The previously retained counts and preceding summary disappear from the deploy error.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const tailBytes = failures ? 1_000 : GATE_TAIL_BYTES;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F12",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A mixed-format smoke failure can lose its reserved FAIL row",
+      "file": "src/cli/service.ts",
+      "line": 459,
+      "failureScenario": "A smoke run prints a failing summary row longer than 249 bytes, enough later stdout to bury it, and a `not ok` or `(fail)` line elsewhere. Discovering that excerpt cuts the reserved smoke-row budget from 1,000 bytes to 250. tailLines drops the row, so the deploy error can omit the smoke check name that the reservation previously preserved.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "tailBytes / 4,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F13",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Overbroad ok and not ok patterns wipe diagnostics or misclassify plain output as TAP results",
+      "file": "src/gates/failures.ts",
+      "line": 27,
+      "failureScenario": "Because `line.trim()` is matched against `/^ok(?:\\s|$)/` (line 27) and `/^not ok(?:\\s|$)/` (line 17) without requiring TAP result syntax such as a test number (unlike `src/pipeline/prompts.ts:190`), any multiline error message, quoted subprocess output, or log line in a failing test whose trimmed text is `ok` or starts with `ok ` (e.g. `ok` or `ok 200` printed after `error:`) resets `this.lines = []` and discards the source excerpt and `error:` line before `(fail)`. Similarly, any non-TAP check output containing a line starting with `not ok` is captured as a bogus failure excerpt and shrinks deploy's `tailBytes` from 4,000 to 1,000.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const failure = /^(?:\\(fail\\)(?:\\s|$)|not ok(?:\\s|$))/.test(text);\n    ...\n    if (failure || /^(?:\\((?:pass|skip|todo)\\)(?:\\s|$)|ok(?:\\s|$)|.+\\.test\\.ts:$)/.test(text)) {\n      this.lines = [];\n      this.clipped = false;\n    }",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F14",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "formatGateOutput slices through an existing OMITTED trailer and duplicates it, including at land queue's 9,000 limit",
+      "file": "src/gates/failures.ts",
+      "line": 55,
+      "failureScenario": "`OMITTED` is 57 characters, so `FailureExcerpts.result()` returns up to 8,000 characters ending with `\\n\\n${OMITTED}` when anything was omitted. `formatGateOutput` computes `room = limit - 1_000 - 57 - 3`: at `src/land/queue.ts:318` (`limit = 9_000`), `room` is 7,940 (smaller than `FailureExcerpts`'s 8,000-char cap), and at the default `limit = 3_000`, `room` is 1,940. Whenever `result.failures` already ends with `OMITTED` and has length in `(room, room + 59]` (7,941-7,999 for land logs, 1,941-1,999 for prompts), `result.failures.slice(0, room)` cuts right through the middle of the existing `[failure excerpts: ...]` line and appends a second `\\n${OMITTED}` immediately after the truncated fragment.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "export function formatGateOutput(result: Pick<GateResult, \"output\" | \"failures\">, limit = 3_000): string {\n  if (!result.failures) return result.output.slice(-limit);\n  const room = limit - 1_000 - OMITTED.length - 3;\n  const failures =\n    result.failures.length > room ? `${result.failures.slice(0, room)}\\n${OMITTED}` : result.failures;\n  return `${failures}\\n\\n${result.output.slice(-1_000)}`;\n}",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F15",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A malformed gate artifact can crash its expanded UI row",
+      "file": "ui/components/ArtifactsPanel.tsx",
+      "line": 108,
+      "failureScenario": "A stored row has a nonempty `failures` string and a missing or null `output`. Both artifact guards admit it because neither validates `output`. Expanding the row now calls `.slice()` on the missing value and throws. The previous rendering expression displayed `(no output)` for that state.",
+      "consequence": "crash",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "? `${props.r.failures}\\n\\n${props.r.output.slice(-1_000)}`",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

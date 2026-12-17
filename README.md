@@ -23,6 +23,13 @@ ships as a Claude Code plugin, and this research is kept out of both.
 - [Automated code review](research/automated-code-review/report.md)
   (2026-10-31). Findings and sources on automated defect-finding review, plus
   a v1 design and backlog for a `quality-review` skill.
+- [Measuring Tempest's Change Review](research/change-review-measurement/report.md)
+  (2026-12-04 to 2026-12-05). Five ways of reviewing a change measured on
+  Limitless's cases, with every finding judged by two readers. Matching by
+  place doubles apparent recall; reviewers rarely invent but a third of what
+  they show is a judgement call; a focused "defeat the filter" pass finds
+  privacy defects general review misses; and what an owner who hands the list
+  to an agent needs is not severity.
 - [Code understanding](research/code-understanding/BACKLOG.md)
   (2026-11-01). First sweep on helping a person understand a repo, uncommitted
   changes, and PRs, building on `human-review`.

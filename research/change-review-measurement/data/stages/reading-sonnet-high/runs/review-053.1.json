@@ -1,0 +1,138 @@
+{
+  "report": "review-053.1",
+  "case": "review-053",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":44962,\"stop_reason\":\"end_turn\",\"session_id\":\"1a82e54c-e663-4b96-a7e2-80ccb7835a39\",\"total_cost_usd\":0.3883211,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":75858,\"cache_read_input_tokens\":210831,\"output_tokens\":6379,\"output_tokens_details\":{\"thinking_tokens\":4162},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":75858,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":5020,\"cache_read_input_tokens\":77262,\"cache_creation_input_tokens\":10643,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":10643},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":8,\"outputTokens\":6379,\"cacheReadInputTokens\":210831,\"cacheCreationInputTokens\":75858,\"webSearchRequests\":0,\"costUSD\":0.3883211,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":4162,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":75858,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F1\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`classifyCi` runs the unanchored `security` regex over the whole downloaded log, so text such as \\\\\\\"found 0 vulnerabilities\\\\\\\" sets `unsafe` and blocks both the ledger row and the rerun for a failure that no reading would call a security test.\\\"},{\\\"key\\\":\\\"F2\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`record` does not catch a throw from `classifyCi`, so it leaves `observe`'s PR loop for `tick`'s per-repository `.catch`, and the persisted `ciPending` makes the same PR run classification again on the next cycle.\\\"},{\\\"key\\\":\\\"F3\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"A false return for a pending rerun or main-red pause makes `record` return null before the nudge, and `observe` treats null as a failed nudge, setting `complete = false` so the access episode is not cleared unless another PR is reported missing.\\\"},{\\\"key\\\":\\\"F4\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"A new table (additive migration) records each failure signature: check name, the failing test or error line, and the runner image.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"The signature holds the failing test or error line as it appears in the log, duration included; the request asks for no normalisation or aggregation across runs, and the rerun cap still holds because `prior` also matches the originating run and job name.\\\",\\\"why\\\":\\\"`ciSignature` strips only the leading timestamp, so a `(fail) name [duration]` line keeps its duration, and the `failed_again` path records a second row under the new signature while still marking the original one.\\\"},{\\\"key\\\":\\\"F5\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`ciSignature` takes the first line matching `\\\\\\\\berror\\\\\\\\b` or `fail`, which a `(pass) handles error output` line does, and a passing test is neither the failing test nor the error line the request names.\\\"},{\\\"key\\\":\\\"F6\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The annotation schema drops `path`, and neither the job name, the step names nor the scanned text need mention security, so a failure in `tests/security/` is recorded and rerun despite the requirement that the ledger never touch security tests.\\\"},{\\\"key\\\":\\\"F7\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"**Main is red on the same check:** pause per-PR reactions for that check, and emit one `ci.main_red` item for the repository.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"A check is identified by its name, as the GraphQL failing list and the ledger's \\\\\\\"check name\\\\\\\" identify it, so any failing `test` on main counts as main being red on the same check.\\\",\\\"why\\\":\\\"Main check runs are grouped by `name` alone, and any failed member of a group marks that name red, whichever workflow it came from.\\\"},{\\\"key\\\":\\\"F8\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`names` unions every failing REST check and status with `snap.failing` without consulting `snap.passing`, and synthesized statuses have no `completed_at` for the staleness guard, so a check GraphQL shows passing can get a `ci.needs_fix`.\\\"}]}\",\"ttft_ms\":1950,\"type\":\"result\",\"duration_ms\":46226,\"uuid\":\"5f2925fd-c1a0-431d-84a1-073c1b6b4e71\",\"ttft_stream_ms\":554,\"time_to_request_ms\":42,\"first_content_frame_ms\":554,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 47380,
+      "cost": {
+        "usd": 0.3883211,
+        "inputTokens": 8,
+        "outputTokens": 6379,
+        "cacheReadTokens": 210831,
+        "cacheWriteTokens": 75858,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16"
+      ],
+      "printed": "{\"duration_api_ms\":62897,\"stop_reason\":\"end_turn\",\"session_id\":\"24167fa0-cb82-4b82-997a-ba8e40afa1ee\",\"total_cost_usd\":0.4002028999999999,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":71829,\"cache_read_input_tokens\":214509,\"output_tokens\":9142,\"output_tokens_details\":{\"thinking_tokens\":6971},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":71829,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2339,\"cache_read_input_tokens\":79084,\"cache_creation_input_tokens\":4792,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":4792},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":8,\"outputTokens\":9142,\"cacheReadInputTokens\":214509,\"cacheCreationInputTokens\":71829,\"webSearchRequests\":0,\"costUSD\":0.4002028999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":6971,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":71829,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F9\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The job's `check_run_url` is compared case-sensitively against a URL built from the stored `pr.repo` (ci-classifier.ts:315), although the nearby `details_url` check and the store's PR matching (store.ts:2116) ignore case, so this is wrong by the code's own logic.\\\"},\\n{\\\"key\\\":\\\"F10\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"Two sibling jobs with the same name make ci-classifier.ts:370-372 throw on each inspection, although the originating job ID is already known, so there is neither the rerun nor the `ci.needs_fix` that the request requires.\\\"},\\n{\\\"key\\\":\\\"F11\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"Fetch the failing check runs and jobs by REST, only when the GraphQL state changed.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"A saved snapshot with no `ciKey` has no recorded CI state for the classifier, so the first poll after upgrade counts as a change, and classifying still-red PRs once, with at most one rerun per PR, SHA and signature, is the intended work.\\\",\\\"why\\\":\\\"`prev?.ciKey !== snap.ciKey` (github-poller.ts:294) is true for old snapshots, so every open red PR gets `ciPending` and is inspected even though no new `pr.ci_failed` item is emitted.\\\"},\\n{\\\"key\\\":\\\"F12\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"Outstanding reruns are looked up only under the current head, and a merged PR is retired by `save()` before classification can retry, so a passing rerun can go unrecorded despite the unconditional acceptance line that a passing rerun records the flake.\\\"},\\n{\\\"key\\\":\\\"F13\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`ciCall` stores any `accessProblem` result, so a 404 on a job log becomes a repository-wide `not_found`, whereas the underlying `call()` deliberately passes `not_found` through without recording it.\\\"},\\n{\\\"key\\\":\\\"F14\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`logLines` strips only timestamps, so ANSI codes defeat the anchored `timeoutDiagnostic` pattern for a timeout line the code otherwise treats as transient.\\\"},\\n{\\\"key\\\":\\\"F15\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`quote` prefixes lines only after LF or CRLF, so text after a bare CR gets no `> ` marker, which is a gap in the code's own line-by-line quoting of untrusted excerpts.\\\"},\\n{\\\"key\\\":\\\"F16\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`checks(mainSha)` reads default-branch statuses only if the PR snapshot has status contexts or is truncated (ci-classifier.ts:133), while matching is otherwise by name across both kinds, so an unrelated PR context decides whether main's red `build` is seen.\\\"}\\n]}\",\"ttft_ms\":3366,\"type\":\"result\",\"duration_ms\":64207,\"uuid\":\"d3117841-7978-4b10-acce-aa750b9cdf4b\",\"ttft_stream_ms\":426,\"time_to_request_ms\":50,\"first_content_frame_ms\":426,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 65383,
+      "cost": {
+        "usd": 0.4002028999999999,
+        "inputTokens": 8,
+        "outputTokens": 9142,
+        "cacheReadTokens": 214509,
+        "cacheWriteTokens": 71829,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F27"
+      ],
+      "printed": "{\"duration_api_ms\":55508,\"stop_reason\":\"end_turn\",\"session_id\":\"f9bf4c61-7db8-4bc1-bba4-9910dcf3bded\",\"total_cost_usd\":0.39334110000000005,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":74689,\"cache_read_input_tokens\":140331,\"output_tokens\":8054,\"output_tokens_details\":{\"thinking_tokens\":6125},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":74689,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":6825,\"cache_read_input_tokens\":73584,\"cache_creation_input_tokens\":13152,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":13152},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":6,\"outputTokens\":8054,\"cacheReadInputTokens\":140331,\"cacheCreationInputTokens\":74689,\"webSearchRequests\":0,\"costUSD\":0.39334110000000005,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":6125,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":74689,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F17\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The raw job log flows through `ciSignature` and `emit` into `ci_failures` and `feed` without `redactCredentials` (src/util/proc.ts:285), and quoting it as untrusted data does not remove a secret, so the finding does not depend on how any passage is read.\\\"},\\n{\\\"key\\\":\\\"F18\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"A rerun that passes at the same SHA is the only evidence of nondeterminism that counts.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"Any later attempt that passes at the same SHA, including a manual one, is a passing rerun and shows nondeterminism, so recording `failed_then_passed` and raising no `ci.needs_fix` for a job that now passes is right.\\\",\\\"why\\\":\\\"Lines 224–242 read only the latest attempt and accept any attempt after the original, so a passing attempt 3 settles the claim without attempt 2 being examined.\\\"},\\n{\\\"key\\\":\\\"F19\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The first inspection treats the check's title, summary and text as security evidence (lines 321–325 and 345–346), but rerun reconciliation (line 261) omits them and then records the row, so the code contradicts its own exclusion of security failures.\\\"},\\n{\\\"key\\\":\\\"F20\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"A completed job concluding `skipped` matches neither line 242 nor the `bad` set at line 243, so the claim is never finished and line 271 or 398 keeps the inspection pending although the job is terminal.\\\"},\\n{\\\"key\\\":\\\"F21\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"Lines 295–303 build the repository-wide \\\\\\\"Default branch CI is failing\\\\\\\" item from the PR check's output, and its episode deduplication key keeps that misattributed text, whereas line 211 uses only default-branch data.\\\"},\\n{\\\"key\\\":\\\"F22\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"Annotations are read only inside the GitHub Actions job branch (lines 312–326), so an external check whose annotation matches the code's own security pattern still reaches `recordCiFailure` at line 360, against the request's plain exclusion of security tests.\\\"},\\n{\\\"key\\\":\\\"F23\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`ciKey` (src/integrations/github-poller.ts:116–121) serializes every context URL, including passing ones, and the snapshot is saved to SQLite without credential redaction, independent of any wording in the request.\\\"},\\n{\\\"key\\\":\\\"F27\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"A new table (additive migration) records each failure signature: check name, the failing test or error line, and the runner image.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"\\\\\\\"The runner image\\\\\\\" means the image identity such as `ubuntu-24.04`, which also covers the research's \\\\\\\"image version\\\\\\\" concern about the move from Ubuntu 24 to 26, so the image's release number need not be stored.\\\",\\\"why\\\":\\\"Lines 54–59 keep only the `Image:` value or a runner label and ignore any `Version:` line, which fits the request's wording but not the stricter reading of docs/research/12's \\\\\\\"runner image version from the job log\\\\\\\".\\\"}\\n]}\",\"ttft_ms\":3020,\"type\":\"result\",\"duration_ms\":56660,\"uuid\":\"0a005cea-d749-4a44-b3c0-7e9476409394\",\"ttft_stream_ms\":440,\"time_to_request_ms\":50,\"first_content_frame_ms\":441,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 57830,
+      "cost": {
+        "usd": 0.39334110000000005,
+        "inputTokens": 6,
+        "outputTokens": 8054,
+        "cacheReadTokens": 140331,
+        "cacheWriteTokens": 74689,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F28",
+        "F29",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F37"
+      ],
+      "printed": "{\"duration_api_ms\":37990,\"stop_reason\":\"end_turn\",\"session_id\":\"6085a97e-ed3c-4229-a706-1ccee9af5c87\",\"total_cost_usd\":0.3550412,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":70081,\"cache_read_input_tokens\":215712,\"output_tokens\":5313,\"output_tokens_details\":{\"thinking_tokens\":3658},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":70081,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":996,\"cache_read_input_tokens\":78182,\"cache_creation_input_tokens\":3946,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3946},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":8,\"outputTokens\":5313,\"cacheReadInputTokens\":215712,\"cacheCreationInputTokens\":70081,\"webSearchRequests\":0,\"costUSD\":0.3550412,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":3658,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":70081,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F28\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"**Is the main branch's latest run red on the same check?** If so, pause per-PR reactions and report one main failure.\\\",\\\"source\\\":\\\"docs/research/12-github-events-and-ci-reactions.md:197\\\",\\\"other_reading\\\":\\\"\\\\\\\"Red\\\\\\\" means the latest main commit has a completed failing run of that check, so a queued, running or unregistered check is not red, and a later failure counts as a new episode.\\\",\\\"why\\\":\\\"At ci-classifier.ts:196-207, an absent or unfinished check on main's head sets red to false, which lifts the pause at line 296, and a later failure increments the episode.\\\"},{\\\"key\\\":\\\"F29\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"**Main is red on the same check:** pause per-PR reactions for that check, and emit one `ci.main_red` item for the repository.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"The item is one per failing check, as the surrounding \\\\\\\"same check\\\\\\\" and \\\\\\\"that check\\\\\\\" wording suggests, and it belongs to the repository rather than to each affected PR.\\\",\\\"why\\\":\\\"The keys at ci-classifier.ts:212 and 301 are repo, check name and episode with a null runId, so PRs share an item per check but two failing checks produce two items.\\\"},{\\\"key\\\":\\\"F32\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"Line 368 matches a timeout line anywhere in the whole job log, so a recovered timeout in a passing step makes a later lint failure transient, although the request and research doc classify the failure itself and send anything else to ci.needs_fix.\\\"},{\\\"key\\\":\\\"F33\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"The ledger never quarantines a test, and never touches security tests.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"The rule limits what the ledger records and acts on, which the code respects by neither recording nor directly retrying a job it identifies as security; GitHub running a dependent scan again neither quarantines nor weakens it.\\\",\\\"why\\\":\\\"The unsafe check at lines 321-369 covers only the failing job's own name, steps and evidence, while the job-rerun POST at line 387 leaves any dependent jobs to GitHub.\\\"},{\\\"key\\\":\\\"F34\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The regex at line 7 is meant to exclude secret scanning but matches neither \\\\\\\"Gitleaks\\\\\\\" nor \\\\\\\"gitleaks detect\\\\\\\", so such a scan is recorded in the ledger at line 360 and can be rerun, contrary to the request.\\\"},{\\\"key\\\":\\\"F35\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The remote check name goes unescaped into the exception at line 289, and the poller's error logging prints it, which is a defect independent of the request's rule about feed items.\\\"},{\\\"key\\\":\\\"F37\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"Lines 333-368 search the entire job log without tying a match to a failed step, so a passing step's example timeout line, where no test actually timed out, gets a lint failure rerun.\\\"}]}\",\"ttft_ms\":2008,\"type\":\"result\",\"duration_ms\":39204,\"uuid\":\"f68ad45b-1d07-477f-bde1-68965f8be825\",\"ttft_stream_ms\":455,\"time_to_request_ms\":47,\"first_content_frame_ms\":455,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 40872,
+      "cost": {
+        "usd": 0.3550412,
+        "inputTokens": 8,
+        "outputTokens": 5313,
+        "cacheReadTokens": 215712,
+        "cacheWriteTokens": 70081,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F10": "one",
+    "F11": "open",
+    "F12": "one",
+    "F13": "one",
+    "F14": "one",
+    "F15": "one",
+    "F16": "one",
+    "F17": "one",
+    "F18": "open",
+    "F19": "one",
+    "F2": "one",
+    "F20": "one",
+    "F21": "one",
+    "F22": "one",
+    "F23": "one",
+    "F27": "open",
+    "F28": "open",
+    "F29": "open",
+    "F3": "one",
+    "F32": "one",
+    "F33": "open",
+    "F34": "one",
+    "F35": "one",
+    "F37": "one",
+    "F4": "open",
+    "F5": "one",
+    "F6": "one",
+    "F7": "open",
+    "F8": "one",
+    "F9": "one"
+  }
+}

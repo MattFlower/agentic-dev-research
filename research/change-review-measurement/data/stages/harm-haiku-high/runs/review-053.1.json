@@ -1,0 +1,39 @@
+{
+  "report": "review-053.1",
+  "case": "review-053",
+  "runs": [
+    {
+      "asked": [
+        "F24",
+        "F25",
+        "F26",
+        "F30",
+        "F31",
+        "F36",
+        "F38"
+      ],
+      "printed": "{\"duration_api_ms\":35894,\"stop_reason\":\"end_turn\",\"session_id\":\"33e84b53-f701-41ec-89c5-60e0c0de6a2f\",\"total_cost_usd\":0.016797489999999998,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":62050,\"cache_read_input_tokens\":66609,\"output_tokens\":7442,\"output_tokens_details\":{\"thinking_tokens\":6598},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":62050,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":6659,\"cache_read_input_tokens\":54561,\"cache_creation_input_tokens\":19537,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":19537},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":4,\"outputTokens\":7442,\"cacheReadInputTokens\":66609,\"cacheCreationInputTokens\":62050,\"webSearchRequests\":0,\"costUSD\":0.016797489999999998,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":6598,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":62050,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"A refused rerun POST leaves the CI failure stuck in rerun_requested with no needs_fix and no error reaching the user, so the PR's fix pipeline silently stops until the head changes.\\\"},{\\\"key\\\":\\\"F31\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"GitHub's default matrix fail-fast cancels siblings on every real failure, so the cancelled legs get unwanted paid reruns that cost minutes and then fail again, though the real failure is still reported.\\\"},{\\\"key\\\":\\\"F25\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Every poll of a PR paused behind red main repeats the main and PR REST reads and any log downloads, which costs extra API quota across PRs but does not lose or skip any work.\\\"},{\\\"key\\\":\\\"F30\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"A non-security PR failure on a red-main check is never written to the ledger if the head is replaced before main recovers, which leaves a missing diagnostic record but no user-visible loss.\\\"},{\\\"key\\\":\\\"F38\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A new failure in context 101 of a PR with more than 100 checks is not inspected while the first 100 and the rollup are unchanged, so an extra failure goes unreported, though the PR already shows as failing.\\\"},{\\\"key\\\":\\\"F36\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Two jobs whose error lines truncate to the same 500-character prefix share a signature, so the second job's rerun is skipped and its needs-fix is delayed, but it is not lost.\\\"},{\\\"key\\\":\\\"F26\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A genuine timeout worded outside the three accepted formats gets a needs-fix instead of a rerun, which is a wrong message and extra work the user can act on.\\\"}]}\",\"ttft_ms\":3382,\"type\":\"result\",\"duration_ms\":36040,\"uuid\":\"1ea7f5fa-be20-43f2-b520-663da4f4bb47\",\"ttft_stream_ms\":716,\"time_to_request_ms\":52,\"first_content_frame_ms\":716,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 37600,
+      "cost": {
+        "usd": 0.016797489999999998,
+        "inputTokens": 4,
+        "outputTokens": 7442,
+        "cacheReadTokens": 66609,
+        "cacheWriteTokens": 62050,
+        "models": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F24": "serious",
+    "F25": "limited",
+    "F26": "limited",
+    "F30": "limited",
+    "F31": "limited",
+    "F36": "limited",
+    "F38": "limited"
+  }
+}

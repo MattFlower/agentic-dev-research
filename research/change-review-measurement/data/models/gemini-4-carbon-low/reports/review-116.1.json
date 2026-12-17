@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c21b120-17017-a",
+  "worktree": "~/tempest/change-review-eval/models/gemini-4-carbon-low/work/review-116.1/repo",
+  "repository": "~/tempest/change-review-eval/models/gemini-4-carbon-low/work/review-116.1/repo",
+  "baseName": "main",
+  "base": "9d6aba5f24a559db6cb3eb2d66adee2dde58ee76",
+  "head": "122030b0ce5b815d1953b8af3eaf07d105e1b64f",
+  "createdAtMs": 1797110652438,
+  "filesChanged": 1,
+  "additions": 11,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the diff against `test/land-queue.test.ts` and its helpers (`waitFor`, `settle`, `gateLog`, `queue`, the `beforeEach` and `afterEach` hooks). I also traced how a stopped check is killed: `LandQueue.stop()` aborts the controllers and awaits the workers, and `runProcess` waits in `stopMarkedProcesses` until the detached `/bin/sh -c` gate process is dead. That means writing the release file after `stop()` is safe in both tests, and the restart test's final assertions still hold. I did not run the tests or the requested mutation check (making `stop()` wait for the check), because this session is read-only. The two findings below come from reading the code.",
+      "reported": 2,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed the diff in test/land-queue.test.ts against the change request, test/AGENTS.md, src/land/queue.ts, src/gates/run.ts, and src/util/proc.ts to verify subprocess cancellation, release gating, and test interactions. Could not execute the test suite, typechecker, or linter due to read-only shell restrictions.",
+      "reported": 2,
+      "model": "gemini-4-carbon-low"
+    }
+  ],
+  "checker": "Claude",
+  "request": "## Problem\nTwo tests in `test/land-queue.test.ts` fail intermittently on Linux CI with one extra entry in the fake gate's log right after the queue stops:\n- \"stopping mid-check leaves a later entry unstarted\" (PR #433's CI, 2026-10-08), `expect(gateLog()).toEqual([\"start\"])` at line 581;\n- \"a restart during checking re-runs the checks from the start\" (PR #439's CI, run 37886446828, 2026-10-09), the same assertion at line 647.\n\nThe fake land check is `echo start >> gates.log; sleep 0.3; echo end >> gates.log` (line 76). Both tests wait until \"start\" appears, call `stop()`, and assert the log is still `[\"start\"]`, so they assume `stop()` interrupts the check within 0.3 s of the poll that saw \"start\". On a loaded runner the poll interval plus stop latency can exceed that, the check writes \"end\", and the assertion fails. This is a timing assumption in the test, not a land-queue defect: the tests' later assertions show a stopped check is re-run from the start.\n\n## Change\nMake the fake check wait for an explicit release instead of a fixed sleep: for example `echo start >> gates.log; while [ ! -e release ]; do sleep 0.05; done; echo end >> gates.log`, with the tests that need checks to finish creating the release file (immediately, or at the point they currently rely on the sleep). The two stop tests keep the check unreleased until after `stop()`, so \"end\" can only appear if `stop()` failed to interrupt it. Keep each test's other assertions as they are.\n\n## Tests\n- The two tests pass, and fail if `stop()` stops interrupting a running check (check by temporarily making `stop()` wait for the check to finish).\n- The other land-queue tests still pass with the release mechanism, without longer timeouts.\n\n## Budget\nTest-only, about 30 lines.\n\n## Out of scope\n- Changing the land queue's stop or resume behavior.\n- Raising timeouts or retrying tests.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "Added `Keep each test's other assertions as they are` / fixed-sleep violation in `stopping mid-check` test",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "The request specifies replacing the fixed sleep with an explicit release wait (`Make the fake check wait for an explicit release instead of a fixed sleep`) so tests do not rely on timing margins. Line 80 retains `sleep 0.3;` inside the fake land check before the `while [ ! -e ... ]` loop, so every land check across all 20+ tests in `test/land-queue.test.ts` still pays a mandatory 300 ms real sleep (plus up to 50 ms polling), and the overlap tests at lines 331, 346, and 744 still rely on a 0.3 s fixed timing window to detect overlapping checks rather than an explicit release.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "writeFileSync(\n    join(seed, \".limitless.toml\"),\n    `[gates]\\nchecks = [{ name = \"land\", run = \"echo start >> '${gateLogPath()}'; sleep 0.3; while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'\" }]\\n`,\n  );",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "// Keep the overlap window even when the release file already exists.",
+        "source": "test/land-queue.test.ts:75",
+        "quoteFound": true,
+        "why": "The change rewrote the fake check at line 80 but kept `sleep 0.3;` ahead of the new release loop, although the request asks for a release wait 'instead of a fixed sleep'. The comment the change added at line 75 says the sleep is kept on purpose: the overlap assertions at 331, 346 and 744 need that window to see two checks overlap. Removing the sleep would quietly weaken those tests, so the author should decide.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "limited",
+        "harmWhy": "The kept `sleep 0.3` is test-only and adds about 300 ms to every land check on every suite run, which costs time but loses no data and opens no security gap; the change's comment says it is kept on purpose so the overlap assertions still have a window."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Post-stop check survival assertion relies on a fixed 800 ms sleep and misses the second stop test",
+      "file": "test/land-queue.test.ts",
+      "line": 688,
+      "failureScenario": "In \"stopping mid-check leaves a later entry unstarted\", after `q.stop()` returns, the test creates `gateReleasePath()` and runs `await Bun.sleep(800)` hoping a surviving background check will finish its `sleep 0.3`, run a 50 ms loop iteration, and append `end` before `expect(gateLog()).toEqual([\"start\"])` at line 692. If `stop()` stops interrupting or awaiting a running check on a heavily loaded CI runner—the exact >300 ms scheduling delay the issue describes—800 ms can expire before the surviving shell wakes, checks `release`, and writes `end`, causing a false pass. Meanwhile, in \"a restart during checking re-runs the checks from the start\" (lines 757–760), `expect(gateLog()).toEqual([\"start\"])` runs *before* `writeFileSync(gateReleasePath(), \"\")`, so if `first.stop()` fails to kill the check without awaiting it, line 759 passes immediately while the surviving check is still blocked on the missing release file, and once line 760 writes the release file, the surviving first check can write `end` concurrently with the restarted queue's check.",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "// A check that survived the stop would now finish its 0.3 s sleep and 50 ms poll and log \"end\".\n  writeFileSync(gateReleasePath(), \"\");\n  await Bun.sleep(800);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Fake land check now polls for the release file with no deadline, so a test that never releases it leaves a detached shell looping forever",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "Before this change, every fake check ended after 0.3 s. Now the two stop tests delete the release file and only recreate it after `stop()` returns. Gate commands are spawned `detached: true` as `/bin/sh -c`, in their own process group (src/util/proc.ts:373). Two cases skip the release: `stop()` hangs (exactly the mutation the request asks the author to run: 'make stop() wait for the check to finish'), or a developer interrupts `bun test` during that window. Either way the test fails without writing the release. `afterEach`'s `q.stop()` hangs too, or `rmSync(root)` deletes the directory, so the release path can never appear. When the Bun process exits, its 900 s gate timer goes with it. The `while [ ! -e ... ]; do sleep 0.05; done` loop then keeps running on the shared machine until someone finds and kills it.",
+      "consequence": "nuisance",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "`[gates]\\nchecks = [{ name = \"land\", run = \"echo start >> '${gateLogPath()}'; sleep 0.3; while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'\" }]\\n`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

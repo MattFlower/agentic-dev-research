@@ -1,0 +1,66 @@
+{
+  "report": "review-044.1",
+  "case": "review-044",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":59117,\"stop_reason\":\"end_turn\",\"session_id\":\"42ce0b37-d929-4502-9791-5e3be5b82d06\",\"total_cost_usd\":0.47257439999999995,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":84823,\"cache_read_input_tokens\":467344,\"output_tokens\":8652,\"output_tokens_details\":{\"thinking_tokens\":5799},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":84823,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":5554,\"cache_read_input_tokens\":94543,\"cache_creation_input_tokens\":2327,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2327},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":14,\"outputTokens\":8652,\"cacheReadInputTokens\":467344,\"cacheCreationInputTokens\":84823,\"webSearchRequests\":0,\"costUSD\":0.47257439999999995,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":5799,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":84823,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":10,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F1\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"A revision abort runs `busy.clear()` and continues (src/pipeline/context.ts:537-541), so the next pass grants the full slot-wait budget again, although docs/GUIDE.md:524 says the budget is spent once per provider in an invocation and nothing in the request asks for an unrelated edit to reset it.\\\"},\\n{\\\"key\\\":\\\"F2\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`data.policy` comes from `/api/models`, which now includes operator cells, while the side labelled \\\\\\\"proposed effective policy\\\\\\\" is only code plus the proposed file (src/cli/eval.ts:75), so it shows operator cells being replaced even though writing the file and restarting keeps them.\\\"},\\n{\\\"key\\\":\\\"F3\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`writeRouting` inserts a history row even when the old and new values are both null (src/db/store.ts:1806-1836), and `setCell` then invalidates queued routing and publishes a change, although the request's history and SSE message are for changes and nothing changed.\\\"},\\n{\\\"key\\\":\\\"F4\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The engine passes a finder's or single verifier's roster target as `constraints.prefer`, and the router drops it from any edited review cell that omits it, although the request limits the drop rule to implementers and docs/GUIDE.md:580 describes `target` as a pinned model.\\\"},\\n{\\\"key\\\":\\\"F5\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"An empty string is falsy at both the unknown-role check and the row filter (src/cli/routing.ts:21-24), so an explicitly supplied invalid role prints every cell, which is a flaw in the code's own logic rather than a question about the request.\\\"},\\n{\\\"key\\\":\\\"F6\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"Only preview passes `detailed=true`, which calls `new Date(until).toISOString()` on a stored timestamp with no range check (src/router/providers.ts:393), so an out-of-range value throws and loses the whole candidate list.\\\"},\\n{\\\"key\\\":\\\"F7\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`changedCells` is in memory only and startup rebuilds it from the surviving operator rows, so a reset cell counts as edited before a restart but not after, and the same saved implementer and effective policy route differently whichever behaviour is intended.\\\"},\\n{\\\"key\\\":\\\"F8\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`changedCells` is never cleared and only tests current membership (src/router/router.ts:256-263), so an escalated or effort-specific implementer that the edit never removed is dropped, whereas the request's \\\\\\\"no longer contains\\\\\\\" and \\\\\\\"removed model\\\\\\\" cover only targets the operator took out.\\\"}\\n]}\",\"ttft_ms\":2995,\"type\":\"result\",\"duration_ms\":61506,\"uuid\":\"1e102e95-a7de-484b-8bc7-e7d306604ed6\",\"ttft_stream_ms\":487,\"time_to_request_ms\":59,\"first_content_frame_ms\":487,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 62729,
+      "cost": {
+        "usd": 0.4725743999999999,
+        "inputTokens": 14,
+        "outputTokens": 8652,
+        "cacheReadTokens": 467344,
+        "cacheWriteTokens": 84823,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12"
+      ],
+      "printed": "{\"duration_api_ms\":41587,\"stop_reason\":\"end_turn\",\"session_id\":\"a2325e89-4280-45c6-9182-211e11c32602\",\"total_cost_usd\":0.4230915,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":79445,\"cache_read_input_tokens\":451935,\"output_tokens\":6009,\"output_tokens_details\":{\"thinking_tokens\":3515},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":79445,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2887,\"cache_read_input_tokens\":90191,\"cache_creation_input_tokens\":1301,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1301},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":14,\"outputTokens\":6009,\"cacheReadInputTokens\":451935,\"cacheCreationInputTokens\":79445,\"webSearchRequests\":0,\"costUSD\":0.4230915,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":3515,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":79445,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":8,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F9\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"`limitless routing reset <role>.<cell> | --all`.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"`--all` is shorthand for resetting every operator override, each one a separate live change through the per-cell and prefer DELETE endpoints the request lists. Nothing asks for the bulk reset to be atomic, and running it again finishes a partial reset.\\\",\\\"why\\\":\\\"`src/cli/routing.ts` sends one DELETE per cell and then one for prefer, each committed and applied on its own, and neither the request nor the GUIDE promises all-or-nothing behaviour.\\\"},{\\\"key\\\":\\\"F10\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The GUIDE says alerts show where routing will fall back, and `setCell` does not refresh them itself, but the finding overstates how long they stay stale: `Scheduler.tick` calls `refreshAlerts()` every 2 s while the daemon runs (`src/scheduler.ts:56,102`), and `GET /api/alerts` also refreshes them.\\\"},{\\\"key\\\":\\\"F11\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"Each change is published over SSE (a `routing` message) and recorded in history.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"The request only requires the daemon to publish the `routing` message. It asks for no UI work and leaves the Setup tab to a later part, so a Models page that reads the policy when it mounts is acceptable for now.\\\",\\\"why\\\":\\\"`ui/pages/Models.tsx` is unchanged and calls `getModels()` only in `onMount`, and the handler in `ui/store.ts` has no `routing` branch.\\\"},{\\\"key\\\":\\\"F12\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"**In-flight runs pick up a change at their next model call**, which is what rerouting around an exhausted subscription needs.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"The pickup guarantee covers runs, not concierge chats. A chat that chose its target before the edit is already under way and may finish on it, and the next chat request routes from the new policy. The GUIDE's new line, \\\\\\\"Changes take effect on the next model call, including ongoing runs\\\\\\\", can be read more broadly, but it does not clearly cover a call that was already routed and queued.\\\",\\\"why\\\":\\\"`Concierge.interpret` picks the target before `tracker.acquire`, waits with only its timeout signal and never checks `policyRevision`, whereas the pipeline in `src/pipeline/context.ts` reroutes queued calls when the policy changes.\\\"}]}\",\"ttft_ms\":3364,\"type\":\"result\",\"duration_ms\":43884,\"uuid\":\"9d1284a9-e266-4a06-9f70-82ba8eb61f2e\",\"ttft_stream_ms\":543,\"time_to_request_ms\":48,\"first_content_frame_ms\":543,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 45291,
+      "cost": {
+        "usd": 0.4230915,
+        "inputTokens": 14,
+        "outputTokens": 6009,
+        "cacheReadTokens": 451935,
+        "cacheWriteTokens": 79445,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F10": "one",
+    "F11": "open",
+    "F12": "open",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "one",
+    "F8": "one",
+    "F9": "open"
+  }
+}

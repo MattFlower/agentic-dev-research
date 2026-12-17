@@ -1,0 +1,35 @@
+{
+  "report": "review-097.1",
+  "case": "review-097",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "printed": "{\"duration_api_ms\":76031,\"stop_reason\":\"end_turn\",\"session_id\":\"3eeeca06-0fc0-402f-94b4-c808dbd09a16\",\"total_cost_usd\":0.737915,\"usage\":{\"input_tokens\":12,\"cache_creation_input_tokens\":63569,\"cache_read_input_tokens\":361675,\"output_tokens\":7849,\"output_tokens_details\":{\"thinking_tokens\":6056},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":63569,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":5802,\"cache_read_input_tokens\":74549,\"cache_creation_input_tokens\":1068,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1068},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":12,\"outputTokens\":7849,\"cacheReadInputTokens\":361675,\"cacheCreationInputTokens\":63569,\"webSearchRequests\":0,\"costUSD\":0.737915,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":6056,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":63569,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":7,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F4\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"If a failed job's log returns 404 and its check summary contains a registered credential, that credential is stored in plain text in feed.data.excerpt and served to feed consumers such as the orchestrator: neither emit() nor Store.addFeedItems calls redactCredentials, and quoting and slicing leave it readable. It takes a credential appearing in CI check output, which is rare.\\\"},{\\\"key\\\":\\\"F3\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"This is the same unredacted path as F4. Before the change a 404 log stopped the inspection, so the check text of an Actions job never reached the feed; now any credential in that text is stored in the feed. The trigger, a secret in check output plus a missing log, is uncommon.\\\"},{\\\"key\\\":\\\"F5\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Security detection misses a summary line that starts with '- **', so a cancelled job with a missing log whose summary reports a security failure is recorded and rerun automatically, and a flaky pass on that rerun lets the change through. Before the change, the 404 stopped the inspection, so this rerun could not happen. It needs a cancelled job, a missing log, a Markdown-formatted security summary and no security-named step or annotation.\\\"},{\\\"key\\\":\\\"F1\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Both checks still call onFailure, so the PR is still reported as failed; the feed shows only the first failure's excerpt, and the owner has to look on GitHub for the second. It takes two jobs with the same name and the same runner label failing on one head, both with missing logs.\\\"},{\\\"key\\\":\\\"F6\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The worst result is a needs-fix item the user can see instead of an automatic rerun, which costs some manual work. It takes a 'failure' conclusion, a missing log, a non-empty output.text, and a timeout diagnostic that appears only in output.summary.\\\"}]}\",\"ttft_ms\":1917,\"type\":\"result\",\"duration_ms\":77511,\"uuid\":\"c4d5e53c-d8b4-44f0-ab7b-99db424422e9\",\"ttft_stream_ms\":701,\"time_to_request_ms\":44,\"first_content_frame_ms\":702,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 78568,
+      "cost": {
+        "usd": 0.737915,
+        "inputTokens": 12,
+        "outputTokens": 7849,
+        "cacheReadTokens": 361675,
+        "cacheWriteTokens": 63569,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "limited",
+    "F3": "serious",
+    "F4": "serious",
+    "F5": "serious",
+    "F6": "limited"
+  }
+}

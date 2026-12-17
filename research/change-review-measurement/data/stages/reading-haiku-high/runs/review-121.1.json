@@ -1,0 +1,27 @@
+{
+  "report": "review-121.1",
+  "case": "review-121",
+  "runs": [
+    {
+      "asked": [
+        "F1"
+      ],
+      "printed": "{\"duration_api_ms\":22928,\"stop_reason\":\"end_turn\",\"session_id\":\"ff911bb8-204d-457b-9c29-923e17ab05e1\",\"total_cost_usd\":0.01612934,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":59203,\"cache_read_input_tokens\":200244,\"output_tokens\":4571,\"output_tokens_details\":{\"thinking_tokens\":3506},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":59203,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":566,\"cache_read_input_tokens\":67461,\"cache_creation_input_tokens\":3790,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3790},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":8,\"outputTokens\":4571,\"cacheReadInputTokens\":200244,\"cacheCreationInputTokens\":59203,\"webSearchRequests\":0,\"costUSD\":0.01612934,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":3506,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":59203,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F1\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"Let the classifier's result distinguish \\\\\\\"the reported head is the approved SHA\\\\\\\" (lag: pending, no rerun requested yet) from \\\\\\\"some other head\\\\\\\" (blocks, as today), using the same rule as #449's `headMoved` helper.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"Lag means the whole inspection is pending. `return false` at src/integrations/ci-classifier.ts:440 is the file's existing pending convention (src/integrations/ci-classifier.ts:81: \\\\\\\"False retains the persisted pending inspection for a later poll\\\\\\\"; same pattern at lines 435 and 442). The request does not ask the classifier to keep scanning other failing checks after a lag, so the early return is the intended result, and the order-dependence is not a defect under the request.\\\",\\\"why\\\":\\\"The lag branch returns from inspectCi before the remaining failing checks are classified, so a build failure after a timeout on the same commit waits for the next poll, while the reverse order records it at once. The request only specifies the lag result as pending with no rerun requested, which this code gives.\\\"}]}\",\"ttft_ms\":3684,\"type\":\"result\",\"duration_ms\":24147,\"uuid\":\"3c2da292-2544-4bec-9590-4da03941bf04\",\"ttft_stream_ms\":908,\"time_to_request_ms\":52,\"first_content_frame_ms\":908,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 25351,
+      "cost": {
+        "usd": 0.01612934,
+        "inputTokens": 8,
+        "outputTokens": 4571,
+        "cacheReadTokens": 200244,
+        "cacheWriteTokens": 59203,
+        "models": [
+          "claude-haiku-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "open"
+  }
+}

@@ -1,0 +1,30 @@
+17 reports to check, 2 at a time.
+review-044.1: checked (0 batches failed)
+review-050.1: checked (0 batches failed)
+review-053.1: checked (0 batches failed)
+review-057.1: checked (0 batches failed)
+review-070.1: checked (0 batches failed)
+review-073.1: checked (0 batches failed)
+review-078.1: checked (0 batches failed)
+review-080.1: checked (0 batches failed)
+review-093.1: checked (0 batches failed)
+review-097.1: checked (0 batches failed)
+review-099.1: checked (0 batches failed)
+review-103.1: checked (0 batches failed)
+review-106.1: checked (0 batches failed)
+review-111.1: checked (0 batches failed)
+review-116.1: checked (0 batches failed)
+review-121.1: checked (0 batches failed)
+review-128.1: checked (0 batches failed)
+17 reports, 39 batches (0 failed)
+                             fix   ask follow_up withheld unanswered
+Serious defect                13     4         3        1          0
+Small defect                  72     9         3        0          0
+Real, not from the change      4     3         1        1          0
+Judgement call                47    33        24        6          0
+Not a defect                   4     8         4        5          0
+Not judged                     2     0         0        0          0
+Fix: 142, 85 genuine (60% of judged); judgement calls 47, older 4, not defects 4
+Serious defects under Fix: 13 of 21 checked
+Required defects under Fix: 5 of 13 checked (16 in the cases)
+Cost: $53.46 over 39 priced batches; 610065 output tokens; 146 s a batch; models {"claude-opus-5-5"}

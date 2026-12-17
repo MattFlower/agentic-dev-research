@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244bb83a9-612e-10",
+  "worktree": "~/tempest/change-review-eval/arms/claude-codex/work/review-128.1/repo",
+  "baseName": "main",
+  "base": "c2346f2ca72f8c8514b8759a611a51de0ee9541a",
+  "head": "2905ca59e75c7f224b4bbeb15f669d47eddd3f3c",
+  "createdAtMs": 1796449469353,
+  "filesChanged": 5,
+  "additions": 123,
+  "deletions": 28,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed store methods (`recheckDraftConflictTriggers`, `pendingConflictTriggers`, `failConflictLookup`, `startConflictTrigger`, `createReviewRound`, `reviewRound`/`reviewRounds`), the engine's `reviewRound` guard and every caller of it, including the failure path in `executeScopedRun`. I also traced the poller's `record`/`tick`/`schedule` flow, the land queue's `processConflictTriggers` calls and the `[github] poll` config switch. The unknown-kind handling holds up: readers no longer throw, in-flight blocking and both caps behave as asked, and the engine fails the run at the first `assertExistingBranchDelivery` before any push. The one real gap is that draft deferrals now depend entirely on the poller, which can be turned off. I did not run the tests.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced round reads, cap checks, engine startup and delivery, and both the land queue and poller paths that process conflict triggers. I reproduced two trigger-state transitions with the store’s SQL in an in-memory SQLite database. I did not run the Bun suite because its fixtures write files.",
+      "reported": 5
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Returning to the trigger’s original SHA misses an observed head change",
+      "file": "src/db/store.ts",
+      "line": 1107,
+      "failureScenario": "A trigger deferred at A is rechecked when the draft moves to B. It remains skipped as 'PR is draft', with observed_sha still A. When the poller later observes B→A, it calls recheckDraftConflictTriggers, but the SQL compares A with the trigger’s original A. I verified that it updates zero rows, so this head change never rechecks the trigger.",
+      "consequence": "unmet_requirement",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "AND (? <> 'OPEN' OR ? = 0 OR observed_sha <> ?)`)\n      .run(prUrl, seen.state, seen.isDraft === false ? 0 : 1, seen.headRefOid);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "nit",
+      "title": "failConflictLookup still matches draft-skipped triggers, a branch that can no longer be reached",
+      "file": "src/db/store.ts",
+      "line": 1125,
+      "failureScenario": "`pendingConflictTriggers` now returns only `state = 'pending'` rows, so `processConflictTriggers` never looks up a draft-skipped trigger and never calls `failConflictLookup` for one. The `OR (state = 'skipped' AND reason = 'PR is draft')` clause is now dead. It suggests draft deferrals still go through live lookups, which this change removed.",
+      "consequence": "style",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "WHERE id = ? AND (state = 'pending' OR (state = 'skipped' AND reason = 'PR is draft'))`)",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "style",
+      "withheldAs": "nit"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A restart after saving a merged observation can strand a draft deferral",
+      "file": "src/integrations/github-poller.ts",
+      "line": 372,
+      "failureScenario": "The poller sees a previously deferred PR as MERGED and commits that snapshot. If the daemon stops before the separate trigger update, the row still says 'PR is draft'. On restart, githubTracked excludes the saved MERGED PR and pendingConflictTriggers excludes the skipped row. Neither path will record that the PR closed.",
+      "consequence": "silent_failure",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "save(unknown ? (prev?.nudged ?? null) : null);\n    if (!same || snap.isDraft === false || snap.state !== \"OPEN\")\n      store.recheckDraftConflictTriggers(pr.url, snap);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An older ready snapshot can start a round after a newer lookup saw a draft",
+      "file": "src/integrations/github-poller.ts",
+      "line": 373,
+      "failureScenario": "A GraphQL request observes a ready PR at head A. Before its response is processed, the PR becomes a draft and a land-queue lookup records a draft deferral at A. The late GraphQL response passes the head-version check because the SHA never changed. Its isDraft=false wakes the new deferral and starts a conflict round on the draft, consuming a daily cap slot without a subsequent ready transition.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "if (!same || snap.isDraft === false || snap.state !== \"OPEN\")\n      store.recheckDraftConflictTriggers(pr.url, snap);\n    for (const trigger of store.pendingConflictTriggers()) {\n      if (trigger.prUrl === pr.url) store.startConflictTrigger(trigger.id, snap, now());",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Every unchanged ready PR scans the conflict-trigger history",
+      "file": "src/integrations/github-poller.ts",
+      "line": 373,
+      "failureScenario": "For every tracked non-draft PR, isDraft remains false on every poll. The poller therefore issues an extra UPDATE even if the head and state are unchanged and the PR has never had a draft deferral. The trigger table has no index on pr_url, state, or reason, so each such PR scans the accumulated trigger history on each polling pass.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (!same || snap.isDraft === false || snap.state !== \"OPEN\")\n      store.recheckDraftConflictTriggers(pr.url, snap);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "With [github] poll = false, a draft-deferred conflict trigger is never rechecked and its round never starts",
+      "file": "src/db/store.ts",
+      "line": 1114,
+      "failureScenario": "An installation sets `[github] poll = false`, which `src/config.ts:82` documents as supported, so `startGitHubPoller` never runs. The land queue blocks a factory PR as conflicting and records a conflict trigger. `processConflictTriggers` looks the PR up live, finds it is a draft, and marks the trigger `skipped`/'PR is draft'. The owner then marks the PR ready. Before this change, `pendingConflictTriggers` still returned draft-skipped rows, so the next `processConflictTriggers` call from the land queue (`src/land/queue.ts:132`, `:303`) looked the PR up again and started the round. Now only the poller's `record` calls `recheckDraftConflictTriggers`. Without the poller the trigger stays skipped for good: no conflict round ever runs and the land entry stays blocked, with nothing reporting why.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "\"SELECT id, pr_url AS prUrl, observed_sha AS head, next_attempt_at AS nextAttemptAt FROM conflict_triggers WHERE state = 'pending' ORDER BY id\",\n...\n    if (!same || snap.isDraft === false || snap.state !== \"OPEN\")\n      store.recheckDraftConflictTriggers(pr.url, snap);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

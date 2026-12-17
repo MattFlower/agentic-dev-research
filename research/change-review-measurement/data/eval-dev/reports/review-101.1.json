@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a243907ba6-d86e-17",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-101.1",
+  "baseName": "main",
+  "base": "39834498bc0893a49e63404735370485b6221dc2",
+  "head": "500fe92230f83ee9efb318813974cadd8c5ad160",
+  "createdAtMs": 1796429872038,
+  "filesChanged": 10,
+  "additions": 228,
+  "deletions": 14,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed gate runner, the new `redactGateOutput` helper, `redactCredentials`/`registerCredential` and the process tail buffering in `src/util/proc.ts`, the line splitter, `FailureExcerpts`, `BunTestCoverage`, and the deploy gate in `src/cli/service.ts`, and traced how the `limitless deploy` command starts up in `src/cli/main.ts`. In `runGates` the text is redacted before the tail and excerpt cuts, the confinement scan still sees the raw lines, and the 64k process tail can't put a cut secret inside the stored 6,000-character tail. The deploy path does not work, though: that process never registers any credentials. I did not run the tests.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced subprocess capture, confinement errors, retries, coverage extraction, persisted run state, land logging, prompt construction, and the deploy CLI at commit 500fe92230f8. Read-only Bun probes confirmed the capture-boundary, multiline, and short-credential leaks. I did not run the file-writing integration tests.",
+      "reported": 8
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "blocker",
+      "title": "The deploy CLI reaches gate redaction with an empty credential registry",
+      "file": "src/cli/service.ts",
+      "line": 450,
+      "failureScenario": "An operator runs `limitless deploy` in a fresh CLI process, and a failing check prints a configured provider key. The deploy command never calls `loadConfig`, which registers those keys in process-local memory. The daemon's registrations are unavailable to the CLI, so the deploy error prints the key unchanged. The deploy tests manually register their credentials before calling `deploy`, masking this production path.",
+      "consequence": "secret_leak",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "const stdout = redactGateOutput(res.stdout);\n    const stderr = redactGateOutput(res.stderr);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "blocker",
+      "title": "Resumed runs retain gate feedback produced by the previous release",
+      "file": "src/pipeline/context.ts",
+      "line": 295,
+      "failureScenario": "An older daemon checkpoints a failed gate and its implementer feedback, then restarts into this release before the next implementation round. The new process restores `feedback` and `lastGates` verbatim. It saves those values again and passes the old feedback into `implementPrompt` without rerunning the producing gate. Redaction performed only in `runOne` cannot sanitize that checkpoint.",
+      "consequence": "secret_leak",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "this.state = deps.store.getRunState<RunState>(run.id) ?? {",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Failure excerpts reconstruct multiline credentials after line-by-line redaction",
+      "file": "src/gates/run.ts",
+      "line": 75,
+      "failureScenario": "A provider credential registered from the environment contains a newline. A failing check prints the value on consecutive lines before its failure row. Neither callback receives the complete credential, so both lines pass through unchanged. `FailureExcerpts` joins them with a newline, restoring the exact value in `failures` even when `output` is correctly redacted. That excerpt is stored and included in feedback.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "line = redactGateOutput(line);\n    coverage.observe(line);\n    excerpts.observe(line);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F4",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "The subprocess tail can cut a credential before gate redaction sees it",
+      "file": "src/gates/run.ts",
+      "line": 88,
+      "failureScenario": "`runConfined` returns only the last 64,000 characters of each stream. If a check prints a credential followed by 63,995 spaces, capture retains the last five credential characters and the spaces. Literal redaction misses the fragment, then `trim()` removes the spaces and leaves those five characters as the stored gate output. The same fragment reaches the land log.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "const combined = redactGateOutput(`${res.stdout}\\n${res.stderr}`).trim();",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F5",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Even a standalone short credential survives in the stored tail",
+      "file": "src/gates/run.ts",
+      "line": 88,
+      "failureScenario": "A check prints a six-character registered credential as its only output. `redactCredentials` supports an exact match for short values, but the inserted stream separator makes the input longer than the credential even when stderr is empty. The subsequent trim leaves the complete credential as `GateResult.output`. A trailing newline likewise defeats the exact match on the deploy path.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "const combined = redactGateOutput(`${res.stdout}\\n${res.stderr}`).trim();",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F6",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Coverage path resolution can introduce a credential after redaction",
+      "file": "src/gates/test-coverage.ts",
+      "line": 41,
+      "failureScenario": "A test runner reports an absolute file header through a symlink whose target directory contains a registered credential. The reported alias is clean, so line redaction does nothing. `BunTestCoverage` then resolves the symlink and records the target path relative to the checkout. The credential in that path survives in `testCoverage.passedFiles` or `skippedFiles`, which is serialized with the result.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "? relative(this.canonical(this.cwd), this.canonical(file))",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "Confinement startup errors forward raw stderr before a gate result exists",
+      "file": "src/harness/sandbox.ts",
+      "line": 194,
+      "failureScenario": "If the sandbox wrapper fails before printing its startup marker and its diagnostic contains a registered value, `runSandboxed` throws with raw stderr. Control never returns to the new redaction call. During landing, the queue uses that exception message as its blocked reason, logs it, and persists it in the land entry and feed.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "`Write confinement payload did not start: ${result.stderr || result.exitCode}`,",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Deploy redaction tests register the credential in the test process, so they cannot catch production having no registered credentials",
+      "file": "test/deploy.test.ts",
+      "line": 689,
+      "failureScenario": "Both new deploy tests call `registerCredential(...)` directly before calling `deploy()`. Nothing tests the real entry path, where the CLI's deploy command never loads secrets, so the tests pass even though production redacts nothing.",
+      "consequence": "test_gap",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "registerCredential(\"DEPLOY_EXCERPT_TEST_TOKEN\", credential);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The confinement regression test no longer requires detection of an early diagnostic",
+      "file": "test/gates.test.ts",
+      "line": 1350,
+      "failureScenario": "The 70,000-character case now prints the same confinement diagnostic again after the padding. An implementation that drops streaming detection and scans only the final raw subprocess tail would find the second copy and pass every assertion. The original case caught that regression because the only diagnostic had already fallen outside the captured tail.",
+      "consequence": "test_gap",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "run: `cat credential.txt; printf '%${padding}s' ''; cat credential.txt; exit 1`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

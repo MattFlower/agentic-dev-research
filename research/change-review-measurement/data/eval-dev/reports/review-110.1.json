@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a243967481-d86e-1d",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-110.1",
+  "baseName": "main",
+  "base": "0dd55cb39fe91935fa2cd53bc9b7f838ed848707",
+  "head": "c756e8987cd04568014f9c2192366a5a28a6d0c6",
+  "createdAtMs": 1796430263425,
+  "filesChanged": 2,
+  "additions": 59,
+  "deletions": 42,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the changed helper `test/setup-ui-support.ts`, its only `setupLayout` caller (`test/setup-ui.test.ts`, the 375px responsive test and its `afterAll`) and the other importers of the support module (`run-detail-ui` and `new-run-ui`, which use only `buildSetupUi`/`settle`). I checked the lazy shared-browser initialisation, its failure paths and the teardown order. I could not run Chromium or the parallel suite here, so I did not check timing claims or real-browser behaviour.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced both sequential layout measurements, all imports of the helper, and the file’s teardown. The successful path launches Chromium once and uses the requested 20-second test timeout. Biome passed on both files. I did not run the browser test because this read-only checkout lacks installed dependencies.",
+      "reported": 3
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Chromium leaks when newPage or route fails after launch, because the browser is no longer closed in a finally",
+      "file": "test/setup-ui-support.ts",
+      "line": 212,
+      "failureScenario": "A confined or loaded runner launches Chromium, then `browser.newPage()` or `page.route()` throws. In a --single-process headless shell, newPage failing or the renderer crashing is the startup failure this code already works around. The async initialiser rejects before it returns `{ browser, page }`, so nothing holds the `browser` handle. `closeSetupBrowser()` only re-awaits the rejected promise and throws, and it never reaches `browser.close()`. The headless Chromium process outlives the test. The old code ran `newPage`/`route` inside `try { … } finally { await browser.close() }`, which closed it on that path.",
+      "consequence": "crash",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const browser = await chromium.launch({\n      executablePath: executable,\n      // Factory confinement disallows Chromium's macOS child-process rendezvous.\n      args: [\"--single-process\", \"--no-zygote\", \"--disable-gpu\"],\n    });\n    const page = await browser.newPage();\n    await page.route(\"**/*\", (route) => route.abort());\n    return { browser, page };",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A failed browser start is cached and thrown again from afterAll, so one launch failure is reported twice",
+      "file": "test/setup-ui-support.ts",
+      "line": 223,
+      "failureScenario": "The headless shell is missing or fails to launch. The responsive test fails with that error, and `shared` keeps the rejected promise. In `afterAll`, `closeSetupBrowser()` awaits the same rejected promise and throws it again, so the file also reports a hook failure with the same launch error. A test that only failed now also produces a failing teardown, which makes the CI output noisier.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "shared ??= (async () => {\n...\n  const current = shared;\n  shared = undefined;\n  await (await current)?.browser.close();",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Failure in an earlier teardown step skips browser shutdown",
+      "file": "test/setup-ui.test.ts",
+      "line": 90,
+      "failureScenario": "After a successful layout test, if removing the fixture directory throws, for example because of a filesystem permission error, afterAll exits before calling closeSetupBrowser. The successfully initialized Chromium process stays open until worker cleanup.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "rmSync(dir, { recursive: true, force: true });\n  await closeSetupBrowser();",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

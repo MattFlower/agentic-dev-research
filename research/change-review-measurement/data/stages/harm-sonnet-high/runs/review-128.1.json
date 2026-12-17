@@ -1,0 +1,27 @@
+{
+  "report": "review-128.1",
+  "case": "review-128",
+  "runs": [
+    {
+      "asked": [
+        "F2"
+      ],
+      "printed": "{\"duration_api_ms\":17537,\"stop_reason\":\"end_turn\",\"session_id\":\"71ab597f-5adc-4e83-89eb-1b8f4012d43e\",\"total_cost_usd\":0.2987567,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":64123,\"cache_read_input_tokens\":199987,\"output_tokens\":2225,\"output_tokens_details\":{\"thinking_tokens\":1204},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":64123,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":791,\"cache_read_input_tokens\":69838,\"cache_creation_input_tokens\":6332,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":6332},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":8,\"outputTokens\":2225,\"cacheReadInputTokens\":199987,\"cacheCreationInputTokens\":64123,\"webSearchRequests\":0,\"costUSD\":0.2987567,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1204,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":64123,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F2\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It needs polling turned off and a PR that is draft when its land conflict is processed and later becomes ready on the same head; the automatic resolution round is then lost without its own notice, but the land entry has already been reported as blocked on a conflict, nothing is lost or wrongly landed, and requesting the land again records a new trigger.\\\"}]}\",\"ttft_ms\":3169,\"type\":\"result\",\"duration_ms\":18733,\"uuid\":\"42bfa57c-2a77-4512-815f-be2c7d9a8f7f\",\"ttft_stream_ms\":509,\"time_to_request_ms\":43,\"first_content_frame_ms\":509,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 20207,
+      "cost": {
+        "usd": 0.2987567,
+        "inputTokens": 8,
+        "outputTokens": 2225,
+        "cacheReadTokens": 199987,
+        "cacheWriteTokens": 64123,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F2": "limited"
+  }
+}

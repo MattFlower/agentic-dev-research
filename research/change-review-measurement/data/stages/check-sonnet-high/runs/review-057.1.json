@@ -1,0 +1,107 @@
+{
+  "report": "review-057.1",
+  "case": "review-057",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":57522,\"stop_reason\":\"end_turn\",\"session_id\":\"d500f33e-9626-4512-aef4-59874993bcb2\",\"total_cost_usd\":0.6097502,\"usage\":{\"input_tokens\":16,\"cache_creation_input_tokens\":115714,\"cache_read_input_tokens\":630922,\"output_tokens\":8377,\"output_tokens_details\":{\"thinking_tokens\":4210},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":115714,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1714,\"cache_read_input_tokens\":122250,\"cache_creation_input_tokens\":5511,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":5511},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":16,\"outputTokens\":8377,\"cacheReadInputTokens\":630922,\"cacheCreationInputTokens\":115714,\"webSearchRequests\":0,\"costUSD\":0.6097502,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":4210,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":115714,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":14,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"`discovery()` returns `served: null` with both difference arrays empty when the probe is inconclusive (also when the provider is down or disabled), and the new print at `src/cli/main.ts:512-515` shows `none` without checking `served`; F6 is the same defect.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"`modelBlocks` is keyed by local ID and neither `RuntimeCatalog.apply` nor `setModels` clears it, so the new PATCH, or DELETE and re-add, keeps the old backend's block and the router still skips the model; the 24-hour block statements in the docs do not cover a replaced backend.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new `patch` merges over the old entry, so omitting `effort` keeps it, while `null` passes through `mapFields` and fails the optional enum, and a remaining `none` default is rejected for agent roles on Claude-CLI-backed local providers.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"`servedIds` keeps IDs containing embedded newlines or other control characters, and the new prints at `src/cli/catalog.ts:26` and `src/cli/main.ts:513` write them to the terminal unescaped.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"The new CLI rejects only `undefined` price flags, `Number('')` and `Number(' ')` are 0, and the nonnegative price schema accepts that value.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"A `{\\\\\\\"data\\\\\\\":[{}]}` response is recorded as `null` while the provider stays healthy, and the providers command prints `none` for both lists where `catalog list` prints `inconclusive`; this duplicates F1, so one fix covers both.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"`recordDiscovery` compares order-sensitive JSON strings, so a reordered list calls `invalidateRouting`, which aborts queued admissions in `context.ts` and makes them select and queue again although membership is unchanged.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\", \\\"holds\\\": \\\"yes\\\", \\\"cause\\\": \\\"change\\\", \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"`probeProvider` checks `enabled` before awaiting `res.json()` and has no generation check afterwards, so a delayed probe from before a disable and re-enable can overwrite the newer probe's served list and timestamp.\\\"\\n    }\\n  ]\\n}\",\"ttft_ms\":2701,\"type\":\"result\",\"duration_ms\":59247,\"uuid\":\"dc56847d-7ed6-4449-8d05-7d50431356a0\",\"ttft_stream_ms\":479,\"time_to_request_ms\":51,\"first_content_frame_ms\":479,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 60323,
+      "cost": {
+        "usd": 0.6097502,
+        "inputTokens": 16,
+        "outputTokens": 8377,
+        "cacheReadTokens": 630922,
+        "cacheWriteTokens": 115714,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16"
+      ],
+      "printed": "{\"duration_api_ms\":75487,\"stop_reason\":\"end_turn\",\"session_id\":\"716c8bd8-7755-4baf-a387-c012e730c4f4\",\"total_cost_usd\":0.6549165,\"usage\":{\"input_tokens\":16,\"cache_creation_input_tokens\":118212,\"cache_read_input_tokens\":710665,\"output_tokens\":11097,\"output_tokens_details\":{\"thinking_tokens\":7230},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":118212,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1189,\"cache_read_input_tokens\":128695,\"cache_creation_input_tokens\":1564,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1564},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":16,\"outputTokens\":11097,\"cacheReadInputTokens\":710665,\"cacheCreationInputTokens\":118212,\"webSearchRequests\":0,\"costUSD\":0.6549165,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":7230,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":118212,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":13,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F9\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The new `patch` validates only the merged policy, `setCell(null)` re-exposes the hidden eval cell without revalidating it, and startup's `readPolicy` checks the eval file on its own and rejects the now-unsupported `@high`.\\\"},\\n{\\\"key\\\":\\\"F10\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The new `remove` checks only `routingCells()` (operator cells), so an eval-file reference survives deletion and `readPolicy` throws on the unknown ID at the next startup; the request and guide speak of operator cells but do not say an eval reference may be left dangling.\\\"},\\n{\\\"key\\\":\\\"F11\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"`providersExport` uses only the code and config catalog, so runtime models are omitted; the export code and the guide sentence are unaltered, and runtime additions are what now make the sentence inaccurate.\\\"},\\n{\\\"key\\\":\\\"F12\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"The deploy smoke check reports a catalog model a reachable provider doesn't serve as a clear failure, naming the model and the served list.\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The new `enabled` filter in `scripts/smoke.ts` drops providers disabled by override before `catalogChecks`, so a reachable one gets no row, and I found no comment, doc or test saying that is intended.\\\"},\\n{\\\"key\\\":\\\"F13\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The unaltered `retryRun` passes the inherited chain to `createRun` and `validateRunModels`, which rejects the deleted ID before routing can skip it; retired IDs already failed this way, and DELETE adds a new way to get there.\\\"},\\n{\\\"key\\\":\\\"F14\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"To try a newly served local build, copy its exact backend ID from discovery and add explicit\\\\ncheckpoint origins (use `unknown` when unknown), vendor, tier, supported efforts, and prices\\\\nin dollars per million tokens.\\\",\\\"source\\\":\\\"docs/GUIDE.md:498\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The new CLI requires `--base-origin` and both price flags, matching the required fields in `modelSchema` that the request says to validate against, although the request's sample command omits them.\\\"},\\n{\\\"key\\\":\\\"F15\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The unaltered `Models.tsx` fetches the catalog only in `onMount` and ignores the new `catalog` event, while provider cards update live, so runtime changes leave the open table stale.\\\"},\\n{\\\"key\\\":\\\"F16\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"required_otherwise\\\",\\\"quote\\\":\\\"CLI-backed providers (claude, codex) and OpenRouter are out of scope for discovery here.\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"The new `discoversModels` compares the hostname literally, so `openrouter.ai.` under a different provider ID with a `/v1/models` health URL passes the OpenRouter exclusion.\\\"}\\n]}\",\"ttft_ms\":3010,\"type\":\"result\",\"duration_ms\":77374,\"uuid\":\"d4b2d374-deac-4097-8996-5a4f164ea654\",\"ttft_stream_ms\":432,\"time_to_request_ms\":57,\"first_content_frame_ms\":432,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 78408,
+      "cost": {
+        "usd": 0.6549165,
+        "inputTokens": 16,
+        "outputTokens": 11097,
+        "cacheReadTokens": 710665,
+        "cacheWriteTokens": 118212,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F17",
+        "F18",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26"
+      ],
+      "printed": "{\"duration_api_ms\":75388,\"stop_reason\":\"end_turn\",\"session_id\":\"c283277d-9f8a-4111-916b-0c53fa60eebb\",\"total_cost_usd\":0.6287934999999999,\"usage\":{\"input_tokens\":18,\"cache_creation_input_tokens\":110589,\"cache_read_input_tokens\":785015,\"output_tokens\":10790,\"output_tokens_details\":{\"thinking_tokens\":6282},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":110589,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1886,\"cache_read_input_tokens\":119054,\"cache_creation_input_tokens\":3582,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3582},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":18,\"outputTokens\":10790,\"cacheReadInputTokens\":785015,\"cacheCreationInputTokens\":110589,\"webSearchRequests\":0,\"costUSD\":0.6287934999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":6282,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":110589,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":16,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F17\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"`servedIds` (src/router/discovery.ts:14-29) reads only `data` and ignores `has_more`, so the new `notServed` check and the smoke `catalogChecks` treat a model on a later page as missing; the request's \\\\\\\"parse `data[].id`\\\\\\\" for OpenAI-compatible lists says nothing that accepts partial pages.\\\"},\\n{\\\"key\\\":\\\"F18\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"fix\\\",\\\"why\\\":\\\"An echoed token passes `servedIds`, is stored by `writeDiscovery` in both the history and latest-list tables, and reaches `/api/catalog`, `/api/providers`, SSE and smoke output with no redaction along the way.\\\"},\\n{\\\"key\\\":\\\"F21\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The unaltered `--models` branch of scripts/smoke.ts returns before loading the catalog and searches only `MODELS`, so a newly possible runtime entry throws as unknown (config entries already did before the change).\\\"},\\n{\\\"key\\\":\\\"F22\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The unaltered src/concierge.ts rechecks only the provider after waiting for a slot and ignores the routing revision, so the new runtime deletion or discovery drop can happen while a call is queued and the stale target is still invoked.\\\"},\\n{\\\"key\\\":\\\"F23\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The unaltered src/evals/policy.ts joins trials to current metadata by local ID and checks provider and effort but not backend model, and the new PATCH endpoint can swap that backend at runtime (a config or code edit plus restart could already do so).\\\"},\\n{\\\"key\\\":\\\"F24\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"before\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"drop\\\",\\\"why\\\":\\\"The unaltered eval runner never consults `notServed`, but an eval of a model the backend did not serve was invoked and failed the same way before the change, and the request asks for the skip only \\\\\\\"by the router\\\\\\\".\\\"},\\n{\\\"key\\\":\\\"F25\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"new_path\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"Validate with the rules of config.toml's `[[providers.models]]` (`modelSchema` and the merge rules in `src/router/config-catalog.ts`): the id syntax\\\",\\\"source\\\":\\\"request\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The older ID regex allows commas while the older `routing set` and `--model` parsers split on them; runtime add is a new way to create such an ID, and the request requires it to follow config's ID syntax.\\\"},\\n{\\\"key\\\":\\\"F26\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"before\\\",\\\"intent\\\":\\\"none\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"hand_off\\\":\\\"drop\\\",\\\"why\\\":\\\"The snapshot does return `notes` verbatim, but `GET /api/models` already returned `factory.models`, including a configured model's notes, before the change (src/server/http.ts:589 at af90ae143f50).\\\"}\\n]}\",\"ttft_ms\":3041,\"type\":\"result\",\"duration_ms\":77387,\"uuid\":\"20076fe7-bfe9-44c5-88f4-9f17e7ad951d\",\"ttft_stream_ms\":532,\"time_to_request_ms\":44,\"first_content_frame_ms\":532,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 78481,
+      "cost": {
+        "usd": 0.6287934999999999,
+        "inputTokens": 18,
+        "outputTokens": 10790,
+        "cacheReadTokens": 785015,
+        "cacheWriteTokens": 110589,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "fix",
+    "F10": "fix",
+    "F11": "ask",
+    "F12": "fix",
+    "F13": "ask",
+    "F14": "ask",
+    "F15": "ask",
+    "F16": "fix",
+    "F17": "fix",
+    "F18": "fix",
+    "F2": "fix",
+    "F21": "ask",
+    "F22": "ask",
+    "F23": "ask",
+    "F24": "follow_up",
+    "F25": "ask",
+    "F26": "follow_up",
+    "F3": "fix",
+    "F4": "fix",
+    "F5": "fix",
+    "F6": "fix",
+    "F7": "fix",
+    "F8": "fix",
+    "F9": "fix"
+  }
+}

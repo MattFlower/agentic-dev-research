@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26d4b31ae-f48f-a",
+  "worktree": "~/tempest/change-review-eval/models/codex-6.3+gemini-4-carbon-high/work/review-121.1/repo",
+  "repository": "~/tempest/change-review-eval/models/codex-6.3+gemini-4-carbon-high/work/review-121.1/repo",
+  "baseName": "main",
+  "base": "2e615a6a89186db85012a05acf118299d6920f46",
+  "head": "1b9c3f1b94ba8bfaef59c2dd15eb6c3c33e9c3f2",
+  "createdAtMs": 1797130930285,
+  "filesChanged": 3,
+  "additions": 66,
+  "deletions": 8,
+  "reviewers": [
+    {
+      "agent": "Codex",
+      "summary": "I traced the preflight result through both CI consumers, the persisted rerun claim, the land queue’s wake and resume paths, and the new regression tests. The approved-head lag leaves the rerun unclaimed and pending, while an unrelated head still blocks. I found no defects in the change during static review and did not run tests because the review was read-only.",
+      "reported": 0,
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Traced `headMoved`, `inspectCi`, and `ciDecision` across `src/integrations/ci-classifier.ts`, `src/land/queue.ts`, and `src/integrations/github-poller.ts`, checking lagging `approvedSha` reads, unrelated heads, no-merge lands (`pushedSha === approvedSha`), multi-check failures, concurrent poller/land rerun claims, daemon restarts, and the new test in `test/land-queue.test.ts`. Could not run `bun test`, `tsc --noEmit`, or `biome check` because executing test and build commands is disabled in this review environment.",
+      "reported": 1,
+      "model": "gemini-4-carbon-high"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 1,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "checker": "Claude",
+  "request": "## Problem\nFollow-up to #448 / #449. After the landing queue pushes its own base merge, GitHub can briefly still report the approved head. #449 made every explicit head check in `awaitCi` (`src/land/queue.ts`) tolerate that lag, but one path still doesn't: when CI **fails** on the pushed merge and the transient-failure rerun preflight runs, `ciDecision` (`src/integrations/ci-classifier.ts:434`) returns `head_moved` for any head other than the pinned SHA, including the approved SHA, and `awaitCi` (`src/land/queue.ts:450`) treats `head_moved` as fatal. The entry then blocks with `head moved after approval` instead of waiting for GitHub to catch up and re-running the transient failure. A review reproduced it: failed CI on the pushed merge plus a lagging preflight read leaves the entry `blocked` where `waiting_ci` is expected.\n\nIt fails closed (it never merges), but a transient CI failure right after a base merge loses its one rerun.\n\n## Change\nLet the classifier's result distinguish \"the reported head is the approved SHA\" (lag: pending, no rerun requested yet) from \"some other head\" (blocks, as today), using the same rule as #449's `headMoved` helper. Keep one implementation of the rule.\n\n## Tests\n- Failed CI on the pushed merge with a lagging approved-head read stays `waiting_ci`, then reruns once when GitHub reports the pushed head.\n- A head that is neither still blocks with `head moved after approval`.\n- Each test fails without the change.\n\n## Budget\nSmall.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "Approved-head lag masks later non-transient failures in the same inspection",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 440,
+      "failureScenario": "Input: A pinned commit has two failing checks in order: network, a verified GitHub Actions job with conclusion timed_out, followed by lint, a completed check with conclusion failure and output \"error: unused variable\". Main is green, reruns are enabled, and the REST pull request response still reports the approved pre-merge SHA.\nsrc/integrations/ci-classifier.ts:319-327 preserves the snapshot's failing-check order. Lines 420-438 select network for rerun preflight. Lines 439-440 accept the approved SHA as lag and return false from the entire inspection before lint reaches needsFix at line 459. Lines 494-519 consequently return complete=false and state=pending because no failure was emitted. src/land/queue.ts:501-506 waits instead of blocking. Reversing the check order emits the lint failure first and produces state=failed.\nA known non-transient failure is hidden behind an unrelated transient job's head-propagation delay. If lag persists, the queue reports \"CI did not finish\" instead of the actual failing checks, and the classifier never emits the corresponding ci.needs_fix event during that wait.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "",
+      "rule": "",
+      "security": true,
+      "focused": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "it holds and this change caused it, but it is a defect only under one reading of what was asked for",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "`names` keeps the snapshot's order. So when `network` comes first, the rerun preflight reaches the new line 440 (`if (remote.head.sha !== snap.headRefOid) return false;`) and the whole inspection returns early. The `lint` failure is never handled, `needsFix`/`onFailure` never runs, and `ciDecision` returns `pending` (lines 509-519). `awaitCi` then waits (queue.ts:501-506) instead of blocking with `CI failed`. Line 440 is new in this change: before it, this input returned `head_moved` and blocked. The request's \"lag: pending\" covers only the single-transient rerun case, and the new tests use only one failing check, so nothing says hiding a real failure is intended. The nearby main-red path does the opposite: it sets `paused = true; continue` under the comment \"A land must report real failures even when main has the same red check\" (ci-classifier.ts:426).",
+        "reading": "open",
+        "passage": "Let the classifier's result distinguish \"the reported head is the approved SHA\" (lag: pending, no rerun requested yet) from \"some other head\" (blocks, as today)",
+        "passageSource": "request",
+        "passageFound": true,
+        "otherReading": "The request names the classifier's result in the lag case as \"pending\". Read that way, the whole inspection is pending until GitHub reports the pushed head. That is what `return false` at ci-classifier.ts:440 does. Before the change, line 439 returned `head_moved` from the same point and also stopped the loop before later checks, so lint's failure was never emitted then either; the entry just blocked. The request asks only that this early exit become pending instead of a block. The request's test covers only a lone transient failure. The pre-existing `if (!ready()) return false;` at lines 435 and 442 already ends the whole inspection early in the same order-dependent way. When the head catches up, the next poll requests the rerun, continues, and emits lint's needs_fix, so the decision becomes failed.",
+        "harm": "limited",
+        "harmWhy": "Nothing gets merged wrongly or lost: awaitCi just keeps waiting, and the land still ends blocked, either with \"CI failed\" once GitHub's REST view catches up to the pushed head or, if the lag lasts until the deadline, with a misleading \"CI did not finish\". Hitting it needs a transient Actions failure listed before a real failure on the same commit, during the short window when the REST pull read still shows the approved head."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "New lag test awaits a real gh+git subprocess chain inside waitWithoutClock's 1 s wall-clock timeout",
+      "file": "test/land-queue.test.ts",
+      "line": 1036,
+      "failureScenario": "In the new parameterized test, `advanceBase()` makes `pinned !== approved`, and `queue()` is started without an injected `client` (unlike the other `advanceBase()` lag tests at lines 450 and 500). When `land()` sets `state: \"waiting_ci\"` and synchronously enters `awaitCi()`, `saved.head` is still `approved` (`!== pinned`), so `this.observe()` misses `saved` and spawns `getGitHubPr` (`bin/gh` -> Bun -> `/usr/bin/git rev-parse`). `waitFor(() => state === \"waiting_ci\")` returns before that subprocess finishes, and line 1036 immediately spins in `waitWithoutClock(...)` with a hard 1,000 ms real wall-clock deadline (`Date.now() + 1_000`). Under parallel suite CPU load (where this file notes subprocesses outlast 5 s and sets a 30 s timeout), `getGitHubPr` takes longer than 1 s to complete, leaving `awaitCi` blocked before `ciDecision` (`reads === 0`) and failing `expect(check()).toBe(true)`.",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "await advanceBase();\n    ci = () => null;\n    const entry = await queue().request({ target: pr.run.id });\n    await waitFor(() => store.getLandEntry(entry.id)?.state === \"waiting_ci\");\n    const pinned = store.getLandEntry(entry.id)?.pushedSha ?? \"\";\n    expect(pinned).not.toBe(approved);\n    workflow(pinned, 1, \"failure\");\n    let remote = approved;\n    let reads = 0;\n    github.responses.set(`repos/${SLUG}/pulls/1`, () => {\n      reads++;\n      return respond(200, { head: { sha: remote }, state: \"open\" });\n    });\n    observe(1, pinned, \"FAILURE\", [\"network\"]);\n    await waitWithoutClock(\n      () => reads === 1 && (clock.pending > 1 || store.getLandEntry(entry.id)?.state === \"blocked\"),\n    );",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

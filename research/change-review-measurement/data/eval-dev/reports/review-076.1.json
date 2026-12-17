@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a24387aa00-d86e-d",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-076.1",
+  "baseName": "main",
+  "base": "1f3f803b5024975bc2cd2aa7fce398b38260e2f6",
+  "head": "ccb6e8febbb75fe84f488f4ba2ccadcfc510d83e",
+  "createdAtMs": 1796429294080,
+  "filesChanged": 27,
+  "additions": 551,
+  "deletions": 36,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read every changed source file and followed the main callers: Router.decideRoute, toTarget and policyTargets; RunContext.invoke's no-candidate path; the engine's finder and verifier calls; eval validateRequest and the runner's toTarget uses; RuntimePolicy.setCell and its startup load; RuntimeCatalog.snapshot and apply; and Factory.createRun and retryRun, including the HTTP and chat entry points. Exclusions hold everywhere a model is chosen: route() for policy cells, the free-first scan, escalation, only, prefer and chains; policyTargets; and toTarget as a backstop. The explicit-choice refusals are in place, and with the key unset nothing changes. I did not run the test suite and did not check the UI by rendering it, so the only defect found is a cosmetic one in the private-output error message.",
+      "reported": 1
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the change from 1f3f803b5024 through routing, model dispatch, catalog edits, eval resumption, Setup, and the deploy smoke checks. The main run path checks the routing revision before dispatch, but chat and evals can still call a model after its origin changes, and smoke checks bypass the constraint entirely. This was a read-only source review. I did not run tests or live model calls.",
+      "reported": 11
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "The eval guide still says every catalog target is eligible and runtime escalation ignores origin",
+      "file": "docs/EVALS.md",
+      "line": 240,
+      "failureScenario": "An operator following the eval guide is told that any catalog ID works with `--models` and that escalation has no origin restriction. With a configured exclusion, the CLI rejects those explicit targets and escalation skips them. The later policy section gives the opposite account.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "All catalog IDs are eligible for `--models`, including candidates absent from DEFAULT_POLICY.\nThe catalog and Models page expose `origin` (checkpoint organization ISO alpha-2 country) and\n`baseOrigin` (root base-model organization, or `unknown` for uncertain ancestry). Hosting and\nquantization location do not determine origin. Candidate tiers remain provisional; no origin\nrestriction is applied to runtime escalation; generated candidates respect the exclusions below.",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Deploy smoke checks still call excluded models",
+      "file": "scripts/smoke.ts",
+      "line": 929,
+      "failureScenario": "An operator configures [\"CN\"] and runs `limitless deploy --smoke` with a healthy, enabled oMLX provider. The smoke runner selects its cheapest model directly from the catalog. Both built-in oMLX models have CN origin, so the structured and edit probes call an excluded model.",
+      "consequence": "bypassable_check",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "targetFor(\n              provider,\n              cheapestModel(id, catalog.models),\n              provider.apiKeySecret ? secrets[provider.apiKeySecret] : provider.apiKey,\n            ),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F3",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "The CLI reports an unset list when an older daemon cannot report exclusions",
+      "file": "src/cli/routing.ts",
+      "line": 38,
+      "failureScenario": "A new CLI connects to the previous daemon with `[routing] exclude_origins = [\"CN\"]` configured for evals. That daemon omits `excludeOrigins` from its routing and catalog snapshots. Both `routing show` and `catalog list` print `exclude_origins: none`, incorrectly claiming to know the configured value.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "`exclude_origins: ${routing.excludeOrigins === undefined ? \"none\" : JSON.stringify(routing.excludeOrigins)}`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F4",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Chat discards the exclusion reason when no candidate remains",
+      "file": "src/concierge.ts",
+      "line": 251,
+      "failureScenario": "With CN excluded and both subscription providers exhausted, the default chat cell skips its local Qwen model for origin. The concierge keeps only `candidates` and throws `No model available for chat`. The caller never receives the required origin and base-origin reason.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "const candidates = router\n        .route(\"chat\", \"small\", { exclude: tried })\n        .candidates.filter((t) => !busy.has(t.targetId ?? t.modelId));\n      const target = candidates[0];\n      if (!target) break;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F5",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Resuming a switch-strategy eval accepts a stored chain it can no longer execute",
+      "file": "src/evals/runner.ts",
+      "line": 247,
+      "failureScenario": "An interrupted implement eval has an allowed starting model and a now-excluded higher-tier switch target. After restart, resume validates the stored chain with `resolveFor`, which checks transport only, then persists a successor and can spend a first round on it. When the trial needs to switch, `toTarget` rejects the stored target. The original eval has already been marked as resumed.",
+      "consequence": "lost_work",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "this.deps.router.resolveFor(\"implement\", target);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "An excluded roster target can suppress the entire shadow panel",
+      "file": "src/pipeline/review-shadow.ts",
+      "line": 54,
+      "failureScenario": "A shadow roster names an excluded model on an enabled subscription provider whose quota is unknown or low. An allowed fallback on another provider has capacity. The shadow preflight adds the roster target's provider back to the filtered policy list and skips the whole panel because of quota on a provider it would never call.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "newly_exposed",
+      "evidence": "const providers = [...policy.map((t) => t.modelId), ...pinned.flatMap((t) => t ?? [])]\n          .map((t) => router.resolve(t).model.provider)\n          .filter((id) => tracker.def(id)?.billing === \"subscription\" && tracker.isEnabled(id));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only, and past the first 5 such findings",
+      "withheldAs": "unconfirmed"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Run creation can accept an explicit pin that became excluded during repository lookup",
+      "file": "src/app.ts",
+      "line": 298,
+      "failureScenario": "A user pins a runtime model for a new repository. Validation succeeds, then repository resolution waits on Git or GitHub. If the model's origin is corrected to an excluded value during that wait, the API persists the run and returns success. The user discovers the rejection only when the pinned stage routes.",
+      "consequence": "wrong_result",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "const repo = await resolveRepo(this.store, req.repo, this.cfg.githubMerge);\n    const run = chat\n      ? this.store.createChatRun(repo, req, chat.conversationId, chat.proposalId)\n      : this.store.createRun(repo, req, verifiedGitHubWebhook);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A queued chat can send conversation history to a newly excluded model",
+      "file": "src/concierge.ts",
+      "line": 286,
+      "failureScenario": "Chat selects an allowed runtime model and waits for its provider slot. While it waits, an operator corrects that model's base origin to CN under a CN exclusion. The catalog edit invalidates routing, but chat waits using only its timeout signal and checks only provider readiness afterward. It sends the conversation prompt to the previously selected target.",
+      "consequence": "bypassable_check",
+      "trigger": "operator_action",
+      "origin": "requested",
+      "evidence": "result = await harness({\n          cwd: directory,\n          prompt: this.prompt(conversationId, origin),",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Eval dispatch uses stale origin eligibility after a catalog edit",
+      "file": "src/evals/runner.ts",
+      "line": 848,
+      "failureScenario": "An eval resolves an allowed runtime model, then waits for preparation or a provider slot. An operator corrects its ancestry to an excluded origin before the slot opens. The post-wait check reads provider availability and model cooldown only, so the trial sends its prompt using the cached target. Panel member dispatch has the same gap after its slot wait.",
+      "consequence": "bypassable_check",
+      "trigger": "operator_action",
+      "origin": "requested",
+      "evidence": "const reason = tracker.unavailableReason(to.provider);\n      return (\n        (reason === \"at reserve limit\" ? (tracker.budgetUnavailableReason(to.provider) ?? reason) : reason) ??\n        tracker.modelUnavailableReason(to.modelId)\n      );",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F10",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The privateOutput no-capacity error repeats the same origin reason once per skipped model and names no model",
+      "file": "src/pipeline/context.ts",
+      "line": 522,
+      "failureScenario": "exclude_origins = [\"CN\"] is set and a privateOutput invocation (for example review) has several CN models in its cell, with every allowed provider exhausted. The NoCapacityError message joins the un-deduplicated `origins` array, so it reads `No model available for review. origin excluded (CN; baseOrigin=CN), origin excluded (CN; baseOrigin=CN), ...` and does not say which models were skipped. The warn log just above deduplicates with a Set, but the thrown message does not.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "`No model available for ${opts.role}${origins.length ? `. ${origins.join(\", \")}` : \"\"}`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F11",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Ordered panel verifier selection can discard an eligible verifier",
+      "file": "src/pipeline/engine.ts",
+      "line": 1341,
+      "failureScenario": "For a review system with ordered verifier targets, suppose the first target is origin-excluded and a later allowed target also meets the batch's independence requirements. `pickVerifier` receives both, selects the first, and passes it to routing as `only`. Routing rejects it and the batch fails without considering the eligible verifier.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "const only = pickVerifier(listed, avoidVendors, avoidModels, identity).targetId;\n            return call(request, { ...constraints, only }, undefined).catch(skip);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F12",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The invocation regression test leaves its excluded fallback disabled on clean CI",
+      "file": "test/routing-http.test.ts",
+      "line": 734,
+      "failureScenario": "The fixture supplies a fake oMLX key, but the fallback in the regression test is OpenRouter. Without an ambient `OPENROUTER_API_KEY`, OpenRouter is already disabled. The test checks the reported reason, but its zero-dispatch assertion does not establish that the invocation would otherwise have reached the fallback.",
+      "consequence": "test_gap",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "factory = makeFactory(new Store(\":memory:\"), undefined, [\"CN\"]);\n  const chain = [\"claude/opus\", \"codex/sol\", \"openrouter/deepseek-v4-pro\"];",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

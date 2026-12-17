@@ -1,0 +1,39 @@
+{
+  "report": "review-050.1",
+  "case": "review-050",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "printed": "{\"duration_api_ms\":36395,\"stop_reason\":\"end_turn\",\"session_id\":\"50d19014-9b04-4fc1-b61c-3e02122528d8\",\"total_cost_usd\":0.5485696,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":52413,\"cache_read_input_tokens\":243828,\"output_tokens\":4023,\"output_tokens_details\":{\"thinking_tokens\":1899},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":52413,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2048,\"cache_read_input_tokens\":62692,\"cache_creation_input_tokens\":1769,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1769},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":10,\"outputTokens\":4023,\"cacheReadInputTokens\":243828,\"cacheCreationInputTokens\":52413,\"webSearchRequests\":0,\"costUSD\":0.5485696,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1899,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":52413,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":6,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"In engine.ts:172-173 a run with `needsHumanReason` throws before the new block at 178-186 runs, so the catch at 301-313 calls `deliver(ctx, false)` on a worktree with no record and `trustedEnv` throws 'Missing trusted Git paths'. The request says 'When a run resumes' without exception and names this exact needs_human delivery failure as part of the incident.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"docs/ARCHITECTURE.md:252 still says pre-existing linked worktrees without a record 'must be recreated', but a resumed run now records such a worktree automatically (engine.ts:178-186), so the doc is plainly contradicted by the new code.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`recordWorktree` (command.ts:34-38) runs plain `sh` git rev-parse in a checkout with no record; its stderr goes into the thrown error, which engine.ts:274 logs and 327 stores without redaction. This is a leak by the code's own logic and does not depend on how the request is read.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"engine.ts:185 puts the full worktree path into `ctx.log` with no credential filter, unlike the redacted harness path. This is a defect in the code itself and does not depend on any reading of the request.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`).\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"A run's worktree is the one saved in its state (`worktreePath`). A run interrupted in prepare before saving that path has no recorded worktree yet, and the incident's runs had already done their work.\\\",\\n      \\\"why\\\": \\\"The new block checks only `ctx.state.worktreePath`. Meanwhile prepare's `createWorktree` (repos.ts:299-301) reuses an existing checkout at `paths.work/runId` and calls hardened `worktreeGit` before `worktreePath` is assigned (engine.ts:398).\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"A run whose worktree has no record is parked, then resumed under the new code. It finishes, with exactly one \\\\\\\"recorded legacy worktree\\\\\\\" log line.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The acceptance describes a clean park-then-resume, which the code satisfies. A daemon crash between writing the record and inserting the log event is a crash window the request does not address.\\\",\\n      \\\"why\\\": \\\"engine.ts:184-185 writes the record and then logs. A stop between the two leaves a record, so the next resume skips the block (line 182) and no log line is ever emitted.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`).\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"'Its worktree' means the worktree recorded in the run's state. A run that never saved `worktreePath` has no worktree of record to migrate, and the request's alternative of recording at daemon start is offered only as an option, not a requirement.\\\",\\n      \\\"why\\\": \\\"This is the same gap as F5, traced the same way: engine.ts:178-180 skips the block when `worktreePath` is unset, and `createWorktree`'s reuse branch (repos.ts:299-301) calls `worktreeGit`, which throws in `trustedEnv` at command.ts:46-48 before engine.ts:398 runs.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1535,\"type\":\"result\",\"duration_ms\":37684,\"uuid\":\"4b432691-5cc3-4c96-a0d7-d10e1dcb4a7d\",\"ttft_stream_ms\":647,\"time_to_request_ms\":61,\"first_content_frame_ms\":647,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 38784,
+      "cost": {
+        "usd": 0.5485696,
+        "inputTokens": 10,
+        "outputTokens": 4023,
+        "cacheReadTokens": 243828,
+        "cacheWriteTokens": 52413,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "open",
+    "F6": "open",
+    "F7": "open"
+  }
+}

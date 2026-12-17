@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244833707-e5e3-6",
+  "worktree": "~/tempest/change-review-eval/arms/codex-antigravity/work/review-078.1/repo",
+  "baseName": "main",
+  "base": "268f2e5491124b452af970d1489dc48a3be5f67e",
+  "head": "026c6a4bc2f0758ccb753bdd5e14dcee7a69c5c4",
+  "createdAtMs": 1796445779719,
+  "filesChanged": 37,
+  "additions": 1159,
+  "deletions": 108,
+  "reviewers": [
+    {
+      "agent": "Codex",
+      "summary": "",
+      "reported": 0,
+      "error": "The reviewer's reply has no list of findings."
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed all 37 changed files along with their callers across routing, pipeline execution, review panels, concierge chat, eval submission/execution/resume, HTTP/CLI/MCP/UI entry points, and smoke checks by inspecting the source directly. Could not run lint, typecheck, builds, or tests because the shell is restricted to read-only inspection commands. Core routing enforcement and upfront refusal paths are solid, with four defects found in eval trial handling, effort-strategy retry, eval resume of stored switch chains, and concierge fallback after runtime catalog origin edits.",
+      "reported": 4
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Concierge aborts chat turn instead of falling back to remaining eligible models when a queued candidate becomes origin-excluded",
+      "file": "src/concierge.ts",
+      "line": 332,
+      "failureScenario": "With exclude_origins = [\"CN\"] and a chat policy chain containing a runtime model followed by an eligible fallback (e.g. [\"fake/dynamic\", \"claude/haiku\"]), a chat request selects fake/dynamic (initially origin \"US\") and waits for its provider slot. While waiting, the operator patches fake/dynamic to origin \"CN\". Once the slot opens, router.assertOriginEligible(target.modelId) throws OriginExcludedError; Concierge.interpret() records a failed chat_calls row and immediately rethrows originFailure at line 332, failing the user's chat turn instead of continuing the retry loop to route to the eligible fallback claude/haiku.",
+      "consequence": "wrong_result",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "store.recordChatCall(conversationId, target.provider, target.modelId, startedAt, result);\n      if (originFailure) throw originFailure;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Effort-strategy implement eval swallows mid-run origin exclusion as strategy exhaustion",
+      "file": "src/evals/implement.ts",
+      "line": 334,
+      "failureScenario": "With exclude_origins = [\"CN\"], an implement eval runs with strategy \"effort\" and rounds > 1 on a runtime model starting with origin \"US\" and higher supported efforts available. Round 0 fails gates or hidden tests, and before round 0 finishes the operator patches the runtime model's origin to \"CN\". At src/evals/runner.ts:1150, nextImplementTarget() calls router.toTarget(model, resolved.effort), which throws the origin-exclusion error, but the bare catch block at line 334 swallows it and returns undefined. runner.ts:1158-1160 then marks details.stopReason = \"strategy exhausted\" and persists the truncated 1-round trial as status \"ok\" (a clean, cacheable eval result) instead of recording an error with the origin-exclusion reason as retry and switch strategies do.",
+      "consequence": "wrong_result",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "try {\n    const resolved = router.resolveFor(\"implement\", { modelId: model.id, effort });\n    return router.toTarget(model, resolved.effort);\n  } catch {\n    return undefined;\n  }",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "EvalRunner.resume does not reject excluded models in stored switchChains, invalidating cache keys and wasting round-0 work",
+      "file": "src/evals/runner.ts",
+      "line": 248,
+      "failureScenario": "An interrupted multi-round implement eval with strategy \"switch\" started before exclude_origins = [\"CN\"] was enabled, using an allowed starting model (e.g. claude/haiku) and a frozen switchChain containing a CN model (e.g. openrouter/glm-5.3). After restarting with exclude_origins = [\"CN\"], the operator resumes the eval via POST /api/evals/:id/resume. EvalRunner.resume() validates stored.switchChains only with router.resolveFor(\"implement\", target) (which does not check originExclusion), and validateRequest() only validates stored.request.models, so resume() accepts the run (HTTP 202). During execution, runner.ts:735 catches toTarget's origin-exclusion throw and appends null to targets, changing trial.cacheKey so already-completed predecessor trials no longer match and re-execute round 0 from scratch; trials that fail round 0 also waste round-0 spend before failing on round 1.",
+      "consequence": "lost_work",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "for (const [caseId, chain] of Object.entries(stored.switchChains ?? {}))\n        for (const target of chain)\n          try {\n            this.deps.router.resolveFor(\"implement\", target);\n          } catch (error) {\n            throw new Error(\n              `case ${caseId} switch chain target ${target.modelId}: ${(error as Error).message}`,\n            );\n          }\n      return this.submit(stored.request, { from: id, switchChains: stored.switchChains });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Uncaught Router.toTarget origin-exclusion throw in EvalRunner.trial fails the entire eval run",
+      "file": "src/evals/runner.ts",
+      "line": 617,
+      "failureScenario": "With exclude_origins configured (e.g. [\"CN\"]), an operator starts an eval run containing multiple queued trials on a provider (such as k > 1, multiple cases, or another model alongside a runtime model initially marked origin \"US\"). While an earlier trial is executing, the operator patches the runtime model's origin to \"CN\". When the provider worker dequeues the next queued trial for that model and calls trial(), lines 592-616 do not check originExclusion, so line 617 calls router.toTarget(model, effort ?? null) outside the try/catch block (which begins at line 625). The thrown error escapes trial() into worker(), sets failed = true, aborts remaining queued trials on that provider (including trials for unrelated allowed models), and causes executeRun() to mark the whole eval run failed instead of recording an error on that trial.",
+      "consequence": "crash",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "if (transport) return skip(transport);\n    let target = router.toTarget(model, effort ?? null);\n    let { harnessName, noTools } = selectHarness(run.role, target);\n    trial.harness = harnessName;\n    if (harnessName === \"decisions\") trial.details.decisionConfidence = cfg.triageDecisionConfidence;\n    let release: (() => void) | undefined;\n    let directory: string | undefined;\n    let scratch: string | undefined;\n    let cleanup: (() => Promise<void>) | undefined;\n    try {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": [
+    "Codex did not finish, so this is one reviewer's review: nothing in it could be confirmed by a second, and nothing is marked must-fix."
+  ]
+}

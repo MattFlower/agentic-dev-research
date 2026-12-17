@@ -1,0 +1,35 @@
+{
+  "report": "review-097.1",
+  "case": "review-097",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "printed": "{\"duration_api_ms\":19840,\"stop_reason\":\"end_turn\",\"session_id\":\"d31dc31a-a6b4-4023-8e0d-916e5bccfdad\",\"total_cost_usd\":0.3245847,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":71165,\"cache_read_input_tokens\":142027,\"output_tokens\":2571,\"output_tokens_details\":{\"thinking_tokens\":1733},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":71165,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2051,\"cache_read_input_tokens\":70961,\"cache_creation_input_tokens\":12251,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":12251},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":6,\"outputTokens\":2571,\"cacheReadInputTokens\":142027,\"cacheCreationInputTokens\":71165,\"webSearchRequests\":0,\"costUSD\":0.3245847,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1733,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":71165,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F1\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A needs-fix item is still raised and the second diagnostic stays on GitHub, and losing it from the feed needs two same-named jobs with the same runner label to both have missing logs.\\\"},{\\\"key\\\":\\\"F3\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A registered credential would be stored unredacted in the feed, but only if it appears in the check output of a job whose log returns 404.\\\"},{\\\"key\\\":\\\"F4\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A credential would be persisted in plaintext and exposed through the feed API, which requires a registered secret in the check summary together with a missing log.\\\"},{\\\"key\\\":\\\"F5\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The rule against automatically rerunning security failures is bypassed, so a passing rerun could record one as flaky, though only when the sole security evidence is a Markdown-formatted line.\\\"},{\\\"key\\\":\\\"F6\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The result is a visible needs-fix item instead of an automatic rerun, and only when the log is missing and the timeout message is in the summary while the text field holds something else.\\\"}]}\",\"ttft_ms\":1066,\"type\":\"result\",\"duration_ms\":21001,\"uuid\":\"266d28af-a371-4f24-8cf2-7a8440e79002\",\"ttft_stream_ms\":626,\"time_to_request_ms\":45,\"first_content_frame_ms\":626,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 22120,
+      "cost": {
+        "usd": 0.3245847,
+        "inputTokens": 6,
+        "outputTokens": 2571,
+        "cacheReadTokens": 142027,
+        "cacheWriteTokens": 71165,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "limited",
+    "F3": "serious",
+    "F4": "serious",
+    "F5": "serious",
+    "F6": "limited"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c919c48-7f1c-e",
+  "worktree": "~/tempest/change-review-eval/models/fable-xhigh+codex-6.3/work/review-116.1/repo",
+  "repository": "~/tempest/change-review-eval/models/fable-xhigh+codex-6.3/work/review-116.1/repo",
+  "baseName": "main",
+  "base": "49cb120d93660b4b48cd95de17477ad9fb434add",
+  "head": "1e3b68f490142698bb5f0041347c1bee8dea9b28",
+  "createdAtMs": 1797118228283,
+  "filesChanged": 1,
+  "additions": 11,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "Static review only: I did not run the tests or the stop() mutation, because this session is read-only. I traced stop() through the abort, runGates, runProcess and stopMarkedProcesses: stop() returns only after the gate's process tree is confirmed dead, so writing the release file after stop() cannot race a live shell and the reported flake is removed; the other tests behave as before because beforeEach creates the release file and the 0.3 s sleep is kept. The mutation the request names (stop() waiting for the check) now deadlocks into the 30 s test timeout instead of failing the [\"start\"] assertion, which follows from the requested design, so I did not list it; three minor defects remain.",
+      "reported": 3,
+      "model": "claude-fable-5-2",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the release-file lifecycle, queue shutdown, subprocess cancellation, restart, and the other tests using the fake gate. The release file prevents the original premature completion, but the first stop test still relies on a fixed observation window to detect a surviving check. I reviewed the code statically and did not run the tests or modify stop() under the read-only constraint.",
+      "reported": 1,
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "request": "## Problem\nTwo tests in `test/land-queue.test.ts` fail intermittently on Linux CI with one extra entry in the fake gate's log right after the queue stops:\n- \"stopping mid-check leaves a later entry unstarted\" (PR #433's CI, 2026-10-08), `expect(gateLog()).toEqual([\"start\"])` at line 581;\n- \"a restart during checking re-runs the checks from the start\" (PR #439's CI, run 37886446828, 2026-10-09), the same assertion at line 647.\n\nThe fake land check is `echo start >> gates.log; sleep 0.3; echo end >> gates.log` (line 76). Both tests wait until \"start\" appears, call `stop()`, and assert the log is still `[\"start\"]`, so they assume `stop()` interrupts the check within 0.3 s of the poll that saw \"start\". On a loaded runner the poll interval plus stop latency can exceed that, the check writes \"end\", and the assertion fails. This is a timing assumption in the test, not a land-queue defect: the tests' later assertions show a stopped check is re-run from the start.\n\n## Change\nMake the fake check wait for an explicit release instead of a fixed sleep: for example `echo start >> gates.log; while [ ! -e release ]; do sleep 0.05; done; echo end >> gates.log`, with the tests that need checks to finish creating the release file (immediately, or at the point they currently rely on the sleep). The two stop tests keep the check unreleased until after `stop()`, so \"end\" can only appear if `stop()` failed to interrupt it. Keep each test's other assertions as they are.\n\n## Tests\n- The two tests pass, and fail if `stop()` stops interrupting a running check (check by temporarily making `stop()` wait for the check to finish).\n- The other land-queue tests still pass with the release mechanism, without longer timeouts.\n\n## Budget\nTest-only, about 30 lines.\n\n## Out of scope\n- Changing the land queue's stop or resume behavior.\n- Raising timeouts or retrying tests.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Detecting a surviving check in the stop test depends on a fixed 800 ms real-time sleep",
+      "file": "test/land-queue.test.ts",
+      "line": 688,
+      "failureScenario": "Every run of the test now waits 0.8 s of wall time. The wait is also the only thing that makes the negative assertion meaningful: a check that survived stop() must finish the rest of its `sleep 0.3`, one 50 ms poll and two process spawns before it logs \"end\". On a loaded runner, which is the condition that produced the original flake (poll plus stop latency over 300 ms), that can take longer than 800 ms; the log then still reads [\"start\"] at line 692 and the test passes with stop() broken. test/AGENTS.md asks for readiness signals instead of fixed sleeps and says \"No timing margins\".",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "// A check that survived the stop would now finish its 0.3 s sleep and 50 ms poll and log \"end\".\n  writeFileSync(gateReleasePath(), \"\");\n  await Bun.sleep(800);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The held fake check has no upper bound: if the test process dies mid-hold, the detached shell polls forever",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "Someone interrupts `bun test test/land-queue.test.ts` (Ctrl-C), or the runner crashes or is SIGKILLed, while either stop test has removed the release file and its check is running. runProcess spawns the gate with `detached: true` and has no exit hook, and afterEach never runs. The orphaned /bin/sh therefore keeps forking `sleep 0.05` twenty times a second indefinitely on the shared machine, because nothing will ever create the release file. Before this change the same orphan exited by itself after 0.3 s.",
+      "consequence": "nuisance",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "`[gates]\\nchecks = [{ name = \"land\", run = \"echo start >> '${gateLogPath()}'; sleep 0.3; while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'\" }]\\n`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The restart test's [\"start\"] assertion runs before the check is released, so it can no longer fail",
+      "file": "test/land-queue.test.ts",
+      "line": 759,
+      "failureScenario": "stop() regresses so that it returns while the gate's shell is still alive. At line 759 that shell is still in `while [ ! -e release ]`, because the release file is only created on line 760, so the log is [\"start\"] and the assertion passes whether or not stop() interrupted the check. The regression is only caught later by the final log comparison on line 764 (or a settle() timeout), after the restart, with a failure that points at the re-run instead of the stop. The other stop test releases before asserting; this one does not.",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "await first.stop(); // the daemon stopped mid-check\n  expect(store.getLandEntry(entry.id)?.state).toBe(\"checking\");\n  expect(gateLog()).toEqual([\"start\"]);\n  writeFileSync(gateReleasePath(), \"\");",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

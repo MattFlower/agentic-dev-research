@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a24370d985-12059",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-pilot/work/review-079.1",
+  "baseName": "main",
+  "base": "517de9cfe2330b4009e2b3970e9d715f3b6a1739",
+  "head": "12672a6beabcdd9fd19ba67db5d4b3c6f1416a30",
+  "createdAtMs": 1796427798917,
+  "filesChanged": 2,
+  "additions": 5,
+  "deletions": 4,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the deploy gate code in src/cli/service.ts, withGateLease in src/cli/gate-slot.ts, the deploy lock, the deploy call sites in main.ts and service.ts, the test gate's timeoutSec = 1800 in .limitless.toml, the deploy section of docs/GUIDE.md and the CI workflow. I looked for anything the longer test timeout could break: a lease or lock that expires sooner, an outer timeout around deploy, or docs that state the old limit. I found none. The gate-slot lease is kept alive by a heartbeat, the deploy lock is held by pid and never goes stale, and no caller puts a timeout around deploy. The updated test checks the new 1_800_000 value, so it would fail without the change. I could not run the tests or a real deploy under load.",
+      "reported": 0
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the updated deploy CLI through gate acquisition to the subprocess timer. Only `bun test` receives 1,800 seconds, matching `.limitless.toml`, while lint and typecheck retain 600 seconds each. I verified the test assertions by inspection and did not run the suite or a live deploy.",
+      "reported": 0
+    }
+  ],
+  "findings": [],
+  "notes": []
+}

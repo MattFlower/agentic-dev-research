@@ -1,0 +1,33 @@
+{
+  "report": "review-093.1",
+  "case": "review-093",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F8",
+        "F13"
+      ],
+      "printed": "{\"duration_api_ms\":114971,\"stop_reason\":\"end_turn\",\"session_id\":\"c4f0a73b-ec1f-4536-8bfb-daff50bbc44d\",\"total_cost_usd\":0.8028708,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":65666,\"cache_read_input_tokens\":136094,\"output_tokens\":12515,\"output_tokens_details\":{\"thinking_tokens\":10955},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":65666,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2919,\"cache_read_input_tokens\":64925,\"cache_creation_input_tokens\":12789,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":12789},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":6,\"outputTokens\":12515,\"cacheReadInputTokens\":136094,\"cacheCreationInputTokens\":65666,\"webSearchRequests\":0,\"costUSD\":0.8028708,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":10955,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":65666,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"In `FailureExcerpts.observe`, the 40-line cap shifts out the oldest lines, so it keeps the lines nearest each `(fail)` line, but the character cap uses `block.slice(0, room)` and keeps the head; `formatGateOutput` also cuts with `failures.slice(0, room)` at 1,939 characters. So an oversized block always loses its own `(fail)` anchor and can lose the `error:` line. The request never says to keep the head of a block, and its tests require the `error:` line, so the code is wrong by its own logic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"Every consumer that shows a failed check uses the excerpts before the tail: the land queue log, the deploy gate's error, and `formatGateFeedback` (excerpts first, then a shorter tail, within a similar total size).\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"\\\\\\\"Uses the excerpts before the tail\\\\\\\" says only that excerpts come first (or take priority) and sets no tail length for the land log. Excerpts plus a shortened tail, the same format the code uses for the deploy error and the feedback, meets that wording.\\\",\\n      \\\"why\\\": \\\"`queue.ts` calls `formatGateOutput(r, 9_000)`, which always appends `output.slice(-1_000)`, so the log keeps 1,000 of the 6,000 tail characters it used to keep. Whether the land log must keep the full tail depends on reading \\\\\\\"the tail\\\\\\\" as the whole retained `output`; the request asks for a shorter tail only in its note on `formatGateFeedback`.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"for each bun `(fail)` line and each TAP `not ok` line (ANSI control sequences stripped, as `formatGateFeedback` already does), the lines before it back to the previous test result line or file header (`<path>.test.ts:`). Cap it: at most 40 lines per failure, the first 10 failures\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"Every bun `(fail)` line, the end-of-run summary's included, starts an excerpt and counts toward the cap. The request knows the summary lists the failed tests' names and still says \\\\\\\"each\\\\\\\" `(fail)` line, asking for no special case.\\\",\\n      \\\"why\\\": \\\"The regex `/^(?:\\\\\\\\(fail\\\\\\\\)(?:\\\\\\\\s|$)|not ok(?:\\\\\\\\s|$))/` matches the summary's repeated `(fail)` lines, and each match fills a slot of the 10-excerpt cap. That is exactly what the literal wording asks for; the finding needs \\\\\\\"failures\\\\\\\" to mean distinct tests, not `(fail)` lines.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F13\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"`formatGateFeedback` (excerpts first, then a shorter tail, within a similar total size)\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request only asks for excerpts first and a shorter tail within about the old 3,000-character size. A fixed split that reserves 1,000 characters for the tail and room for the omission note meets that; nothing asks for unused tail budget to be handed to the excerpts.\\\",\\n      \\\"why\\\": \\\"`formatGateOutput` computes `room = limit - 1_000 - OMITTED.length - 3` no matter how long `output` is, so it clips excerpts that would have fit. The output still stays within the limit, so this is a defect only if the request means the budget must be filled adaptively.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":2952,\"type\":\"result\",\"duration_ms\":116092,\"uuid\":\"195e071b-7905-4d16-a807-d2d37c809edc\",\"ttft_stream_ms\":479,\"time_to_request_ms\":43,\"first_content_frame_ms\":479,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 117591,
+      "cost": {
+        "usd": 0.8028708,
+        "inputTokens": 6,
+        "outputTokens": 12515,
+        "cacheReadTokens": 136094,
+        "cacheWriteTokens": 65666,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F13": "open",
+    "F2": "open",
+    "F8": "open"
+  }
+}

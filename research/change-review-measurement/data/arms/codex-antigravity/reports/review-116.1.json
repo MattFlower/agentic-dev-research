@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244a01605-e5e3-e",
+  "worktree": "~/tempest/change-review-eval/arms/codex-antigravity/work/review-116.1/repo",
+  "baseName": "main",
+  "base": "2393d54a7440b9b29008e3155beefe4b3c699e80",
+  "head": "3f5aa39f40558224034602d070ed74f5845dc4ac",
+  "createdAtMs": 1796447671813,
+  "filesChanged": 1,
+  "additions": 11,
+  "deletions": 1,
+  "reviewers": [
+    {
+      "agent": "Codex",
+      "summary": "I traced the release file through both stop tests, fixture teardown, and the queue’s worker shutdown path. I reviewed the code statically and did not run the tests or mutate `stop()`.",
+      "reported": 3
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed the diff in test/land-queue.test.ts along with LandQueue (src/land/queue.ts), gate execution (src/gates/run.ts, src/gates/detect.ts), confinement (src/harness/sandbox.ts, test/confinement.ts), and process termination (src/util/proc.ts, src/util/processes-darwin.ts). Verified shell/TOML syntax, Linux dash and macOS /bin/sh behavior, interaction with all other tests in test/land-queue.test.ts, and both failure modes if stop() fails to interrupt a check; tests and builds were not executed per instructions.",
+      "reported": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Pre-released checks still wait 300 ms",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "The fixture creates `release` before ordinary checks start, but every check sleeps for 300 ms before it first examines the file. Tests that release immediately still pay the fixed delay the request asked to replace, once per gate invocation.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "`[gates]\\nchecks = [{ name = \"land\", run = \"echo start >> '${gateLogPath()}'; sleep 0.3; while [ ! -e '${gateReleasePath()}' ]; do sleep 0.05; done; echo end >> '${gateLogPath()}'\" }]\\n`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A non-interrupting stop stalls teardown as well as the test",
+      "file": "test/land-queue.test.ts",
+      "line": 687,
+      "failureScenario": "With the requested mutation that makes `stop()` wait for the running check, both tests wait for `stop()` before creating the only file that lets the check finish. The test times out before reaching its assertions. The teardown hook also awaits `q.stop()` before restoring shared state or removing the fixture, so the test timeout does not itself unblock cleanup. The gate runner’s default timeout is 900 seconds.",
+      "consequence": "crash",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "await q.stop(); // the daemon stops with the second entry still queued\n  // A check that survived the stop would now finish its 0.3 s sleep and 50 ms poll and log \"end\".\n  writeFileSync(gateReleasePath(), \"\");",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The post-stop assertion can pass with a surviving gate",
+      "file": "test/land-queue.test.ts",
+      "line": 688,
+      "failureScenario": "If shutdown returns with the gate shell still alive, a loaded runner can resume the test after its 800 ms timer before it schedules that shell to observe `release`. The log still contains only `start`, so the test passes. Teardown can then delete the release file before the shell sees it, leaving the shell polling a path that no longer exists.",
+      "consequence": "test_gap",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "writeFileSync(gateReleasePath(), \"\");\n  await Bun.sleep(800);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

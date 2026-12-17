@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26d381372-f48f-8",
+  "worktree": "~/tempest/change-review-eval/models/codex-6.3+gemini-4-carbon-high/work/review-111.1/repo",
+  "repository": "~/tempest/change-review-eval/models/codex-6.3+gemini-4-carbon-high/work/review-111.1/repo",
+  "baseName": "main",
+  "base": "110cddcdbf3359f506efd2a7c958ee1b6f158d09",
+  "head": "4cc4143eba4cde8627b51086345ec5a1ac1f3dab",
+  "createdAtMs": 1797129461312,
+  "filesChanged": 4,
+  "additions": 22,
+  "deletions": 9,
+  "reviewers": [
+    {
+      "agent": "Codex",
+      "summary": "I traced scratch environment construction through runConfined, both agent adapters, and the preview pipeline, and inspected the new regression tests. The named confinement and agent paths use the shared helper, but preview commands still omit TMPPREFIX. I did not run the tests because the review is read-only.",
+      "reported": 1,
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed `scratchEnv` in `src/harness/scratch.ts`, `runConfined` in `src/harness/sandbox.ts`, the Claude and Codex invocation and probe environments, and every other `createScratch`/`TMPDIR` site across `src/`, `scripts/`, and `test/` for write-root alignment, override precedence, and cleanup, as well as the test changes against `AGENTS.md`, `test/AGENTS.md`, `auditDiff`, and Biome/TypeScript rules. Because running tests, builds, or shell probes is disallowed in this review session, live Seatbelt/`zsh` execution and `bun run check` could not be run directly.",
+      "reported": 1,
+      "model": "gemini-4-carbon-high"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "checker": "Claude",
+  "request": "## Problem\nInside confinement, every zsh here-document fails with `zsh:1: can't create temp file for here document: operation not permitted`. zsh writes here-document temp files under `TMPPREFIX`, which defaults to `<tmp>`, and confined commands can't write the system temp directories (by design; AGENTS.md says not to hardcode `/tmp`). Agents on this Mac run their shell commands in zsh (`/bin/zsh -lc ...`), so any here-doc they write (`cat <<EOF`, `python3 - <<'PY'`) fails, and they lose turns working around it. The message appears repeatedly in recent runs' event logs (for example run <run-id> on 2026-10-08).\n\nProbe with `runConfined` on 2026-10-08:\n- default: `zsh -lc 'cat <<EOF ...'` → exit 1, the error above;\n- `TMPPREFIX=\"$TMPDIR/zsh\"`, set by `export` inside the command or through the environment → exit 0, the here-doc works (a login shell's profile doesn't override it).\n\n## Change\nWherever the factory points `TMPDIR` at a run's or command's private scratch, also set `TMPPREFIX` to a path inside that same scratch (for example `<scratch>/zsh`): `runConfined` in `src/harness/sandbox.ts` and the environments of the Codex and Claude agent invocations. Use one helper so the two can't drift apart.\n\n## Tests\n- A confined `zsh -lc` here-doc succeeds, and the same command without the fix fails (the probe above, skipped where zsh or Seatbelt is unavailable, using `seatbeltSkip`).\n- The agent environment builders set `TMPPREFIX` inside the scratch they set `TMPDIR` to.\n\n## Budget\nA few lines, plus tests.\n\n## Out of scope\n- Other shells' temp settings.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "Preview commands still set TMPDIR without setting TMPPREFIX",
+      "file": "src/pipeline/preview.ts",
+      "line": 174,
+      "failureScenario": "When the pipeline starts a preview, its build, seed and serve commands receive a private scratch TMPDIR through a separate environment builder. A zsh here-document in any of those commands still uses the system default or an inherited TMPPREFIX outside that scratch. This misses the request to set TMPPREFIX wherever the factory redirects TMPDIR to private scratch.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "Object.assign(env, {\n      HOME: scratch,\n      TMPDIR: scratch,\n      TMP: scratch,\n      TEMP: scratch,\n      LIMITLESS_NO_SCHEDULER: \"1\",\n    });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds and this change caused it, but it is a defect only under one reading of what was asked for",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "required_otherwise",
+        "quote": "Wherever the factory points `TMPDIR` at a run's or command's private scratch, also set `TMPPREFIX` to a path inside that same scratch (for example `<scratch>/zsh`)",
+        "source": "request",
+        "quoteFound": true,
+        "why": "`startPreview` (src/pipeline/preview.ts:172-178) sets HOME, TMPDIR, TMP and TEMP to its `createScratch` directory for the build, seed and serve commands, but not TMPPREFIX. The change left this file alone and did not route it through the new `scratchEnv` helper, so zsh still uses the default or an inherited TMPPREFIX outside the scratch. The request says \"wherever\", which covers this site even though its list names only runConfined and the agent invocations. Docs/ARCHITECTURE.md:128 describes it the same way (\"Build and seed use scratch HOME/TMPDIR\"). Nothing marks preview as excluded. Preview commands run unconfined through runProcess and spawn, so a here-doc there does not fail today; the gap is that the request's rule isn't followed, not a crash.",
+        "reading": "open",
+        "passage": "Wherever the factory points `TMPDIR` at a run's or command's private scratch, also set `TMPPREFIX` to a path inside that same scratch (for example `<scratch>/zsh`): `runConfined` in `src/harness/sandbox.ts` and the environments of the Codex and Claude agent invocations.",
+        "passageSource": "request",
+        "passageFound": true,
+        "otherReading": "The list after the colon names the places the request covers: `runConfined` and the Codex and Claude agent environments. The change sets `TMPPREFIX` in all of them through the shared `scratchEnv` helper. The problem the request describes only happens inside confinement, where the system temp directories can't be written. The preview starts its build, seed and serve commands with `runProcess` and `spawn` directly, without Seatbelt, so a zsh here-document there still works. Under this reading the preview is outside the request.",
+        "harm": "limited",
+        "harmWhy": "Preview commands run unconfined through `/bin/sh` (src/pipeline/preview.ts:172-185), so zsh only gets involved if a preview script runs zsh itself and uses a here-document; even then zsh writes a short-lived temp file to the default temp directory, which works and leaks no secrets, so the only cost is that the request's 'wherever' rule isn't applied here."
+      }
+    }
+  ],
+  "notes": []
+}

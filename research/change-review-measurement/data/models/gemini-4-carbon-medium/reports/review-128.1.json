@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c3b4d42-17018-e",
+  "worktree": "~/tempest/change-review-eval/models/gemini-4-carbon-medium/work/review-128.1/repo",
+  "repository": "~/tempest/change-review-eval/models/gemini-4-carbon-medium/work/review-128.1/repo",
+  "baseName": "main",
+  "base": "7d828bfb854f638aa32a40ac45d81ca9c1df00b4",
+  "head": "b11b2e7960736f6fe65993f007d0f0f9880910e8",
+  "createdAtMs": 1797112759983,
+  "filesChanged": 5,
+  "additions": 123,
+  "deletions": 28,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the diff against the code around it: every reader of `review_rounds` (`createReviewRound`, `startConflictTrigger`, `markRoundDelivered`, `submitReview`, the land queue's `resolveBase`, `conflict-round.ts`, the engine's `reviewRound(ctx)` call sites), every query on `conflict_triggers`, how the poller is started and gated (`integrations/index.ts`, `githubTracked`, `record`/`tick`/`schedule`), and the new tests. Unknown kinds are now kept as data, block a new round while in flight, count toward neither cap, and a run of an unknown kind fails at the `executeScopedRun` provenance check before any phase. The poller's recheck gate and its SQL agree for the ready, new-head and closed cases, and it holds across restarts. Plan mode was on, so I did not run the tests; the behaviour described here comes from reading the code.",
+      "reported": 2,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed all five changed files and traced every caller and entry point of `reviewRound`, `reviewRounds`, `pendingConflictTriggers`, `recheckDraftConflictTriggers`, `failConflictLookup`, `startConflictTrigger`, and `processConflictTriggers` across the store, pipeline engine, GitHub poller, land queue, CLI, MCP schemas, and UI. Verified unknown round-kind tolerance, in-flight blocking, cap exclusion, engine refusal before `prepare` and `deliver`, and draft-deferral transitions across head changes, ready/close transitions, concurrent lookups, and daemon restarts. Live test, lint, and typecheck execution could not be run under the read-only review environment.",
+      "reported": 2,
+      "model": "gemini-4-carbon-medium"
+    }
+  ],
+  "request": "Follow-up from #458's review. It ships before CI fix rounds, which will add a new `review_rounds.kind`.\n\n## Change\n1. **Readers tolerate an unknown round kind.** `validateRoundKind` (`src/db/store.ts`) throws on any kind other than `review` or `conflict`, and `reviewRounds` runs it on every row. A rollback from a release that writes a new kind would therefore make every round read for that PR throw. Instead:\n   - an unknown kind is kept as data;\n   - it counts as in flight for the one-round-per-PR rule while its run isn't terminal;\n   - it counts toward neither the review cap nor the conflict cap;\n   - the engine refuses to execute or deliver a round of an unknown kind, failing it with a clear reason, without throwing in readers.\n2. **Draft deferrals are rechecked on change, not on every pass.** A trigger skipped with \"PR is draft\" is looked up live about every 60 s for as long as the PR stays a draft (`pendingConflictTriggers`, `processConflictTriggers`). Recheck it only when the poller observes a change on that PR: no longer draft, a new head, or closed.\n\n## Tests (no network)\n- A row with kind `ci` doesn't make `reviewRounds` throw. It blocks a new review or conflict round on that PR while in flight, and counts toward neither cap.\n- An unknown-kind round run fails with a clear reason and pushes nothing.\n- A draft deferral makes no `gh` lookups while the PR is unchanged, and starts its round once the poller sees the PR become ready on the same head.\n\n## Budget\nAbout 40 lines plus tests.\n\n## Out of scope\nCI fix rounds themselves (filed separately, after this ships).",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "`failConflictLookup` still matches `'PR is draft'` rows and can overwrite a settled draft deferral",
+      "file": "src/db/store.ts",
+      "line": 1125,
+      "failureScenario": "While `processConflictTriggers` (invoked by `LandQueue.process`, `LandQueue.start`, or `startGitHubPoller` startup) is awaiting `readPrHead` (`gh pr view`) on a `'pending'` trigger, a concurrent poller GraphQL observation (or sibling startup `processConflictTriggers` call) can observe `isDraft: true` and call `startConflictTrigger`, setting `state = 'skipped'` and `reason = 'PR is draft'`. If the slower `readPrHead` call then fails, `failConflictLookup` still matches `OR (state = 'skipped' AND reason = 'PR is draft')`, which was removed from `pendingConflictTriggers` but left here. On attempts 1-4 it reverts the quiescent draft deferral back to `state = 'pending'` and schedules another live `gh` lookup while the PR is unchanged; on attempt 5 it overwrites `reason` with the lookup error in `state = 'skipped'`, so `recheckDraftConflictTriggers` (`WHERE ... reason = 'PR is draft'`) never wakes the trigger when the PR becomes ready.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "WHERE id = ? AND (state = 'pending' OR (state = 'skipped' AND reason = 'PR is draft'))`)",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Antigravity"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Rechecking a draft deferral on a new head fails to retire it because `startConflictTrigger` checks `isDraft` before `headRefOid`",
+      "file": "src/db/store.ts",
+      "line": 1177,
+      "failureScenario": "A conflict trigger is skipped with `reason = 'PR is draft'` at head A, and a new commit B is pushed while the PR remains a draft. `recheckDraftConflictTriggers` wakes the row to `state = 'pending', reason = NULL` via `observed_sha <> ?`, and the poller immediately calls `startConflictTrigger(trigger.id, snap, now())`. Because `startConflictTrigger` checks `seen.isDraft` before `seen.headRefOid !== trigger.head`, it writes `state = 'skipped', reason = 'PR is draft'` right back instead of retiring the stale-head trigger as `'PR head moved'` (and `test/conflict-rounds.test.ts:849` asserts this `'PR is draft'` result). Every subsequent push to the draft PR re-wakes and re-evaluates the obsolete trigger, and if the branch is later reset back to A and marked ready after the conflict on base disappears, the unretired deferral still starts a conflict round.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": ": seen.isDraft\n                      ? \"PR is draft\"\n                      : seen.headRefOid !== trigger.head\n                        ? \"PR head moved\"",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Antigravity"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "With `[github] poll = false`, a draft-deferred conflict trigger can never start again",
+      "file": "src/db/store.ts",
+      "line": 1114,
+      "failureScenario": "An installation runs with `[github] poll = false`, a documented, supported setting that the config reads as `github.poll !== false`. A land request on an approved PR conflicts, so `block()` records a 'land' conflict trigger. The live lookup in `processConflictTriggers` sees the PR is a draft and skips the trigger with 'PR is draft'. Before this change, `pendingConflictTriggers()` still returned such rows, so the land queue rechecked them at the next `start()` or the next land block, and the round started once the PR was ready. Now `pendingConflictTriggers()` returns only `state = 'pending'`, and the only code that turns a draft deferral back to pending is `recheckDraftConflictTriggers`, which only the poller calls. With polling off it never runs. The trigger stays 'skipped: PR is draft' forever, the land entry stays blocked with 'conflicts with main', and nothing reports that the deferral can no longer resume. The only way out is to request the land again by hand so a fresh trigger is recorded.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "\"SELECT id, pr_url AS prUrl, observed_sha AS head, next_attempt_at AS nextAttemptAt FROM conflict_triggers WHERE state = 'pending' ORDER BY id\",\n...\n  const stopPoller = factory.cfg.githubPoll\n    ? startGitHubPoller(factory.store, {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

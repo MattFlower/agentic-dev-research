@@ -1,0 +1,750 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a24c33d61c-13584",
+  "worktree": "~/tempest/change-review-eval/arms/checked/work/review-053.1/repo",
+  "baseName": "main",
+  "base": "aa129e1c3a362e215f1ff5b8830abf9050105d23",
+  "head": "85cb4aec5b2a1869dbba367972b1e5f5104e1a14",
+  "createdAtMs": 1796574795292,
+  "filesChanged": 11,
+  "additions": 1425,
+  "deletions": 11,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the new classifier and the changed poller, store, config and migrations. I traced them against the surrounding Store.observePrHead, saveGithubPr and setGithubAccess code, the poller's call, record and observe flow, and how accessProblem classifies 4xx responses. I did not run the tests. I could not check GitHub's live API behaviour: whether a single-job rerun is refused while its run is still in progress, or what an Actions log starts with. Findings that depend on that behaviour say so.",
+      "reported": 7
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the change from GraphQL observation through REST inspection, rerun claims, restart reconciliation, and feed delivery. I checked the fixtures against GitHub’s documented job and rerun behavior. `bun run check` stopped at lint because Biome is unavailable in this checkout, so typechecking and tests did not run.",
+      "reported": 25
+    }
+  ],
+  "checker": "Claude",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "fix",
+      "severity": "blocker",
+      "title": "One unreadable CI detail prevents observation of later PRs in the repository",
+      "file": "src/integrations/github-poller.ts",
+      "line": 325,
+      "failureScenario": "An early PR in the repository’s URL order has an expired job log or a permanently ambiguous job. Its classifier throws out of `record`. The catch surrounds the entire repository observation, so later PRs in the same GraphQL response never save their observations, including merges and reviews. The same PR can stop every subsequent pass.",
+      "consequence": "outage",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "if (await classifyCi(store, pr, snap, ciCall, opts.ciReruns !== false, ready, current)) {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "classifyCi throws on any incomplete detail (src/integrations/ci-classifier.ts:78, 230, 320, 334). record awaits it with no catch, so the throw ends the `for (const [i, pr] of known.entries())` loop in observe, and the only catch is the per-repository `.catch` in tick; later PRs in that batch never get record/save. The retry tests pin retrying the failing PR, not blocking the others."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "fix",
+      "severity": "major",
+      "title": "A main-branch check that is still running counts as green, which ends the main_red episode and lifts the per-PR pause",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 202,
+      "failureScenario": "Main is red on 'test'. Someone pushes to main, and the new commit's 'test' check is in_progress, so red is false and the episode state is saved with red: false. While it runs, PR failures on 'test' are not paused: they are rerun or reported as ci.needs_fix even though main is broken. When the check fails again on the new main commit, the episode number goes up and a second ci.main_red item is emitted for what is the same red-main episode. Every push to a red main repeats this.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const failed = group.find(\n      (c) => c.status === \"completed\" && bad.has(c.conclusion ?? \"\") && c.conclusion !== \"cancelled\",\n    );\n    const red = !!failed;\n    const old = state.get(name);\n    const episode = (old?.episode ?? 0) + (red && !old?.red ? 1 : 0);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "`red` is true only for a completed bad conclusion (ci-classifier.ts:202-205), so an in_progress main check saves `{red:false}`. Per-PR pausing then stops (line 296), and the next failure bumps `episode` and emits a second ci.main_red. The main-red test only covers recovery through a success conclusion."
+      }
+    },
+    {
+      "id": "F3",
+      "tier": "fix",
+      "severity": "major",
+      "title": "A missing job log is reported as loss of repository access",
+      "file": "src/integrations/github-poller.ts",
+      "line": 321,
+      "failureScenario": "The token successfully reads the repository, PR, checks, and job, but a deleted or expired log returns 404. `ciCall` treats this as evidence that the token cannot see the repository and persists a `github.access_problem` episode. Doctor directs the operator to refresh credentials for an artifact-retention problem.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const res = await call(repo, path, body);\n        const access = res && accessProblem(res, repo);\n        if (access) store.setGithubAccess(repo, access, head);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "accessProblem maps any 404 to `not_found` ('The gh token cannot see …'), and the new ciCall wrapper (github-poller.ts:320-322) persists it with setGithubAccess for every CI detail read, including a 404 job log. The existing access-failure test only covers a 403, not a missing log."
+      }
+    },
+    {
+      "id": "F4",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Pending CI inspection suppresses the existing mergeability nudge",
+      "file": "src/integrations/github-poller.ts",
+      "line": 328,
+      "failureScenario": "A PR has reported `mergeable: UNKNOWN` at least three times while its check is paused for main red. The classifier returns false every cycle. `record` exits before sending the single-PR GET that starts GitHub’s lazy mergeability computation, leaving mergeability unresolved for the duration of the CI incident.",
+      "consequence": "silent_failure",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "} else return null;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "When classifyCi returns false (for example while a check is paused for main red, since it returns `!pendingRerun && !paused`), record does `else return null` at github-poller.ts:328. That is before the `if (!nudge)` / pullPath GET, so the mergeability nudge that existed before the change is never sent during the incident."
+      }
+    },
+    {
+      "id": "F5",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Security tests without a recognized keyword enter the ledger and can be rerun",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 7,
+      "failureScenario": "A focused `git-integrity.test.ts` job reports that the shared-cache hook isolation test timed out. The repository identifies that as a security test in `docs/test-performance.md`, but neither its filename nor its test name matches the regex. With an ordinary job name and no matching annotation, the classifier records and reruns it.",
+      "consequence": "bypassable_check",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const security = /security|codeql|dependenc(?:y|ies)[ -]?review|secret[ -]?scan|sast|dast|vulnerab/i;",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "required_otherwise",
+        "quote": "The ledger never quarantines a test, and never touches security tests.",
+        "source": "request",
+        "quoteFound": true,
+        "why": "Unsafe detection relies only on the keyword regex at ci-classifier.ts:7. docs/test-performance.md:154 names security tests in git-integrity.test.ts that would not match it, so such a timeout is recorded in the ledger and rerun."
+      }
+    },
+    {
+      "id": "F6",
+      "tier": "fix",
+      "severity": "major",
+      "title": "A passing test name can become the signature of an unrelated failure",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 52,
+      "failureScenario": "A Bun log contains `(pass) handles an error response` before the failing test. The first occurrence of `error` becomes the ledger and feed signature. Different failures after the same passing test collapse to the same key, which can suppress a distinct report or rerun.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "lines.find((l) => /timed out after|##\\[error\\]|\\b(?:error|fail(?:ed|ure)?)\\b/i.test(l)) ?? fallback,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "ciSignature takes the first log line matching `\\b(?:error|fail(?:ed|ure)?)\\b` (ci-classifier.ts:52), so a passing-test line such as '(pass) handles an error response' becomes the signature. Distinct later failures then share that ledger and feed key."
+      }
+    },
+    {
+      "id": "F7",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Runner image revisions are discarded from the signature",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 56,
+      "failureScenario": "Two hosted runners report `Image: ubuntu-24.04` and different `Version:` entries under `Runner Image`. The parser keeps only `ubuntu-24.04`, so failures on different image builds have indistinguishable image evidence. When image metadata is absent it can even store the moving scheduling label `ubuntu-latest` as the image.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "lines.find((l) => /^\\s*Image:/.test(l))?.replace(/^\\s*Image:\\s*/, \"\") ??\n        labels.find((label) => /^(?:ubuntu|windows|macos)-/.test(label)) ??",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "ciSignature keeps only the text after `Image:` (and ignores the `Version:` line), and when that line is missing it falls back to any label matching ^(ubuntu|windows|macos)-, which includes `ubuntu-latest`; no test or doc says this is intended."
+      }
+    },
+    {
+      "id": "F8",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Elapsed time makes identical Bun failures look like distinct signatures",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 60,
+      "failureScenario": "The fixture’s own failing test line ends in `[5000.01ms]`. If the same test fails again in `[5000.08ms]`, that timing difference changes the signature. The failed-rerun path inserts a second failure row for the same test and image, and cross-PR signature counts split on runtime jitter.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "return { check, line, image, signature: JSON.stringify([check, line, image]) };",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The line regex matches `(fail) slow [5000.01ms]` before the timeout line, so the elapsed time ends up in `line` and in the signature JSON; tests check only outcome and image."
+      }
+    },
+    {
+      "id": "F9",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Unrelated checks with the same display name suppress each other",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 201,
+      "failureScenario": "Two workflows or GitHub Apps each publish a check named `test`. On main, one fails and the other passes. A PR failure from the healthy workflow is paused because the state map groups both producers under `test`. Its rerun or needs-fix result is withheld for an unrelated failure.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "for (const [name, group] of Map.groupBy(main, (c) => c.name)) {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The main-branch state is grouped only by check name (Map.groupBy at line 201), and `state.get(c.name)?.red` then pauses any PR check with that name, whichever app or workflow produced it."
+      }
+    },
+    {
+      "id": "F10",
+      "tier": "fix",
+      "severity": "major",
+      "title": "One main incident produces a repository notification for every failing check",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 212,
+      "failureScenario": "A runner outage makes both `build` and `test` red on main and on a factory PR. The emission loop assigns a distinct deduplication key to each check. Consumers receive two repository-level `ci.main_red` items for the same incident, where the request specifies one.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "`${pr.repo}:${name}:${episode}`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "required_otherwise",
+        "quote": "Main is red on the same check: pause per-PR reactions for that check, and emit one `ci.main_red` item for the repository.",
+        "source": "request",
+        "quoteFound": false,
+        "why": "The emit key `${pr.repo}:${name}:${episode}` differs for each failing check, so two checks that are red on main produce two repository-level ci.main_red items."
+      }
+    },
+    {
+      "id": "F11",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Main-red failures leave no PR failure signature in the ledger",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 304,
+      "failureScenario": "A non-security check fails on a factory PR while main is red on the same check. The loop continues before extracting the job signature or recording the failure. If the PR is updated or closed during the pause, the ledger never contains the original SHA, runner image, error, or outcome.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "continue;\n      }\n      let job: z.infer<typeof jobSchema> | undefined;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "In the main-red branch (lines 296-304) the code emits and then `continue`s before ciSignature/recordCiFailure, so no ledger row is written for that PR failure; nothing written says the ledger should skip it."
+      }
+    },
+    {
+      "id": "F12",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Repository capitalization differences prevent valid Actions jobs from being classified",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 315,
+      "failureScenario": "The configured slug is `octocat/hello-world` and GitHub returns its canonical `Octocat/Hello-World` in `check_run_url`. The existing tracker explicitly supports this spelling difference and the details-URL comparison accepts it. The subsequent case-sensitive equality throws `Incomplete failing job` on every inspection. Rerun reconciliation has the same issue in its prefix comparison.",
+      "consequence": "compat_break",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "job.check_run_url !== `https://api.github.com/${root}/check-runs/${c.id}` ||",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The details_url prefix is compared case-insensitively (line 310), but check_run_url is then compared exactly against `https://api.github.com/repos/${pr.repo}/...` (line 315), and the rerun reconciliation uses a case-sensitive startsWith (line 258)."
+      }
+    },
+    {
+      "id": "F13",
+      "tier": "fix",
+      "severity": "major",
+      "title": "A timeout diagnostic from an earlier recovered step triggers a paid rerun",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 368,
+      "failureScenario": "A test step prints a recognized timeout, retries internally, and succeeds. A later lint step fails deterministically. Because the entire job log is scanned without associating the diagnostic with the failed step, the lint failure is classified as transient and the job is rerun.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "logLines(log).some((line) => timeoutDiagnostic.test(line));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "`transient` is true if any line anywhere in the job log matches timeoutDiagnostic, with no link to the step that failed, so a recovered timeout earlier in the log makes an unrelated failure eligible for a rerun."
+      }
+    },
+    {
+      "id": "F14",
+      "tier": "fix",
+      "severity": "major",
+      "title": "Rerunning an eligible job can also rerun a dependent security job",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 387,
+      "failureScenario": "A timed-out build has a downstream security job that already ran under `if: always()`. The classifier inspects only the build’s security evidence. GitHub reruns the selected job and its dependents, so the security job runs again despite being outside the classifier’s eligibility check. [GitHub rerun semantics](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const res = await call(pr.repo, `${root}/actions/jobs/${job.id}/rerun`, {});",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds, this change caused it, and nothing written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "The rerun gate at ci-classifier.ts:367-387 checks security only through `unsafeEvidence`/`security.test`, which look at the failing job's own name, steps, annotations and log. Nothing looks at the workflow's other jobs before it calls `actions/jobs/{id}/rerun`, and that endpoint also re-runs the job's dependents, so a downstream security job runs again unchecked. No comment or test says this is intended."
+      }
+    },
+    {
+      "id": "F15",
+      "tier": "ask",
+      "severity": "major",
+      "title": "The security regex is run over the whole job log and matches ordinary log text, which blocks almost all reruns and ledger rows",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 7,
+      "failureScenario": "The unsafe check runs security.test(evidence) on the full downloaded log. /vulnerab/ matches npm's routine 'found 0 vulnerabilities'. /sast/ matches the substring in words like 'disaster'. /security/ matches 'SecurityEvents: write', which I believe the Actions runner prints in its GITHUB_TOKEN Permissions block when a workflow runs with write-all token permissions (not verified here). A timed-out job on such a repository is then classed as a security failure: it is never rerun and never written to the flake ledger, and goes straight to ci.needs_fix. That defeats the transient-rerun requirement for ordinary failures.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const security = /security|codeql|dependenc(?:y|ies)[ -]?review|secret[ -]?scan|sast|dast|vulnerab/i;\n...\n      const evidence = [c.name, c.output?.title, c.output?.summary, c.output?.text, log].join(\"\\n\");\n      const unsafe = jobUnsafe || security.test(evidence);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "\"security failure in a %s blocks a generic timeout job\"",
+        "source": "test/ci-classifier.test.ts:546",
+        "quoteFound": true,
+        "why": "`evidence` includes the full downloaded log, and `security.test(evidence)` (ci-classifier.ts:345-346) matches unanchored substrings such as 'vulnerab' and 'sast' (as in 'disaster'). A match makes the failure unsafe: no rerun and no ledger row. The test's 'log' case deliberately asserts that security text in the log blocks the rerun, so the author should decide how narrow the match should be."
+      }
+    },
+    {
+      "id": "F16",
+      "tier": "ask",
+      "severity": "major",
+      "title": "A rerun POST that GitHub rejects leaves the failure stuck in rerun_requested forever: no rerun, no ci.needs_fix",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 388,
+      "failureScenario": "One job in a workflow times out while other jobs in the same run are still running, so the rollup is already FAILURE. claimCiRerun sets outcome to rerun_requested, then POST actions/jobs/{id}/rerun gets a non-201 answer: GitHub refuses reruns while the run is in progress (403), or the run is too old, or there is a 5xx. The classifier throws 'CI job rerun was not confirmed'. The claim cannot be retried. On every later poll, the resolution loop finds run_attempt <= origin.attempt and skips it. The per-check loop sees prior.some(pending) and skips needsFix. classifyCi returns !pendingRerun, which is false. So ciPending stays true for ever, REST is polled every cycle, and the failure is never rerun and never reported as ci.needs_fix. The landing queue that waits on this waits for ever.",
+      "consequence": "silent_failure",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const res = await call(pr.repo, `${root}/actions/jobs/${job.id}/rerun`, {});\n          if (res?.status !== 201) throw new Error(\"CI job rerun was not confirmed\");",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "/** Claim before the POST; an ambiguous response must never permit another paid CI attempt. */",
+        "source": "src/db/store.ts:2086",
+        "quoteFound": true,
+        "why": "After claimCiRerun sets rerun_requested, a non-201 throws (ci-classifier.ts:388). On later polls the resolution loop skips the row while run_attempt <= origin.attempt, the per-check loop skips it because `prior.some(pending)` is true, and classifyCi returns false, so the failure stays pending for ever with no ci.needs_fix. Never retrying after a claim is documented as deliberate; reporting a definite refusal is not addressed."
+      }
+    },
+    {
+      "id": "F17",
+      "tier": "ask",
+      "severity": "major",
+      "title": "A new head abandons outstanding rerun outcomes",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 221,
+      "failureScenario": "A rerun passes at SHA A, then SHA B is pushed before the next poll. Both the poller’s outstanding query and reconciliation now select only B. The confirmed pass at A is never read and its persisted row remains `rerunning`, even across restarts. Merging before the result is observed can likewise remove the PR from tracking.",
+      "consequence": "silent_failure",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "for (const f of store.ciFailures(pr.url, snap.headRefOid)) {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "test(\"a pass on a different SHA does not prove nondeterminism\", ... f.node.headRefOid = mainSha; ... expect(h.store.ciFailures(f.node.url, SHA)[0]?.outcome).toBe(\"rerunning\");",
+        "source": "test/ci-classifier.test.ts:601-610",
+        "quoteFound": true,
+        "why": "Both the poller's outstanding check and the reconciliation loop query ciFailures(pr.url, snap.headRefOid), so rows for the old head are never read again; a test asserts that the old-SHA row stays `rerunning` after the head moves."
+      }
+    },
+    {
+      "id": "F18",
+      "tier": "ask",
+      "severity": "major",
+      "title": "A main-red pause repeatedly downloads unchanged PR details",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 398,
+      "failureScenario": "One check remains red on main and on several factory PRs. Each PR keeps `ciPending` set, so every poll rereads main and the PR’s check runs despite an unchanged GraphQL observation. If a PR also has an unrelated deterministic failure, its job, annotations, and full log are fetched again each cycle. The load grows with every paused PR.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "return !pendingRerun && !paused;",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds and this change caused it, but something written says the behaviour is meant",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "stated",
+        "quote": "// The existing persisted pending inspection also tracks main-red pauses across restarts.",
+        "source": "src/integrations/ci-classifier.ts:397",
+        "quoteFound": true,
+        "why": "Any main-red match sets `paused`, so classifyCi returns false and the poller keeps `ciPending` (github-poller.ts:298-327). Every cycle then re-reads main's checks and the PR's check runs, and for non-paused deterministic failures it fetches the job, annotations and log again, because `prior` ignores `failed` rows. The comment says keeping the inspection pending to track the pause is deliberate, but the request says to fetch \"only when the GraphQL state changed\", so the author should decide."
+      }
+    },
+    {
+      "id": "F19",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The job parser rejects documented GitHub job responses",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 29,
+      "failureScenario": "GitHub’s documented responses for getting a job and listing the jobs of an explicitly numbered attempt omit `run_attempt`. Both paths use this schema, so a response of that shape throws before the job can be classified or reconciled. Every job in the new fixture supplies the field. [GitHub workflow jobs API](https://docs.github.com/en/rest/actions/workflow-jobs?apiVersion=2022-11-28)",
+      "consequence": "compat_break",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "run_attempt: z.number().int().positive(),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F20",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A bare carriage return lets excerpt text escape its Markdown quotation",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 62,
+      "failureScenario": "A log contains an error followed by a bare carriage return and a Markdown heading. Markdown treats the carriage return as a line ending, but the quoting helper prefixes only LF and CRLF. A consumer rendering the excerpt shows the heading outside the quotation even though it came from untrusted log data.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const quote = (s: string) => `> ${s.replace(/\\r?\\n/g, \"\\n> \")}`;",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F21",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Legacy statuses on main are conditionally omitted based on a different commit",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 133,
+      "failureScenario": "A provider publishes a failing commit status on main. Inspecting a PR whose snapshot has only CheckRuns skips the statuses request for main as well. That inspection can clear the repository’s persisted red episode for the status. A second PR using the status then reopens the same episode and emits another `ci.main_red` item.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "if (snap.statusNames?.length || snap.truncated) {",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F22",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The needs_fix excerpt is the first 2000 characters of the log, which is runner setup text rather than the failure",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 179,
+      "failureScenario": "For an Actions job, needsFix passes the full downloaded log as the excerpt, and emit keeps excerpt.trim().slice(0, 2000). An Actions log normally opens with runner version, image and setup output, and the error comes near the end. The excerpt in the feed item therefore shows boilerplate and not the failing test or error.",
+      "consequence": "nuisance",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "excerpt: quote(excerpt.trim().slice(0, 2000)),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F23",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Reconciliation can attribute a later manual attempt to the automatic rerun",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 229,
+      "failureScenario": "Attempt 1 times out, the automatic attempt 2 fails, and an operator starts attempt 3 before the daemon next polls. The classifier reads only the latest attempt. If attempt 3 passes, it records `failed_then_passed` and misses the required needs-fix result for attempt 2. If attempt 3 reruns only a different job, the name lookup throws even though attempt 2 contains the complete result.",
+      "consequence": "wrong_result",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "if (run.run_attempt <= origin.attempt) continue;\n    const matches = (await jobs(origin.runId, run.run_attempt)).filter((j) => j.name === origin.name);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F24",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Completed skipped or neutral reruns remain pending forever",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 266,
+      "failureScenario": "A rerun job finishes `skipped`, for example because a workflow condition depends on the attempt number. It is completed, but its conclusion is neither `success` nor in `bad`. The ledger stays `rerunning`. With a successful aggregate rollup, the poller keeps fetching the same terminal result on every cycle.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "} else continue;\n    resolved.add(job.id);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F25",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A contradiction between REST and GraphQL can trigger a rerun of a passing check",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 277,
+      "failureScenario": "GraphQL reports an overall failure from `lint` and a successful `test`. Lagging REST still returns the old timed-out `test`. The union adds `test` to the failures. If the two attempts finish within the same timestamp precision, or a completion timestamp is absent, the time comparison permits a rerun or needs-fix item for the check already observed passing. The saved passing list is never consulted.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "...failures.filter((c) => c.status === \"completed\" && bad.has(c.conclusion ?? \"\")).map((c) => c.name),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F26",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The test GitHub client repeats the first page of commit statuses forever",
+      "file": "test/github-poller-support.ts",
+      "line": 94,
+      "failureScenario": "A fixture has 100 legacy status contexts and uses the default fake response. Every `page` request returns all 100 statuses again. The production pagination loop waits for a page shorter than 100, so the test never completes and continuously accumulates recorded calls.",
+      "consequence": "crash",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "(rollup?.contexts?.nodes ?? [])\n          .filter((c) => c.state)\n          .map((c, i) => ({ id: i + 1, context: c.name, state: c.state?.toLowerCase(), description: null })),",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

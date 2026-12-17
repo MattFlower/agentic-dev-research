@@ -1,0 +1,39 @@
+{
+  "report": "review-053.1",
+  "case": "review-053",
+  "runs": [
+    {
+      "asked": [
+        "F24",
+        "F25",
+        "F26",
+        "F30",
+        "F31",
+        "F36",
+        "F38"
+      ],
+      "printed": "{\"duration_api_ms\":64841,\"stop_reason\":\"end_turn\",\"session_id\":\"9d2c2be3-3cbe-4708-87f0-5c66e4056d67\",\"total_cost_usd\":0.7455715999999999,\"usage\":{\"input_tokens\":12,\"cache_creation_input_tokens\":67089,\"cache_read_input_tokens\":340658,\"output_tokens\":7034,\"output_tokens_details\":{\"thinking_tokens\":5038},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":67089,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2180,\"cache_read_input_tokens\":76744,\"cache_creation_input_tokens\":2393,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2393},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":12,\"outputTokens\":7034,\"cacheReadInputTokens\":340658,\"cacheCreationInputTokens\":67089,\"webSearchRequests\":0,\"costUSD\":0.7455715999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":5038,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":67089,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":8,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"A refused or lost rerun POST leaves the row in rerun_requested permanently; the resolution loop never sees a newer attempt and the main loop skips pending rows, so for that head the failure is never rerun and ci.needs_fix never arrives, and only one daemon log line says anything. A job timing out while its run is still going, or two transient jobs in one run, is ordinary CI behaviour.\\\"},{\\\"key\\\":\\\"F31\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Matrix fail-fast is GitHub's default, so cancelled siblings on an unmoved head get one wasted job rerun (CI minutes and possibly a duplicate needs_fix), while the real failing leg is still reported; the cost is a bounded retry.\\\"},{\\\"key\\\":\\\"F26\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Common runners' per-test timeout lines (Jest, Vitest, Mocha) don't match the three anchored patterns, so a flaky timeout is reported as ci.needs_fix instead of being rerun once; the user is told and can act.\\\"},{\\\"key\\\":\\\"F25\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"While main stays red, every affected PR repeats the commit, check-run and possibly log REST reads on each poll; this only costs extra API calls, and existing rate-limit cooldowns absorb them.\\\"},{\\\"key\\\":\\\"F30\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"A failure paused on main-red is never written to ci_failures, so if the head moves on before main recovers the ledger lacks that row; no stored data is lost, and the main-red report is still emitted.\\\"},{\\\"key\\\":\\\"F38\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Only a PR with more than 100 check contexts, whose new failure sits past the window while the rollup is already FAILURE, misses inspection; pr.ci_failed and the earlier needs_fix already tell the user CI is red.\\\"},{\\\"key\\\":\\\"F36\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It needs two same-named checks on the same runner image whose error lines share a 500-character prefix; the second job loses its rerun and its needs_fix is only delayed until the first job's rerun resolves.\\\"}]}\",\"ttft_ms\":1977,\"type\":\"result\",\"duration_ms\":66284,\"uuid\":\"c0d84008-c3f4-4ebf-9bcf-aa30373f7286\",\"ttft_stream_ms\":664,\"time_to_request_ms\":61,\"first_content_frame_ms\":664,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 67511,
+      "cost": {
+        "usd": 0.7455715999999999,
+        "inputTokens": 12,
+        "outputTokens": 7034,
+        "cacheReadTokens": 340658,
+        "cacheWriteTokens": 67089,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F24": "serious",
+    "F25": "limited",
+    "F26": "limited",
+    "F30": "limited",
+    "F31": "limited",
+    "F36": "limited",
+    "F38": "limited"
+  }
+}

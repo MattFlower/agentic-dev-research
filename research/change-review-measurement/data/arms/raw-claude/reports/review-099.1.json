@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2444997f7-1b5c-a",
+  "worktree": "~/tempest/change-review-eval/arms/raw-claude/work/review-099.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "claude /code-review",
+      "summary": "",
+      "reported": 9
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "After upgrading, an install that still names the removed `twilight` provider in config.toml will not start. The change filters retired providers only out of the operator prefer list stored in the DB. `[routing] prefer` in config.toml still goes through strict `validatePrefer` (\"not a known provider ID\"), and a legacy `[providers.twilight]` table still throws `providers.twilight: unknown provider` in `resolveCatalog` (src/router/config-catalog.ts:137). Fix: reuse `retiredReason`/filter-with-warning for config prefer and legacy provider tables, or document a required config edit next to the keys.",
+      "file": "src/config.ts",
+      "line": 225,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Retired operator cells are dropped from the in-memory operator layer only once, in the constructor. `unavailable()` and the store still read the raw rows on every snapshot. If the missing runtime model or provider comes back (for example `catalog.add` of the same id), the UI stops reporting it as unavailable, but routing keeps ignoring the stored cell until the next restart, when routing silently changes. Fix: derive the filtered operator layer from the store and the current catalog whenever the catalog changes (call it from `RuntimeCatalog.apply`), not only at construction.",
+      "file": "src/router/runtime-policy.ts",
+      "line": 29,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F3",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "A stored operator prefer list that contained only retired providers is filtered to `[]`, not `null`. `[]` is a set operator override, so it replaces the config prefer with nothing. Retired cells, by contrast, fall back to the lower layers. Fix: when filtering empties the list, set `operatorPrefer` to `null` (fall back to config prefer), as `unavailable()` describes for cells.",
+      "file": "src/router/runtime-policy.ts",
+      "line": 35,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F4",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "`limitless local` now reads only `[local].remote_host/remote_model_path/remote_llama_binary`. It ignores the old `twilight_*` keys and has dropped the implicit default host. Existing installs that set `twilight_host`/`twilight_model_path` silently lose remote management, and `local down` no longer stops the server or disables the provider. Nothing warns that the old keys are set. Fix: read the old keys as fallbacks (or warn and fail when they are present) and note the rename in the docs next to the keys.",
+      "file": "src/cli/main.ts",
+      "line": 325,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F5",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "The remote provider is found only when its `openaiBaseUrl` origin equals `http://<remote_host>:8080`. That rules out the SSH-forward setup the removed catalog comment recommended (`baseUrl`/`healthUrl` on `127.0.0.1:18080`), a non-8080 port, and a provider without `openaiBaseUrl`. Then `remoteProvider` is undefined, so the health probe runs with no token (and reports `unreachable` against a key-protected llama-server), and up/down never enable or disable the provider. Fix: match on the configured provider explicitly (for example a `[local].remote_provider` id) or also compare `sshForward.host`, and report clearly when no provider matches.",
+      "file": "src/cli/local.ts",
+      "line": 94,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "`new URL(`http://${host}:8080`)` and `new URL(p.openaiBaseUrl)` sit outside any try. Any `remote_host` that is a valid ssh destination but not a valid URL host makes the whole command crash with a raw TypeError, including the oMLX report that was already computed. Examples are an unbracketed IPv6 address, or an ssh alias with characters URL parsing rejects. Fix: validate `remote_host` up front with a clear error, or guard the URL construction.",
+      "file": "src/cli/local.ts",
+      "line": 93,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "A runtime model whose provider is unknown used to stop startup (`unknown provider`). Now it only produces a warning, for any cause, including a typo or an accidentally removed provider. The model stays in the catalog, where `patch` fails with `unknown provider` and every route to it is skipped. This weakens a fail-closed check for cases other than deliberate retirement. Fix: limit the relaxation to known-retired providers (a list like `REMOVED_MODELS`), or make the warning reach operators beyond the console.",
+      "file": "src/app.ts",
+      "line": 110,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "`twilight/qwen-27b` was removed from `MODELS` but not added to `REMOVED_MODELS`. The comment there says resolving a removed ID \"reports why\". Stored runs, rosters or `--models` that still name it now get a bare `unknown model ID \"twilight/qwen-27b\"`. Fix: add a `REMOVED_MODELS` entry for `twilight/qwen-27b` with a neutral reason, without naming the host.",
+      "file": "src/router/catalog.ts",
+      "line": 449,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "`remove()` no longer checks the raw persisted operator cells. It now relies on the operator layer, which drops retired references at load. A runtime model that a stored cell names, but whose provider is currently missing, can now be removed without the old `referenced by operator policy: role.cell` error. That leaves a dangling stored row. Fix: keep the store-based reference check in `remove()`, or report filtered references in the error.",
+      "file": "src/router/runtime-catalog.ts",
+      "line": 141,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    }
+  ],
+  "notes": []
+}

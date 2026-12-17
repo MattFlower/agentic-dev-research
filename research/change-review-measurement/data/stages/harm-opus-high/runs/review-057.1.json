@@ -1,0 +1,39 @@
+{
+  "report": "review-057.1",
+  "case": "review-057",
+  "runs": [
+    {
+      "asked": [
+        "F14",
+        "F17",
+        "F18",
+        "F21",
+        "F23",
+        "F24",
+        "F26"
+      ],
+      "printed": "{\"duration_api_ms\":15622,\"stop_reason\":\"end_turn\",\"session_id\":\"d257fcf4-29f7-42ec-8212-aa4a9b6ed750\",\"total_cost_usd\":0.39601580000000003,\"usage\":{\"input_tokens\":4,\"cache_creation_input_tokens\":43667,\"cache_read_input_tokens\":65319,\"output_tokens\":1680,\"output_tokens_details\":{\"thinking_tokens\":876},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":43667,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1318,\"cache_read_input_tokens\":53271,\"cache_creation_input_tokens\":2444,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2444},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":4,\"outputTokens\":1680,\"cacheReadInputTokens\":65319,\"cacheCreationInputTokens\":43667,\"webSearchRequests\":0,\"costUSD\":0.39601580000000003,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":876,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":43667,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":2,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\\"findings\\\":[{\\\"key\\\":\\\"F18\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"If a provider sends the bearer token back as a model id, the token is stored permanently in discovery history and returned through /api/catalog and provider status, so a credential leaks; a normal provider never does this, so someone has to set it up on purpose.\\\"},{\\\"key\\\":\\\"F26\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A key pasted into a model's notes is returned unredacted by /api/catalog, so a credential reaches API readers, but this only happens if the user puts a secret in notes, and /api/models already behaved this way.\\\"},{\\\"key\\\":\\\"F17\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"If an endpoint pages its model list, the router skips a working model and records 'not served by' as the reason while it falls back to other models; the local OpenAI-style servers this targets usually return the whole list on one page.\\\"},{\\\"key\\\":\\\"F14\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"The add command fails before doing anything and names the missing flag, so the user can add it and try again.\\\"},{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"An uncached eval of a model the provider doesn't serve makes one wasted call and records a failed trial; this is how the unchanged eval runner already behaved.\\\"},{\\\"key\\\":\\\"F23\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Only after the backend is swapped under the same id does policy generation reuse the old backend's scores, giving a misleading recommendation; editing config.toml already did the same.\\\"},{\\\"key\\\":\\\"F21\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The explicit --models smoke path throws a visible 'unknown model ID' error for catalog additions; this branch is unchanged and already failed for config-added models.\\\"}]}\\n```\",\"ttft_ms\":1934,\"type\":\"result\",\"duration_ms\":16727,\"uuid\":\"0f7cf82a-02f4-4e2b-9006-d4dbc8cfcaa8\",\"ttft_stream_ms\":553,\"time_to_request_ms\":42,\"first_content_frame_ms\":553,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 17873,
+      "cost": {
+        "usd": 0.3960158,
+        "inputTokens": 4,
+        "outputTokens": 1680,
+        "cacheReadTokens": 65319,
+        "cacheWriteTokens": 43667,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F14": "limited",
+    "F17": "limited",
+    "F18": "serious",
+    "F21": "limited",
+    "F23": "limited",
+    "F24": "limited",
+    "F26": "serious"
+  }
+}

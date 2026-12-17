@@ -1,0 +1,41 @@
+{
+  "report": "review-103.1",
+  "case": "review-103",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F9"
+      ],
+      "printed": "{\"duration_api_ms\":25366,\"stop_reason\":\"end_turn\",\"session_id\":\"bcfe58f6-8f0f-4f58-a492-e6517822e231\",\"total_cost_usd\":0.5274129999999999,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":55423,\"cache_read_input_tokens\":137625,\"output_tokens\":2824,\"output_tokens_details\":{\"thinking_tokens\":1116},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":55423,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1794,\"cache_read_input_tokens\":65463,\"cache_creation_input_tokens\":2008,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2008},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":6,\"outputTokens\":2824,\"cacheReadInputTokens\":137625,\"cacheCreationInputTokens\":55423,\"webSearchRequests\":0,\"costUSD\":0.5274129999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1116,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":55423,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`redactGateArtifact` (src/server/http.ts:31-37) re-serializes any artifact that parses as JSON and strips VT sequences from all other artifacts, `diff.patch` included, so it changes unrelated content whether or not a credential is present; the code is wrong on its own terms, not because of how the request is read.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The request says to redact before failure excerpts are extracted, but `observe` (src/gates/run.ts:71-76) redacts each line on its own and `FailureExcerpts` joins the lines back together, so a credential containing a newline comes back whole in `failures`, which the request plainly forbids.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"This is the same mechanism as F2: per-line redaction in run.ts `observe`, then the excerpts rejoin the lines while the whole-stream tail is redacted, so the excerpt leaks what the tail hides, contrary to the request's 'redact first' order.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`this.state = redactGateData(this.state)` in the RunContext constructor (src/pipeline/context.ts:306) rewrites every string, including the trusted gate command strings that runGates later executes, so a resumed run can run a different command; that is wrong whatever the request says.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The request plainly says to redact 'once, where `runGates` builds a check's result... Every consumer then receives redacted text from that single place' in 'About 30 net source lines', and AGENTS.md says to keep to the budget; the diff adds redaction in serialize, SSE, artifacts, RunContext state and cache reads, about 68 net source lines.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The artifact endpoint runs `JSON.parse`/`stringify` on any artifact text that happens to parse, `implement-<n>.md` included, which changes non-gate content such as large integers; this is a defect on its own logic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"The deploy gate in `src/cli/service.ts` builds its own tails; redact them the same way, through the same helper.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request asks only that the deploy tails go through the shared redaction helper, which service.ts:450 now does; making sure the deploy CLI process loads config and registers provider credentials first (main.ts `deploy` never calls `loadConfig`) is a separate prerequisite the request does not mention.\\\",\\n      \\\"why\\\": \\\"The deploy command in src/cli/main.ts calls `svc.deploy` without `loadConfig`, unlike `digest`, so `registeredCredentials()` is empty in that process and `redactGateStreams` has nothing to replace.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F9\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"The deploy gate in `src/cli/service.ts` builds its own tails; redact them the same way, through the same helper.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"Read literally, the request is met once the deploy tails are passed through the same helper; registering credentials in the standalone deploy process is beyond what that wording asks for.\\\",\\n      \\\"why\\\": \\\"This is the same trace as F7: main.ts `deploy` skips the `loadConfig` call that registers provider keys (config.ts:179-182), so the helper sees an empty registry when service.ts:450 runs.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1059,\"type\":\"result\",\"duration_ms\":26471,\"uuid\":\"2a5d182a-f49a-48a1-9a06-1dc7cdab656b\",\"ttft_stream_ms\":639,\"time_to_request_ms\":41,\"first_content_frame_ms\":639,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 27623,
+      "cost": {
+        "usd": 0.5274129999999999,
+        "inputTokens": 6,
+        "outputTokens": 2824,
+        "cacheReadTokens": 137625,
+        "cacheWriteTokens": 55423,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "open",
+    "F9": "open"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "report": "review-099.1",
+  "case": "review-099",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":21122,\"stop_reason\":\"end_turn\",\"session_id\":\"96657a76-4843-4c81-b99c-f40dd760ece5\",\"total_cost_usd\":0.5147999999999999,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":55084,\"cache_read_input_tokens\":138320,\"output_tokens\":2322,\"output_tokens_details\":{\"thinking_tokens\":768},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":55084,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1399,\"cache_read_input_tokens\":65812,\"cache_creation_input_tokens\":1320,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1320},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":6,\"outputTokens\":2322,\"cacheReadInputTokens\":138320,\"cacheCreationInputTokens\":55084,\"webSearchRequests\":0,\"costUSD\":0.5147999999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":768,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":55084,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":3,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`src/cli/routing.ts:57` resets only the cells it finds in `layers.operator`. The change's `filterRetiredTargets` in the `RuntimePolicy` constructor now leaves retired-only cells out of that layer, so `reset --all` skips stored rows while reporting that every override was reset. This is wrong by the code's own logic; no wording in the request supports it.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`token(\\\\\\\"omlx\\\\\\\")` now reads `apiKeySecret` from the configured provider list passed in `opts.providers`, but the failure text in the `report.omlx` initializer still hardcodes `OMLX_API_KEY`. The message can name a key the configuration doesn't use, which is an internal inconsistency.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`remoteProvider` is the first provider whose base URL has the same origin as `http://<host>:8080`, with no path check. On `down`, `setEnabled(remoteProvider.id, false)` can therefore disable an unrelated provider on that host. This is a logic bug in the new matcher.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The runtime catalog checks the in-memory operator layer, which has already had retired targets filtered out. On restart, the full stored group is validated again and can fail. Accepting a catalog edit that later stops startup is wrong by the code's own logic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The prefer path in the constructor filters ids with `retiredReason(id, providers)`, which looks only at the provider. `unavailable()` uses the same check. This misclassifies the id and bypasses `validatePrefer`; it doesn't depend on any reading of the request.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`unavailable()` re-reads SQLite against the current models, but the operator layer is built only in the constructor. After a runtime add, the warning disappears while routing still uses the fallback, so the diagnostic and the behavior disagree.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The reference text built in `unavailable()` always says an emptied cell falls back to 'code/evals policy'. The router can instead fall back to the operator's own default cell, so the diagnostic names the wrong source.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"Handle unknown ids generically, without keeping the old name in code (no entry for it in a removed-models list).\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request has every trace of the machine-named provider removed from code and states that no configuration uses it. To register or strip its API key environment variable, code would have to keep that provider-specific key name, which the request forbids. So dropping the key from credential registration together with the provider is the intended result.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1764,\"type\":\"result\",\"duration_ms\":22283,\"uuid\":\"93c49d5a-f445-49c1-9577-97cd0b6d8057\",\"ttft_stream_ms\":754,\"time_to_request_ms\":74,\"first_content_frame_ms\":754,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 23425,
+      "cost": {
+        "usd": 0.5147999999999999,
+        "inputTokens": 6,
+        "outputTokens": 2322,
+        "cacheReadTokens": 138320,
+        "cacheWriteTokens": 55084,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "one",
+    "F8": "open"
+  }
+}

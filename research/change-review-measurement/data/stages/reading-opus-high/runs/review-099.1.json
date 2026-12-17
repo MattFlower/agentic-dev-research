@@ -1,0 +1,41 @@
+{
+  "report": "review-099.1",
+  "case": "review-099",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":31793,\"stop_reason\":\"end_turn\",\"session_id\":\"40400b90-52db-4aee-8d85-8f4021d0bd33\",\"total_cost_usd\":0.6316016,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":62845,\"cache_read_input_tokens\":284408,\"output_tokens\":3596,\"output_tokens_details\":{\"thinking_tokens\":1434},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":62845,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2085,\"cache_read_input_tokens\":73736,\"cache_creation_input_tokens\":1157,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1157},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":10,\"outputTokens\":3596,\"cacheReadInputTokens\":284408,\"cacheCreationInputTokens\":62845,\"webSearchRequests\":0,\"costUSD\":0.6316016,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1434,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":62845,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"In src/cli/routing.ts:57, `reset --all` walks `routing.layers.operator`. RuntimePolicy's constructor now leaves cells with only retired targets out of that layer, though they stay in SQLite, so no DELETE is sent for them and the command still says it reset everything; it fails its own stated behavior without relying on any reading of the request.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`token(\\\\\\\"omlx\\\\\\\")` now looks up the key through the `providers` list main.ts passes from config, which can override `api_key_env`, but local.ts:89 still prints the fixed text `missing OMLX_API_KEY`, so the message can name the wrong variable; this is internally inconsistent code, not a matter of reading.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"local.ts:93-94 picks `remoteProvider` as the first catalog provider whose `openaiBaseUrl` has the same origin as `http://<host>:8080` and ignores the path, so a different provider on that origin can be disabled or enabled; the matcher is wrong by its own purpose.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`affected()` in runtime-catalog.ts only checks references that the old catalog accepted, after retired targets were filtered out, so a stored reference to a returning model is never checked against the new definition; the add succeeds, and on restart the unfiltered stored cell fails validation.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"runtime-policy.ts:36 removes any prefer entry that isn't a provider id before `validatePrefer` runs, so a model id such as `codex/sol` is silently dropped instead of reaching prefer.ts:9's 'is a model ID' error, and `unavailable()` calls it 'not in the catalog'; the code is wrong by its own logic.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The operator layer filters retired cells only once, in the constructor. `unavailable()` re-reads SQLite against the current `this.models`, so after a runtime add the warning goes away while the effective policy still uses the fallback until restart; the two views disagree within the code itself.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"runtime-policy.ts:110 always writes 'falling back to code/evals policy' for an emptied cell, but the router's merge can fill that cell from the operator's own default cell, so the diagnostic names the wrong source.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"Handle unknown ids generically, without keeping the old name in code (no entry for it in a removed-models list).\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The request removes the provider, with its `apiKeySecret`, completely and says no configuration uses it. Once the name is gone from code, a variable that no configured provider declares is an ordinary environment variable like any other user variable, so the factory only needs to register and strip credentials for the current catalog. Keeping that variable name to strip it would put the old name back in code and add hardening nobody asked for.\\\",\\n      \\\"why\\\": \\\"config.ts:179 registers `apiKeySecret` only for providers in the current catalog. The old provider's key variable named the machine, so registering or stripping it would mean keeping that name in code or adding new generic stripping, neither of which the request asks for.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":1762,\"type\":\"result\",\"duration_ms\":33195,\"uuid\":\"7a864332-3786-4af4-8491-5ca0ed8ae63c\",\"ttft_stream_ms\":795,\"time_to_request_ms\":56,\"first_content_frame_ms\":795,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 34277,
+      "cost": {
+        "usd": 0.6316016,
+        "inputTokens": 10,
+        "outputTokens": 3596,
+        "cacheReadTokens": 284408,
+        "cacheWriteTokens": 62845,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "one",
+    "F8": "open"
+  }
+}

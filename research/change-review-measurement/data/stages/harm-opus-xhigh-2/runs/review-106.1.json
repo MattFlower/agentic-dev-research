@@ -1,0 +1,35 @@
+{
+  "report": "review-106.1",
+  "case": "review-106",
+  "runs": [
+    {
+      "asked": [
+        "F13",
+        "F16",
+        "F17",
+        "F19",
+        "F20"
+      ],
+      "printed": "{\"duration_api_ms\":58343,\"stop_reason\":\"end_turn\",\"session_id\":\"6ebe9500-99f9-490e-9106-1444c7350cab\",\"total_cost_usd\":0.7785481999999998,\"usage\":{\"input_tokens\":18,\"cache_creation_input_tokens\":67814,\"cache_read_input_tokens\":577421,\"output_tokens\":6024,\"output_tokens_details\":{\"thinking_tokens\":4022},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":67814,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1295,\"cache_read_input_tokens\":76736,\"cache_creation_input_tokens\":3126,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3126},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":18,\"outputTokens\":6024,\"cacheReadInputTokens\":577421,\"cacheCreationInputTokens\":67814,\"webSearchRequests\":0,\"costUSD\":0.7785481999999998,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":4022,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":67814,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":9,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F13\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"The full registered credential is written into stored gate results and events, but only if a gate deliberately prints a multiline secret with its first line ending stdout and its second starting stderr, which is the cross-stream splitting the change's own comment excludes.\\\"},{\\\"key\\\":\\\"F16\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"This is the same defect as F13: run.ts joins the separately redacted streams with a newline and doesn't redact the result, so a gate that splits a multiline credential across stdout and stderr gets it stored whole, and that split doesn't happen by accident.\\\"},{\\\"key\\\":\\\"F17\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Part of a credential can still reach model prompts and HTTP responses, but only from a row an older release saved where its 6,000-character tail cut happened to land inside a credential a gate printed.\\\"},{\\\"key\\\":\\\"F19\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"The cache key includes the daemon's build SHA (git HEAD), so a deploy misses the old unredacted entries; it needs an odd setup such as running from a checkout whose HEAD didn't move, and even then the value only gets copied within the same database, where every read path now redacts it.\\\"},{\\\"key\\\":\\\"F20\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"A registered credential would be served in JSON, SSE or artifact responses, but only if stored data used it as a property name, which gate output (always stored as values) and the fixed event shapes don't normally do.\\\"}]}\",\"ttft_ms\":1755,\"type\":\"result\",\"duration_ms\":60108,\"uuid\":\"098845f2-84d7-47b4-bd75-a9dc80a6206f\",\"ttft_stream_ms\":580,\"time_to_request_ms\":45,\"first_content_frame_ms\":580,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 61239,
+      "cost": {
+        "usd": 0.7785481999999998,
+        "inputTokens": 18,
+        "outputTokens": 6024,
+        "cacheReadTokens": 577421,
+        "cacheWriteTokens": 67814,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F13": "serious",
+    "F16": "serious",
+    "F17": "serious",
+    "F19": "limited",
+    "F20": "serious"
+  }
+}

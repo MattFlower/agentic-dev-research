@@ -1,0 +1,27 @@
+{
+  "report": "review-111.1",
+  "case": "review-111",
+  "runs": [
+    {
+      "asked": [
+        "F1"
+      ],
+      "printed": "{\"duration_api_ms\":54354,\"stop_reason\":\"end_turn\",\"session_id\":\"9640bfb2-fed0-4a62-a876-29b84f9f71af\",\"total_cost_usd\":0.6558562000000001,\"usage\":{\"input_tokens\":12,\"cache_creation_input_tokens\":58456,\"cache_read_input_tokens\":336701,\"output_tokens\":6041,\"output_tokens_details\":{\"thinking_tokens\":4558},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":58456,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2201,\"cache_read_input_tokens\":69842,\"cache_creation_input_tokens\":662,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":662},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":12,\"outputTokens\":6041,\"cacheReadInputTokens\":336701,\"cacheCreationInputTokens\":58456,\"webSearchRequests\":0,\"costUSD\":0.6558562000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":4558,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":58456,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":7,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"holds\\\": \\\"yes\\\",\\n      \\\"cause\\\": \\\"change\\\",\\n      \\\"intent\\\": \\\"none\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"hand_off\\\": \\\"fix\\\",\\n      \\\"why\\\": \\\"`startPreview` (`src/pipeline/preview.ts:172-178`) still sets HOME, TMPDIR, TMP and TEMP to its private scratch by hand. It does not call the new `scratchEnv` helper and sets no TMPPREFIX. `agentEnv()` only passes the daemon's TMPPREFIX through, so a zsh here-doc in a preview build, seed or serve command writes its temp file outside that scratch. The request says \\\\\\\"Wherever the factory points `TMPDIR` at a run's or command's private scratch, also set `TMPPREFIX`\\\\\\\" and asks for one helper, yet the change only touched `runConfined` and the agent environments. No comment, test or doc says preview should be left out, and the out-of-scope line covers only other shells.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":2207,\"type\":\"result\",\"duration_ms\":55973,\"uuid\":\"266208a3-a1ef-4d9f-84c9-fb6cab325100\",\"ttft_stream_ms\":504,\"time_to_request_ms\":69,\"first_content_frame_ms\":504,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 57058,
+      "cost": {
+        "usd": 0.6558562000000001,
+        "inputTokens": 12,
+        "outputTokens": 6041,
+        "cacheReadTokens": 336701,
+        "cacheWriteTokens": 58456,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "ask"
+  }
+}

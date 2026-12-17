@@ -1,0 +1,105 @@
+{
+  "report": "review-070.1",
+  "case": "review-070",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "printed": "{\"duration_api_ms\":51563,\"stop_reason\":\"end_turn\",\"session_id\":\"cab20dba-604e-4fe8-aa94-ff6ed0183781\",\"total_cost_usd\":0.4532051,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":83700,\"cache_read_input_tokens\":460171,\"output_tokens\":7236,\"output_tokens_details\":{\"thinking_tokens\":4314},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":83700,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":3143,\"cache_read_input_tokens\":94204,\"cache_creation_input_tokens\":1543,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1543},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":14,\"outputTokens\":7236,\"cacheReadInputTokens\":460171,\"cacheCreationInputTokens\":83700,\"webSearchRequests\":0,\"costUSD\":0.4532051,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":4314,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":83700,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":9,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The Codex skill speaks of \\\\\\\"your stable consumer's inbox\\\\\\\" for feed and ack, then hard-codes `--consumer claude` for the digest, and I found no passage saying Codex should share Claude's cursor.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`digest.ts` takes the highest-ID entry unfiltered, so an older daemon that ignores `?run=` would mismatch entries (`mcp-status.ts` filters by run and PR itself), and the finding rests on no passage about the request or docs.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\", \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"needs-you runs, PRs waiting for review, blocked lands, and counts.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"\\\\\\\"PRs waiting for review\\\\\\\" can mean any PR still awaiting someone's review, including a Dependabot or contributor PR reviewed on GitHub (the factory never merges Dependabot PRs), not only PRs that `limitless_review` accepts.\\\",\\n      \\\"why\\\": \\\"The digest counts any run with a `prUrl` that passes its state filters, while `submitReview` separately refuses runs that have a `deliveryBranch`.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"`prClosedUnmerged` is stored on the run and can be set with no snapshot row, yet neither the digest nor status reads it, although both treat a CLOSED PR as not reviewable.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The digest's review filter never looks at `review.rounds`, while `submitReview` refuses a second changes verdict during a round and status reports \\\\\\\"Review changes in progress\\\\\\\".\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The blocked-land branch ignores the `handled` value, which includes `run.merged`, even though it already drops blocked lands whose snapshot says the PR merged or closed.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"Init passes `LIMITLESS_URL=d.url` to the MCP registration but builds the hook from `appDir` alone, and the CLI fixes `BASE` from environment variables only, so a configured non-default port is missed.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F8\\\", \\\"reading\\\": \\\"one\\\", \\\"quote\\\": \\\"\\\", \\\"source\\\": \\\"\\\", \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"The pipeline can set `run.merged` without a resolution, land entry or MERGED snapshot, and `statusDetailSchema` drops that field, so `explainStatus` cannot see the merge.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":3678,\"type\":\"result\",\"duration_ms\":53225,\"uuid\":\"921a11e5-c66c-426f-b864-c8d6ba5ccba1\",\"ttft_stream_ms\":503,\"time_to_request_ms\":42,\"first_content_frame_ms\":504,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 54363,
+      "cost": {
+        "usd": 0.4532051,
+        "inputTokens": 14,
+        "outputTokens": 7236,
+        "cacheReadTokens": 460171,
+        "cacheWriteTokens": 83700,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16"
+      ],
+      "printed": "{\"duration_api_ms\":87819,\"stop_reason\":\"end_turn\",\"session_id\":\"ee979ffa-77c8-4313-be45-b6f2f438ece9\",\"total_cost_usd\":0.5724195000000001,\"usage\":{\"input_tokens\":20,\"cache_creation_input_tokens\":93979,\"cache_read_input_tokens\":760435,\"output_tokens\":12042,\"output_tokens_details\":{\"thinking_tokens\":8140},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":93979,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1252,\"cache_read_input_tokens\":102481,\"cache_creation_input_tokens\":3545,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3545},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":20,\"outputTokens\":12042,\"cacheReadInputTokens\":760435,\"cacheCreationInputTokens\":93979,\"webSearchRequests\":0,\"costUSD\":0.5724195000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":8140,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":93979,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":13,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F9\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`explainStatus` returns for a blocked land before reaching its `CLOSED` branch, and the advised `limitless_land` retry is refused by `LandQueue.request` for a non-open PR, so the advice is wrong by the code's own logic.\\\"},\\n{\\\"key\\\":\\\"F10\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"With both timestamps absent, `approvalIsLatest` is false and the old failed round wins over a non-stale approval of the current head, although `createReviewRound` would have marked any earlier approval stale; I found no passage on client/daemon version skew that the finding depends on.\\\"},\\n{\\\"key\\\":\\\"F11\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"The newest verdict wins: changes requested now outrank an earlier approval, even over the cap.\\\",\\\"source\\\":\\\"src/db/store.ts:1026\\\",\\\"other_reading\\\":\\\"An approval recorded after the changes verdict is the newest verdict, so it outranks the round even while the round runs; `submitReview` accepts it and the land queue would take that head, which makes the advice to land correct.\\\",\\\"why\\\":\\\"`submitReview` records an approval without checking for a live round and `explainStatus` then drops the round, while neither the request nor the docs say which should take precedence.\\\"},\\n{\\\"key\\\":\\\"F12\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"A round run carries the same PR URL, so its own status finds itself as the latest live round and tells the caller to call `limitless_status` on the same ID instead of waiting.\\\"},\\n{\\\"key\\\":\\\"F13\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"A daemon without the `?run=` filter returns only its first 100 entries, and the client's local filter then reports \\\\\\\"landing not queued\\\\\\\" for an entry past that limit; the finding rests on no passage in the request or docs.\\\"},\\n{\\\"key\\\":\\\"F14\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The digest's review filter never looks at `review.rounds`, so a PR whose changes verdict is already being implemented is still counted as awaiting review, which the request's \\\\\\\"PRs waiting for review\\\\\\\" does not cover.\\\"},\\n{\\\"key\\\":\\\"F15\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"prints what needs attention since the consumer's cursor, without acknowledging anything: needs-you runs, PRs waiting for review, blocked lands, and counts.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"The cursor selects which runs appear, and each run is shown by its current state, where the oldest unanswered question still needs attention even if its feed item was acknowledged.\\\",\\\"why\\\":\\\"`digestCommand` groups needs-you items by run and replaces the summary with the first unanswered question, ignoring the feed item's `questionId`.\\\"},\\n{\\\"key\\\":\\\"F16\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"List private hostnames, endpoints, addresses, or other strings in the optional local file `~/.config/limitless/private-strings.txt` (or `$LIMITLESS_CONFIG_DIR/private-strings.txt`), outside repositories.\\\",\\\"source\\\":\\\"docs/GUIDE.md:35\\\",\\\"other_reading\\\":\\\"The private-strings list is a local, per-machine publication guard whose absence has no effect, and the request asks only that the digest quote untrusted text, so applying the client's own list is correct.\\\",\\\"why\\\":\\\"`digestCommand` calls `loadPrivateStrings()` on the client machine, which returns an empty list when the file is missing, and then prints text fetched from whichever daemon `LIMITLESS_URL` selects.\\\"}\\n]}\",\"ttft_ms\":2474,\"type\":\"result\",\"duration_ms\":89726,\"uuid\":\"c53f2dbb-705b-4cb4-a1f3-2aa11111fb9b\",\"ttft_stream_ms\":449,\"time_to_request_ms\":42,\"first_content_frame_ms\":449,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 90738,
+      "cost": {
+        "usd": 0.5724195000000001,
+        "inputTokens": 20,
+        "outputTokens": 12042,
+        "cacheReadTokens": 760435,
+        "cacheWriteTokens": 93979,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    {
+      "asked": [
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23"
+      ],
+      "printed": "{\"duration_api_ms\":57934,\"stop_reason\":\"end_turn\",\"session_id\":\"e2183875-3eba-420b-afe5-d6702c25eae2\",\"total_cost_usd\":0.5374246,\"usage\":{\"input_tokens\":18,\"cache_creation_input_tokens\":97453,\"cache_read_input_tokens\":668266,\"output_tokens\":8075,\"output_tokens_details\":{\"thinking_tokens\":4638},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":97453,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1287,\"cache_read_input_tokens\":103974,\"cache_creation_input_tokens\":5526,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":5526},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":18,\"outputTokens\":8075,\"cacheReadInputTokens\":668266,\"cacheCreationInputTokens\":97453,\"webSearchRequests\":0,\"costUSD\":0.5374246,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":4638,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":97453,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":11,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[\\n{\\\"key\\\":\\\"F17\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`engine.ts` sets `run.merged` on a confirmed merge, `statusDetailSchema` drops it and the digest's blocked-land branch ignores `handled`, so both contradict the factory's own merge record.\\\"},\\n{\\\"key\\\":\\\"F18\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"`explainStatus` returns the blocked-land retry advice before it checks for CLOSED, and `LandQueue.request` refuses any land whose saved PR state is not OPEN.\\\"},\\n{\\\"key\\\":\\\"F19\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"Audit, delivery and `land-pr.sh` block publication with redacted diagnostics naming the entry's line number.\\\",\\\"source\\\":\\\"docs/GUIDE.md:37\\\",\\\"other_reading\\\":\\\"The private-strings protection covers publication only, so a local MCP reply may pass through the existing review API's run, prompt included, as `limitless_list_runs` already does through its passthrough schema.\\\",\\\"why\\\":\\\"The handler returns `submitReview`'s whole round run, whose prompt embeds the owner's request; `get_run` omits the prompt, but `list_runs`, `create_run` and `resolve_run` do not strip it.\\\"},\\n{\\\"key\\\":\\\"F20\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The request asks for PRs waiting for review and the digest itself treats a stale approval as waiting, but its kind filter never reaches that check when the only unread event is `pr.ci_passed`.\\\"},\\n{\\\"key\\\":\\\"F21\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"List private hostnames, endpoints, addresses, or other strings in the optional local file `~/.config/limitless/private-strings.txt` (or `$LIMITLESS_CONFIG_DIR/private-strings.txt`), outside repositories.\\\",\\\"source\\\":\\\"docs/GUIDE.md:35\\\",\\\"other_reading\\\":\\\"The denylist is a local, optional file that guards publication from the machine holding it (a missing file has no effect), so a client's digest need not apply a remote daemon's list to session output.\\\",\\\"why\\\":\\\"`digest.ts` calls `loadPrivateStrings()` on the client's own config directory, which returns an empty list when the file is absent, while the feed and run endpoints it reads return unredacted text.\\\"},\\n{\\\"key\\\":\\\"F22\\\",\\\"reading\\\":\\\"one\\\",\\\"quote\\\":\\\"\\\",\\\"source\\\":\\\"\\\",\\\"other_reading\\\":\\\"\\\",\\\"why\\\":\\\"The MCP review handler passes no reviewer, so `submitReview` stores `human` for an agent's approval, although other MCP actions such as create, answer and cancel are attributed to `mcp`.\\\"},\\n{\\\"key\\\":\\\"F23\\\",\\\"reading\\\":\\\"open\\\",\\\"quote\\\":\\\"Untrusted text (PR titles, comments, CI excerpts) is quoted.\\\",\\\"source\\\":\\\"request\\\",\\\"other_reading\\\":\\\"The requirement is only that untrusted text be quoted, which `JSON.stringify` does (with extra escaping of C1 controls and line separators); neutralising bidirectional formatting goes beyond it.\\\",\\\"why\\\":\\\"`quote` in `digest.ts` escapes neither U+202E nor U+202C, so both are printed literally inside the quoted string.\\\"}\\n]}\",\"ttft_ms\":3026,\"type\":\"result\",\"duration_ms\":59752,\"uuid\":\"301495cd-a385-4034-a5b7-2d66014aa9a4\",\"ttft_stream_ms\":329,\"time_to_request_ms\":44,\"first_content_frame_ms\":329,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 60853,
+      "cost": {
+        "usd": 0.5374246,
+        "inputTokens": 18,
+        "outputTokens": 8075,
+        "cacheReadTokens": 668266,
+        "cacheWriteTokens": 97453,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F10": "one",
+    "F11": "open",
+    "F12": "one",
+    "F13": "one",
+    "F14": "one",
+    "F15": "open",
+    "F16": "open",
+    "F17": "one",
+    "F18": "one",
+    "F19": "open",
+    "F2": "one",
+    "F20": "one",
+    "F21": "open",
+    "F22": "one",
+    "F23": "open",
+    "F3": "open",
+    "F4": "one",
+    "F5": "one",
+    "F6": "one",
+    "F7": "one",
+    "F8": "one",
+    "F9": "one"
+  }
+}

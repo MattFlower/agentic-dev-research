@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244893e43-e5e3-8",
+  "worktree": "~/tempest/change-review-eval/arms/codex-antigravity/work/review-097.1/repo",
+  "baseName": "main",
+  "base": "22671db6c72f304abc5b0a2148442e3eba8de8a9",
+  "head": "0ce60852bbc277a40b469defa408ca84585de662",
+  "createdAtMs": 1796446174787,
+  "filesChanged": 3,
+  "additions": 172,
+  "deletions": 11,
+  "reviewers": [
+    {
+      "agent": "Codex",
+      "summary": "I traced both job-log reads through the poller, land queue, rerun reconciliation, and SQLite writes, and compared the fake GitHub fixtures with those paths. The ordinary log 404 reaches the one-rerun path, and other endpoint 404s retain their access handling. This was a read-only review. I did not run the tests.",
+      "reported": 4
+    },
+    {
+      "agent": "Antigravity",
+      "summary": "Reviewed the diff across src/integrations/ci-classifier.ts, src/integrations/github-poller.ts, and test/ci-classifier.test.ts along with callers in src/land/queue.ts, persistence in src/db/store.ts, and existing poller/classifier test harnesses. Traced 404, 403, 500, SSO/IP, and rate-limited responses across initial inspection, rerun reconciliation, restarts, pre-upgrade recovery, and both poller and land-queue consumers; found no defects. Tests and builds were not executed per review constraints.",
+      "reported": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "A populated check text hides a timeout diagnostic in the summary",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 373,
+      "failureScenario": "A started job concludes `failure`, its log returns 404, and its check has summary `Test timeout of 30000ms exceeded.` plus a text field containing test details. The fallback takes only text, even when text is an empty string. The timeout scan misses the recognized summary line and emits ci.needs_fix without the rerun that the same summary receives when text is absent.",
+      "consequence": "wrong_result",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "let log = c.output?.text ?? c.output?.summary ?? \"\";\n          const body = await read(`actions/jobs/${job.id}/logs`, true, log);\n        logLines(log).some((line) => timeoutDiagnostic.test(line));",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F2",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "The new fallback persists check output without credential redaction",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 373,
+      "failureScenario": "A check summary contains a registered credential in its first few lines, the job log returns 404, and the failure needs a fix. The new fallback copies the summary into the excerpt. Quoting and truncation leave the credential intact, and saveGithubPr stores it in the SQLite feed for readers to see. Previously this log response stopped inspection before the summary reached the feed.",
+      "consequence": "secret_leak",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": "const body = await read(`actions/jobs/${job.id}/logs`, true, log);\n          excerpt: quote(excerpt.trim().slice(0, 2000)),\n        emit(\"ci.needs_fix\", f, `${pr.url}:${snap.headRefOid}:${f.signature}`, false, log || f.line);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Distinct failures with unavailable logs collapse into one feed item",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 94,
+      "failureScenario": "Two workflows on the same PR head each have a job named `test` on the same runner label. Both logs return 404, but their check summaries identify different errors. The synthetic first line always wins ciSignature's first-error match. Both failures therefore have the same signature and ci.needs_fix deduplication key. Only the first excerpt is stored, so the operator never sees the second failure.",
+      "consequence": "silent_failure",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "return [\"error: Job log unavailable (HTTP 404)\", fallback].join(\"\\n\");\n    lines.find((l) => /timed out after|##\\[error\\]|\\b(?:error|fail(?:ed|ure)?)\\b/i.test(l)) ?? fallback,\n        emit(\"ci.needs_fix\", f, `${pr.url}:${snap.headRefOid}:${f.signature}`, false, log || f.line);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A failed rerun with a missing log can put a security failure in the CI ledger",
+      "file": "src/integrations/ci-classifier.ts",
+      "line": 300,
+      "failureScenario": "A generic test job is rerun and fails. Its log returns 404, its step names are generic, and the only security evidence is `error: security tests failed` in the rerun check's summary. Reconciliation supplies only the missing-log marker to unsafeEvidence and records the failure. The later check-runs pass sees the summary but skips the already-resolved job, leaving the security failure in the ledger and its diagnostic out of ci.needs_fix.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "newly_exposed",
+      "evidence": ": z.string().parse(await read(`actions/jobs/${job.id}/logs`, true));\n      const unsafe = security.test(f.check) || (await unsafeEvidence(Number(checkId[1]), job, log));\n      if (!current()) return true;\n      if (!unsafe) store.recordCiFailure(failure);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

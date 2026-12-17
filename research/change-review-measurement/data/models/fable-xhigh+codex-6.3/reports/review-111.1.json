@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a26c88e838-7f1c-d",
+  "worktree": "~/tempest/change-review-eval/models/fable-xhigh+codex-6.3/work/review-111.1/repo",
+  "repository": "~/tempest/change-review-eval/models/fable-xhigh+codex-6.3/work/review-111.1/repo",
+  "baseName": "main",
+  "base": "4acd4c22f2f537072d3e6b2570e0115b9053599a",
+  "head": "8850ec808b753b0353075bde3a12ee70b30e5568",
+  "createdAtMs": 1797117811193,
+  "filesChanged": 4,
+  "additions": 22,
+  "deletions": 9,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I traced `scratchEnv` through all three call sites (`runConfined`, `runClaude`, and `runCodex` including its confinement probe) and found no defect in the listed sites; the one finding is a place the request's general rule covers but the change leaves out. `agentEnv`'s credential filter does not drop `TMPPREFIX`, and the Seatbelt, Codex and Claude profiles all grant writes to the scratch that `TMPPREFIX` points into. Read-only probes on zsh 5.9 confirmed that `TMPPREFIX` defaults to `/tmp/zsh`, is imported from the environment, and governs here-document temp files with the message the new test expects. I could not run the tests: dependencies are not installed and the session is read-only, so the real-Seatbelt test and the two edited tests are unexecuted, and I could not check from here whether the Codex and Claude CLIs forward the variable to the shells they spawn.",
+      "reported": 1,
+      "model": "claude-fable-5-2",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced scratch environment construction through runConfined, both agent adapters, and preview execution, and reviewed the new regression tests. The shared helper covers confined commands and both agents, but preview commands still omit TMPPREFIX. I did not execute the tests because the review is read-only.",
+      "reported": 1,
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "checker": "Claude",
+  "request": "## Problem\nInside confinement, every zsh here-document fails with `zsh:1: can't create temp file for here document: operation not permitted`. zsh writes here-document temp files under `TMPPREFIX`, which defaults to `<tmp>`, and confined commands can't write the system temp directories (by design; AGENTS.md says not to hardcode `/tmp`). Agents on this Mac run their shell commands in zsh (`/bin/zsh -lc ...`), so any here-doc they write (`cat <<EOF`, `python3 - <<'PY'`) fails, and they lose turns working around it. The message appears repeatedly in recent runs' event logs (for example run <run-id> on 2026-10-08).\n\nProbe with `runConfined` on 2026-10-08:\n- default: `zsh -lc 'cat <<EOF ...'` → exit 1, the error above;\n- `TMPPREFIX=\"$TMPDIR/zsh\"`, set by `export` inside the command or through the environment → exit 0, the here-doc works (a login shell's profile doesn't override it).\n\n## Change\nWherever the factory points `TMPDIR` at a run's or command's private scratch, also set `TMPPREFIX` to a path inside that same scratch (for example `<scratch>/zsh`): `runConfined` in `src/harness/sandbox.ts` and the environments of the Codex and Claude agent invocations. Use one helper so the two can't drift apart.\n\n## Tests\n- A confined `zsh -lc` here-doc succeeds, and the same command without the fix fails (the probe above, skipped where zsh or Seatbelt is unavailable, using `seatbeltSkip`).\n- The agent environment builders set `TMPPREFIX` inside the scratch they set `TMPDIR` to.\n\n## Budget\nA few lines, plus tests.\n\n## Out of scope\n- Other shells' temp settings.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "follow_up",
+      "severity": "major",
+      "title": "Preview commands still get TMPDIR pointed at private scratch without TMPPREFIX, bypassing the shared helper",
+      "file": "src/pipeline/preview.ts",
+      "line": 174,
+      "failureScenario": "`startPreview` creates a private scratch with `createScratch(cwd)` and hand-writes HOME/TMPDIR/TMP/TEMP into the environment of the `[preview]` build, seed and serve commands. It does not use `scratchEnv`, so it is a third site where the factory points TMPDIR at a command's private scratch and does not set TMPPREFIX, although the request says to set it wherever that happens. A preview command that runs zsh with a here-document still creates its temp file as `/tmp/zshXXXXXX`, outside the scratch. Nothing fails today, because preview commands run unconfined and `/tmp` is writable. The effect is that the request's rule does not hold at this site, and the hand-written copy has already drifted from the helper.",
+      "consequence": "unmet_requirement",
+      "trigger": "unusual",
+      "origin": "requested",
+      "evidence": "Object.assign(env, {\n      HOME: scratch,\n      TMPDIR: scratch,\n      TMP: scratch,\n      TEMP: scratch,\n      LIMITLESS_NO_SCHEDULER: \"1\",\n    });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "it holds, and the code behaved this way before the change",
+      "check": {
+        "holds": "yes",
+        "cause": "before",
+        "intent": "none",
+        "quote": "",
+        "source": "",
+        "quoteFound": false,
+        "why": "`startPreview` (src/pipeline/preview.ts:172-178) does write HOME/TMPDIR/TMP/TEMP by hand without TMPPREFIX and does not call `scratchEnv`, but the change never touched preview.ts and gives no new way to reach it. That code was the same at 4acd4c2. Preview commands run unconfined through `runProcess`/`spawn` of `/bin/sh -c`, so the here-doc failure the request fixes does not happen there. The request names only `runConfined` and the Codex/Claude agent environments ('so the two can't drift apart'), so preview is outside what the change was asked to do.",
+        "reading": "one",
+        "passage": "",
+        "passageSource": "",
+        "passageFound": false,
+        "otherReading": "",
+        "harm": "limited",
+        "harmWhy": "`startPreview` (src/pipeline/preview.ts:172-178) runs preview commands unconfined, where `/tmp` is writable, so a missing TMPPREFIX only means a zsh here-doc temp file lands in `/tmp` instead of the scratch; that needs a preview command that runs zsh with a here-doc, and nothing fails, leaks or gets lost."
+      }
+    }
+  ],
+  "notes": []
+}

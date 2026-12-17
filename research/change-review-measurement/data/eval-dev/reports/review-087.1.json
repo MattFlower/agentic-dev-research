@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a243ab0ac6-1866c-6",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-087.1/repo",
+  "baseName": "main",
+  "base": "34626ef30259dfa0597024997c09268c3a5d6c43",
+  "head": "9bf186ce943824c182b4dff7c4b7e7fb2d83ad91",
+  "createdAtMs": 1796431612614,
+  "filesChanged": 2,
+  "additions": 157,
+  "deletions": 45,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the new scripts/land-pr.sh end to end, followed the post-check path (state-file check, check_private calls into scripts/check-private-strings.ts and worktreeGit in src/git/command.ts, then the isolated push repo with read-tree/status) and read the test fakes to see when each planted scenario actually fires (for example, the pre-push plant fires during the 6-argument private check, before the dirty check). The isolated status does what the request asks for the clone's own config. What remains is git run outside that isolation: status recursing into submodule repositories, and the private-string scans, which still run in the clone with its config. I did not run the tests or real git, so git behaviour (status recursing into submodules, log.showSignature) is reasoned from git's documented behaviour.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the SHA, Git environment, index, and working directory through the land script, private-string checker, push, and merge. Bash syntax and diff whitespace checks passed. I did not run the Bun tests because their fixtures require filesystem writes.",
+      "reported": 7
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "Post-check private-string scans still read the clone’s Git configuration",
+      "file": "scripts/check-private-strings.ts",
+      "line": 32,
+      "failureScenario": "Immediately after checks, the script calls the checker with the clone as its working directory and the clone’s Git paths exported. Even with no private strings configured, the checker runs worktreeGit to resolve the common directory. With entries configured, it also runs log, diff, and object lookups there. A malformed clone include written during checks therefore blocks a clean landing before the isolated repository is even created. The final merge check repeats the clone lookup after the push and CI wait.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "check_private \"$pr\" \"$repo\" \"$subject\"\nhead_ref=\"$(gh pr view \"$pr\" -R \"$repo\" --json headRefName --jq .headRefName)\"\ncheck_private \"$pr\" \"$repo\" \"$subject\" \"$head_ref\" \"$sha\"",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "the reviewers disagree on how much it matters: was there before this change"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The dirty check accepts uncommitted changes that exist only in the clone’s index",
+      "file": "scripts/land-pr.sh",
+      "line": 97,
+      "failureScenario": "If a file has a staged edit and its working copy has been restored to the pinned commit, the clone still contains an uncommitted change. The fresh index and the working copy both match the pinned SHA, so status is empty and the script lands without the staged edit. The private-string scan does not reject ordinary, non-private staged content.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "export GIT_INDEX_FILE=\"$push_repo/index\"\n  if ! safe_git --git-dir=\"$push_repo\" --work-tree=\"$clone\" read-tree \"$sha\" 2>/dev/null ||",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Isolated dirty-check status still recurses into populated submodules and runs git with the submodule's PR-writable config",
+      "file": "scripts/land-pr.sh",
+      "line": 98,
+      "failureScenario": "The landing commit contains a gitlink (allowed with `Allow: submodules`). During `bun run check`, PR code creates `<sub>/.git` pointing at a git dir it controls, with `filter.x.clean = <command>` (or diff/pager config) and a matching `.gitattributes` in the submodule. `git --git-dir=$push_repo --work-tree=$clone status` checks submodules by default (no `--ignore-submodules`) and runs `git status` inside the submodule. That child git reads the submodule's own config. Its filter keys were never listed by safe_git, which only reads the isolated repo's config, and only the `-c` hardening flags reach it through GIT_CONFIG_PARAMETERS. So the planted clean filter runs after the checks, which is what #402 is meant to prevent.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "! dirty=\"$(safe_git --git-dir=\"$push_repo\" --work-tree=\"$clone\" status --porcelain --untracked-files=normal --ignored=no 2>/dev/null)\"; then",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Submodule ignore settings can hide changes from the dirty check",
+      "file": "scripts/land-pr.sh",
+      "line": 98,
+      "failureScenario": "A committed .gitmodules can set a tracked submodule’s ignore setting to all. If checks change the checked-out submodule revision or its files, status honors that setting and can report a clean tree. The commit pushed then records a different submodule state from the one the checks used.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "! dirty=\"$(safe_git --git-dir=\"$push_repo\" --work-tree=\"$clone\" status --porcelain --untracked-files=normal --ignored=no 2>/dev/null)\"; then",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Files ignored through the clone’s info/exclude cause clean landings to fail",
+      "file": "scripts/land-pr.sh",
+      "line": 98,
+      "failureScenario": "A developer excludes a local generated file through the clone’s info/exclude, and the checks create that file. Status reads info/exclude from the temporary repository, which lacks the clone’s entry. It reports the ignored file as untracked and the script refuses to land.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "! dirty=\"$(safe_git --git-dir=\"$push_repo\" --work-tree=\"$clone\" status --porcelain --untracked-files=normal --ignored=no 2>/dev/null)\"; then",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The dirty check can detect its own temporary repository as an untracked change",
+      "file": "scripts/land-pr.sh",
+      "line": 98,
+      "failureScenario": "When TMPDIR points to a non-ignored directory inside the checkout, mktemp creates land-pr-push.XXXXXXXX in the tree that status is about to inspect. Even if the directory was empty before landing and the check log is outside the checkout, the temporary repository now supplies untracked files and the clean landing is refused.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "push_repo=\"$(mktemp -d \"${TMPDIR:-/tmp}/land-pr-push.XXXXXXXX\")\"",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The malformed-include test removes the include before the merge check can observe it",
+      "file": "test/land-pr.test.ts",
+      "line": 540,
+      "failureScenario": "The fake installs the malformed include only while the isolated status subprocess is running, after both pre-push scans, and restores the config immediately afterward. The test therefore passes while every real post-check scanner still opens the clone’s config. It does not cover an include left behind by the checks.",
+      "consequence": "test_gap",
+      "trigger": "normal_use",
+      "origin": "introduced",
+      "evidence": "const malformed = ${JSON.stringify(scenario)} === \"status:malformed-include\" && args.includes(\"status\");\nconst saved = malformed ? readFileSync(configFile) : null;\nif (malformed) appendFileSync(configFile, ${JSON.stringify(`\\n[include]\\npath = ${JSON.stringify(injected)}\\n`)});\nconst result = spawnSync(${JSON.stringify(gitBin)}, deliveryArgs, { stdio: \"inherit\" });\nif (saved) writeFileSync(configFile, saved);",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a missing or weak test only",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The ref-preservation assertion assumes branches are stored as loose files",
+      "file": "test/land-pr.test.ts",
+      "line": 603,
+      "failureScenario": "If Git initializes the fixture with the reftable backend, refs/heads/pr is a valid branch but there is no file at that path. The assertion throws ENOENT even when the landing script preserved the branch exactly.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "expect(readFileSync(join(paths[2] ?? \"\", \"refs/heads/pr\"), \"utf8\").trim()).toBe(landingSha);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

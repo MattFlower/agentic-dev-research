@@ -1,0 +1,39 @@
+{
+  "report": "review-057.1",
+  "case": "review-057",
+  "runs": [
+    {
+      "asked": [
+        "F14",
+        "F17",
+        "F18",
+        "F21",
+        "F23",
+        "F24",
+        "F26"
+      ],
+      "printed": "{\"duration_api_ms\":25737,\"stop_reason\":\"end_turn\",\"session_id\":\"a400f720-6be3-430c-8506-cc36863ed8ca\",\"total_cost_usd\":0.30981830000000005,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":63611,\"cache_read_input_tokens\":203983,\"output_tokens\":3496,\"output_tokens_details\":{\"thinking_tokens\":2099},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":63611,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":976,\"cache_read_input_tokens\":72597,\"cache_creation_input_tokens\":3061,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3061},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":8,\"outputTokens\":3496,\"cacheReadInputTokens\":203983,\"cacheCreationInputTokens\":63611,\"webSearchRequests\":0,\"costUSD\":0.30981830000000005,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":2099,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":63611,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":5,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F14\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"The requested command form always fails on the missing flags, but the CLI names the flag before anything is sent or stored, so the user can add it and retry.\\\"},{\\\"key\\\":\\\"F17\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Only an eligible endpoint that paginates its model list triggers it, and the wrongly excluded model shows up as \\\\\\\"not served\\\\\\\" in the routing skip reasons and as a smoke failure.\\\"},{\\\"key\\\":\\\"F18\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"deliberate\\\",\\\"because\\\":\\\"A provider would have to return its own bearer token as a model ID, and the token would then stay in stored history and be exposed through the API and smoke output.\\\"},{\\\"key\\\":\\\"F21\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"ordinary\\\",\\\"because\\\":\\\"Explicitly smoke-testing a newly added native model is a natural step after adding one, and it fails visibly with \\\\\\\"unknown model ID\\\\\\\" without damaging anything.\\\"},{\\\"key\\\":\\\"F23\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It needs a runtime model's backend to be swapped under the same ID after an eval, and the result is a misleading policy recommendation that is not applied by the generation step itself.\\\"},{\\\"key\\\":\\\"F24\\\",\\\"harm\\\":\\\"limited\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"It needs an eval submitted for a model the provider no longer lists, and the likely result is a failed invocation and a failed trial the user can see.\\\"},{\\\"key\\\":\\\"F26\\\",\\\"harm\\\":\\\"serious\\\",\\\"reach\\\":\\\"unusual\\\",\\\"because\\\":\\\"Someone has to put a credential into a model's notes, but the new catalog responses would then hand it unredacted to any caller who can read them.\\\"}]}\",\"ttft_ms\":2805,\"type\":\"result\",\"duration_ms\":26891,\"uuid\":\"85bb8bbb-2714-48d3-b912-7fc84c4bc864\",\"ttft_stream_ms\":353,\"time_to_request_ms\":43,\"first_content_frame_ms\":354,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 28249,
+      "cost": {
+        "usd": 0.30981830000000005,
+        "inputTokens": 8,
+        "outputTokens": 3496,
+        "cacheReadTokens": 203983,
+        "cacheWriteTokens": 63611,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F14": "limited",
+    "F17": "limited",
+    "F18": "serious",
+    "F21": "limited",
+    "F23": "limited",
+    "F24": "limited",
+    "F26": "serious"
+  }
+}

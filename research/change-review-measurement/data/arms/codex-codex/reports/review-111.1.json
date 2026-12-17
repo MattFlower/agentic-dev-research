@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2445f0cde-120e5-c",
+  "worktree": "~/tempest/change-review-eval/arms/codex-codex/work/review-111.1/repo",
+  "baseName": "main",
+  "base": "cd8b2a4c5251f7505924dc57157b2572a9d2b559",
+  "head": "52cf16e44937d8dd7672c3d569efc3779914a64f",
+  "createdAtMs": 1796443409630,
+  "filesChanged": 4,
+  "additions": 22,
+  "deletions": 9,
+  "reviewers": [
+    {
+      "agent": "Codex 1",
+      "summary": "I traced scratch settings through confined commands, both agent adapters, and preview startup. I confirmed the zsh here-document diagnostic with an unusable prefix, but nested Seatbelt was unavailable, so I could not run the confined success case.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex 2",
+      "summary": "I traced `TMPDIR` and `TMPPREFIX` through `runConfined`, both agent harnesses, and the preview launcher. The confined runner and both harnesses use the shared helper, but previews still omit it. I checked the regression test statically because this environment rejects nested Seatbelt and the test creates filesystem fixtures.",
+      "reported": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "Preview commands still use a zsh temporary prefix outside preview scratch",
+      "file": "src/pipeline/preview.ts",
+      "line": 174,
+      "failureScenario": "A preview build, seed, or serve command invokes zsh with a here-document. `startPreview` sets the three temporary-directory variables manually and passes that environment to each command. With no inherited `TMPPREFIX`, zsh uses its system prefix. With an inherited prefix, it keeps the parent's location. In both cases the preview misses the requested private-scratch setting.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "Object.assign(env, {\n      HOME: scratch,\n      TMPDIR: scratch,\n      TMP: scratch,\n      TEMP: scratch,\n      LIMITLESS_NO_SCHEDULER: \"1\",\n    });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "two reviewers found it independently"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An inherited zsh startup directory can make the negative control pass unexpectedly",
+      "file": "test/sandbox.test.ts",
+      "line": 112,
+      "failureScenario": "A developer runs the test on unconfined macOS with `ZDOTDIR` pointing to a directory whose `.zshenv` sets `TMPPREFIX=\"$TMPDIR/zsh\"`. `agentEnv()` preserves `ZDOTDIR`, so the login shell reads that file even though `runConfined` replaces `HOME`. The negative control unsets `TMPPREFIX` before starting zsh, the startup file restores it, and the here-document succeeds. The nonzero-exit assertion then fails on a working implementation.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const opts = { command, cwd: work, env: agentEnv() };\n  const fixed = await runConfined(opts);\n  expect(fixed.exitCode).toBe(0);\n  expect(fixed.stdout).toBe(\"here-doc\\n\");\n  const unfixed = await runConfined({ ...opts, command: `unset TMPPREFIX; ${command}` });\n  expect(unfixed.exitCode).not.toBe(0);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex 1",
+        "Codex 2"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

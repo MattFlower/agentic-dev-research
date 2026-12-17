@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "id": "cr-1a27b3afe70-3ecd-d",
+  "worktree": "~/tempest/change-review-eval/models/opus-xhigh+codex-6.2-run2/work/review-111.1/repo",
+  "repository": "~/tempest/change-review-eval/models/opus-xhigh+codex-6.2-run2/work/review-111.1/repo",
+  "baseName": "main",
+  "base": "8bcac33744a8fa953c909e1c71b84da2c2a8f53d",
+  "head": "7438b5530ddd6f9fbba9574822d1be3ed885a82f",
+  "createdAtMs": 1797364044111,
+  "filesChanged": 4,
+  "additions": 22,
+  "deletions": 9,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the diff alongside every place `scratchEnv` is used: `runConfined` (which the gates and eval hidden commands use), the Claude editor, reader and Seatbelt paths, and the Codex exec and probe environments. I also checked the Seatbelt, Claude-sandbox and Codex reader/editor write roots and confirmed that `<scratch>/zsh…` (zsh adds six random characters to the prefix) is writable in each of them. The other places that point `TMPDIR` at scratch are preview servers and smoke tests, and both run unconfined. I could not run the new Seatbelt test or the linter because `node_modules` is not installed and plan mode forbids installing it. I checked the line widths and imports by hand against `biome.json` (110) and found no problems. I found no defects.",
+      "reported": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced scratch environment construction through confined commands, both agent harnesses, and preview startup. I confirmed the zsh here-document diagnostic with an unusable prefix, but did not run the Seatbelt integration test in this read-only review.",
+      "reported": 2,
+      "model": "gpt-6.2-astra",
+      "effort": "medium"
+    }
+  ],
+  "focused": {
+    "agent": "Codex",
+    "reported": 0,
+    "model": "gpt-6.2-astra",
+    "effort": "medium"
+  },
+  "checker": "Claude",
+  "request": "## Problem\nInside confinement, every zsh here-document fails with `zsh:1: can't create temp file for here document: operation not permitted`. zsh writes here-document temp files under `TMPPREFIX`, which defaults to `<tmp>`, and confined commands can't write the system temp directories (by design; AGENTS.md says not to hardcode `/tmp`). Agents on this Mac run their shell commands in zsh (`/bin/zsh -lc ...`), so any here-doc they write (`cat <<EOF`, `python3 - <<'PY'`) fails, and they lose turns working around it. The message appears repeatedly in recent runs' event logs (for example run <run-id> on 2026-10-08).\n\nProbe with `runConfined` on 2026-10-08:\n- default: `zsh -lc 'cat <<EOF ...'` → exit 1, the error above;\n- `TMPPREFIX=\"$TMPDIR/zsh\"`, set by `export` inside the command or through the environment → exit 0, the here-doc works (a login shell's profile doesn't override it).\n\n## Change\nWherever the factory points `TMPDIR` at a run's or command's private scratch, also set `TMPPREFIX` to a path inside that same scratch (for example `<scratch>/zsh`): `runConfined` in `src/harness/sandbox.ts` and the environments of the Codex and Claude agent invocations. Use one helper so the two can't drift apart.\n\n## Tests\n- A confined `zsh -lc` here-doc succeeds, and the same command without the fix fails (the probe above, skipped where zsh or Seatbelt is unavailable, using `seatbeltSkip`).\n- The agent environment builders set `TMPPREFIX` inside the scratch they set `TMPDIR` to.\n\n## Budget\nA few lines, plus tests.\n\n## Out of scope\n- Other shells' temp settings.",
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "ask",
+      "severity": "major",
+      "title": "Preview commands still use a zsh temp prefix outside their private scratch",
+      "file": "src/pipeline/preview.ts",
+      "line": 174,
+      "failureScenario": "A preview build, seed, or serve command invokes zsh with a here-document. startPreview assigns TMPDIR, TMP, and TEMP itself, so zsh uses its system prefix or an inherited TMPPREFIX. The temporary file lands outside the preview scratch when that location is writable, and the command fails when it is unwritable.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "Object.assign(env, {\n      HOME: scratch,\n      TMPDIR: scratch,\n      TMP: scratch,\n      TEMP: scratch,\n      LIMITLESS_NO_SCHEDULER: \"1\",\n    });",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "it holds and this change caused it, but it is a defect only under one reading of what was asked for",
+      "check": {
+        "holds": "yes",
+        "cause": "change",
+        "intent": "required_otherwise",
+        "quote": "Wherever the factory points `TMPDIR` at a run's or command's private scratch, also set `TMPPREFIX` to a path inside that same scratch (for example `<scratch>/zsh`)",
+        "source": "request",
+        "quoteFound": true,
+        "why": "`startPreview` (src/pipeline/preview.ts:172-178) points HOME, TMPDIR, TMP and TEMP at its own `createScratch` directory, but the change left this file untouched and did not route it through the new `scratchEnv` helper, so TMPPREFIX is never set there and a zsh here-doc in a build, seed or serve command writes outside the scratch; the request's 'wherever' covers this site, although because preview is not confined the system temp is normally writable and the failure half of the scenario is unlikely.",
+        "reading": "open",
+        "passage": "Wherever the factory points `TMPDIR` at a run's or command's private scratch, also set `TMPPREFIX` to a path inside that same scratch (for example `<scratch>/zsh`): `runConfined` in `src/harness/sandbox.ts` and the environments of the Codex and Claude agent invocations. Use one helper so the two can't drift apart.",
+        "passageSource": "request",
+        "passageFound": true,
+        "otherReading": "The list after the colon, along with \"the two\", names the places that are in scope: `runConfined` and the agent environments. The Problem section is about confined commands that can't write the system temp directories. startPreview is not one of those places. It runs build, seed and serve without confinement (`runProcess` and `spawn` of `/bin/sh -c`, not `runConfined`), so zsh can still write here-doc files to the system temp directory and they work. Leaving preview.ts alone fits that reading.",
+        "harm": "limited",
+        "harmWhy": "Preview commands run unconfined under /bin/sh (src/pipeline/preview.ts:184-204), so a zsh here-doc only writes a short-lived, owner-only temp file to the writable default prefix and still works. Nothing private escapes a boundary and no work is lost, and it only happens when a project's preview build, seed or serve command explicitly runs zsh with a here-document."
+      }
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A host zsh startup file can invalidate the here-document test’s negative control",
+      "file": "test/sandbox.test.ts",
+      "line": 116,
+      "failureScenario": "On a Mac with an exported ZDOTDIR, agentEnv() passes that directory to the login shell even though runConfined replaces HOME. If its .zshenv sets TMPPREFIX to \"$TMPDIR/zsh\", the new zsh process restores the writable prefix after the outer shell unsets it. The negative control exits successfully and line 117 fails on a working implementation.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "const opts = { command, cwd: work, env: agentEnv() };\n  const fixed = await runConfined(opts);\n  expect(fixed.exitCode).toBe(0);\n  expect(fixed.stdout).toBe(\"here-doc\\n\");\n  const unfixed = await runConfined({ ...opts, command: `unset TMPPREFIX; ${command}` });\n  expect(unfixed.exitCode).not.toBe(0);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

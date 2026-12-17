@@ -1,0 +1,27 @@
+{
+  "report": "review-116.1",
+  "case": "review-116",
+  "runs": [
+    {
+      "asked": [
+        "F1"
+      ],
+      "printed": "{\"duration_api_ms\":16349,\"stop_reason\":\"end_turn\",\"session_id\":\"72ae9378-eba3-42f2-9dd5-a6a63247f2a5\",\"total_cost_usd\":0.2567136,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":55144,\"cache_read_input_tokens\":134156,\"output_tokens\":2271,\"output_tokens_details\":{\"thinking_tokens\":1506},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":55144,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1395,\"cache_read_input_tokens\":63438,\"cache_creation_input_tokens\":3753,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":3753},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":6,\"outputTokens\":2271,\"cacheReadInputTokens\":134156,\"cacheCreationInputTokens\":55144,\"webSearchRequests\":0,\"costUSD\":0.2567136,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":1506,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":55144,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"findings\\\":[{\\\"key\\\":\\\"F1\\\",\\\"holds\\\":\\\"yes\\\",\\\"cause\\\":\\\"change\\\",\\\"intent\\\":\\\"stated\\\",\\\"quote\\\":\\\"// Keep the overlap window even when the release file already exists.\\\",\\\"source\\\":\\\"test/land-queue.test.ts:75\\\",\\\"hand_off\\\":\\\"ask\\\",\\\"why\\\":\\\"The rewritten command at line 80 runs `sleep 0.3` before checking the release file, so each released check takes at least 300 ms (at least 900 ms across three entries), but the comment says this is deliberate: it keeps overlapping checks visible to the start/end order assertions (lines 331 and 744), so removing it to satisfy the request's \\\\\\\"instead of a fixed sleep\\\\\\\" could weaken those tests and is the author's call.\\\"}]}\",\"ttft_ms\":2754,\"type\":\"result\",\"duration_ms\":17372,\"uuid\":\"cb1d4957-9685-4306-92e7-da15504a8e64\",\"ttft_stream_ms\":479,\"time_to_request_ms\":55,\"first_content_frame_ms\":480,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 18457,
+      "cost": {
+        "usd": 0.2567136,
+        "inputTokens": 6,
+        "outputTokens": 2271,
+        "cacheReadTokens": 134156,
+        "cacheWriteTokens": 55144,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "ask"
+  }
+}

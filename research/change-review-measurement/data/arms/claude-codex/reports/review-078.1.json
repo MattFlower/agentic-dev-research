@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a244b20edd-612e-5",
+  "worktree": "~/tempest/change-review-eval/arms/claude-codex/work/review-078.1/repo",
+  "baseName": "main",
+  "base": "a00d3fb00a550ebced31075419242384b9a6561a",
+  "head": "eb6515facdd787fef81d0ef447fc0888481afcb1",
+  "createdAtMs": 1796448849629,
+  "filesChanged": 37,
+  "additions": 1159,
+  "deletions": 108,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the router, the pipeline invoke loop, the eval runner and validation, concierge, runtime catalog and policy, the HTTP routes, the smoke script and the CLI changes. For each one I traced whether an excluded model can still be dispatched, and what happens when an exclusion lands while a run is queued or resumes after a restart. Most routing paths filter consistently, and the pipeline re-checks its revision before calling the harness. I did not run the test suite.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex",
+      "summary": "",
+      "reported": 0,
+      "error": "The reviewer's reply has no list of findings."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "A new CLI talking to an older daemon prints `exclude_origins: none` even when the key is configured",
+      "file": "src/cli/routing.ts",
+      "line": 38,
+      "failureScenario": "After a rollback, or during a deploy, the new CLI runs `routing show` or `catalog list` against the previous daemon, whose JSON has no `excludeOrigins` field. Both commands treat the missing field as \"not configured\" and print `exclude_origins: none`, even though config.toml sets `[routing] exclude_origins = [\"CN\"]`. The CLI therefore reports that a safety constraint is absent when the truth is that the daemon doesn't report it. The same applies to `src/cli/catalog.ts:25`.",
+      "consequence": "nuisance",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "`exclude_origins: ${routing.excludeOrigins === undefined ? \"none\" : JSON.stringify(routing.excludeOrigins)}`,",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "a cosmetic or diagnostic cost",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An excluded model at the start of an eval trial fails the whole eval run instead of erroring or skipping that trial",
+      "file": "src/evals/runner.ts",
+      "line": 617,
+      "failureScenario": "An eval run has several queued trials for a model, either k>1 or an eval resumed after a restart now that exclude_origins is configured. An operator runs `catalog patch` to give the model a CN origin between two trials, or the run resumes with exclusions set. When the next trial reaches `router.toTarget(model, …)` at runner.ts:617, toTarget now throws a plain Error. That line sits before the trial's `try`, so the error leaves `trial()` without going through `skip(...)` or the error-recording path. The worker sets `failed = true`, the provider's remaining trials never start, and the outer catch marks the whole eval run `failed` with the message `<id>: origin excluded (…)`. The trial itself is never recorded as error or skipped. Similar conditions just above (model no longer in catalog, unknown provider, unsupported effort) all go through `skip()`. The new tests only patch after the slot is acquired, so they don't reach this path.",
+      "consequence": "wrong_result",
+      "trigger": "operator_action",
+      "origin": "introduced",
+      "evidence": "if (transport) return skip(transport);\n    let target = router.toTarget(model, effort ?? null);\n    let { harnessName, noTools } = selectHarness(run.role, target);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs someone to step in by hand",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": [
+    "Codex did not finish, so this is one reviewer's review: nothing in it could be confirmed by a second, and nothing is marked must-fix."
+  ]
+}

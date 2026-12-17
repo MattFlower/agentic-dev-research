@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a243abb0d6-1866c-7",
+  "worktree": "/private/tmp/claude-501/s/420303144238/scratchpad/eval-dev/work/review-088.1/repo",
+  "baseName": "main",
+  "base": "2eccf8fd91e22a2ed6f7e1850b998cbc844fb5a5",
+  "head": "45a5218c4485f4374fab8b58bc6205f9f186397e",
+  "createdAtMs": 1796431655126,
+  "filesChanged": 3,
+  "additions": 259,
+  "deletions": 74,
+  "reviewers": [
+    {
+      "agent": "Claude",
+      "summary": "I read the whole post-change scripts/land-pr.sh, the check-private-strings.ts change, and how worktreeGit/trustedEnv and checkPrivateRange behave when run from the private push repository. I also ran a real-git probe of the new read-tree + status dirty check in an isolated repository with a clean filter in place. I did not run the test suite, and I did not check by reverting each part that every new test fails without its fix.",
+      "reported": 2
+    },
+    {
+      "agent": "Codex",
+      "summary": "I traced the landing script from SHA capture through the privacy scans, dirty check, push, CI wait, and final merge. I checked the Git wrapper and test fakes and verified the script with `bash -n`. I did not run the Bun suite because its fixtures write files.",
+      "reported": 9
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "worth_a_look",
+      "severity": "major",
+      "title": "The head-branch lookup still prints raw diagnostics",
+      "file": "scripts/land-pr.sh",
+      "line": 114,
+      "failureScenario": "If the post-check `gh pr view` fails, the assignment captures only stdout. Its diagnostic goes directly to the operator and `set -e` exits without a generic lookup message. The same omission applies to `gh run list` during CI polling. The malformed-include test only injects a failure condition at Git status and does not exercise either lookup failure.",
+      "consequence": "unmet_requirement",
+      "trigger": "normal_use",
+      "origin": "requested",
+      "evidence": "head_ref=\"$(gh pr view \"$pr\" -R \"$repo\" --json headRefName --jq .headRefName)\"",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "one reviewer only"
+    },
+    {
+      "id": "F2",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The fresh private index has no stat data, so a filtered file (such as an LFS file) always looks modified and landing is refused",
+      "file": "scripts/land-pr.sh",
+      "line": 116,
+      "failureScenario": "A PR's commit has a file tracked through a clean filter, for example `*.png filter=lfs` in .gitattributes, and the owner has git-lfs installed globally, so the checkout holds the smudged content. `read-tree \"$sha\"` builds a new index with zeroed stat data, so `status` hashes every working-tree file again. safe_git turns off every `filter.*` key, including the global `filter.lfs.*` ones, so the raw smudged bytes are hashed and do not match the pointer blob. Status prints ` M <file>` and the script refuses with \"Worktree differs from landing commit\" on a perfectly clean checkout. The old code ran status against the clone's own index, whose cached stat data kept such files clean. I reproduced this with real git: a committed clean-filtered file shows ` M f` under the new read-tree/status sequence when the filter is absent. The repository handles LFS pointers in its private checks (repos.ts lfsPayload), and this change even symlinks `lfs` into the push repository, so LFS content is expected.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "if ! safe_git --git-dir=\"$push_repo\" --work-tree=\"$clone\" read-tree \"$sha\" 2>/dev/null; then\n...\nif ! dirty=\"$(safe_git --git-dir=\"$push_repo\" --work-tree=\"$clone\" status --porcelain --untracked-files=normal --ignored=no 2>/dev/null)\"; then",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The dirty check still runs git inside populated submodules, so PR-controlled submodule config (filters and others) still applies",
+      "file": "scripts/land-pr.sh",
+      "line": 116,
+      "failureScenario": "The landing commit contains a gitlink. PR code running unconfined during `bun run check` creates `<sub>/.git` with a config that defines `filter.x.clean = <command>`, plus a `.gitattributes` in the submodule that uses it. The isolated `status` is called without `--ignore-submodules`, so it starts `git status --porcelain=2` inside the populated submodule. That child git reads the PR-written submodule config. Its filter keys were never listed by safe_git (only the -c overrides pass through GIT_CONFIG_PARAMETERS), so the attacker's clean filter runs as the user after the checks. That is the class of attack #402 asks the post-check path to stop.",
+      "consequence": "boundary_break",
+      "trigger": "unusual",
+      "origin": "pre_existing",
+      "evidence": "if ! dirty=\"$(safe_git --git-dir=\"$push_repo\" --work-tree=\"$clone\" status --porcelain --untracked-files=normal --ignored=no 2>/dev/null)\"; then",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "corroborated": true,
+      "grounded": true,
+      "why": "was there before this change",
+      "withheldAs": "pre_existing"
+    },
+    {
+      "id": "F4",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The exclude snapshot can hang before the checks start",
+      "file": "scripts/land-pr.sh",
+      "line": 63,
+      "failureScenario": "If `info/exclude` is a FIFO, or a symlink to one, it passes the existence check and `cat` waits indefinitely for a writer. A retry in the same clone also hangs before reaching `bun install` or the gate.",
+      "consequence": "crash",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "if ! exclude=\"$(cat \"$common/info/exclude\" 2>/dev/null && printf '.')\"; then",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F5",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An empty Git template directory breaks every clean land at the exclude copy",
+      "file": "scripts/land-pr.sh",
+      "line": 95,
+      "failureScenario": "With an empty Git template directory, `git init --bare` creates `objects/info` but need not create the top-level `info` directory normally supplied with the sample exclude file. The redirection to `info/exclude` then fails under `set -e`, even when the clone had no exclusions and the checks passed.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "printf '%s' \"$exclude\" > \"$push_repo/info/exclude\"",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F6",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Writing HEAD directly does not detach a reftable repository",
+      "file": "scripts/land-pr.sh",
+      "line": 105,
+      "failureScenario": "If Git initializes the private repository with the reftable backend, its authoritative HEAD is stored in reftable. Writing the SHA to the filesystem HEAD placeholder leaves Git's HEAD unborn. The first privacy scan can fail to resolve HEAD, or status can report the entire populated index as staged additions and reject a clean tree.",
+      "consequence": "outage",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "printf '%s\\n' \"$sha\" > \"$push_repo/HEAD\"",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F7",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "Submodule ignore settings can hide a different checked-out commit",
+      "file": "scripts/land-pr.sh",
+      "line": 116,
+      "failureScenario": "If a committed `.gitmodules` entry sets `ignore = all`, status can omit the submodule even when it is checked out at a different commit from the pinned gitlink. The checks can therefore use different code from the commit that gets pushed, and the dirty check accepts it.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "if ! dirty=\"$(safe_git --git-dir=\"$push_repo\" --work-tree=\"$clone\" status --porcelain --untracked-files=normal --ignored=no 2>/dev/null)\"; then",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F8",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "An unreadable directory can pass the untracked-file check",
+      "file": "scripts/land-pr.sh",
+      "line": 116,
+      "failureScenario": "If a check leaves a non-ignored file inside a directory the landing user cannot enumerate, Git status can warn on stderr, skip the directory, and exit successfully with empty porcelain output. The script discards the warning and proceeds to push even though it could not establish that the tree was clean.",
+      "consequence": "bypassable_check",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "if ! dirty=\"$(safe_git --git-dir=\"$push_repo\" --work-tree=\"$clone\" status --porcelain --untracked-files=normal --ignored=no 2>/dev/null)\"; then",
+      "rule": "",
+      "security": true,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    },
+    {
+      "id": "F9",
+      "tier": "withheld",
+      "severity": "minor",
+      "title": "The branch-integrity assertion assumes the branch has a loose ref file",
+      "file": "test/land-pr.test.ts",
+      "line": 639,
+      "failureScenario": "The test reads `refs/heads/pr` directly. A repository using reftable, or one whose refs have been packed and pruned, can still resolve `pr` to the expected SHA while that path is absent. The assertion throws ENOENT before it can check the landing result.",
+      "consequence": "wrong_result",
+      "trigger": "unusual",
+      "origin": "introduced",
+      "evidence": "expect(readFileSync(join(paths[2] ?? \"\", \"refs/heads/pr\"), \"utf8\").trim()).toBe(landingSha);",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "Codex"
+      ],
+      "corroborated": false,
+      "grounded": true,
+      "why": "needs an unusual input or timing",
+      "withheldAs": "minor"
+    }
+  ],
+  "notes": []
+}

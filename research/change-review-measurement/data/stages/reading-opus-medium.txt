@@ -1,0 +1,30 @@
+17 reports to replay, 1 at a time.
+review-044.1: asked (0 batches failed)
+review-050.1: asked (0 batches failed)
+review-053.1: asked (0 batches failed)
+review-057.1: asked (0 batches failed)
+review-070.1: asked (0 batches failed)
+review-073.1: asked (0 batches failed)
+review-078.1: asked (0 batches failed)
+review-080.1: asked (0 batches failed)
+review-093.1: asked (0 batches failed)
+review-097.1: asked (0 batches failed)
+review-099.1: asked (0 batches failed)
+review-103.1: asked (0 batches failed)
+review-106.1: asked (0 batches failed)
+review-111.1: asked (0 batches failed)
+review-116.1: asked (0 batches failed)
+review-121.1: asked (0 batches failed)
+review-128.1: asked (0 batches failed)
+17 reports, 25 batches (0 failed)
+                                 one      openunanswered
+Serious defect                     9         5         0
+Small defect                      65        11         0
+Real, not from the change          1         2         0
+Judgement call                    33        28         0
+Not a defect                       3         2         0
+Not judged                         2         0         0
+one: 113; a defect the change brought: 74 (66% of 111 judged)
+open: 48; a defect the change brought: 16 (33% of 48 judged)
+unanswered: 0; a defect the change brought: 0 (0% of 0 judged)
+Cost: $11.50 over 25 priced batches; 57333 output tokens; 23 s a batch; models {"claude-opus-5-5"}

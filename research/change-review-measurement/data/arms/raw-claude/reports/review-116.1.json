@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "cr-1a2444b55af-1b5c-d",
+  "worktree": "~/tempest/change-review-eval/arms/raw-claude/work/review-116.1/repo",
+  "baseName": "main",
+  "base": "",
+  "head": "",
+  "createdAtMs": 0,
+  "filesChanged": 0,
+  "additions": 0,
+  "deletions": 0,
+  "reviewers": [
+    {
+      "agent": "claude /code-review",
+      "summary": "",
+      "reported": 3
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "A gate check that outlives its queue can now poll forever and leak a process on the shared machine. The new `while [ ! -e release ]` loop only ends once the release file exists. In both stop tests the file is removed first and only rewritten after `stop()` and some assertions. If `stop()` throws, or an assertion fails before `writeFileSync`, the file is never rewritten, and `afterEach` then deletes `root` with the file in it. A check that survived the stop, which is the regression these tests exist to catch, then loops in `sleep 0.05` with no end. Fix: write the release file in `afterEach` (or a `finally`) before deleting `root`, and give the loop a deadline, for example by exiting when `root` is gone or after N iterations.",
+      "file": "test/land-queue.test.ts",
+      "line": 80,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F2",
+      "tier": "must_fix",
+      "severity": "major",
+      "title": "The stop test can pass even when a check survives the stop. It relies on a fixed `Bun.sleep(800)` to give a surviving check time to log \"end\". On a loaded machine (the docs say the suite can take over 20 minutes), the surviving shell may not finish its 0.3 s sleep plus its 50 ms poll inside 800 ms. `gateLog()` then still reads `[\"start\"]` and the test passes. Fix: wait for an observable signal instead. For example, have the check write a pid file, then after `stop()` assert that process is gone, or wait until it has exited.",
+      "file": "test/land-queue.test.ts",
+      "line": 688,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    },
+    {
+      "id": "F3",
+      "tier": "withheld",
+      "severity": "major",
+      "title": "The fixed sleep and timing margin break the test guidelines. `await Bun.sleep(800)` arranges ordering with a fixed sleep and a timing margin, and adds 800 ms to every run of this test. Fix: replace it with a readiness signal or deferred promise, such as the check's pid or exit status.",
+      "file": "test/land-queue.test.ts",
+      "line": 688,
+      "failureScenario": "",
+      "consequence": "unclear",
+      "trigger": "unclear",
+      "origin": "unclear",
+      "evidence": "",
+      "rule": "",
+      "security": false,
+      "reviewers": [
+        "claude /code-review"
+      ],
+      "corroborated": false,
+      "grounded": false,
+      "why": "as the command rated it"
+    }
+  ],
+  "notes": []
+}

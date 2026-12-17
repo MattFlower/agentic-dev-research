@@ -1,0 +1,39 @@
+{
+  "report": "review-050.1",
+  "case": "review-050",
+  "runs": [
+    {
+      "asked": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "printed": "{\"duration_api_ms\":91067,\"stop_reason\":\"end_turn\",\"session_id\":\"54bfc073-678b-47c0-b4a1-09fd7a3f4983\",\"total_cost_usd\":0.8713983999999999,\"usage\":{\"input_tokens\":22,\"cache_creation_input_tokens\":66723,\"cache_read_input_tokens\":683732,\"output_tokens\":10039,\"output_tokens_details\":{\"thinking_tokens\":6483},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":66723,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":2106,\"cache_read_input_tokens\":77759,\"cache_creation_input_tokens\":1012,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":1012},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":22,\"outputTokens\":10039,\"cacheReadInputTokens\":683732,\"cacheCreationInputTokens\":66723,\"webSearchRequests\":0,\"costUSD\":0.8713983999999999,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":6483,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":66723,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":12,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```json\\n{\\n  \\\"findings\\\": [\\n    {\\n      \\\"key\\\": \\\"F1\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"A run with `needsHumanReason` set resumes its draft delivery after a restart (context.ts:147 says so, and the stage-recovery migration does the same when an operator resumes one). At engine.ts:173 that run throws before the recording block at 178–186. The catch block's `deliver(ctx, false)` then hits `trustedEnv`, which throws 'Missing trusted Git paths'. That is the incident's needs_human delivery failure, which the request plainly covers under 'When a run resumes'.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F2\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"docs/ARCHITECTURE.md:252 still says pre-existing linked worktrees without a record 'fail closed and must be recreated'. Since this change, engine.ts:178-186 records them on resume, so the doc contradicts the code on its own terms. The finding does not rest on how the request is read.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F3\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"This is about unredacted git stderr: `sh` puts stderr into the CommandError message (proc.ts:262-269), and the engine logs and stores that message (engine.ts:274, 327). No passage in the request or docs is involved, so there is no alternative reading to weigh.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F4\\\",\\n      \\\"reading\\\": \\\"one\\\",\\n      \\\"quote\\\": \\\"\\\",\\n      \\\"source\\\": \\\"\\\",\\n      \\\"other_reading\\\": \\\"\\\",\\n      \\\"why\\\": \\\"engine.ts:185 puts the raw worktree path into a stored and published event without `redactCredentials`. This is a code-level concern that no request or doc passage bears on.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F5\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`).\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"'Its worktree' means the worktree the run has on record (`state.worktreePath`), and the acceptance case is a run that was 'parked, then resumed', which always has a saved path. A run cut off inside prepare before its path was saved is outside the asked-for scope, and the code is right for every run whose worktree is recorded.\\\",\\n      \\\"why\\\": \\\"The block at engine.ts:178-186 keys on `ctx.state.worktreePath`. Meanwhile prepare (engine.ts:388-389) finds an existing checkout at `paths.work/runId`, and `createWorktree` calls `worktreeGit` on it (repos.ts:299-300) before line 398 saves the path. So an unsaved legacy checkout fails, but only if the request is read as covering worktrees not yet recorded in state.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F6\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"It finishes, with exactly one \\\\\\\"recorded legacy worktree\\\\\\\" log line.\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The acceptance describes the park-then-resume scenario, where the code writes exactly one line (the test checks this). It does not ask for the sidecar write and the log event to be atomic against the process dying in the single microtask between `recordWorktree` returning and `ctx.log` running.\\\",\\n      \\\"why\\\": \\\"`writeFileSync` inside `recordWorktree` is followed immediately by `ctx.log` once the await resumes. Only a hard process death in that gap loses the line, so this is a defect only if 'exactly one' is read as a guarantee that survives a crash.\\\"\\n    },\\n    {\\n      \\\"key\\\": \\\"F7\\\",\\n      \\\"reading\\\": \\\"open\\\",\\n      \\\"quote\\\": \\\"When a run resumes and its worktree is a linked worktree with no record, record it once (`recordWorktree`).\\\",\\n      \\\"source\\\": \\\"request\\\",\\n      \\\"other_reading\\\": \\\"The run's worktree is the one stored in its state, and the acceptance names a parked run, which is always past prepare with `worktreePath` saved. A checkout created mid-prepare whose path was never saved is beyond what the wording asks for. The broader 'record every existing worktree at daemon start' is offered only as an alternative.\\\",\\n      \\\"why\\\": \\\"This is the same gap as F5: the check at engine.ts:180 skips the run when `state.worktreePath` is absent. Then `createWorktree`'s reuse branch (repos.ts:299-300) calls hardened `worktreeGit`, which throws 'Missing trusted Git paths' (command.ts:46-48). It is a defect only if 'its worktree' covers checkouts the run never recorded.\\\"\\n    }\\n  ]\\n}\\n```\",\"ttft_ms\":3027,\"type\":\"result\",\"duration_ms\":93129,\"uuid\":\"32dabf7a-c060-4ae9-b62c-bd1a2a2214f7\",\"ttft_stream_ms\":842,\"time_to_request_ms\":46,\"first_content_frame_ms\":842,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2026-12-26T15:29:58.142Z\"}\n",
+      "error": null,
+      "ms": 94275,
+      "cost": {
+        "usd": 0.8713983999999999,
+        "inputTokens": 22,
+        "outputTokens": 10039,
+        "cacheReadTokens": 683732,
+        "cacheWriteTokens": 66723,
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    }
+  ],
+  "placed": {
+    "F1": "one",
+    "F2": "one",
+    "F3": "one",
+    "F4": "one",
+    "F5": "open",
+    "F6": "open",
+    "F7": "open"
+  }
+}
