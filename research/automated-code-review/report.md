@@ -41,6 +41,8 @@ findings (§2.4). Opened 2026-12-11.*
 
 *Sweep 2026-12-16: verifier independence (Google Cloud "Designing Better Loops", C45; §2.2), reachability and fix proportionality (Evil Martians, C46; §2.3), actionability prediction (arXiv 2612.24188, C23; §2.3), Semgrep Preflight later-history replay (§2.5). Opened 2026-12-16.*
 
+*Sweep 2026-12-17: matched-comment cost (Sharma, C47; §2.4), read-before-you-claim grounding (Coral, C48; §2.2), verification gap and Tomeček re-review practice (C24; §2.3), Replit ReviewBench (§2.4), Qodo context selection (§2.1), Meesho auto-clear (§2.3), VulRef (§2.5), Pinto on test verification (§2.5). Opened 2026-12-17.*
+
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
 
 *Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
@@ -51,7 +53,7 @@ findings (§2.4). Opened 2026-12-11.*
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16), and Sharma on the cost of a found bug (arXiv 2612.25690), the Coral personas field note, Selvanayagam and Lam on the verification gap (arXiv 2612.25697), Tomeček's agent code-review post, the Replit Code Review launch, Qodo on context selection, the Meesho mReview customer story, VulRef (arXiv 2612.23103), and Pinto on whether AI-generated tests verify anything (arXiv 2612.22284) (opened 2026-12-17); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -291,6 +293,16 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   code not public (request-only); about half of unmatched findings judged real by AI judges
   (n=36; same family as the reviewer; no human check).
 
+- *2026-12-17 sweep.* **Qodo**, *More context can make your AI reviewer worse*
+  [post](https://www.qodo.ai/blog/ai-review-context/) (Nnenna Ndukwe; Qodo; Dec 17, 2026)
+  **[VB]**: separates retrieval from selection. One configuration asks for a pool of 50
+  candidates, and a reranker selects up to 10. An empty selection is allowed. It cites
+  SWE-PRBench (this section: 350 PRs, eight models, more stuffed context degraded all eight).
+  No new measured review data of its own. The proposed comparison (diff alone, retrieved
+  order, selected context, same budget) is not run in the post. More files are not the same
+  as the right files, which is the out-of-diff context problem above. Vendor design note.
+  No new backlog item.
+
 ### 2.2 Find wide, filter separately; union, don't vote
 
 - **SWR-Bench** [arXiv 2509.01494](https://arxiv.org/abs/2509.01494): 1,000 verified PRs; LLM-based
@@ -454,6 +466,34 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   Models and harness differ from ours. Evidence that the cascade transfers to code review
   is thin-to-moderate. **Also relevant to limitless** (its review verifier stage, and its
   mutation check).
+
+- *2026-12-17 sweep.* **Coral**, *Personas don't make AI agents better reviewers. Plain
+  instructions do.*
+  [post](https://coralhub.dev/blog/personas-dont-make-ai-agents-better-reviewers.html)
+  (Coral / Subgentic.ai; Dec 3, 2026) **[VB]** ⚠️: field notes, not peer reviewed. 64 items,
+  76 major defects: 55 short code changes (some real bugs from one project's history, the
+  rest seeded into real code) and 9 UI and command-line flows. On Claude Haiku 5.5 the
+  sentence "Only report problems you can see in the code shown; do not speculate about code
+  that is not here" cut false alarms in every setup they report. On the first 25 items:
+  three persona reviewers 7.8→3.6 per review, three persona turns 7.7→4.9, one plain
+  reviewer 2.5→1.8. The post calls this halved. The one-reviewer cell is a smaller drop.
+  No measurable loss of the defects written down beforehand, and each review 15–30%
+  cheaper. The post says the other 39 items show the same pattern (7.8→3.2, 8.3→4.1,
+  2.8→1.6). Personas did not find more defects (90–100% of the 76 either way) and raised
+  false alarms (about 3.5 vs 2.7 per review; 7.2 vs 3.8–4.1 for three-agent teams). One
+  plain reviewer matched the teams within one to three defects of 76, at a third to a half
+  of the cost (about $0.002–0.003 per item, against $0.004–0.007). On the small open
+  models, three agents' separate reports caught more UI friction than one agent, and the
+  merge step threw most of that away. Guesses about code the model could not see were as
+  much as a quarter of the false alarms, and a few percent with the sentence. Backlog
+  **C48**. Our wording is "read before you claim": the reviewer has the repo, and 13 of 30
+  limitless misses needed files outside the diff (§1.2). A diff-only reading of the
+  sentence would aim the lens at the wrong miss. Caution for **C45**: that item's skeptical
+  persona cut approval rubber-stamping; these personas added false alarms while generating
+  findings. The two results can both hold. The eval should keep them apart. Haiku was near
+  the ceiling, so "no loss of defects found" is weak. Part of the run is four small open
+  models. The grader is Claude Sonnet 5.5, with a 20% blind hand check (93–97% agreement
+  on defect labels). **Also relevant to limitless.**
 
 - **Unblocked**, *Recall first: how we built Unblocked's Deep code review*
   ([blog](https://getunblocked.com/blog/recall-first-deep-code-review/), Kaihao Zhao, 2026-11-09)
@@ -771,6 +811,39 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   rules not app code, n=81 with 9 positives. Moderate for the negative result, thin for
   generality. **Also relevant to limitless** (its factory review stage gates merges).
 
+- *2026-12-17 sweep.* **Verification gap**, *Claimed Fixed, Merged, but Verified? The
+  Verification Gap in Security Review of Agent-Authored Pull Requests*
+  [arXiv 2612.25697](https://arxiv.org/abs/2612.25697) (Niruthiha Selvanayagam and Cedric
+  Lam; submitted 2026-12-16) **[arXiv]**: 120 review concerns raised before merge on 74
+  merged, agent-authored security-fix PRs. Of 93 security concerns, 57 were judged likely
+  inapplicable, 32 plausible, and 4 unassessable. The merged code supported a full repair
+  for 15 of 55 fix claims. None of the 22 replies that said a concern was fixed cited a
+  test or check on the changed code. Likely-inapplicable and plausible warnings drew fix
+  claims at similar rates (34 of 57 and 18 of 32). In seven concerns the change appears to
+  have broken working code: five on likely-inapplicable warnings and two on plausible ones.
+  One breakage was reproduced and the other six were inferred from the code. Evidence note
+  on **C24**: a re-review has to check each "fixed" claim against the new code, and a false
+  warning can cause a harmful edit, which raises the cost of imprecision (C48). Not a new
+  item. **Also relevant to limitless** (agent-authored PRs).
+- *2026-12-17 sweep.* **Tomeček**, *How we do code review with agents*
+  [post](https://blog.tomecek.net/post/how-we-do-code-review/) (Tomáš Tomeček; Dec 15, 2026)
+  **[X]** ⚠️: one practitioner, self-measured. On a new head, every previous finding is
+  listed as fixed, with a quote from the new code, or still open. Each finding carries a
+  quote, and the code checks that the quote is in the file at that head. Unread changed
+  files block approval. Loops are capped: at most two reviews per round of his activity,
+  and the author may dispute a finding once per head. Over one week, 62 of 69 model
+  findings (90%) led to a change (a later commit fixed the code, or the author fixed the
+  description) and 2 were withdrawn. The count is in the section he attributes to his
+  agent. Same re-review obligation as **C24**. Not a new item. **Also relevant to
+  limitless** (agent-authored PRs, review→fix loop).
+- *2026-12-17 sweep.* **Meesho mReview**
+  [story](https://openai.com/business/customer-stories/meesho-code-review-codex) (OpenAI
+  customer story; Vibin Reddy; Dec 15, 2026) **[VB]**: built with GPT-6.1 Sol and the Codex
+  SDK. It auto-approves a pull request only when the change is rated low risk and every
+  comment on it has been resolved. When the risk rating is uncertain, it assigns a higher
+  risk so a person reviews. Customer story. No precision or recall. Evidence context for
+  **C12** and **C44**. Not a new item.
+
 ### 2.4 Benchmarks and eval method
 
 - **GitHub ReviewBench** [blog](https://github.blog/ai-and-ml/github-copilot/reviewbench-an-open-benchmark-for-ai-code-review/),
@@ -801,6 +874,12 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   and on item 1. Anthropic's Code Review "gives feedback on the pattern, instead of on every
   instance of it" (§2.3), which a per-file matcher would penalize. ⚠️ Vendor, self-run, not
   leaderboard entries. Evidence note on item 1.
+- *2026-12-17 sweep.* **Replit Code Review**
+  [post](https://replit.com/blog/cloud-agents-code-review) (Alexandre Cuoci and Amine Ben
+  Khalifa; Dec 16, 2026) **[VB]**: the vendor reports 94% precision and 65% recall of
+  high-severity issues across 217 ReviewBench PRs, under two minutes per review on average.
+  The body glosses that recall as nearly two-thirds of known high-severity issues. Their
+  count is 217 PRs; the ReviewBench entry above is 219. Self-reported. No new backlog item.
 - *CodeHealth Predicts the Token Cost of Agentic Code Review: A Pre-Registered Study of 465
   Agent-Authored Pull Requests* [arXiv 2610.21914](https://arxiv.org/abs/2610.21914) **[arXiv]**:
   465 agent-authored PRs, 246 repos, a frozen five-agent review-and-fix pipeline, three LLMs.
@@ -1070,6 +1149,28 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   Precision went up by about 70%, recall by about 15%, and comments that matched no known bug
   dropped by about 43%. ⚠️ Vendor. No per-ablation numbers. Evidence notes on C30, C27, and
   item 8. **Also relevant to limitless** (spec-mismatch 0/6, §1.2).
+- *2026-12-17 sweep.* **Cost per found bug**, *What does it cost an AI reviewer to find a bug?*
+  [arXiv 2612.25690](https://arxiv.org/abs/2612.25690) (Tuhin Kanti Sharma; Salesforce;
+  submitted 2026-12-16) **[arXiv]**: seven models, on 150 benchmark PRs and on 160 historical
+  plus 20 new open-source PRs. With no comment limit, on a four-model length check, three
+  of four models found a larger share of known bugs at high effort. Those three also posted
+  more comments, and the gain disappeared once comment counts were matched (each high-effort
+  review cut to the low-effort count, most severe comments first; all four 95% CIs included
+  zero). Under a two-comment cap, high effort raised the cost per matched bug for all five
+  models. Only GPT-6.2 Sol's recall gain was significant, and that interval still includes
+  the paper's +5 pp bar, so the gain is not shown to be meaningful. At low effort, Claude
+  Haiku 5.5 matched more known bugs than GPT-6.2 Sol (68 vs 45) and almost as many as
+  Sonnet 5.5 (73), at one-twelfth the cost per match. On the historical replay, for both
+  GPT-6 Luna and Claude Haiku 5.5, one low-effort pass cost less per bug that two AI judges
+  confirmed than one high-effort pass or two low-effort passes. The paper tells teams to
+  measure cost per human-confirmed serious bug across every incoming PR, including reviews
+  that post nothing, and says it did not measure that cost. Backlog **C47**. Evidence note
+  on **C30**: score the effort arms at a matched finding count, and report cost per
+  gold-matched blocker or major over every PR. ⚠️ One author, one company. Known bugs and
+  judge-confirmed bugs, not our rubric's gold. The comment cap is not our must-fix channel.
+  Repository browsing and tool use were disabled. The Haiku OpenFeature replay is a handful
+  of bugs, and under their stricter grouping high effort had the lower cost there. **Also
+  relevant to limitless** (it runs at medium effort and unions two samples).
 - *2026-11-26 sweep.* **Fixed or Deleted?**, *External Feedback Lets Cheaper AI Coding Agents
   Repair Rule Violations* [arXiv 2611.29162](https://arxiv.org/abs/2611.29162) (Wynter;
   CodeAssure Labs; v2, updated 2026-11-25) **[arXiv]**: eval-plumbing lesson for any fix loop.
@@ -1557,6 +1658,20 @@ scaling agent systems [2512.08296](https://arxiv.org/abs/2512.08296).
   product. The later-history check is the same idea as Cloudflare's `later.py` (C39,
   open [PR #63](https://github.com/MattFlower/agentic-dev-research/pull/63)); that item
   is not edited here. Report note only, no backlog item.
+
+- *2026-12-17 sweep.* **VulRef**, *Historical Fixes as References Help LLMs Tell Vulnerable
+  Code from Its Patch* [arXiv 2612.23103](https://arxiv.org/abs/2612.23103) (Cai et al.;
+  submitted 2026-12-14) **[arXiv]**: historical fixes shown to the model as references. On
+  435 PrimeVul pairs, a preregistered same-model run correctly distinguished 96 (22.1%),
+  against 55 (12.6%) for chain-of-thought. Function-level detection on paired C/C++
+  functions, not diff review. Context for the security lens (item 10). No new backlog item.
+- *2026-12-17 sweep.* **Pinto**, *Do AI-Generated Tests Verify Anything?*
+  [arXiv 2612.22284](https://arxiv.org/abs/2612.22284) (Gustavo Pinto; submitted 2026-12-14)
+  **[arXiv]**: coverage certifies execution, not verification. Across eight agent-assisted
+  repositories at one payments company, up to 30% of assertions check only that a value is
+  present (30.1% in one Python project), and files with full line coverage kill zero mutants
+  (schema modules in one project, whose tests instantiate the model and check that no error
+  is raised). Context for item 11's mutation check. No new backlog item.
 
 ### 2.6 Runtime facts for a Claude Code + Codex skill [doc]
 
