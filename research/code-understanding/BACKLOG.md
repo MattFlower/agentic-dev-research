@@ -312,6 +312,11 @@ factory's deliver/review stages.
   supports the explain-back box. Evidence: `practitioner` (educator essay, classroom
   anecdotes, no controlled numbers). Alternatives are #5. Links in the answer are #11. See
   "Changes (2026-12-09 sweep)".
+- **PR artifacts, which commit the quiz describes (2026-12-17).** The same launch as #22.
+  The page can be published as an artifact associated with one commit. The quiz on that
+  page is this item. The Diff Broker note above already asks again only about what
+  changed, and shows whether the score is of the current version. An artifact whose
+  commit is no longer the head is not that current quiz. See "Changes (2026-12-17 sweep)".
 
 ### 2. Measure it: time per file and stop, reveal events, quiz score in the export — `proposed`, cost S, target HR
 - **Idea:** add timestamps per `focus` stop and per file, the reveal time, and quiz answers to the **Copy feedback**
@@ -1300,6 +1305,10 @@ reading Matt Pocock's `teach`.*
   plugin page do not document that binding. A capture that is not pinned to the head SHA is
   stale or unverified, the same as an inferred step. Evidence: `vendor`. Counts and the test
   are on #15. See "Changes (2026-12-08 sweep)".
+- **PR artifacts, before and after on the tab (2026-12-17).** The same changelog as #22
+  lists before-and-after screenshots as one use of the Artifacts tab. The behavior steps
+  stay on this item. The capture's missing commit binding is the note above. The artifact's
+  commit association is #22. See "Changes (2026-12-17 sweep)".
 - **Code Visualizer, flow before and after (2026-12-10).** Shai Almog, Codename One,
   2026-12-08
   ([post](https://www.codenameone.com/blog/review-ai-generated-code-visually/)).
@@ -1692,6 +1701,11 @@ reading Matt Pocock's `teach`.*
   ([blog](https://tldraw.dev/blog/text-is-not-enough)): "You can edit the canvas too—and
   the agent can see your changes." Evidence: `vendor`, weak. Old beside new is #21. See
   "Changes (2026-12-16 sweep)".
+- **PR artifacts, where the page lives (2026-12-17).** The same launch as #22. The
+  commit-pinned `file:line` links on this item stay here. explain-diff-html already links
+  each reference at the full commit hash, because a branch link drifts. The Artifacts tab
+  is where that page is published, and which commit the publication names. See "Changes
+  (2026-12-17 sweep)".
 - **Sources:** aictrl's explanation card, which keeps reviewer notes last and counts grounded against ungrounded
   claims ([blog, 2026-10-22](https://aictrl.dev/blog/understand-a-pull-request-before-you-review-it),
   [docs](https://aictrl.dev/docs/pr-explanations)). Evidence: `vendor`.
@@ -2216,6 +2230,99 @@ numbered item. Notes:
 - **PR Atlas, lines to check (2026-12-09).** The same tool as #18. Before a file is read, it
   lists the exact lines to check. Evidence: single-author launch, weak (`vendor`). See
   "Changes (2026-12-09 sweep)".
+- **PR artifacts, where to focus (2026-12-17).** The getting-started Assessment, on #22, is
+  a short brief of what changed and where to focus the review. That line is not these two
+  axes, and it is not the five-minute path. Both stay here. See "Changes (2026-12-17
+  sweep)".
+
+### 22. Publish the human-review walkthrough as a commit-pinned PR artifact, and mark it stale when the head moves — `proposed`, cost S, target HR
+- **Idea:** When the reader asks, publish the page human-review already builds as one HTML
+  pull request artifact, associated with the head commit. The page names that commit. When
+  the head moves, a version for the old commit is not the current walkthrough. The quiz,
+  the diagram steps, the before/after, and the five-minute path stay on #1, #11, #21, and
+  #19. This item is where the page lives on the pull request, and which commit it describes.
+- **Sources:** GitHub changelog, 15 December 2026, "Pull request artifacts are now in public
+  preview"
+  ([changelog](https://github.blog/changelog/2026-12-15-pull-request-artifacts-public-preview/)).
+  Pull requests have an Artifacts tab. An artifact is Markdown or HTML. Markdown can include
+  images and videos. HTML can be interactive. The changelog says "rich, self-contained HTML
+  reports." "Each artifact can be tied to a specific commit, so you know which version it
+  describes." Listed uses include architecture diagrams, visual before-and-after
+  screenshots, and code tours: "a high-level summary of a pull request including what a
+  change does, key issues for reviewers, and visuals showing how new fields flow in the
+  system." Copilot code review publishes its overview there. That overview is review
+  findings, and it is not part of this item. "Agents can also read artifacts." Evidence
+  that would otherwise sit in the conversation is "mixed in with comments and follow-ups."
+  Artifacts are a place for it "without losing important information in a long timeline."
+  Each account turns it on under Feature preview, "Pull Request Artifacts." Publish with
+  `PUT /repos/{owner}/{repo}/pulls/{pr_number}/artifacts/{name}`, the `gh-pr-artifact`
+  extension (`gh pr-artifact`;
+  [repo](https://github.com/github/gh-pr-artifact)), or GitHub MCP Server. The changelog
+  and the reference both say GitHub MCP Server v2.3.0 or later, and the
+  `pull_request_artifacts` feature is off by default
+  ([reference](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts),
+  [how-to](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/adding-artifacts-to-a-pull-request)).
+  The v2.3.0 release was published 2026-11-24, and that tag's feature-flags page documents
+  the flag. REST names two types. `generic` is Markdown and is the default when `type` is
+  omitted. `embedded_html` is HTML, and it has to be sent on every create or update. The
+  type cannot be changed
+  ([REST](https://docs.github.com/en/rest/pulls/artifacts)). The CLI saves `.html` and
+  `.htm` as `embedded_html`. It associates the artifact with the pull request's current
+  head unless `--commit` passes a full OID. An empty `--commit` publishes a version with
+  no commit, and that version stays in the default list after new commits. `list` by
+  default "selects versions for the current PR head, plus unassociated fallbacks." The
+  REST list default returns the newest retained version matching the current head. If
+  there is no match, it returns the newest retained version with no commit association.
+  "Artifacts with neither are omitted." The how-to says to check which commit an artifact
+  describes before using it on the current changes. The pages read do not say the tab
+  prints a stale label.
+  **Our own idea:** pin the page to the head. A version whose commit is not the head is
+  stale. If the tab still shows it, the page says which commit it describes. The
+  getting-started recipes publish against the head they inspected and refuse to publish
+  if the pull request has closed or its base or head changed during generation
+  ([repo](https://github.com/github/pr-artifacts-getting-started)).
+  Camilla Moraes, X bio "Product Manager @github", posted that repo and later added a
+  Code Tour example and a PR Collision Detector example. The README credits the GitHub
+  pull requests team and does not name her. Code Tour, from the README: "A guided
+  walkthrough of the PR's key changes, with a data-flow diagram, linked code for each
+  stop, what to try, and a reviewed checklist," generated by an agent and published with
+  `gh pr-artifact`. fxtwitter on 2026-12-17, this sweep. X API `get_posts_by_ids` returned
+  `client-forbidden` (`developer.billing.write`).
+  [@github](https://x.com/github/status/2133372891727077869): 1,041 likes, 320 bookmarks.
+  The brief's X API figure the same morning was 1,040 likes. This sweep files the
+  fxtwitter count.
+  [@moraes_c_](https://x.com/moraes_c_/status/2133279420261556436): 117 likes, 151
+  bookmarks.
+  [@moraes_c_](https://x.com/moraes_c_/status/2132921524520956060): 118 likes, 91
+  bookmarks. Evidence: `vendor` + strong `engagement`. No outcome data.
+- **Why it helps:** The walkthrough is already one HTML page (shipped). A reviewer still
+  has to find it, and a page for the wrong commit describes the wrong change.
+  explain-diff-html's commit-pinned links are #11. Codex Capture's missing SHA binding is
+  #15 and #21. The Artifacts tab is a first-party place for that page, and the default
+  list is filtered to the current head.
+- **Why it sits here:** Cost S. It reuses the page. It does not change what the reader
+  learns, so it does not pass #1 through #14, #18 through #21, or #19. #14 has a measured
+  result. #19 changes which sections a five-minute reader opens. This row publishes the
+  page and names the commit. No outcome data, so the engagement does not move it up. It
+  sits above #15 because #15 is cost M and gated to an algorithmic core, and this is a
+  small publish step on a page that already exists. It sits above #16 because #16 is cost
+  M and is the limitless deliver stage attaching `review.html` to the evidence report.
+  No other row moves. The heading is 22, so #1 through #21 keep their numbers.
+- **Test:** Not run. Enable the Feature Preview. On one real open pull request in
+  MattFlower/accelerate or MattFlower/limitless, run human-review and publish the page as
+  an HTML artifact pinned to the head SHA with `gh pr-artifact`. Push one more commit.
+  Check whether the Artifacts tab still shows the artifact, and whether it shows which
+  commit the artifact describes. Time a reader finding the walkthrough on the tab against
+  finding it from a pull request comment.
+- **Preview and sandbox.** Public preview, and subject to change. Each viewer enables it.
+  The pull request artifact pages read on 2026-12-17 do not state the HTML sandbox limits.
+  The changelog asks for self-contained HTML. The getting-started Visual Diff embeds its
+  images and controls so a reviewer does not need a preview server. HR's privacy rule on
+  #16 still applies: do not publish the page unless asked.
+- **PR Atlas, one comment, stays #16.** A comment is a different attach. The limitless
+  evidence report stays #16.
+- **Since you last looked stays #17.** The default list dropping an old pin is this item.
+  The interdiff of hunks and notes stays #17.
 
 ### 15. Interactive or animated explainer for the algorithmic core — `proposed`, cost M, target HR (gated)
 - **Idea:** for a change whose core is an algorithm or state machine, allow one `interactive` block (a sandboxed
@@ -2388,6 +2495,14 @@ numbered item. Notes:
   `get_posts_by_id` returned `client-forbidden`. The HTML of `github.com/trending` that day
   did not contain the repo name. Evidence: `vendor` + weak `engagement`. No re-rank. See
   "Changes (2026-12-10 sweep)".
+- **PR TV, Scrimba Explain (2026-12-17).** [pullrequest.tv](https://www.pullrequest.tv/).
+  Narrated explainer videos of a pull request, from an agent, through one MCP server
+  (`https://scrimba.com/explain/mcp`). The page says a draft is private until it is
+  claimed, and an unlisted link can then go on the pull request. A launch date is not on
+  the page. The 2026-11-03 sweep already left the vendor pitch for Scrimba Explain off the
+  ranked sources. The article's warning that a video cannot be grepped, or linked at a
+  sentence, is on #14 and in this item's idea. Evidence: `vendor`, weak. No new row. The
+  commit-pinned home for the HTML page is #22. See "Changes (2026-12-17 sweep)".
 
 ### 16. Attach the page to every limitless PR — `proposed`, cost M, target limitless
 - **Idea:** limitless's deliver stage runs human-review's `collect`/`build` and attaches `review.html` (or a link) to
@@ -2409,6 +2524,11 @@ numbered item. Notes:
   GitLab CI job posts the guide as one pull-request comment, so teammates only need the
   extension. A pattern for attaching the page to every limitless pull request. Evidence:
   single-author launch, weak (`vendor`). See "Changes (2026-12-09 sweep)".
+- **PR artifacts (2026-12-17).** The same launch as #22. GitHub's Artifacts tab is a
+  different attach from this item's evidence report. This item stays the limitless
+  deliver stage putting `review.html` on that report. The privacy rule above still
+  applies to a published artifact. The tab, the commit pin, and the stale mark are #22.
+  See "Changes (2026-12-17 sweep)".
 
 ### 17. "Since you last looked" interdiff — `proposed`, cost M, target HR
 - **Theseus daily digest (2026-11-13).** The homepage says a daily digest highlights the important
@@ -2460,6 +2580,11 @@ numbered item. Notes:
   Approval". Unapproved Only leaves out what was already signed off. Any view can be
   narrowed to a single commit. Evidence: `vendor`. This item stays the interdiff of hunks
   and notes since the last page. See "Changes (2026-12-10 sweep)".
+- **PR artifacts, an old pin (2026-12-17).** The same launch as #22. The default artifact
+  list returns the version for the current head, plus an unassociated fallback, and omits
+  an artifact that has neither. That is the platform leaving an old pin out of the
+  default list. This item stays the interdiff of hunks and notes since the last page.
+  See "Changes (2026-12-17 sweep)".
 
 ## Changes (2026-11-20 sweep)
 
@@ -3194,6 +3319,92 @@ Corgi bullet; #19 after the Garden sources bullet. #7 is not edited. The cross-r
   five on one throwaway. The throwaway was deleted. Nothing from those branches is in this
   one.
 - Rank: unchanged. No new row.
+
+## Changes (2026-12-17 sweep)
+
+This section sits after the 2026-12-16 changelog and before the 2026-12-04 changelog.
+Open pull request
+[#75](https://github.com/MattFlower/agentic-dev-research/pull/75) edits
+`research/automated-code-review/` only. The understanding sweeps through
+[#72](https://github.com/MattFlower/agentic-dev-research/pull/72) are on `main`. No
+open branch was editing this file. The new item, #22, sits between #19 and #15. Source
+lines were appended on #1 (after Productive Friction), #11 (after the tldraw bullet),
+#15 (after GitDiagram), #16 (after PR Atlas), #17 (after Code Visualizer), #19 (after
+PR Atlas), and #21 (after Codex Capture). The shipped table, the rejected items, and
+the draft header are unchanged. There is no `RESEARCH.md`. Notes:
+[`notes/sweep-2026-12-17.md`](notes/sweep-2026-12-17.md).
+
+- New #22 "Publish the human-review walkthrough as a commit-pinned PR artifact, and mark
+  it stale when the head moves", `proposed`, cost S, target HR. GitHub changelog, 15
+  December 2026
+  ([changelog](https://github.blog/changelog/2026-12-15-pull-request-artifacts-public-preview/)).
+  Pull requests have an Artifacts tab. Each account enables it under Feature preview.
+  Markdown, with images and video, or
+  self-contained interactive HTML. "Each artifact can be tied to a specific commit, so
+  you know which version it describes." Code tours, architecture diagrams, and
+  before-and-after screenshots are listed uses. Publish with
+  `PUT /repos/{owner}/{repo}/pulls/{pr_number}/artifacts/{name}`, `gh pr-artifact`
+  ([repo](https://github.com/github/gh-pr-artifact)), or GitHub MCP Server v2.3.0 or
+  later. The changelog and the docs both say v2.3.0. The release was published
+  2026-11-24. REST types are `generic` (Markdown, the default) and `embedded_html`
+  (HTML, required on every write)
+  ([REST](https://docs.github.com/en/rest/pulls/artifacts),
+  [reference](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts)).
+  The CLI pins to the current head unless `--commit` says otherwise. The default list
+  keeps the head's version and an unassociated fallback, and omits an artifact with
+  neither. The docs do not say the tab prints "stale". Our own idea: a version whose
+  commit is not the head is stale, and the page names its commit. Getting-started
+  recipes refuse to publish if the pull request has closed or its base or head
+  changed during generation
+  ([repo](https://github.com/github/pr-artifacts-getting-started)).
+  Camilla Moraes (X bio "Product Manager @github") posted the repo and the Code Tour
+  and PR Collision Detector examples. The README credits the GitHub pull requests team
+  and does not name her. fxtwitter on 2026-12-17:
+  [@github](https://x.com/github/status/2133372891727077869) 1,041 likes, 320 bookmarks
+  (the brief's X API read said 1,040 likes);
+  [@moraes_c_](https://x.com/moraes_c_/status/2133279420261556436) 117 likes, 151
+  bookmarks;
+  [@moraes_c_](https://x.com/moraes_c_/status/2132921524520956060) 118 likes, 91
+  bookmarks. X API `get_posts_by_ids` returned `client-forbidden`. Evidence: `vendor`
+  + strong `engagement`. No outcome data.
+- Rank. #22 sits after #19 and before #15. Cost S, and it reuses the page, which is why
+  it sits above #15 (cost M, gated) and #16 (cost M, limitless evidence report). It
+  does not pass #19 or #14. #19 chooses what a five-minute reader opens. #14 has a
+  measured result. This row is where the page is published, and which commit it names.
+  Engagement does not move it higher. No other row moves. The heading is 22 so #1
+  through #21 keep their numbers.
+- #11. The commit-pinned `file:line` links stay on #11. The tab is #22.
+- #15. Codex Capture still has no documented binding between a recording and a commit.
+  PR TV is a note on this item, below.
+- #21. Before-and-after screenshots are a listed artifact use. The behavior steps stay
+  on #21.
+- #1. The quiz stays on #1, including a re-quiz only on what changed. An artifact for
+  an older SHA is not the quiz of the current head. The re-quiz was already #1 (Diff
+  Broker, 2026-11-30), not #17.
+- #19. The getting-started Assessment's "where to focus" line is not the two axes.
+- #16 and #17. #16 stays the limitless evidence-report attach. The privacy rule on
+  #16 still applies. #17 stays the interdiff of hunks and notes. The default list
+  omitting an old pin is #22.
+- #15, notes on the item. Scrimba PR TV,
+  [pullrequest.tv](https://www.pullrequest.tv/). One MCP server, narrated pull-request
+  videos. No launch date on the page. Evidence: `vendor`, weak. The 2026-11-03 sweep
+  already left Scrimba Explain's vendor pitch off the ranked sources. The video
+  warning on #14 still applies.
+- Hand-off. Copilot code review's overview artifact summarizes findings. Review
+  quality. Not added to the hand-off list. PR Collision Detector flags other open
+  pull requests. Merge planning. Not filed here.
+- Notes only. No item line. Santos, Magalhães, and de Souza Santos, "Software
+  Professionals and AI: A Thinking Partner or a Substitute for Human Reasoning?",
+  [arXiv 2612.21032](https://arxiv.org/abs/2612.21032), v1, 13 Dec 2026. Survey of
+  239 software professionals from 30 countries. Results, WQ2: 64.0% reported that AI
+  sometimes allows them to complete technical work without fully understanding it.
+  The statement is "AI tools sometimes allow me to complete technical work without
+  fully understanding it." Self-report. A different paper from arXiv 2611.24216,
+  already on #2.
+- Preview risk, on #22. The pull request artifact pages read this sweep do not state
+  the HTML sandbox limits. The issue-artifact docs are a different feature and were
+  not used as a limit.
+- Rank: new #22 after #19 and before #15. No other row moves.
 
 ## Changes (2026-12-04 sweep)
 
