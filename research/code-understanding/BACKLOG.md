@@ -4167,4 +4167,8 @@ Idea bullet, on #17 after the Theseus digest, on #19 after the inside-out bullet
   (parallel multi-reviewer severity voting) and Layer 5 (multi-viewport visual QA
   sub-agents, with a coordinator filtering false positives). Review quality. Not
   ranked.
+- Trial merge of
+  [#76](https://github.com/MattFlower/agentic-dev-research/pull/76)
+  (`origin/cursor/code-understanding-sweep-2026-12-17-c403`) into this branch was
+  clean. The throwaway was deleted. Nothing from that branch is in this one.
 - Rank: unchanged. No new row.
