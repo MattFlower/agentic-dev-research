@@ -17,6 +17,12 @@ machine (`~/tempest/change-review-eval/`) by `tools/sync-data.py`, which leaves 
 refuses anything naming a held-out case. The harness is `crates/tempest-core/examples/review_eval.rs`
 in tempest3; `AI_DOCS/change-review.md` there describes it.
 
+## Local inference
+
+The [local model study](local-inference/report.md) compares NemoChonk and Qwen4
+on ranking and pairing. It also tests Codex tool availability, thinking budgets
+and structured output on the same local model.
+
 ## Sources behind the design
 
 What Change Review took from [automated code review](../automated-code-review/report.md) (§ is a

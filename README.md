@@ -36,6 +36,10 @@ ships as a Claude Code plugin, and this research is kept out of both.
   stage's model and effort was pinned from measurement (Opus at high, Haiku
   for ordering, Codex on GPT-6.2 Astra). **Check it before a code-review
   sweep: it lists what is already built and what was tried and dropped.**
+- [Local models for Change Review](research/change-review-measurement/local-inference/report.md)
+  (2026-12-20). How reasoning settings, tool availability and JSON Schema
+  affected local ranking, pairing and duplicate detection. Includes an
+  offline check of the anonymous results.
 - [Code understanding](research/code-understanding/BACKLOG.md)
   (2026-11-01). First sweep on helping a person understand a repo, uncommitted
   changes, and PRs, building on `human-review`.
