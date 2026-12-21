@@ -272,6 +272,25 @@ factory's deliver/review stages.
   can share the browser during a team call
   ([post](https://mdpellegrin.com/blog/2026-11-04-code-bearings/)). Evidence: `practitioner` (his own
   report). Support for reveal-gated source evidence and the "I'm not sure" option.
+- **OpenAI oversight quiz (2026-12-21).** OpenAI, "Staying in the loop: Measuring human
+  oversight of agent-mediated AI research", December 18, 2026
+  ([page](https://openai.com/index/human-oversight-of-ai-research/)). Official post
+  ([@OpenAI](https://x.com/OpenAI/status/2134016302587035725)): 3,150 likes, 1,088 bookmarks
+  (fxtwitter 2026-12-21; X API `get_posts_by_ids` returned `client-forbidden`). 94 OpenAI
+  researchers answered 540 multiple-choice questions about what their agents did in a recent
+  Codex session. Each question asked "Which of the following did your Codex do?" Researchers
+  self-reported being unsure what their agent had done 43 percent of the time. Among 266
+  attempted questions, they answered 45 percent correctly. For decisions rated most important
+  (7 of 7), they were unsure 9 percent of the time, and accuracy was 51 percent of attempted
+  questions. Random baseline 33 percent. Self-assessed handle on what Codex was doing did not
+  predict quiz score (p = 0.59); scores ranged from 41 to 49 percent. The survey asked after
+  the fact. The decisions studied are research design decisions in Codex sessions, not only
+  code diffs. People who directed the agent often cannot say what it decided. Feeling
+  confident is not the same as knowing. Supports keeping the quiz as a check, and asking
+  about decisions the agent made, not only about the code. Evidence: `measured-obs`. The
+  disclosure gap is #5. The self-rating result is #2. See "Changes (2026-12-21 sweep)".
+- **mentor-me, optional quizzes (2026-12-21).** The same skill as #3. Optional quizzes check
+  whether the reader understood. Evidence: `practitioner`. See "Changes (2026-12-21 sweep)".
 
 - **Diff Broker (2026-11-30).** Opening a pull request card "opens a lesson, not a wall of diff: what the
   author says, the background, the intuition, a walkthrough of the real changes with the mechanical
@@ -387,6 +406,10 @@ factory's deliver/review stages.
   Tests, Database, and Generated groups, show Reviewed. That is a peer of the viewed state
   this item already notes. It is not a time-per-file measure. Evidence: `vendor`. Signal
   weak. The post is on #21. See "Changes (2026-12-14 sweep)".
+- **OpenAI, self-rating did not track the quiz (2026-12-21).** The same page as #1. 94
+  researchers. Self-assessed handle on what Codex was doing did not predict quiz score
+  (p = 0.59). Scores ranged from 41 to 49 percent. Measure the quiz, not a self-rating.
+  Evidence: `measured-obs`. See "Changes (2026-12-21 sweep)".
 
 ### 3. `teach-code`: stateful, mission-led lessons about a repo or one area of it — `proposed`, cost M (v1) / L (v2), target new skill in accelerate (reuses the HR renderer)
 *Merges the old #3 (slice explainer), #10 (repo onboarding course), and #14 (learner profile), 2026-11-01, after
@@ -643,6 +666,24 @@ reading Matt Pocock's `teach`.*
 - **drawio-skill, diagrams from code (2026-12-09).** [@Ldataengineer](https://x.com/Ldataengineer/status/2130630650814165096)
   (6 likes when checked) on regenerating repo architecture diagrams from the code on every
   commit. Low evidence. Notes only. The same note is on #7. See "Changes (2026-12-09 sweep)".
+- **mentor-me (2026-12-21).** László Szabó, DEV Community, posted Dec 18
+  ([post](https://dev.to/lezli01/i-built-an-ai-skill-to-help-me-understand-a-huge-codebase-one-step-at-a-time-56mi)).
+  Open-source MIT Agent Skill. Install line on the page:
+  `npx skills add lezli01/skills --skill mentor-me -g`. Commands shown:
+  `/mentor-me how is the database handled?` ; `/mentor-me the changes on this branch` ;
+  `/mentor-me PR 412` ; `/mentor-me ABC-123`. It investigates code, documentation, Git
+  history, and tickets, then walks through the topic one concept at a time. Three rules the
+  author names: only build on knowledge it has already established; adapt to experience
+  level while explaining the business domain regardless of seniority; the reader decides
+  when to continue, dig deeper, take a detour, or stop. Keeps track of what the reader
+  learned between sessions, keeps a project-specific glossary, and offers optional quizzes.
+  Stored locally in plain Markdown. The author says the unexpected use was understanding
+  changes a coding agent made on his own branch, and he uses it before code reviews. The
+  "only build on knowledge already established" rule and the glossary are the useful parts
+  here. This item already has pull-request lessons (Infrascene, CodeTours), so the branch
+  and pull-request commands are a brief cross-reference. Optional quizzes are #1. Evidence:
+  `practitioner` (author report). One comment. No measurements. See "Changes (2026-12-21
+  sweep)".
 
 ### 4. Worked example with real values ("intuition with toy data") — `proposed`, cost M, target HR + item 3
 - **Idea:** an `example` block that traces one concrete input through the changed path: input → each stop (file:line)
@@ -864,6 +905,23 @@ reading Matt Pocock's `teach`.*
   position paper, no user study). Short trajectory summaries for pull-request readers. Every item is
   traceable to trajectory steps. Separate what the agent claims from what its recorded tool outputs
   show, and whether a check was the project's own test or a script the agent wrote.
+- **OpenAI, decisions the final answer omitted (2026-12-21).** The same page as #1. Codex
+  disclosed just under half of the design decisions it made in its final answer, and 60
+  percent of the decisions researchers rated most important. Researchers later objected to
+  about 6 percent of decisions. Median time from decision to objection 1.5 hours; 35 percent
+  of objections came more than six hours later. Two examples: an agent dropped all
+  multimodal data from a pretraining dataset, and another changed the shape of the reward
+  in an RL run. "In neither instance did the agent tell the user it had done this." List
+  decisions from the session, including ones the final answer omitted. Not a merge gate.
+  Evidence: `measured-obs`. See "Changes (2026-12-21 sweep)".
+- **Ctrl+Why, the decision behind a line (2026-12-21).** Show HN, 2026-12-19, 1 point
+  ([item](https://news.ycombinator.com/item?id=50963479)).
+  [Product](https://ctrlwhy.web.app/). Author post, 2 likes (fxtwitter 2026-12-21)
+  ([X](https://x.com/dhanushkenkiri/status/2134236369035907218)). Put the cursor on a line
+  and see the decision behind it, in the team's words from commits, pull requests, and
+  reviews, plus what was rejected and who decided. Formatting and move commits are skipped.
+  Local, free. Overlaps Tracybot's AI Blame, wy, and the GitHub-artifacts note already on
+  this item. Evidence: `vendor`, very weak `engagement`. See "Changes (2026-12-21 sweep)".
 - **Productive Friction, weigh the alternatives (2026-12-09).** The same essay as #1. "Weigh
   the Alternatives": before code is written, the agent lists goals, non-goals, and 2–3
   alternatives, including no change. The essay ties those choices to Margaret-Anne Storey's
@@ -1036,6 +1094,11 @@ reading Matt Pocock's `teach`.*
   (`vendor`). **Test, not run.** On one large real pull request, run PR Atlas and
   human-review and compare the idea split and the reading order. See "Changes (2026-12-09
   sweep)".
+- **OpenAI, decisions the summary omitted (2026-12-21).** The same page as #1. Codex
+  disclosed just under half of the design decisions it made in its final answer. A decision
+  the agent's own summary omitted will not appear in the author's quoted sentences. The
+  decision list stays on #5. This item is not rewritten. Evidence: `measured-obs`. See
+  "Changes (2026-12-21 sweep)".
 
 ### 7. Structural blast radius and "what it's wired into" map — `proposed`, cost M, target HR
 - **Idea:** replace or extend HR's `git grep -w` blast radius with a tree-sitter import/call graph that is 1 hop from
@@ -1311,6 +1374,23 @@ reading Matt Pocock's `teach`.*
   file, and lines added and removed per commit. Evidence: `vendor`. The highlights rank is
   #8. Ask is #6. The fingerprint is #17. Callers and the call graph are #7. The compiler,
   not a model, draws the pictures: #11. See "Changes (2026-12-10 sweep)".
+- **Assert, preview before the diff (2026-12-21).** Show HN, 2026-12-18 21:51 UTC, 38 points,
+  23 comments ([item](https://news.ycombinator.com/item?id=50957838)). Essay by Devin Plumb,
+  December 2026
+  ([essay](https://assert.dev/writing/new-way-of-reviewing-software)). Launch coverage,
+  Saturday December 19
+  ([coverage](https://aiagentnews.io/stories/assert-launches-a-review-environment-for-agent-written-code)).
+  Reviewers can interact with a preview of what an agent built before reading the
+  implementation. The essay says better tooling for a "behavioral diff" can get most of the
+  way toward understanding. Previews take reviewers to the relevant pages and application
+  states, rather than dropping them into a running app. Screenshot comparisons and videos
+  are part of it. Previews live alongside the code in the PR and persist as artifacts of
+  the PR. Coverage says it currently covers visual review of frontend changes, with
+  suggested comments and PR breakdowns for backend code. In comments, the co-founder said
+  backend support is planned (seeded data and stateful mocks). Codex Capture and gh attach
+  already collect similar screenshots and video on this item. Suggested review comments
+  are review quality, out of scope. Evidence: `vendor` launch plus HN discussion. No user
+  study. See "Changes (2026-12-21 sweep)".
 
 ### 8. Semantic "lines to read", call-graph order, and test reach — `proposed`, cost M, target HR
 - **Idea:** before the model's prose, and beside it, run a local tree-sitter semantic diff. Collapse moves,
@@ -3892,6 +3972,62 @@ Rank unchanged. No new numbered item. Notes:
 - Notes only, no item body: @moritzplassnig, "The Pull Request Is Dead"; screen-capture pull
   request walkthroughs. See the note.
 - Rank: unchanged. No new numbered item.
+
+## Changes (2026-12-21 sweep)
+
+This section sits before the 2026-12-14 changelog. Open pull request
+[#76](https://github.com/MattFlower/agentic-dev-research/pull/76) inserts its 2026-12-17
+changelog after the 2026-12-16 section, adds #22 between #19 and #15, and appends on #1
+(after Productive Friction), #11, #15, #16, #17, #19, and #21 (after Codex Capture). Open
+pull request [#78](https://github.com/MattFlower/agentic-dev-research/pull/78) appends its
+2026-12-18 changelog at the end of the file, and inserts on #1 before Why it helps, on #5
+before #6, on #6, #8, #11, #15, #17, #19, and #21 (after the Idea bullet), and on the
+hand-off list. This sweep does not edit those anchors. Source lines sit on #1 after Code
+Bearings, on #2 after Capy, on #3 after drawio-skill, on #5 after Estes et al., on #18
+after PR Atlas, and on #21 after Code Visualizer. Open pull requests
+[#75](https://github.com/MattFlower/agentic-dev-research/pull/75),
+[#77](https://github.com/MattFlower/agentic-dev-research/pull/77), and
+[#80](https://github.com/MattFlower/agentic-dev-research/pull/80) edit
+`research/automated-code-review/` only. The draft header is unchanged. There is no
+`RESEARCH.md`. No new numbered row, so this does not collide with #22. Notes:
+[`notes/sweep-2026-12-21.md`](notes/sweep-2026-12-21.md).
+
+- #1 Quiz. OpenAI, "Staying in the loop: Measuring human oversight of agent-mediated AI
+  research", December 18, 2026
+  ([page](https://openai.com/index/human-oversight-of-ai-research/)). Official post
+  ([@OpenAI](https://x.com/OpenAI/status/2134016302587035725)): 3,150 likes, 1,088 bookmarks
+  (fxtwitter 2026-12-21). The brief said 3,149 likes. 94 researchers, 540 questions. Unsure
+  43 percent of the time. Among 266 attempted questions, 45 percent correct. Most important
+  decisions: unsure 9 percent, accuracy 51 percent, random baseline 33 percent. Self-rating
+  did not predict score (p = 0.59). Supports keeping the quiz, and asking about decisions
+  the agent made. Evidence: `measured-obs`.
+- #2 Measure it. The same page. Self-reported understanding did not track quiz score.
+  Measure the quiz, not a self-rating.
+- #5 Decision log. The same page. Codex disclosed just under half of its design decisions
+  in the final answer, and 60 percent of the decisions rated most important. List decisions
+  from the session, including ones the final answer omitted. Not a merge gate.
+- #18, brief. Decisions the agent's own summary omitted. #18 is not rewritten.
+- #3 `teach-code`. mentor-me, László Szabó, DEV, posted Dec 18
+  ([post](https://dev.to/lezli01/i-built-an-ai-skill-to-help-me-understand-a-huge-codebase-one-step-at-a-time-56mi)).
+  MIT Agent Skill. Only build on knowledge already established. Project-specific glossary.
+  Optional quizzes are #1. Branch and pull-request commands are a brief cross-reference.
+  Evidence: `practitioner`. One comment. No measurements.
+- #21 Before and after. Assert. Show HN, 38 points, 23 comments
+  ([item](https://news.ycombinator.com/item?id=50957838)). Preview, screenshots, and video
+  of the running change before the diff. Codex Capture and gh attach already collect
+  similar captures on this item. Suggested comments not adopted. Evidence: `vendor` plus
+  HN discussion. No user study.
+- #5, brief. Ctrl+Why. Show HN, 1 point
+  ([item](https://news.ycombinator.com/item?id=50963479)). Decision behind a line from
+  commits, PRs, and reviews. Overlaps blame and why sources already on #5. Evidence:
+  `vendor`, very weak `engagement`.
+- Checked, not added. Archify v3.4.0 already filed; the release notes name a few product
+  lines that extend that skill. Visualize is general visual explanation. pairprog is
+  design-time diagram diffs. CodeCity is a weak 3D city map.
+- Trial merges of
+  [#76](https://github.com/MattFlower/agentic-dev-research/pull/76) and
+  [#78](https://github.com/MattFlower/agentic-dev-research/pull/78): RESULT_MERGES.
+- Rank: unchanged. No new row.
 
 ## Changes (2026-12-14 sweep)
 
