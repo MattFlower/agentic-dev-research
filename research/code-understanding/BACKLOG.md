@@ -4025,8 +4025,12 @@ after PR Atlas, and on #21 after Code Visualizer. Open pull requests
   lines that extend that skill. Visualize is general visual explanation. pairprog is
   design-time diagram diffs. CodeCity is a weak 3D city map.
 - Trial merges of
-  [#76](https://github.com/MattFlower/agentic-dev-research/pull/76) and
-  [#78](https://github.com/MattFlower/agentic-dev-research/pull/78): RESULT_MERGES.
+  [#76](https://github.com/MattFlower/agentic-dev-research/pull/76)
+  (`origin/cursor/code-understanding-sweep-2026-12-17-c403`) and
+  [#78](https://github.com/MattFlower/agentic-dev-research/pull/78)
+  (`origin/cursor/code-understanding-sweep-2026-12-18-4653`) into this branch were
+  clean. Each used `git merge --no-commit --no-ff`, then `git merge --abort`.
+  Nothing from those branches is in this one.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-12-14 sweep)
