@@ -3229,10 +3229,15 @@ Diff Broker, and on #21 after grsp. Open pull requests
 - Checked, not added. RAVEN is C51 on open pull request #82. bunnie Huang's essay is about
   review burden. Archify is already on #7 and #11. SpannerCG is a code graph for agents.
 - Trial merges of `origin/main`,
-  [#76](https://github.com/MattFlower/agentic-dev-research/pull/76),
-  [#78](https://github.com/MattFlower/agentic-dev-research/pull/78), and
-  [#81](https://github.com/MattFlower/agentic-dev-research/pull/81) into this branch:
-  pending.
+  [#76](https://github.com/MattFlower/agentic-dev-research/pull/76)
+  (`origin/cursor/code-understanding-sweep-2026-12-17-c403`),
+  [#78](https://github.com/MattFlower/agentic-dev-research/pull/78)
+  (`origin/cursor/code-understanding-sweep-2026-12-18-4653`), and
+  [#81](https://github.com/MattFlower/agentic-dev-research/pull/81)
+  (`origin/cursor/code-understanding-sweep-2026-12-21-51cd`) into this branch were
+  clean. Each of #76, #78, and #81 used `git merge --no-commit --no-ff`, then
+  `git merge --abort`. A throwaway merge of this branch into `origin/main` was
+  clean. The throwaway was deleted. Nothing from those branches is in this one.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-12-16 sweep)
