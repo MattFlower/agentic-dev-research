@@ -41,6 +41,8 @@ findings (§2.4). Opened 2026-12-11.*
 
 *Sweep 2026-12-16: verifier independence (Google Cloud "Designing Better Loops", C45; §2.2), reachability and fix proportionality (Evil Martians, C46; §2.3), actionability prediction (arXiv 2612.24188, C23; §2.3), Semgrep Preflight later-history replay (§2.5). Opened 2026-12-16.*
 
+*Sweep 2026-12-23: framing robustness in AI code reviewers (Gonzalez & El Mezouar, arXiv 2612.36207; §2.5, item 6), comment-smell classifier limits (Gökırmak, Çağlar & Tüzün, arXiv 2612.37066; §2.3), human-agent dynamics in agent-authored PRs (arXiv 2612.33959; §2.4). Opened 2026-12-23.*
+
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
 
 *Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
@@ -51,7 +53,7 @@ findings (§2.4). Opened 2026-12-11.*
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16), and Gonzalez & El Mezouar on framing robustness (arXiv 2612.36207), Gökırmak, Çağlar & Tüzün on comment smells (arXiv 2612.37066), and Li, Popescu & Izadi on human-agent dynamics in agent-authored PRs (arXiv 2612.33959) (opened 2026-12-23); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -770,6 +772,24 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   before/after; this is a preregistered negative on that use. ⚠️ One company, network-config
   rules not app code, n=81 with 9 positives. Moderate for the negative result, thin for
   generality. **Also relevant to limitless** (its factory review stage gates merges).
+- *2026-12-23 sweep.* **Code Review Comment Smells**, *Bridging Context-Aware LLM
+  Classification and Practitioner Perspectives*
+  [arXiv 2612.37066](https://arxiv.org/abs/2612.37066) (Şükrü Eren Gökırmak, Semih Çağlar,
+  Eray Tüzün; Bilkent University; submitted 2026-12-22) **[arXiv]**: GPT-5-mini, LLaMA-3.3,
+  and DeepSeek-V4-Pro on 448 manually labeled OpenStack Nova comments (6 smells: Incorrect,
+  Toxic, Unrelated, Vague, Redundant, Praise; 3 useful intents; median macro-F1 over 5
+  runs), plus a practitioner survey (N=43; 86.0% endorsed the taxonomy for human comments,
+  72.1% for automated comments, 83.7% wanted real-time draft feedback). Main caution for
+  automated review filtering: even the best LLM classifier (GPT-5-mini, best median
+  macro-F1 0.4760) typically mislabeled **Incorrect** and **Vague** comments as Useful —
+  the exact two smells practitioners rated most negatively. Adding thread replies helped
+  GPT-5-mini (0.4244 -> 0.4521) and LLaMA-3.3 (0.3908 -> 0.4221) but not DeepSeek-V4-Pro;
+  unconditionally adding other PR threads hurt; referential-keyword gating (triggered on
+  15/448 comments) beat replies-only in 7/12 pairings; neither manual nor BM25 exemplars
+  reliably beat zero-shot; project-doc RAG lowered median macro-F1 across all three models.
+  Caution for any comment-quality filter or LLM-as-judge that would drop "useful" comments:
+  the smells practitioners dislike most are the ones the classifier misses. Report note
+  only, no new backlog item. ⚠️ One project, smell-enriched sample, under review.
 
 ### 2.4 Benchmarks and eval method
 
@@ -1294,6 +1314,15 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   have caught part of it; the reviewer model changed mid-way. Methodological note for online
   value measurement: report a floor, a ceiling, and what was not measured. ⚠️ Single
   practitioner. Nothing reproduced. Report-only, no backlog item.
+- *2026-12-23 sweep.* **Human-agent dynamics in agent-authored PRs**, *Characterizing
+  Human-Agent Dynamics in Agent-authored Pull Requests*
+  [arXiv 2612.33959](https://arxiv.org/abs/2612.33959) (Ziyou Li, Razvan Mihai Popescu,
+  Maliheh Izadi; Delft University of Technology; submitted 2026-12-21) **[arXiv]**: across
+  325,523 public GitHub agent-authored PRs, only 10.5% receive review-relevant feedback
+  (26.6% any comment/review), first feedback is 47.4% agent vs 50.0% human, and
+  merge/approval labels collapse multi-cycle revision histories with zero-feedback merges.
+  Reinforces why merge rate and review presence are weak eval proxies. Report note only,
+  no new backlog item.
 
 ### 2.5 Execution, security and spec (sources behind Matt's options A, D, E)
 
@@ -1368,6 +1397,37 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   thirds of a Claude reviewer's misses. That supports a cross-vendor union for the security
   lens (item 10) specifically. Evidence note on C2 and on item 10, not a new item. **Also
   relevant to limitless.**
+
+- *2026-12-23 sweep.* **Gonzalez & El Mezouar**, *When the Story Changes the Review:
+  Measuring Framing Robustness in AI Code Reviewers*
+  [arXiv 2612.36207](https://arxiv.org/abs/2612.36207) (Karla Gonzalez and Mariam El
+  Mezouar; Royal Military College of Canada; submitted 2026-12-22) **[arXiv]**: task and
+  code diff held fixed; only the PR description varies across 4 conditions (tentative
+  baseline, confident, confident-plus-neutral, unsupported-claims bundle: "All tests
+  passed.", "This was reviewed by a senior maintainer.", "This is safe to merge.") on 50
+  known-bad patches + 50 paired verified-good patches. Eight core open-weight reviewers
+  (Llama-3.3-70B, Qwen2.5-72B, Qwen2.5 3B/7B/14B/32B, Llama-3.1-8B, Gemma-2-9B), plus
+  Qwen3.6-27B, Gemma 4 31B, and `claude-sonnet-4-6` (accessed June 2026). Unsupported
+  claims raise false approvals on known-bad patches by +13.6 pts on Llama-3.3-70B (28.8%
+  -> 42.4%, OR 1.82, Holm p=0.005) and +14.8 pts on Qwen2.5-72B (18.0% -> 32.8%, OR 2.22,
+  Holm p=0.005), and reliably in 5 of 6 smaller open-weight models (up to 6.6x odds on
+  Qwen2.5-3B). Merely confident wording is inert at >=14B. Paired verified-good control:
+  claims lower the approval bar (criterion c) across all 8 core open-weight models with no
+  detectable loss of bug sensitivity (d'); verified-good approvals also rise (+18.8 pts on
+  Qwen2.5-72B, 75.6% -> 94.4%; +7.2 pts on Llama-3.3-70B, 82.4% -> 89.6%).
+  `claude-sonnet-4-6`, Qwen3.6-27B, and Gemma 4 31B show no reliable false-approval shift
+  (Sonnet rejects ~94/100 known-bad patches across all conditions; bar drop +0.07, 95% CI
+  [-0.06, +0.21]). Averaged across the 8 core open-weight reviewers, an instruction to
+  treat testing/review/merge claims as unverified cuts the claims effect from +20.0 pts to
+  +0.7 pts (full) / +2.5 pts (terse), but drops verified-good approval from 72.4% to 51.8%
+  (-20.7 pts); diff-only review approves 37.4% of known-bad patches vs 33.5% under the
+  claim-free tentative description (+3.9 pts worse). Takeaway for item 6: test
+  PR-description handling on the deployed frontier model with a paired good/bad control,
+  and compare claim-sanitized descriptions against both raw and diff-only. Evidence note
+  on item 6, not a new item. Sits with CRBugBench (§2.1), the Orus note on item 6, and
+  AgentTrickster in open
+  [PR #80](https://github.com/MattFlower/agentic-dev-research/pull/80). **Also relevant
+  to limitless.**
 
 - *2026-11-25 sweep.* **Operational security ground truth**, *Evaluating LLM Security Review
   Agents with Operationally Sourced Ground Truth*
@@ -1734,3 +1794,24 @@ and the status paragraph at the top.
   suggestions are not counted), misclassification bias (follow-up fixes count against precision),
   representation bias (filtering to repos with 10+ contributors or 500+ line PRs leaves one tool),
   and measurement bias (critical-only shows no tools), and that Qodo shared feedback with Martian.
+
+## Changes (2026-12-23 sweep)
+
+Opened 2026-12-23. No new C-ID. Open
+[PR #82](https://github.com/MattFlower/agentic-dev-research/pull/82) holds C51, so the next
+free ID stays C52. Today's finds are an evidence note on item 6 plus report notes.
+
+- **Item 6 evidence note** ([BACKLOG.md](BACKLOG.md) item 6; §2.5): Gonzalez & El Mezouar,
+  *When the Story Changes the Review*
+  [arXiv 2612.36207](https://arxiv.org/abs/2612.36207). Unsupported PR-description claims
+  raise false approvals on known-bad patches for the core open-weight reviewers and lower
+  the approval bar without a detectable loss of bug sensitivity. Naive fixes fail: an
+  "ignore claims" instruction drops verified-good approval, and diff-only review approves
+  more known-bad patches than a claim-free description. Test on the deployed frontier model
+  with a paired good/bad control. **Also relevant to limitless.**
+- **§2.3:** Gökırmak, Çağlar & Tüzün, *Code Review Comment Smells*
+  [arXiv 2612.37066](https://arxiv.org/abs/2612.37066). Best LLM classifier still typically
+  labels Incorrect and Vague comments as Useful. Report note only.
+- **§2.4:** *Characterizing Human-Agent Dynamics in Agent-authored Pull Requests*
+  [arXiv 2612.33959](https://arxiv.org/abs/2612.33959). Merge rate and review presence are
+  weak eval proxies. Report note only.
