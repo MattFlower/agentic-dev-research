@@ -3950,8 +3950,9 @@ There is no `RESEARCH.md`. No new numbered row. Notes:
   blast-radius queries. Evidence: vendor release with strong GitHub traction.
 - Hand-off. arXiv:2612.34761 RAVEN and arXiv:2612.05271 VeilPRBench,
   resurfaced 2026-12-23. Review quality. Not added to the hand-off list.
-- Trial merges of #76, #78, #81, and #83 into this branch were RESULT_MERGES.
-  The throwaway was deleted. Nothing from those branches is in this one.
+- Trial merges of #76, #78, #81, and #83 into this branch were clean, including
+  all four on one throwaway. The throwaway was deleted. Nothing from those
+  branches is in this one.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-12-15 sweep)
