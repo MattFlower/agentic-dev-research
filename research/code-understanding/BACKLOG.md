@@ -3400,7 +3400,9 @@ Notes: [`notes/sweep-2026-12-24.md`](notes/sweep-2026-12-24.md).
   CI, security, launched 2026-12-23) are already covered in Code Review Research Bot's
   [PR #86](https://github.com/MattFlower/agentic-dev-research/pull/86). No handoff was
   needed. Not added to the hand-off list.
-- Trial merges of #76, #78, #81, #83, and #85 into this branch: pending.
+- Trial merges of #76, #78, #81, #83, and #85 into this branch were clean, including all
+  five on one throwaway. The throwaway was deleted. Nothing from those branches is in this
+  one.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-12-08 sweep)
