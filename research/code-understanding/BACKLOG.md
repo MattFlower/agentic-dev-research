@@ -260,6 +260,8 @@ factory's deliver/review stages.
   exposes the contradiction, and credit for a higher level waits for two or more independent checks, at
   least one of them unprompted recall. The skill is a generic tutor. The rules still fit the quiz.
   See "Changes (2026-11-10 sweep)".
+- **Jane Street `socratic-tutor` diagnostic placement (2026-12-24).** The same skill as #3.
+  3–5 diagnostic questions before teaching. See #3 and "Changes (2026-12-24 sweep)".
 - **rederive, generative (2026-11-18).** [rederive](https://github.com/EricJujianZou/rederive) asks how
   you would build a part, adds constraints one at a time, and names the pattern only once you reach
   the design the code uses. The FAQ's example is a middleware chain. That is the open-ended,
@@ -572,6 +574,15 @@ reading Matt Pocock's `teach`.*
   bookmarks 42, replies 31, reposts 7, quotes 2, views 3737. The brief's impression figure was 3732.
   X API `get_posts_by_id` returned `client-not-enrolled`. Evidence: `practitioner` + `engagement`.
   The narrower-question rule is on #1. The map is on #9. No new row.
+- **Jane Street `socratic-tutor` (2026-12-24).** Already on this item from 2026-11-10. Re-read
+  of [SKILL.md](https://github.com/janestreet/agent_skills/blob/master/socratic-tutor/SKILL.md).
+  If intent is ambiguous, ask once: "Want a quick answer, or should I actually teach you this
+  properly?" Then 3–5 diagnostic questions, easy to hard, before teaching. 4–10 subskills at
+  levels 0–5, rendered as an ASCII map. The file prints `4 can do independently` and `5 can
+  teach it / handle edge cases`. Spaced review and a final assessment. Surfaced on X
+  ([@SystematicEdge1](https://x.com/SystematicEdge1/status/2135892409137672469)): 10 likes, 17
+  bookmarks (fxtwitter 2026-12-24). Evidence: open-source practitioner skill. No formal eval.
+  The diagnostic placement is #1. See "Changes (2026-12-24 sweep)".
 - **rederive, a derive mode (2026-11-18).** MIT skill for Claude Code and Codex.
   `npx skills add EricJujianZou/rederive`. GitHub API on 2026-11-18: `stargazers_count` 1046, created
   2026-10-19T03:05:36Z. The site badge showed 1,025★. The map holds 5 to 10 problems in build order,
@@ -860,6 +871,21 @@ reading Matt Pocock's `teach`.*
   2026-12-11T13:35:59Z: 8 stars, 0 forks, MIT, created 2026-10-08, archived, last push
   2026-10-15. The DEV page dates the post Oct 9. Evidence: weak (one-person tool, low
   stars). See "Changes (2026-12-11 sweep)".
+- **Vibe-It (2026-12-24).** Nam Huynh, Samiul Mushfik, Egawati Panjei, Sanjana Mudduluru, Jie
+  Cao, Sean Mackay, Sridhar Radhakrishnan, Ze Shi Li, "Vibe-It: Tracking AI Code
+  Contributions and Developer Decisions across Revisions"
+  ([arXiv 2612.39567](https://arxiv.org/abs/2612.39567)), v1, 2026-12-23. VS Code extension,
+  v0.9.5. An edit is attributed to an AI agent only when replaying a recorded agent
+  operation reproduces the edit exactly, after line-ending normalization, within a 5s
+  tolerance or corroborated by native checkpoints. Whole-file writes need the stricter
+  checkpoint rule. A partly attributed line is labeled "possible human-AI mix".
+  Unattributed text is left uncredited. A separate contribution journal keeps a matched
+  operation after a later edit replaces the text. Selected records share through Git notes
+  or a GitHub pull request summary. Evidence: preprint / system design. §5: attribution
+  precision and recall are not yet measured. The stale-review mark is #17. See "Changes
+  (2026-12-24 sweep)".
+- **dlants.me inline intents (2026-12-24).** Pointer. Inline intent definitions and
+  `intents.ts diff` are on #18. See "Changes (2026-12-24 sweep)".
 - **Estes et al. (2026-12-04).** [arXiv 2611.40622](https://arxiv.org/abs/2611.40622) (NC State,
   position paper, no user study). Short trajectory summaries for pull-request readers. Every item is
   traceable to trajectory steps. Separate what the agent claims from what its recorded tool outputs
@@ -994,6 +1020,18 @@ reading Matt Pocock's `teach`.*
   Sonnet: about $0.80, $0.32 of it the analysis. Layers, sample values, the state diagram, ask-the-map,
   and the architecture map are #19, #4, #15, #6, and #7. Security and resilience are in the hand-off
   list. Evidence: `practitioner`, unverified. See "Changes (2026-12-07 sweep)".
+- **dlants.me inline intent markers and `intents.ts diff` (2026-12-24).** "Keeping track of
+  intent in AI-generated code", 2026-12-22
+  ([post](https://dlants.me/intents.html)). Inline markers `intent:def:<id>` /
+  `intent:def-end:<id>`, `intent:begin:<id>` / `intent:end:<id>`, and `intent:file:<id>`,
+  searchable with `rg`. `intents.ts lint` checks marker integrity. `intents.ts diff` maps a
+  git diff onto intents whose definitions or scopes changed, and spawns a verification agent
+  per intent. Five-question triage: agree with changed definitions; does the intent pin down
+  the code in scope (if not, read closely); does the code agree with the definition (agent);
+  is all relevant code in scope (agent); what does code outside any intent do (human reads).
+  This item still quotes the author verbatim and lists changed files no quote explains.
+  Evidence: `practitioner`. No formal eval. The rules-file cross-ref is #10. See "Changes
+  (2026-12-24 sweep)".
 - **grsp, where they disagree (2026-12-16).** Native macOS app, open source, Apple silicon
   and Intel ([site](https://grsp.app/), [docs](https://grsp.app/docs),
   [changelog](https://grsp.app/changelog)). It checks a pull request out into a read-only
@@ -1561,6 +1599,10 @@ reading Matt Pocock's `teach`.*
   it under #6–#9 and above the split advisor (#12).
 - **Test:** on limitless PRs that touch migrations or config, a missing required note fails `build --check`, and a
   present note passes.
+- **dlants.me inline intent definitions (2026-12-24).** The same post as #18. Persistent
+  inline invariants, with types and lint covering what they can and the intent covering
+  judgment. Not a rules file the explanation page must satisfy. See #18 and "Changes
+  (2026-12-24 sweep)".
 
 ### 20. Fold an unedited move into one line — `proposed`, cost S, target HR
 - **Idea:** Detect a block that moved and was not edited, and fold it into one line that links to
@@ -2441,6 +2483,11 @@ numbered item. Notes:
   2026: point it at a commit, or at "everything since you last looked." "The commit message
   stands in for the PR description." This item stays the interdiff of hunks and notes
   since the last page. Evidence: `vendor`. See "Changes (2026-12-16 sweep)".
+- **Vibe-It, stale-review invalidation (2026-12-24).** The same paper as #5. A decision
+  review is pinned to the revision inspected. When the linked code changes, Vibe-It marks
+  the review outdated and leaves that decision out of the context prepared for the next
+  agent task. This item stays the interdiff of hunks and notes since the last page.
+  Evidence: preprint. See "Changes (2026-12-24 sweep)".
 - **Flyovers, re-render (2026-11-25).** The same product as #15 re-renders the walkthrough on new
   commits, so it does not drift from the branch. Evidence: `vendor`. See "Changes (2026-11-25 sweep)".
 - **CodeLens cache (2026-11-11).** Parses and descriptions are stored by content hash, so a later
@@ -3294,6 +3341,66 @@ header is unchanged. Notes:
 - The zoom dial on the ndrstnd page was read. It moves one story from a summary down to the
   raw hunks. It is not an algorithm stepper and not a narrated tour, so it is not filed on
   #15.
+- Rank: unchanged. No new row.
+
+## Changes (2026-12-24 sweep)
+
+This section sits after the 2026-12-11 changelog and before the 2026-12-08 changelog. Open
+pull request [#76](https://github.com/MattFlower/agentic-dev-research/pull/76) inserts its
+2026-12-17 changelog after the 2026-12-16 section, adds #22 between #19 and #15, and appends
+on #1 (after Productive Friction), #11, #15, #16, #17 (after Code Visualizer), #19, and #21
+(after Codex Capture). Open pull request
+[#78](https://github.com/MattFlower/agentic-dev-research/pull/78) appends its 2026-12-18
+changelog at the end of the file, and inserts on #1 before Why it helps, on #5 before #6, on
+#6, #8, #11, #15, #17 (after the Theseus digest), #19, and #21 (after the Idea bullet), and
+on the hand-off list. Open pull request
+[#81](https://github.com/MattFlower/agentic-dev-research/pull/81) inserts its 2026-12-21
+changelog before the 2026-12-14 section, and inserts on #1 after Code Bearings, on #2, #3
+(after drawio-skill), #5 (after Estes), #18 (after PR Atlas), and #21 (after Code
+Visualizer). Open pull request
+[#83](https://github.com/MattFlower/agentic-dev-research/pull/83) inserts its 2026-12-22
+changelog after the 2026-12-07 section, and inserts on #1 after Diff Broker, on #3 after
+Intraview, on #7, #8, #17 (after Diff Broker), and #21. Open pull request
+[#85](https://github.com/MattFlower/agentic-dev-research/pull/85) inserts its 2026-12-23
+changelog after the 2026-12-10 section, and inserts on #1 after Code Unpacked, on #3 after
+Infrascene, on #5 after Test, on #7, #8, #9, #11, #15, and #18 (after grsp). This sweep
+does not edit those anchors. Source lines sit on #1 after the 2026-11-10 `socratic-tutor`
+quiz-shape bullet, on #3 after the 2026-11-10 `socratic-tutor` bullet, on #5 after wy, on
+#10 after Test, on #17 after grsp, and on #18 after Corgi. #22 is not on `main` and is not
+edited. The draft header is unchanged. There is no `RESEARCH.md`. No new numbered row.
+Notes: [`notes/sweep-2026-12-24.md`](notes/sweep-2026-12-24.md).
+
+- #5 Decision log. Vibe-It, Nam Huynh and coauthors
+  ([arXiv 2612.39567](https://arxiv.org/abs/2612.39567)), v1, 2026-12-23. VS Code extension,
+  v0.9.5. Exact-replay attribution, a possible human-AI mix label, a separate journal for
+  overwritten operations, and Git notes / PR summary export. Evidence: preprint. §5 has not
+  measured attribution precision or recall. Cross-ref on #17.
+- #17 Since you last looked. The same paper. A revision-pinned decision review is marked
+  outdated when the linked code changes, and left out of the next-agent context. The item
+  stays the interdiff of hunks and notes since the last page. Evidence: preprint.
+- #18 Intent map. dlants.me, "Keeping track of intent in AI-generated code", 2026-12-22
+  ([post](https://dlants.me/intents.html)). Inline `intent:def` / `begin` / `file` markers.
+  `intents.ts diff` maps a git diff onto intents. Five-question human review triage
+  separating pinned-down code from code outside any intent. Evidence: `practitioner`. No
+  formal eval. Cross-refs on #5 and #10.
+- #10 Rules file. The same post. Persistent inline invariants, plus the types / lint /
+  intent split. Not a rules file the explanation page must satisfy.
+- #3 `teach-code`. Jane Street `socratic-tutor`, already on this item from 2026-11-10.
+  Re-read of
+  [SKILL.md](https://github.com/janestreet/agent_skills/blob/master/socratic-tutor/SKILL.md).
+  One-word intent guard before tutoring. 3–5 diagnostic questions. 0–5 ASCII subskill map.
+  [@SystematicEdge1](https://x.com/SystematicEdge1/status/2135892409137672469): 10 likes, 17
+  bookmarks (fxtwitter 2026-12-24). Evidence: open-source practitioner skill. No formal
+  eval. Cross-ref on #1.
+- #1 Quiz. The same skill. Diagnostic placement. See #3.
+- Notes only. Vorflux PR Tour
+  ([@vorflux](https://x.com/vorflux/status/2135789969553727590), 2026-12-23, 12 likes).
+  Vendor teaser video. Unverified vendor claim. No item line.
+- Hand-off. OpenAI's 3 prebuilt read-only GitHub review agents (`openai-code-review-v1`,
+  CI, security, launched 2026-12-23) are already covered in Code Review Research Bot's
+  [PR #86](https://github.com/MattFlower/agentic-dev-research/pull/86). No handoff was
+  needed. Not added to the hand-off list.
+- Trial merges of #76, #78, #81, #83, and #85 into this branch: pending.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-12-08 sweep)
