@@ -41,6 +41,8 @@ findings (§2.4). Opened 2026-12-11.*
 
 *Sweep 2026-12-16: verifier independence (Google Cloud "Designing Better Loops", C45; §2.2), reachability and fix proportionality (Evil Martians, C46; §2.3), actionability prediction (arXiv 2612.24188, C23; §2.3), Semgrep Preflight later-history replay (§2.5). Opened 2026-12-16.*
 
+*Sweep 2026-12-25: Quince Bench cross-file root-cause eval scorer and filter-loss accounting (C53; §2.4), CrossReview blind unanimous two-family verification (C54; §2.2), plus C2 evidence notes from both. Opened 2026-12-25.*
+
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
 
 *Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
@@ -51,7 +53,7 @@ findings (§2.4). Opened 2026-12-11.*
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16), and Quince Bench (`lox/quince-bench`, methodology, and 2026-12-21 baseline) and CrossReview (`dennisimoo/cross-review`) (opened 2026-12-25); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -522,6 +524,45 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   that looks less relevant is not free to drop. Also C40, the find-something-else passes, in
   open [PR #63](https://github.com/MattFlower/agentic-dev-research/pull/63); that item is not
   edited here. No new backlog item.
+
+- *2026-12-25 sweep.* **CrossReview**, `dennisimoo/cross-review`
+  [repo](https://github.com/dennisimoo/cross-review) (Dennis Khylkouski, `@dennis_khy`;
+  Dec 24, 2026) **[X]**: wraps stock Claude Code (`claude-opus-5-5` xhigh) and stock
+  Codex (`gpt-6.3-astra` xhigh) plus a cross-file specialist (`claude-opus-5-5` high)
+  with a deterministic `rg`/`git grep` external-caller + sibling-file brief (~4s
+  median, $0). Strips model identity from 2,649 raw candidates (970 Codex + 1,436
+  Claude + 243 specialist) and sends them to fresh `gpt-6.3-astra` (high) and
+  `claude-opus-5-5` (high) verifiers. Only findings independently confirmed
+  `real && on_diff && P0..P2` by both families survive (910/2,649 = 34.4%), then
+  non-destructive index dedup. On Validation Bench v0.1 (167/168 PRs, local `k=1`,
+  web search disabled, pre-cutoff models only): 78.32% P0/P1 recall (177/226;
+  77.97% floor after 1 Azure content-filter block on `ClickHouse#123062`), 91.76%
+  judged precision (835/910), 58.02% strict precision (528/910), 84.51% F1
+  (84.31% floor), 5 outright false positives out of 910 comments (0.55%; 162/167
+  PRs with zero outright FPs). Official Greptile v6 Apex: 83.26% recall, 81.47%
+  judged precision, 47.53% strict precision, 82.35% F1, $10 list. Single-model
+  baselines: Codex Astra 6.3 xhigh 69.60% R / 86.06% P / 76.96% F1 / $2.68;
+  Claude Code Opus 5.5 xhigh 72.54% R / 53.66% P / 61.69% F1 / $2.94. Nuance vs.
+  "union, don't vote": generators are unioned; unanimity is only on a fresh,
+  identity-blind verify pass. Trades ~5 pts of P0/P1 recall vs. Greptile Apex for
+  +10.3 pts judged precision and 0.55% outright FP. ⚠️ Self-reported local `k=1`
+  (not Greptile's firewalled `k=3` Harbor Docker run); $9.81 median / $13.48 mean
+  API cost per PR; Validation Bench has zero clean PRs; ~34 pts of judged
+  precision comes from LLM-judging-LLM (Opus 5.5 + GPT-6.2 Sol, same two families
+  as the verifiers). Backlog **C54**. **Also relevant to limitless.**
+  The [X thread](https://x.com/dennis_khy/status/2136144451248730488) was not
+  opened.
+
+- *2026-12-25 sweep.* **Quince Bench conditional second-family escalation**,
+  [2026-12-21 baseline](https://github.com/lox/quince-bench/blob/main/results/2026-12-21/README.md)
+  (Lachlan Donald, `@lox`; Dec 21, 2026) **[X]**: GPT-6.2 Sol (medium) alone vs.
+  DeepSeek V4.1 Flash (high) triggered only when Sol flagged ≥2 high/critical
+  diff issues (43/136 PRs). Actionable recall +4.2 to +4.6 pts (292→315/502
+  Fable, 290→311/502 Neon; 95% paired repo-bootstrap CI +2.2 to +7.0 pts) for
+  +156 comments (807→963), but only +1 high-severity bug (35→36/40). Evidence
+  note on **C2**, not a new item. Full scorer write-up is **C53** in §2.4.
+  ⚠️ Maintained by Quince's author; LLM judges only. **Also relevant to
+  limitless.**
 
 ### 2.3 Severity, caps and what developers act on
 
@@ -1283,6 +1324,38 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   future source of "tests pass but wrong" cases for a maintainability lens.
   **Also relevant to limitless** (factory output that passes tests).
 
+- *2026-12-25 sweep.* **Quince Bench**, `lox/quince-bench`
+  [repo](https://github.com/lox/quince-bench),
+  [methodology](https://github.com/lox/quince-bench/blob/main/docs/methodology.md),
+  [2026-12-21 baseline](https://github.com/lox/quince-bench/blob/main/results/2026-12-21/README.md)
+  (Lachlan Donald, `@lox`, Buildkite CTO; Dec 21–25, 2026) **[X]**: separate
+  scorer on ReviewBench's frozen PRs. ReviewBench compares findings within each
+  file; in 194 audited ReviewBench PRs, 49 of 92 proposed multi-report causes
+  span files. Quince Bench credits each root cause once anywhere in the PR and
+  counts repeated call-site comments as duplicates. Pre/post-filter loss
+  accounting (`candidates` vs. `published_with_capture` / `lost`) distinguishes
+  reviewer misses from filter/cap drops. Dec 21 baseline: 136 completed of 137
+  PRs, 502 bugs across 123 repos. Filtering/capping cut actionable fixes from
+  325→315 (Claude Fable 5.2 judge) and 321→311 (Gemini 4 Neon judge); of 1,166
+  diff-anchored comments, overlap removed 182 and the 20-comment cap removed 21.
+  Grades detection (cause + consequence) separately from actionable advice
+  (trigger + safe remedy) and reports `[min, max]` precision bounds while
+  unmatched claims remain unaudited. Separate GPT-6.3 Astra audit of 188
+  high/critical claims (166 comments, 67 failed checks): 167/188 (88.8%)
+  distinct correct diagnoses, 113/188 (60.1%) warranted blocking, 55/67 (82.1%)
+  failed checks had at least one warranted blocker; only 25/40 known
+  high-severity bugs got actionable *blocking* comments (11 more were warnings).
+  Backlog **C53**. ⚠️ Maintained by Quince's author; LLM judges only (Claude
+  Fable 5.2, Gemini 4 Neon, GPT-6.3 Astra), no human adjudication; 914 advisory
+  claims unaudited so overall precision is unknown; zero clean PRs; public
+  ReviewBench PRs may be in model training data. **Also relevant to limitless.**
+  Both `@lox` and `@dennis_khy` independently flagged Validation Bench's
+  zero-clean-PRs blind spot (and `@dennis_khy` noted ~34 pts of precision comes
+  from LLM-judging-LLM), reinforcing pairing C52 (open
+  [PR #86](https://github.com/MattFlower/agentic-dev-research/pull/86)) with
+  clean controls (C18). The
+  [X thread](https://x.com/lox/status/2136372317865521581) was not opened.
+
 - *2026-12-10 sweep.* **Practitioner floor and ceiling**,
   [status](https://x.com/PyBitz/status/2130452370383315397) (@PyBitz, Dec 9, 2026) **[X]**: 759
   reviews, 960 blocker-or-major findings (logic or unmet criteria), reported as a range rather
@@ -1670,6 +1743,11 @@ rejected on cost; see [BACKLOG.md](BACKLOG.md) Rejected, "Claude Code ultrarevie
   ([status](https://x.com/capydotai/status/2128210896514376031)), which was not
   opened.
 
+- *2026-12-25 sweep.* The Quince Bench
+  [X thread](https://x.com/lox/status/2136372317865521581) and the CrossReview
+  [X thread](https://x.com/dennis_khy/status/2136144451248730488) were not
+  opened. GitHub repo, methodology, and baseline pages were opened.
+
 
 ## Changes (2026-11-18 sweep)
 
@@ -1734,3 +1812,25 @@ and the status paragraph at the top.
   suggestions are not counted), misclassification bias (follow-up fixes count against precision),
   representation bias (filtering to repos with 10+ contributors or 500+ line PRs leaves one tool),
   and measurement bias (critical-only shows no tools), and that Qodo shared feedback with Martian.
+
+## Changes (2026-12-25 sweep)
+
+Opened 2026-12-25. Open
+[PR #75](https://github.com/MattFlower/agentic-dev-research/pull/75),
+[PR #77](https://github.com/MattFlower/agentic-dev-research/pull/77),
+[PR #82](https://github.com/MattFlower/agentic-dev-research/pull/82), and
+[PR #86](https://github.com/MattFlower/agentic-dev-research/pull/86) hold
+C47–C52, so the new items are **C53** and **C54**. Open
+[PR #80](https://github.com/MattFlower/agentic-dev-research/pull/80) and
+[PR #84](https://github.com/MattFlower/agentic-dev-research/pull/84) add notes
+on item 6 and report notes; those are not edited here.
+
+- **C53** ([BACKLOG.md](BACKLOG.md) section C; §2.4): Quince Bench cross-file
+  root-cause scoring, pre/post-filter loss accounting, and separate diagnosis
+  vs. actionable-fix grading. **Also relevant to limitless.**
+- **C54** ([BACKLOG.md](BACKLOG.md) section C; §2.2): CrossReview blind
+  unanimous two-family verification over a unioned candidate pool. **Also
+  relevant to limitless.**
+- **C2 evidence notes** ([BACKLOG.md](BACKLOG.md) C2; §2.2): Quince Bench
+  conditional DeepSeek V4.1 Flash escalation, and CrossReview as
+  union-then-blind-unanimous-verify evidence. Not new items.
