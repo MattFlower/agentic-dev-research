@@ -3524,7 +3524,9 @@ draft header is unchanged. There is no `RESEARCH.md`. No new numbered row. Notes
 - Checked, already covered. Quiet Christmas window on X and Show HN. Anatomy,
   perspica, and diff-tour are already in this file. SpannerCG is already in open
   pull request [#85](https://github.com/MattFlower/agentic-dev-research/pull/85).
-- Trial merges of #76, #78, #81, #83, #85, and #87 into this branch: pending.
+- Trial merges of #76, #78, #81, #83, #85, and #87 into this branch were clean,
+  including all six on one throwaway. The throwaway was deleted. Nothing from
+  those branches is in this one.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-12-03 sweep)
