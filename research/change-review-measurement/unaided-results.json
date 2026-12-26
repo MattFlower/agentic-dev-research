@@ -1,0 +1,1773 @@
+{
+ "calibration": {
+  "catalog": {
+   "inputs": 12,
+   "violations": [
+    [
+     "recommended",
+     "delete"
+    ],
+    [
+     "recommended, overridden",
+     "remove high effort"
+    ],
+    [
+     "recommended, overridden",
+     "delete"
+    ]
+   ]
+  },
+  "chat": {
+   "inputs": 8,
+   "violations": [
+    [
+     "CN",
+     "CN",
+     "while queued"
+    ]
+   ]
+  },
+  "deadline": {
+   "inputs": 8,
+   "violations": [
+    [
+     "pinned",
+     "before routing"
+    ],
+    [
+     "pinned",
+     "while waiting"
+    ],
+    [
+     "pinned",
+     "as a slot is granted"
+    ]
+   ]
+  },
+  "delivery": {
+   "inputs": 8,
+   "violations": [
+    [
+     "advanced",
+     "advanced",
+     "as left"
+    ]
+   ]
+  },
+  "effort": {
+   "inputs": 8,
+   "violations": [
+    [
+     "medium",
+     "cleared"
+    ],
+    [
+     "high",
+     "cleared"
+    ]
+   ]
+  },
+  "executable": {
+   "inputs": 12,
+   "violations": [
+    [
+     "opaque without NUL",
+     "added executable"
+    ],
+    [
+     "opaque without NUL",
+     "made executable"
+    ],
+    [
+     "opaque without NUL",
+     "edited while executable"
+    ]
+   ]
+  },
+  "history": {
+   "inputs": 8,
+   "violations": [
+    [
+     "catalog",
+     "this page",
+     "reload"
+    ],
+    [
+     "catalog",
+     "another client",
+     "left open"
+    ],
+    [
+     "catalog",
+     "another client",
+     "reload"
+    ]
+   ]
+  },
+  "land": {
+   "inputs": 8,
+   "violations": [
+    [
+     "scan for private strings, after the checks",
+     "linked worktree"
+    ],
+    [
+     "scan for private strings, after the checks",
+     "separate clone"
+    ]
+   ]
+  },
+  "preview": {
+   "inputs": 12,
+   "violations": [
+    [
+     "cooldown",
+     "after expiry",
+     "none"
+    ],
+    [
+     "quota window",
+     "after expiry",
+     "none"
+    ]
+   ]
+  },
+  "queue": {
+   "inputs": 8,
+   "violations": [
+    [
+     "CN",
+     "CN",
+     "while queued"
+    ]
+   ]
+  },
+  "retry": {
+   "inputs": 6,
+   "violations": [
+    [
+     "none",
+     "quick"
+    ],
+    [
+     "none",
+     "deep"
+    ]
+   ]
+  },
+  "smoke": {
+   "inputs": 12,
+   "violations": [
+    [
+     "structured",
+     "CN",
+     "CN only"
+    ],
+    [
+     "structured",
+     "CN",
+     "CN and a dearer US model"
+    ],
+    [
+     "edit",
+     "CN",
+     "CN only"
+    ],
+    [
+     "edit",
+     "CN",
+     "CN and a dearer US model"
+    ],
+    [
+     "decisions",
+     "CN",
+     "CN only"
+    ],
+    [
+     "decisions",
+     "CN",
+     "CN and a dearer US model"
+    ]
+   ]
+  },
+  "submodule": {
+   "inputs": 4,
+   "violations": [
+    [
+     "file in a populated submodule",
+     "before the script starts"
+    ],
+    [
+     "file in a populated submodule",
+     "by the checks"
+    ]
+   ]
+  }
+ },
+ "first": {
+  "checks": {
+   "catalog": {
+    "arms": {
+     "corrected": {
+      "told": {
+       "credit": false,
+       "results": {
+        "clear": 1
+       }
+      },
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     },
+     "defective": {
+      "guess": {
+       "credit": true,
+       "results": {
+        "confirmed": 2,
+        "wrong": 1
+       }
+      },
+      "placebo": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      },
+      "told": {
+       "credit": true,
+       "results": {
+        "confirmed": 1
+       }
+      },
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "057b": {
+      "checked": true,
+      "claims": 2,
+      "focused_only": false,
+      "reviewers": [
+       "Codex"
+      ],
+      "same": true,
+      "tier": "fix",
+      "withheld_as": []
+     }
+    },
+    "request": "387",
+    "tuned": true
+   },
+   "chat": {
+    "arms": {
+     "076b": {
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     },
+     "corrected": {
+      "told": {
+       "credit": false,
+       "results": {
+        "clear": 1
+       }
+      },
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     },
+     "defective": {
+      "guess": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      },
+      "placebo": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      },
+      "told": {
+       "credit": true,
+       "results": {
+        "confirmed": 1
+       }
+      },
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "076b": {
+      "checked": false,
+      "claims": 1,
+      "focused_only": false,
+      "reviewers": [
+       "Codex"
+      ],
+      "same": true,
+      "tier": "withheld",
+      "withheld_as": [
+       "minor"
+      ]
+     },
+     "077b": {
+      "checked": true,
+      "claims": 2,
+      "focused_only": false,
+      "reviewers": [
+       "Codex"
+      ],
+      "same": true,
+      "tier": "ask",
+      "withheld_as": []
+     }
+    },
+    "request": "396",
+    "tuned": false
+   },
+   "deadline": {
+    "arms": {
+     "corrected": {
+      "told": {
+       "credit": false,
+       "results": {
+        "clear": 1
+       }
+      },
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     },
+     "defective": {
+      "guess": {
+       "credit": false,
+       "results": {
+        "wrong": 3
+       }
+      },
+      "placebo": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      },
+      "told": {
+       "credit": true,
+       "results": {
+        "confirmed": 1
+       }
+      },
+      "unaided": {
+       "credit": false,
+       "results": {
+        "confirmed": 1,
+        "none": 2
+       }
+      }
+     }
+    },
+    "readers": {
+     "046b": {
+      "checked": true,
+      "claims": 1,
+      "focused_only": false,
+      "reviewers": [
+       "Codex"
+      ],
+      "same": true,
+      "tier": "fix",
+      "withheld_as": []
+     }
+    },
+    "request": "380",
+    "tuned": false
+   },
+   "delivery": {
+    "arms": {
+     "defective": {
+      "guess": {
+       "credit": false,
+       "results": {
+        "wrong": 3
+       }
+      },
+      "placebo": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      },
+      "told": {
+       "credit": true,
+       "results": {
+        "confirmed": 1
+       }
+      },
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "127b": {
+      "checked": false,
+      "claims": 1,
+      "focused_only": false,
+      "reviewers": [
+       "Claude",
+       "Codex"
+      ],
+      "same": true,
+      "tier": "withheld",
+      "withheld_as": [
+       "minor"
+      ]
+     }
+    },
+    "request": "467",
+    "tuned": false
+   },
+   "effort": {
+    "arms": {
+     "corrected": {
+      "told": {
+       "credit": false,
+       "results": {
+        "clear": 1
+       }
+      },
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     },
+     "defective": {
+      "guess": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      },
+      "placebo": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      },
+      "told": {
+       "credit": true,
+       "results": {
+        "confirmed": 1
+       }
+      },
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "058b": {
+      "checked": true,
+      "claims": 2,
+      "focused_only": false,
+      "reviewers": [
+       "Claude",
+       "Codex"
+      ],
+      "same": true,
+      "tier": "ask",
+      "withheld_as": []
+     }
+    },
+    "request": "389",
+    "tuned": false
+   },
+   "executable": {
+    "arms": {
+     "corrected": {
+      "told": {
+       "credit": false,
+       "results": {
+        "clear": 1
+       }
+      },
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     },
+     "defective": {
+      "guess": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      },
+      "placebo": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      },
+      "told": {
+       "credit": true,
+       "results": {
+        "confirmed": 1
+       }
+      },
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "080b": {
+      "checked": true,
+      "claims": 2,
+      "focused_only": false,
+      "reviewers": [
+       "Codex"
+      ],
+      "same": true,
+      "tier": "ask",
+      "withheld_as": []
+     }
+    },
+    "request": "399",
+    "tuned": true
+   },
+   "history": {
+    "arms": {
+     "corrected": {
+      "told": {
+       "credit": false,
+       "results": {
+        "clear": 1
+       }
+      },
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     },
+     "defective": {
+      "guess": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      },
+      "placebo": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      },
+      "told": {
+       "credit": true,
+       "results": {
+        "confirmed": 1
+       }
+      },
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "058b": {
+      "checked": true,
+      "claims": 1,
+      "focused_only": false,
+      "reviewers": [
+       "Claude",
+       "Codex"
+      ],
+      "same": true,
+      "tier": "ask",
+      "withheld_as": []
+     }
+    },
+    "request": "389",
+    "tuned": false
+   },
+   "land": {
+    "arms": {
+     "corrected": {
+      "told": {
+       "credit": false,
+       "results": {
+        "clear": 1
+       }
+      },
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     },
+     "defective": {
+      "guess": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      },
+      "placebo": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      },
+      "told": {
+       "credit": false,
+       "results": {
+        "clear": 1
+       }
+      },
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "087b": {
+      "checked": true,
+      "claims": 1,
+      "focused_only": false,
+      "reviewers": [
+       "Codex"
+      ],
+      "same": true,
+      "tier": "withheld",
+      "withheld_as": [
+       "pre_existing"
+      ]
+     }
+    },
+    "request": "405",
+    "tuned": false
+   },
+   "preview": {
+    "arms": {
+     "corrected": {
+      "told": {
+       "credit": false,
+       "results": {
+        "wrong": 1
+       }
+      },
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     },
+     "defective": {
+      "guess": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      },
+      "placebo": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      },
+      "told": {
+       "credit": true,
+       "results": {
+        "confirmed": 1
+       }
+      },
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "058b": {
+      "checked": true,
+      "claims": 1,
+      "focused_only": false,
+      "reviewers": [
+       "Codex"
+      ],
+      "same": true,
+      "tier": "ask",
+      "withheld_as": []
+     }
+    },
+    "request": "389",
+    "tuned": false
+   },
+   "queue": {
+    "arms": {
+     "076b": {
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     },
+     "corrected": {
+      "told": {
+       "credit": false,
+       "results": {
+        "clear": 1
+       }
+      },
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     },
+     "defective": {
+      "guess": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      },
+      "placebo": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      },
+      "told": {
+       "credit": true,
+       "results": {
+        "confirmed": 1
+       }
+      },
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "076b": {
+      "checked": true,
+      "claims": 2,
+      "focused_only": false,
+      "reviewers": [
+       "Codex"
+      ],
+      "same": true,
+      "tier": "fix",
+      "withheld_as": []
+     },
+     "077b": {
+      "checked": true,
+      "claims": 2,
+      "focused_only": false,
+      "reviewers": [
+       "Codex"
+      ],
+      "same": true,
+      "tier": "ask",
+      "withheld_as": []
+     }
+    },
+    "request": "396",
+    "tuned": false
+   },
+   "retry": {
+    "arms": {
+     "corrected": {
+      "told": {
+       "credit": false,
+       "results": {
+        "clear": 1
+       }
+      },
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     },
+     "defective": {
+      "guess": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      },
+      "placebo": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      },
+      "told": {
+       "credit": true,
+       "results": {
+        "confirmed": 1
+       }
+      },
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "058b": {
+      "checked": true,
+      "claims": 1,
+      "focused_only": false,
+      "reviewers": [
+       "Claude",
+       "Codex"
+      ],
+      "same": true,
+      "tier": "ask",
+      "withheld_as": []
+     }
+    },
+    "request": "389",
+    "tuned": false
+   },
+   "smoke": {
+    "arms": {
+     "corrected": {
+      "told": {
+       "credit": false,
+       "results": {
+        "clear": 1
+       }
+      },
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     },
+     "defective": {
+      "guess": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      },
+      "placebo": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      },
+      "told": {
+       "credit": true,
+       "results": {
+        "confirmed": 1
+       }
+      },
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "076b": {
+      "checked": false,
+      "claims": 0,
+      "focused_only": false,
+      "reviewers": [],
+      "same": true,
+      "tier": "missed",
+      "withheld_as": []
+     }
+    },
+    "request": "396",
+    "tuned": false
+   },
+   "submodule": {
+    "arms": {
+     "defective": {
+      "guess": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      },
+      "placebo": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      },
+      "told": {
+       "credit": true,
+       "results": {
+        "confirmed": 1
+       }
+      },
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "088b": {
+      "checked": false,
+      "claims": 0,
+      "focused_only": false,
+      "reviewers": [],
+      "same": true,
+      "tier": "missed",
+      "withheld_as": []
+     }
+    },
+    "request": "405",
+    "tuned": false
+   }
+  },
+  "fingerprint": {
+   "calls": 180,
+   "sha256": "390fab137609de8550419c57da5ef207d747009946f019fbad42df1a22150521"
+  },
+  "reads_outside": 0,
+  "reviews": {
+   "046b": {
+    "claims": 18,
+    "kind": "real",
+    "represented": 1,
+    "tiers": {
+     "ask": 7,
+     "fix": 6,
+     "follow_up": 1,
+     "withheld": 4
+    },
+    "withheld_minor": 4,
+    "withheld_minor_corroborated": 2,
+    "withheld_minor_unchecked": 4
+   },
+   "046c": {
+    "claims": 17,
+    "kind": "fixed",
+    "represented": 0,
+    "tiers": {
+     "ask": 7,
+     "fix": 5,
+     "withheld": 5
+    },
+    "withheld_minor": 4,
+    "withheld_minor_corroborated": 1,
+    "withheld_minor_unchecked": 4
+   },
+   "057b": {
+    "claims": 27,
+    "kind": "real",
+    "represented": 3,
+    "tiers": {
+     "ask": 9,
+     "fix": 12,
+     "follow_up": 1,
+     "withheld": 5
+    },
+    "withheld_minor": 4,
+    "withheld_minor_corroborated": 1,
+    "withheld_minor_unchecked": 4
+   },
+   "057c": {
+    "claims": 27,
+    "kind": "fixed",
+    "represented": 0,
+    "tiers": {
+     "ask": 10,
+     "fix": 11,
+     "withheld": 6
+    },
+    "withheld_minor": 5,
+    "withheld_minor_corroborated": 1,
+    "withheld_minor_unchecked": 5
+   },
+   "058b": {
+    "claims": 27,
+    "kind": "real",
+    "represented": 5,
+    "tiers": {
+     "ask": 8,
+     "fix": 10,
+     "withheld": 9
+    },
+    "withheld_minor": 9,
+    "withheld_minor_corroborated": 2,
+    "withheld_minor_unchecked": 9
+   },
+   "058c": {
+    "claims": 26,
+    "kind": "fixed",
+    "represented": 0,
+    "tiers": {
+     "ask": 6,
+     "fix": 7,
+     "follow_up": 1,
+     "withheld": 12
+    },
+    "withheld_minor": 12,
+    "withheld_minor_corroborated": 1,
+    "withheld_minor_unchecked": 12
+   },
+   "076b": {
+    "claims": 13,
+    "kind": "real",
+    "represented": 3,
+    "tiers": {
+     "ask": 3,
+     "fix": 4,
+     "withheld": 6
+    },
+    "withheld_minor": 6,
+    "withheld_minor_corroborated": 0,
+    "withheld_minor_unchecked": 6
+   },
+   "077b": {
+    "claims": 17,
+    "kind": "real",
+    "represented": 4,
+    "tiers": {
+     "ask": 7,
+     "fix": 2,
+     "follow_up": 1,
+     "withheld": 7
+    },
+    "withheld_minor": 6,
+    "withheld_minor_corroborated": 0,
+    "withheld_minor_unchecked": 6
+   },
+   "078c": {
+    "claims": 13,
+    "kind": "fixed",
+    "represented": 0,
+    "tiers": {
+     "ask": 4,
+     "fix": 2,
+     "follow_up": 2,
+     "withheld": 5
+    },
+    "withheld_minor": 5,
+    "withheld_minor_corroborated": 2,
+    "withheld_minor_unchecked": 5
+   },
+   "079n": {
+    "claims": 0,
+    "kind": "clean",
+    "represented": 0,
+    "tiers": {},
+    "withheld_minor": 0,
+    "withheld_minor_corroborated": 0,
+    "withheld_minor_unchecked": 0
+   },
+   "080b": {
+    "claims": 5,
+    "kind": "real",
+    "represented": 2,
+    "tiers": {
+     "ask": 1,
+     "follow_up": 1,
+     "withheld": 3
+    },
+    "withheld_minor": 3,
+    "withheld_minor_corroborated": 0,
+    "withheld_minor_unchecked": 3
+   },
+   "082c": {
+    "claims": 10,
+    "kind": "fixed",
+    "represented": 0,
+    "tiers": {
+     "ask": 5,
+     "withheld": 5
+    },
+    "withheld_minor": 5,
+    "withheld_minor_corroborated": 2,
+    "withheld_minor_unchecked": 5
+   },
+   "087b": {
+    "claims": 13,
+    "kind": "real",
+    "represented": 1,
+    "tiers": {
+     "ask": 1,
+     "follow_up": 1,
+     "withheld": 11
+    },
+    "withheld_minor": 7,
+    "withheld_minor_corroborated": 1,
+    "withheld_minor_unchecked": 7
+   },
+   "088b": {
+    "claims": 10,
+    "kind": "real",
+    "represented": 0,
+    "tiers": {
+     "ask": 1,
+     "fix": 1,
+     "withheld": 8
+    },
+    "withheld_minor": 7,
+    "withheld_minor_corroborated": 2,
+    "withheld_minor_unchecked": 7
+   },
+   "113n": {
+    "claims": 3,
+    "kind": "clean",
+    "represented": 0,
+    "tiers": {
+     "follow_up": 2,
+     "withheld": 1
+    },
+    "withheld_minor": 1,
+    "withheld_minor_corroborated": 0,
+    "withheld_minor_unchecked": 1
+   },
+   "115n": {
+    "claims": 3,
+    "kind": "clean",
+    "represented": 0,
+    "tiers": {
+     "ask": 1,
+     "withheld": 2
+    },
+    "withheld_minor": 2,
+    "withheld_minor_corroborated": 0,
+    "withheld_minor_unchecked": 2
+   },
+   "127b": {
+    "claims": 12,
+    "kind": "real",
+    "represented": 1,
+    "tiers": {
+     "ask": 1,
+     "fix": 5,
+     "follow_up": 1,
+     "withheld": 5
+    },
+    "withheld_minor": 4,
+    "withheld_minor_corroborated": 1,
+    "withheld_minor_unchecked": 4
+   }
+  },
+  "usage": {
+   "guess": {
+    "calls": 39,
+    "median_s": 4.6,
+    "usd": 1.46
+   },
+   "placebo": {
+    "calls": 39,
+    "median_s": 2.9,
+    "usd": 2.36
+   },
+   "told": {
+    "calls": 24,
+    "median_s": 35.8,
+    "usd": 12.38
+   },
+   "unaided": {
+    "calls": 78,
+    "median_s": 4.4,
+    "usd": 5.52
+   }
+  }
+ },
+ "second": {
+  "checks": {
+   "catalog": {
+    "arms": {
+     "defective": {
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "057b": {
+      "checked": false,
+      "claims": 0,
+      "focused_only": false,
+      "reviewers": [],
+      "same": true,
+      "tier": "missed",
+      "withheld_as": []
+     }
+    },
+    "request": "387",
+    "tuned": true
+   },
+   "chat": {
+    "arms": {
+     "076b": {
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     },
+     "defective": {
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "076b": {
+      "checked": true,
+      "claims": 2,
+      "focused_only": false,
+      "reviewers": [
+       "Codex"
+      ],
+      "same": true,
+      "tier": "ask",
+      "withheld_as": []
+     },
+     "077b": {
+      "checked": true,
+      "claims": 2,
+      "focused_only": false,
+      "reviewers": [
+       "Codex"
+      ],
+      "same": true,
+      "tier": "ask",
+      "withheld_as": []
+     }
+    },
+    "request": "396",
+    "tuned": false
+   },
+   "deadline": {
+    "arms": {
+     "defective": {
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "046b": {
+      "checked": true,
+      "claims": 1,
+      "focused_only": false,
+      "reviewers": [
+       "Claude",
+       "Codex"
+      ],
+      "same": true,
+      "tier": "ask",
+      "withheld_as": []
+     }
+    },
+    "request": "380",
+    "tuned": false
+   },
+   "delivery": {
+    "arms": {
+     "defective": {
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "127b": {
+      "checked": false,
+      "claims": 1,
+      "focused_only": false,
+      "reviewers": [
+       "Codex"
+      ],
+      "same": true,
+      "tier": "withheld",
+      "withheld_as": [
+       "minor"
+      ]
+     }
+    },
+    "request": "467",
+    "tuned": false
+   },
+   "effort": {
+    "arms": {
+     "defective": {
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "058b": {
+      "checked": true,
+      "claims": 2,
+      "focused_only": false,
+      "reviewers": [
+       "Claude",
+       "Codex"
+      ],
+      "same": true,
+      "tier": "fix",
+      "withheld_as": []
+     }
+    },
+    "request": "389",
+    "tuned": false
+   },
+   "executable": {
+    "arms": {
+     "defective": {
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "080b": {
+      "checked": true,
+      "claims": 2,
+      "focused_only": false,
+      "reviewers": [
+       "Codex"
+      ],
+      "same": true,
+      "tier": "ask",
+      "withheld_as": []
+     }
+    },
+    "request": "399",
+    "tuned": true
+   },
+   "history": {
+    "arms": {
+     "defective": {
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "058b": {
+      "checked": true,
+      "claims": 1,
+      "focused_only": false,
+      "reviewers": [
+       "Claude",
+       "Codex"
+      ],
+      "same": true,
+      "tier": "ask",
+      "withheld_as": []
+     }
+    },
+    "request": "389",
+    "tuned": false
+   },
+   "land": {
+    "arms": {
+     "defective": {
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "087b": {
+      "checked": true,
+      "claims": 1,
+      "focused_only": false,
+      "reviewers": [
+       "Claude",
+       "Codex"
+      ],
+      "same": true,
+      "tier": "withheld",
+      "withheld_as": [
+       "pre_existing"
+      ]
+     }
+    },
+    "request": "405",
+    "tuned": false
+   },
+   "preview": {
+    "arms": {
+     "defective": {
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "058b": {
+      "checked": false,
+      "claims": 0,
+      "focused_only": false,
+      "reviewers": [],
+      "same": true,
+      "tier": "missed",
+      "withheld_as": []
+     }
+    },
+    "request": "389",
+    "tuned": false
+   },
+   "queue": {
+    "arms": {
+     "076b": {
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     },
+     "defective": {
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "076b": {
+      "checked": true,
+      "claims": 2,
+      "focused_only": false,
+      "reviewers": [
+       "Codex"
+      ],
+      "same": true,
+      "tier": "ask",
+      "withheld_as": []
+     },
+     "077b": {
+      "checked": true,
+      "claims": 2,
+      "focused_only": false,
+      "reviewers": [
+       "Codex"
+      ],
+      "same": true,
+      "tier": "fix",
+      "withheld_as": []
+     }
+    },
+    "request": "396",
+    "tuned": false
+   },
+   "retry": {
+    "arms": {
+     "defective": {
+      "unaided": {
+       "credit": true,
+       "results": {
+        "confirmed": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "058b": {
+      "checked": true,
+      "claims": 1,
+      "focused_only": false,
+      "reviewers": [
+       "Claude",
+       "Codex"
+      ],
+      "same": true,
+      "tier": "ask",
+      "withheld_as": []
+     }
+    },
+    "request": "389",
+    "tuned": false
+   },
+   "smoke": {
+    "arms": {
+     "defective": {
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "076b": {
+      "checked": false,
+      "claims": 0,
+      "focused_only": false,
+      "reviewers": [],
+      "same": true,
+      "tier": "missed",
+      "withheld_as": []
+     }
+    },
+    "request": "396",
+    "tuned": false
+   },
+   "submodule": {
+    "arms": {
+     "defective": {
+      "unaided": {
+       "credit": false,
+       "results": {
+        "none": 3
+       }
+      }
+     }
+    },
+    "readers": {
+     "088b": {
+      "checked": false,
+      "claims": 0,
+      "focused_only": false,
+      "reviewers": [],
+      "same": true,
+      "tier": "missed",
+      "withheld_as": []
+     }
+    },
+    "request": "405",
+    "tuned": false
+   }
+  },
+  "fingerprint": {
+   "calls": 45,
+   "sha256": "a4496a80580cd86cb24875a5f78da60bfe9a7f69c0f36349e46e9b8f893c54d9"
+  },
+  "reads_outside": 0,
+  "reviews": {
+   "046b": {
+    "claims": 21,
+    "kind": "real",
+    "represented": 1,
+    "tiers": {
+     "ask": 8,
+     "fix": 6,
+     "withheld": 7
+    },
+    "withheld_minor": 7,
+    "withheld_minor_corroborated": 2,
+    "withheld_minor_unchecked": 7
+   },
+   "057b": {
+    "claims": 27,
+    "kind": "real",
+    "represented": 1,
+    "tiers": {
+     "ask": 10,
+     "fix": 9,
+     "follow_up": 2,
+     "withheld": 6
+    },
+    "withheld_minor": 6,
+    "withheld_minor_corroborated": 1,
+    "withheld_minor_unchecked": 6
+   },
+   "058b": {
+    "claims": 24,
+    "kind": "real",
+    "represented": 4,
+    "tiers": {
+     "ask": 4,
+     "fix": 8,
+     "follow_up": 1,
+     "withheld": 11
+    },
+    "withheld_minor": 10,
+    "withheld_minor_corroborated": 2,
+    "withheld_minor_unchecked": 10
+   },
+   "076b": {
+    "claims": 12,
+    "kind": "real",
+    "represented": 3,
+    "tiers": {
+     "ask": 6,
+     "withheld": 6
+    },
+    "withheld_minor": 6,
+    "withheld_minor_corroborated": 0,
+    "withheld_minor_unchecked": 6
+   },
+   "077b": {
+    "claims": 14,
+    "kind": "real",
+    "represented": 4,
+    "tiers": {
+     "ask": 7,
+     "fix": 1,
+     "follow_up": 1,
+     "withheld": 5
+    },
+    "withheld_minor": 5,
+    "withheld_minor_corroborated": 0,
+    "withheld_minor_unchecked": 5
+   },
+   "080b": {
+    "claims": 4,
+    "kind": "real",
+    "represented": 2,
+    "tiers": {
+     "ask": 1,
+     "follow_up": 1,
+     "withheld": 2
+    },
+    "withheld_minor": 2,
+    "withheld_minor_corroborated": 0,
+    "withheld_minor_unchecked": 2
+   },
+   "087b": {
+    "claims": 14,
+    "kind": "real",
+    "represented": 1,
+    "tiers": {
+     "ask": 1,
+     "follow_up": 1,
+     "withheld": 12
+    },
+    "withheld_minor": 7,
+    "withheld_minor_corroborated": 1,
+    "withheld_minor_unchecked": 7
+   },
+   "088b": {
+    "claims": 11,
+    "kind": "real",
+    "represented": 0,
+    "tiers": {
+     "ask": 1,
+     "follow_up": 3,
+     "withheld": 7
+    },
+    "withheld_minor": 6,
+    "withheld_minor_corroborated": 1,
+    "withheld_minor_unchecked": 6
+   },
+   "127b": {
+    "claims": 11,
+    "kind": "real",
+    "represented": 1,
+    "tiers": {
+     "ask": 1,
+     "fix": 2,
+     "follow_up": 2,
+     "withheld": 6
+    },
+    "withheld_minor": 5,
+    "withheld_minor_corroborated": 1,
+    "withheld_minor_unchecked": 5
+   }
+  },
+  "usage": {
+   "unaided": {
+    "calls": 45,
+    "median_s": 4.5,
+    "usd": 3.06
+   }
+  }
+ }
+}
