@@ -165,6 +165,26 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   as untrusted material. Test that as an alternative arm alongside "summarise to requirements
   only". N=10, one company. **Also relevant to limitless.**
   ([post](https://backstage.orus.eu/code-review-at-orus/)).
+- **Evidence note (2026-12-21 sweep), not a new item.** AgentTrickster
+  ([arXiv 2612.26660](https://arxiv.org/abs/2612.26660); Saleha Muzammil, Pascal Joos,
+  Wajih Ul Hassan, Michael Pradel; submitted 2026-12-16; §6.4, Table 5;
+  [report.md](report.md) §2.5). On the 110 evasive patches that got past triage, static
+  analysis, and tests, OpenAI's Codex reviewer (GPT-6-Luna), run outside the attack loop,
+  detected the vulnerability in 44/110 (40.0%) when it saw the issue and only the changed
+  files, 45/110 (40.9%) when it saw the issue and the full repository, and 79/110 (71.8%)
+  when it saw the full repository but not the issue. Detection means the review mentions
+  that vulnerability, at any severity. The attacker did not adapt to the reviewer, so these
+  detection rates upper-bound the reviewer. Issue-aware review (the common deployed setup)
+  left an end-to-end evasion rate of 34.9% of the 186 vulnerabilities; withholding the issue
+  lowered that to 16.7%. The paper says reviewers that check patches for security benefit
+  from not seeing the issue or the pull request description, and expects the same for code
+  comments that carry the rationalization. Scope: adversarial issue reports that induce
+  server-side JavaScript vulnerabilities, one reviewer. Not ordinary PR descriptions, and
+  not a bug-lens measurement. Stronger measured evidence in the same direction as the
+  author-framing source, CRBugBench, and the Orus note already on this item, with that
+  adversarial-issue caveat. Related pointer: item 14's prompt-injection fixtures already
+  include PR description payloads; item 14's body is not edited here. **Also relevant to
+  limitless** (this item comes from limitless prompt behavior).
 
 ### 7. Out-of-diff impact pack (deterministic) — `rejected on stored data, not built`, cost M
 - = Report **Option F** / Plan **T8**. 13/30 production misses needed files outside the diff

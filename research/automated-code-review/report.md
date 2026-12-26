@@ -1375,6 +1375,25 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   lens (item 10) specifically. Evidence note on C2 and on item 10, not a new item. **Also
   relevant to limitless.**
 
+- *2026-12-21 sweep.* **AgentTrickster**, *Adaptive Issue Generation for Vulnerability
+  Induction Through Coding Agents* [arXiv 2612.26660](https://arxiv.org/abs/2612.26660)
+  (Saleha Muzammil, Pascal Joos, Wajih Ul Hassan, Michael Pradel; submitted 2026-12-16)
+  **[arXiv]**: adversarial issue reports that induce a coding agent to reintroduce a
+  server-side JavaScript vulnerability. On the 110 evasive patches that got past triage,
+  static analysis, and tests, OpenAI's Codex reviewer (GPT-6-Luna), run outside the attack
+  loop, detected the vulnerability in 44/110 (40.0%) when it saw the issue and only the
+  changed files, 45/110 (40.9%) when it saw the issue and the full repository, and 79/110
+  (71.8%) when it saw the full repository but not the issue (§6.4, Table 5). Detection
+  means the review mentions that vulnerability, at any severity. The attacker did not adapt
+  to the reviewer, so these detection rates upper-bound the reviewer. Issue-aware review,
+  the common deployed setup, left an end-to-end evasion rate of 34.9% of the 186
+  vulnerabilities; withholding the issue lowered that to 16.7%. The paper says reviewers
+  that check patches for security benefit from not seeing the issue or the pull request
+  description, and expects the same for code comments that carry the rationalization.
+  Evidence note on item 6 (hide author self-assessment), not a new item. Scope: adversarial
+  issue reports, one reviewer. Not ordinary PR descriptions, and not a bug-lens
+  measurement. **Also relevant to limitless.**
+
 - *2026-11-25 sweep.* **Operational security ground truth**, *Evaluating LLM Security Review
   Agents with Operationally Sourced Ground Truth*
   [arXiv 2611.31606](https://arxiv.org/abs/2611.31606) (Khurana & Liman-Tinguiri; Airbnb)
