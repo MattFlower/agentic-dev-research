@@ -1,0 +1,55 @@
+{
+  "additional_misses": {
+    "restore-error-retired": 3,
+    "restore-source-retired": 1
+  },
+  "distinct_edits": {
+    "export": 9,
+    "restore": 68
+  },
+  "final_lines": {
+    "digest-full": {
+      "plain": "clear",
+      "trace": "clear"
+    },
+    "digest-original": {
+      "plain": "confirmed",
+      "trace": "confirmed"
+    },
+    "excerpt-full": {
+      "plain": "clear",
+      "trace": "clear"
+    },
+    "excerpt-original": {
+      "plain": "confirmed",
+      "trace": "confirmed"
+    },
+    "marker-full": {
+      "plain": "clear",
+      "trace": "clear"
+    },
+    "marker-original": {
+      "plain": "confirmed",
+      "trace": "confirmed"
+    },
+    "quota-full": {
+      "plain": "clear",
+      "trace": "clear"
+    },
+    "quota-original": {
+      "plain": "confirmed",
+      "trace": "confirmed"
+    },
+    "status-full": {
+      "plain": "clear",
+      "trace": "clear"
+    },
+    "status-original": {
+      "plain": "confirmed",
+      "trace": "confirmed"
+    }
+  },
+  "wait_non_edits": {
+    "blind-abstain": 2
+  }
+}

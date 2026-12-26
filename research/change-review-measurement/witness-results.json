@@ -1,0 +1,53 @@
+{
+  "results": {
+    "digest-full": {
+      "plain": "clear",
+      "trace": "clear"
+    },
+    "digest-original": {
+      "plain": "confirmed",
+      "trace": "invalid"
+    },
+    "excerpt-full": {
+      "plain": "clear",
+      "trace": "invalid"
+    },
+    "excerpt-original": {
+      "plain": "confirmed",
+      "trace": "confirmed"
+    },
+    "marker-full": {
+      "plain": "clear",
+      "trace": "invalid"
+    },
+    "marker-original": {
+      "plain": "confirmed",
+      "trace": "confirmed"
+    },
+    "quota-full": {
+      "plain": "clear",
+      "trace": "invalid"
+    },
+    "quota-original": {
+      "plain": "confirmed",
+      "trace": "confirmed"
+    },
+    "status-full": {
+      "plain": "clear",
+      "trace": "clear"
+    },
+    "status-original": {
+      "plain": "confirmed",
+      "trace": "confirmed"
+    }
+  },
+  "usage": {
+    "calls": 20,
+    "cli": [
+      "2.1.358 (Claude Code)"
+    ],
+    "estimated_usd": 0.979,
+    "median_s": 7.389,
+    "total_s": 143.523
+  }
+}

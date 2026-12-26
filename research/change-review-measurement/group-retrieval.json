@@ -1,0 +1,13 @@
+{
+  "eligible": 10,
+  "pairs": {
+    "no_file": 6,
+    "no_group": 1,
+    "selected": 3
+  },
+  "reproduced_group": true,
+  "requests": {
+    "any": 2,
+    "none": 3
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "export": {
+      "literal": {
+        "failing_checks": 1,
+        "file": 1,
+        "names": 1,
+        "tests_in_file": 11,
+        "top_file": true
+      },
+      "with_templates": {
+        "failing_checks": 1,
+        "file": 1,
+        "names": 1,
+        "tests_in_file": 11,
+        "top_file": true
+      }
+    },
+    "restore": {
+      "literal": {
+        "failing_checks": 18,
+        "file": 1,
+        "names": 0,
+        "tests_in_file": 7,
+        "top_file": true
+      },
+      "with_templates": {
+        "failing_checks": 18,
+        "file": 18,
+        "names": 10,
+        "tests_in_file": 9,
+        "top_file": true
+      }
+    },
+    "scheduling": {
+      "literal": {
+        "failing_checks": 2,
+        "file": 0,
+        "names": 0,
+        "tests_in_file": 118,
+        "top_file": true
+      },
+      "with_templates": {
+        "failing_checks": 2,
+        "file": 2,
+        "names": 0,
+        "tests_in_file": 151,
+        "top_file": true
+      }
+    }
+  },
+  "nominations": {
+    "any": 10,
+    "changed": 10,
+    "direct_import": 7,
+    "eligible": 10,
+    "unchanged": 9
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "repair": {
+    "count": 24,
+    "digest": "4bfb4f6f868869659c2719ad01251b026e1a91211cc8d1bfdd2921e595b1c161"
+  },
+  "verify": {
+    "count": 120,
+    "digest": "6fb9325fab4a5f4f6215e00a603748112e882140cfdf07af77c8c751aab55ae5"
+  }
+}

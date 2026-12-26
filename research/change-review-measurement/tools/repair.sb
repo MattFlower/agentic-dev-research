@@ -1,0 +1,7 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny file-write*)
+(allow file-write* (subpath (param "TEMP")) (literal "/dev/null"))
+(deny file-read-data (subpath "/Users") (subpath "/private/tmp") (subpath "/private/var/folders"))
+(allow file-read-data (subpath (param "CASE")) (subpath (param "TEMP")) (literal (param "RUNTIME")))

@@ -1,0 +1,165 @@
+{
+  "reports": {
+    "loaded": 291,
+    "quote": {
+      "nonempty": 782,
+      "baseline": 754,
+      "candidate": 754,
+      "multiple": 14,
+      "shortAlongsideLong": 0,
+      "baselineVsSaved": 0,
+      "olderVerified": 62,
+      "olderChanged": 0
+    },
+    "passage": {
+      "nonempty": 356,
+      "baseline": 349,
+      "candidate": 349,
+      "multiple": 9,
+      "shortAlongsideLong": 0,
+      "baselineVsSaved": 0
+    }
+  },
+  "stages": {
+    "quote": {
+      "nonempty": 519,
+      "baseline": 503,
+      "candidate": 503,
+      "multiple": 5,
+      "shortAlongsideLong": 1,
+      "olderVerified": 38,
+      "olderChanged": 0
+    },
+    "passage": {
+      "nonempty": 367,
+      "baseline": 356,
+      "candidate": 356,
+      "multiple": 7,
+      "shortAlongsideLong": 0
+    }
+  },
+  "batches": {
+    "check": {
+      "reports": 102,
+      "batches": 234,
+      "failed": 0,
+      "unanswered": 0,
+      "asked": 1482,
+      "expected": 1482,
+      "empty": 0,
+      "ordered": 102,
+      "duplicates": 0,
+      "placementDrift": 0,
+      "missing": 0,
+      "extra": 0,
+      "wrongKeyCaught": 0,
+      "sharedOmissionCaught": 0
+    },
+    "harm": {
+      "reports": 102,
+      "batches": 102,
+      "failed": 0,
+      "unanswered": 0,
+      "asked": 420,
+      "expected": 480,
+      "empty": 0,
+      "ordered": 12,
+      "duplicates": 0,
+      "placementDrift": 0,
+      "missing": 270,
+      "extra": 210,
+      "missing ask/change/open": 270,
+      "extra withheld/before/one": 210
+    },
+    "reading": {
+      "reports": 102,
+      "batches": 150,
+      "failed": 0,
+      "unanswered": 0,
+      "asked": 966,
+      "expected": 966,
+      "empty": 18,
+      "ordered": 102,
+      "duplicates": 0,
+      "placementDrift": 0,
+      "missing": 0,
+      "extra": 0,
+      "wrongKeyCaught": 0,
+      "sharedOmissionCaught": 0
+    }
+  },
+  "harmOverlap": {
+    "harm-haiku-high": {
+      "shared": {
+        "total": 35,
+        "serious": 14,
+        "sameAsFirstOpusXhigh": 32
+      },
+      "historicalOnly": {
+        "total": 35,
+        "serious": 18,
+        "sameAsFirstOpusXhigh": 30
+      }
+    },
+    "harm-opus-high": {
+      "shared": {
+        "total": 35,
+        "serious": 13,
+        "sameAsFirstOpusXhigh": 33
+      },
+      "historicalOnly": {
+        "total": 35,
+        "serious": 20,
+        "sameAsFirstOpusXhigh": 34
+      }
+    },
+    "harm-opus-medium": {
+      "shared": {
+        "total": 35,
+        "serious": 14,
+        "sameAsFirstOpusXhigh": 32
+      },
+      "historicalOnly": {
+        "total": 35,
+        "serious": 21,
+        "sameAsFirstOpusXhigh": 33
+      }
+    },
+    "harm-opus-xhigh-1": {
+      "shared": {
+        "total": 35,
+        "serious": 11,
+        "sameAsFirstOpusXhigh": 35
+      },
+      "historicalOnly": {
+        "total": 35,
+        "serious": 19,
+        "sameAsFirstOpusXhigh": 35
+      }
+    },
+    "harm-opus-xhigh-2": {
+      "shared": {
+        "total": 35,
+        "serious": 9,
+        "sameAsFirstOpusXhigh": 31
+      },
+      "historicalOnly": {
+        "total": 35,
+        "serious": 17,
+        "sameAsFirstOpusXhigh": 33
+      }
+    },
+    "harm-sonnet-high": {
+      "shared": {
+        "total": 35,
+        "serious": 13,
+        "sameAsFirstOpusXhigh": 33
+      },
+      "historicalOnly": {
+        "total": 35,
+        "serious": 19,
+        "sameAsFirstOpusXhigh": 33
+      }
+    }
+  }
+}

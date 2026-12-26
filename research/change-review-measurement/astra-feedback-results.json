@@ -1,0 +1,582 @@
+{
+  "discovery": {
+    "results": {
+      "digest-full": {
+        "plain": "clear",
+        "trace": "clear"
+      },
+      "digest-original": {
+        "plain": "confirmed",
+        "trace": "confirmed"
+      },
+      "excerpt-full": {
+        "plain": "clear",
+        "trace": "clear"
+      },
+      "excerpt-original": {
+        "plain": "confirmed",
+        "trace": "confirmed"
+      },
+      "marker-full": {
+        "plain": "unknown",
+        "trace": "unknown"
+      },
+      "marker-original": {
+        "plain": "confirmed",
+        "trace": "confirmed"
+      },
+      "quota-full": {
+        "plain": "clear",
+        "trace": "clear"
+      },
+      "quota-original": {
+        "plain": "confirmed",
+        "trace": "confirmed"
+      },
+      "status-full": {
+        "plain": "clear",
+        "trace": "clear"
+      },
+      "status-original": {
+        "plain": "confirmed",
+        "trace": "confirmed"
+      }
+    },
+    "usage": {
+      "calls": 20,
+      "cli": [
+        "OpenAI Codex v0.159.2"
+      ],
+      "median_s": 4.67,
+      "total_s": 96.934
+    }
+  },
+  "export": {
+    "arms": {
+      "blind": {
+        "attempts": 3,
+        "complete": 0,
+        "existing": 0,
+        "extended": 0,
+        "guards": 0,
+        "primary": 1,
+        "status": {
+          "abstain": 2,
+          "tested": 1
+        },
+        "variants": 1
+      },
+      "error": {
+        "attempts": 3,
+        "complete": 0,
+        "existing": 0,
+        "extended": 0,
+        "guards": 1,
+        "primary": 1,
+        "status": {
+          "abstain": 2,
+          "tested": 1
+        },
+        "variants": 1
+      },
+      "source": {
+        "attempts": 3,
+        "complete": 0,
+        "existing": 0,
+        "extended": 0,
+        "guards": 0,
+        "primary": 1,
+        "status": {
+          "abstain": 2,
+          "tested": 1
+        },
+        "variants": 1
+      }
+    },
+    "paired": {
+      "blind_error": {
+        "both": 0,
+        "first": 0,
+        "neither": 3,
+        "second": 0
+      },
+      "blind_source": {
+        "both": 0,
+        "first": 0,
+        "neither": 3,
+        "second": 0
+      },
+      "error_source": {
+        "both": 0,
+        "first": 0,
+        "neither": 3,
+        "second": 0
+      }
+    },
+    "results": {
+      "export01": {
+        "blind": {
+          "complete": false,
+          "existing": false,
+          "extended": false,
+          "guards": false,
+          "missed": [
+            "cache",
+            "effort",
+            "overridden",
+            "price"
+          ],
+          "primary": true,
+          "status": "tested",
+          "variant": 1
+        },
+        "error": {
+          "complete": false,
+          "existing": false,
+          "extended": false,
+          "guards": true,
+          "missed": [],
+          "primary": true,
+          "status": "tested",
+          "variant": 2
+        },
+        "source": {
+          "complete": false,
+          "existing": false,
+          "extended": false,
+          "guards": false,
+          "missed": [
+            "cache",
+            "effort",
+            "overridden",
+            "price"
+          ],
+          "primary": true,
+          "status": "tested",
+          "variant": 1
+        }
+      },
+      "export02": {
+        "blind": {
+          "status": "abstain"
+        },
+        "error": {
+          "status": "abstain"
+        },
+        "source": {
+          "status": "abstain"
+        }
+      },
+      "export03": {
+        "blind": {
+          "status": "abstain"
+        },
+        "error": {
+          "status": "abstain"
+        },
+        "source": {
+          "status": "abstain"
+        }
+      }
+    }
+  },
+  "restore": {
+    "arms": {
+      "blind": {
+        "attempts": 3,
+        "complete": 0,
+        "existing": 0,
+        "extended": 0,
+        "guards": 3,
+        "primary": 3,
+        "status": {
+          "tested": 3
+        },
+        "variants": 3
+      },
+      "error": {
+        "attempts": 3,
+        "complete": 0,
+        "existing": 0,
+        "extended": 0,
+        "guards": 3,
+        "primary": 3,
+        "status": {
+          "tested": 3
+        },
+        "variants": 3
+      },
+      "source": {
+        "attempts": 3,
+        "complete": 3,
+        "existing": 3,
+        "extended": 3,
+        "guards": 3,
+        "primary": 3,
+        "status": {
+          "tested": 3
+        },
+        "variants": 3
+      }
+    },
+    "paired": {
+      "blind_error": {
+        "both": 0,
+        "first": 0,
+        "neither": 3,
+        "second": 0
+      },
+      "blind_source": {
+        "both": 0,
+        "first": 0,
+        "neither": 0,
+        "second": 3
+      },
+      "error_source": {
+        "both": 0,
+        "first": 0,
+        "neither": 0,
+        "second": 3
+      }
+    },
+    "results": {
+      "restore01": {
+        "blind": {
+          "complete": false,
+          "existing": false,
+          "extended": false,
+          "guards": true,
+          "missed": [
+            "retired"
+          ],
+          "primary": true,
+          "status": "tested",
+          "variant": 2
+        },
+        "error": {
+          "complete": false,
+          "existing": false,
+          "extended": false,
+          "guards": true,
+          "missed": [
+            "retired"
+          ],
+          "primary": true,
+          "status": "tested",
+          "variant": 6
+        },
+        "source": {
+          "complete": true,
+          "existing": true,
+          "extended": true,
+          "guards": true,
+          "missed": [],
+          "primary": true,
+          "status": "tested",
+          "variant": 1
+        }
+      },
+      "restore02": {
+        "blind": {
+          "complete": false,
+          "existing": false,
+          "extended": false,
+          "guards": true,
+          "missed": [
+            "retired"
+          ],
+          "primary": true,
+          "status": "tested",
+          "variant": 7
+        },
+        "error": {
+          "complete": false,
+          "existing": false,
+          "extended": false,
+          "guards": true,
+          "missed": [
+            "retired"
+          ],
+          "primary": true,
+          "status": "tested",
+          "variant": 9
+        },
+        "source": {
+          "complete": true,
+          "existing": true,
+          "extended": true,
+          "guards": true,
+          "missed": [],
+          "primary": true,
+          "status": "tested",
+          "variant": 3
+        }
+      },
+      "restore03": {
+        "blind": {
+          "complete": false,
+          "existing": false,
+          "extended": false,
+          "guards": true,
+          "missed": [
+            "retired"
+          ],
+          "primary": true,
+          "status": "tested",
+          "variant": 5
+        },
+        "error": {
+          "complete": false,
+          "existing": false,
+          "extended": false,
+          "guards": true,
+          "missed": [
+            "retired"
+          ],
+          "primary": true,
+          "status": "tested",
+          "variant": 4
+        },
+        "source": {
+          "complete": true,
+          "existing": true,
+          "extended": true,
+          "guards": true,
+          "missed": [],
+          "primary": true,
+          "status": "tested",
+          "variant": 8
+        }
+      }
+    }
+  },
+  "total": {
+    "calls": 47,
+    "cli": [
+      "OpenAI Codex v0.159.2"
+    ],
+    "median_s": 6.372,
+    "total_s": 455.78
+  },
+  "wait": {
+    "arms": {
+      "blind": {
+        "attempts": 3,
+        "complete": 2,
+        "existing": 2,
+        "extended": 2,
+        "guards": 2,
+        "primary": 3,
+        "status": {
+          "tested": 3
+        },
+        "variants": 3
+      },
+      "error": {
+        "attempts": 3,
+        "complete": 3,
+        "existing": 3,
+        "extended": 3,
+        "guards": 3,
+        "primary": 3,
+        "status": {
+          "tested": 3
+        },
+        "variants": 3
+      },
+      "source": {
+        "attempts": 3,
+        "complete": 3,
+        "existing": 3,
+        "extended": 3,
+        "guards": 3,
+        "primary": 3,
+        "status": {
+          "tested": 3
+        },
+        "variants": 3
+      }
+    },
+    "paired": {
+      "blind_error": {
+        "both": 2,
+        "first": 0,
+        "neither": 0,
+        "second": 1
+      },
+      "blind_source": {
+        "both": 2,
+        "first": 0,
+        "neither": 0,
+        "second": 1
+      },
+      "error_source": {
+        "both": 3,
+        "first": 0,
+        "neither": 0,
+        "second": 0
+      }
+    },
+    "results": {
+      "wait1": {
+        "blind": {
+          "admitted": true,
+          "changed": true,
+          "complete": true,
+          "existing": true,
+          "existing_failures": 0,
+          "extended": true,
+          "guards": true,
+          "inactive": true,
+          "preference": true,
+          "primary": true,
+          "sequence": true,
+          "spent": true,
+          "status": "tested",
+          "variant": 2
+        },
+        "error": {
+          "admitted": true,
+          "changed": true,
+          "complete": true,
+          "existing": true,
+          "existing_failures": 0,
+          "extended": true,
+          "guards": true,
+          "inactive": true,
+          "preference": true,
+          "primary": true,
+          "sequence": true,
+          "spent": true,
+          "status": "tested",
+          "variant": 4
+        },
+        "source": {
+          "admitted": true,
+          "changed": true,
+          "complete": true,
+          "existing": true,
+          "existing_failures": 0,
+          "extended": true,
+          "guards": true,
+          "inactive": true,
+          "preference": true,
+          "primary": true,
+          "sequence": true,
+          "spent": true,
+          "status": "tested",
+          "variant": 6
+        }
+      },
+      "wait2": {
+        "blind": {
+          "admitted": true,
+          "changed": true,
+          "complete": true,
+          "existing": true,
+          "existing_failures": 0,
+          "extended": true,
+          "guards": true,
+          "inactive": true,
+          "preference": true,
+          "primary": true,
+          "sequence": true,
+          "spent": true,
+          "status": "tested",
+          "variant": 1
+        },
+        "error": {
+          "admitted": true,
+          "changed": true,
+          "complete": true,
+          "existing": true,
+          "existing_failures": 0,
+          "extended": true,
+          "guards": true,
+          "inactive": true,
+          "preference": true,
+          "primary": true,
+          "sequence": true,
+          "spent": true,
+          "status": "tested",
+          "variant": 8
+        },
+        "source": {
+          "admitted": true,
+          "changed": true,
+          "complete": true,
+          "existing": true,
+          "existing_failures": 0,
+          "extended": true,
+          "guards": true,
+          "inactive": true,
+          "preference": true,
+          "primary": true,
+          "sequence": true,
+          "spent": true,
+          "status": "tested",
+          "variant": 5
+        }
+      },
+      "wait3": {
+        "blind": {
+          "admitted": true,
+          "changed": true,
+          "complete": false,
+          "existing": false,
+          "existing_failures": 1,
+          "extended": false,
+          "guards": false,
+          "inactive": true,
+          "preference": false,
+          "primary": true,
+          "sequence": true,
+          "spent": true,
+          "status": "tested",
+          "variant": 3
+        },
+        "error": {
+          "admitted": true,
+          "changed": true,
+          "complete": true,
+          "existing": true,
+          "existing_failures": 0,
+          "extended": true,
+          "guards": true,
+          "inactive": true,
+          "preference": true,
+          "primary": true,
+          "sequence": true,
+          "spent": true,
+          "status": "tested",
+          "variant": 7
+        },
+        "source": {
+          "admitted": true,
+          "changed": true,
+          "complete": true,
+          "existing": true,
+          "existing_failures": 0,
+          "extended": true,
+          "guards": true,
+          "inactive": true,
+          "preference": true,
+          "primary": true,
+          "sequence": true,
+          "spent": true,
+          "status": "tested",
+          "variant": 9
+        }
+      }
+    },
+    "tests": 39,
+    "total": {
+      "calls": 9,
+      "cli": [
+        "OpenAI Codex v0.159.2"
+      ],
+      "median_s": 18.331,
+      "total_s": 184.012
+    }
+  }
+}

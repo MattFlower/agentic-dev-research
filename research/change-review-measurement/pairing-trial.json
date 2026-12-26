@@ -1,0 +1,6401 @@
+{
+  "judge_usd": 4.9575,
+  "reports": [
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F9",
+            "F9"
+          ]
+        ],
+        "seconds": 3.004,
+        "usd": 0.0885898
+      },
+      "case": "review-044",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P3",
+          "linked": true,
+          "mirrored": true,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F9",
+            "F9"
+          ]
+        ],
+        "seconds": 5.712,
+        "usd": 0.0965498
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F7",
+          "general": "F2",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F5",
+          "general": "F4",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F6",
+          "general": "F22",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F2",
+        "F3",
+        "F9"
+      ]
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F16",
+            "F16"
+          ],
+          [
+            "F17",
+            "F17"
+          ],
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F36",
+            "F36"
+          ],
+          [
+            "F37",
+            "F37"
+          ],
+          [
+            "F38",
+            "F38"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 4.689,
+        "usd": 0.13453020000000002
+      },
+      "case": "review-053",
+      "controls": [
+        {
+          "group": "near",
+          "key": "P12",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F16",
+            "F16"
+          ],
+          [
+            "F17",
+            "F17"
+          ],
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F36",
+            "F36"
+          ],
+          [
+            "F37",
+            "F37"
+          ],
+          [
+            "F38",
+            "F38"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 7.484,
+        "usd": 0.1525338
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F32",
+          "general": "F39",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F34",
+          "general": "F42",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F33",
+          "general": "F36",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F16",
+        "F17",
+        "F19",
+        "F2",
+        "F3",
+        "F36",
+        "F37",
+        "F38",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F21",
+            "F21"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F7",
+            "F7"
+          ]
+        ],
+        "seconds": 3.013,
+        "usd": 0.0853458
+      },
+      "case": "review-057",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P1",
+          "linked": true,
+          "mirrored": true,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F21",
+            "F21"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F7",
+            "F7"
+          ]
+        ],
+        "seconds": 5.337,
+        "usd": 0.0840902
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "claude": "partial",
+          "codex": "partial",
+          "focused": "F3",
+          "general": "F28",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "partial"
+        },
+        {
+          "both_checked": true,
+          "focused": "F8",
+          "general": "F7",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F2",
+        "F21",
+        "F3",
+        "F7"
+      ]
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F22",
+            "F22"
+          ],
+          [
+            "F27",
+            "F27"
+          ],
+          [
+            "F29",
+            "F29"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F30",
+            "F30"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 4.619,
+        "usd": 0.1192262
+      },
+      "case": "review-070",
+      "controls": [
+        {
+          "group": "near",
+          "key": "P3",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "exact",
+          "key": "P12",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F22",
+            "F22"
+          ],
+          [
+            "F27",
+            "F27"
+          ],
+          [
+            "F29",
+            "F29"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F30",
+            "F30"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 8.274,
+        "usd": 0.1295782
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F20",
+          "general": "F18",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F21",
+          "general": "F34",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F2",
+        "F22",
+        "F27",
+        "F29",
+        "F3",
+        "F30",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F16",
+            "F16"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F21",
+            "F21"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F31",
+            "F31"
+          ],
+          [
+            "F32",
+            "F32"
+          ],
+          [
+            "F33",
+            "F33"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 4.711,
+        "usd": 0.12828219999999999
+      },
+      "case": "review-073",
+      "controls": [
+        {
+          "group": "near",
+          "key": "P1",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "exact",
+          "key": "P4",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "near",
+          "key": "P12",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F16",
+            "F16"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F21",
+            "F21"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F31",
+            "F31"
+          ],
+          [
+            "F32",
+            "F32"
+          ],
+          [
+            "F33",
+            "F33"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 10.44,
+        "usd": 0.1433782
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F30",
+          "general": "F16",
+          "tiers": [
+            "ask",
+            "follow_up"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F20",
+          "general": "F40",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F16",
+        "F2",
+        "F21",
+        "F3",
+        "F31",
+        "F32",
+        "F33",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F13",
+            "F13"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 3.493,
+        "usd": 0.0775942
+      },
+      "case": "review-093",
+      "controls": [
+        {
+          "group": "exact",
+          "key": "P4",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "exact",
+          "key": "P5",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "disputed"
+        },
+        {
+          "group": "near",
+          "key": "P6",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "near",
+          "key": "P13",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "disputed"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F13",
+            "F13"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 7.342,
+        "usd": 0.0888342
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F20",
+          "general": "F13",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "partial",
+          "focused": "F5",
+          "general": "F4",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "disputed"
+        },
+        {
+          "both_checked": true,
+          "claude": "invalid",
+          "codex": "same",
+          "focused": "F9",
+          "general": "F7",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "disputed"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F12",
+        "F13",
+        "F2",
+        "F3"
+      ]
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F20",
+            "F20"
+          ],
+          [
+            "F21",
+            "F21"
+          ],
+          [
+            "F22",
+            "F22"
+          ],
+          [
+            "F8",
+            "F8"
+          ]
+        ],
+        "seconds": 3.658,
+        "usd": 0.0997942
+      },
+      "case": "review-106",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P4",
+          "linked": true,
+          "mirrored": true,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F20",
+            "F20"
+          ],
+          [
+            "F21",
+            "F21"
+          ],
+          [
+            "F22",
+            "F22"
+          ],
+          [
+            "F8",
+            "F8"
+          ]
+        ],
+        "seconds": 5.584,
+        "usd": 0.1079902
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F11",
+          "general": "F8",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F7",
+          "general": "F22",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F17",
+          "general": "F10",
+          "tiers": [
+            "ask",
+            "follow_up"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F6",
+          "general": "F25",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F12",
+        "F2",
+        "F20",
+        "F21",
+        "F22",
+        "F8"
+      ]
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ]
+        ],
+        "seconds": 1.899,
+        "usd": 0.0260622
+      },
+      "case": "review-128",
+      "controls": [
+        {
+          "group": "exact",
+          "key": "P2",
+          "linked": true,
+          "mirrored": true,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F3",
+            "F1"
+          ]
+        ],
+        "seconds": 1.685,
+        "usd": 0.0270702
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F3",
+          "general": "F1",
+          "tiers": [
+            "fix",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1"
+      ]
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ]
+        ],
+        "seconds": 2.604,
+        "usd": 0.0635142
+      },
+      "case": "review-044",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P1",
+          "linked": true,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "partial"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ]
+        ],
+        "seconds": 3.91,
+        "usd": 0.0687982
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F12",
+          "general": "F9",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F6",
+          "general": "F18",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F5",
+          "general": "F2",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "partial"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F7",
+          "general": "F19",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ]
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F21",
+            "F21"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F30",
+            "F30"
+          ],
+          [
+            "F31",
+            "F31"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ],
+          [
+            "F6",
+            "F6"
+          ]
+        ],
+        "seconds": 3.815,
+        "usd": 0.1165262
+      },
+      "case": "review-053",
+      "controls": [
+        {
+          "group": "near",
+          "key": "P7",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F21",
+            "F21"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F30",
+            "F30"
+          ],
+          [
+            "F31",
+            "F31"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ],
+          [
+            "F6",
+            "F6"
+          ]
+        ],
+        "seconds": 10.185,
+        "usd": 0.13111420000000001
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "partial",
+          "focused": "F13",
+          "general": "F30",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "disputed"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F14",
+          "general": "F34",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F16",
+          "general": "F37",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F19",
+        "F2",
+        "F21",
+        "F3",
+        "F30",
+        "F31",
+        "F4",
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F13",
+            "F13"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F23",
+            "F23"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ]
+        ],
+        "seconds": 3.427,
+        "usd": 0.08673020000000001
+      },
+      "case": "review-070",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P13",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "near",
+          "key": "P16",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F13",
+            "F13"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F23",
+            "F23"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ]
+        ],
+        "seconds": 6.494,
+        "usd": 0.0966302
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F9",
+          "general": "F1",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "invalid",
+          "focused": "F18",
+          "general": "F13",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "disputed"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F11",
+          "general": "F2",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F10",
+          "general": "F7",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F20",
+          "general": "F19",
+          "tiers": [
+            "follow_up",
+            "follow_up"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F27",
+          "general": "F33",
+          "tiers": [
+            "withheld",
+            "withheld"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F12",
+        "F13",
+        "F2",
+        "F23",
+        "F3",
+        "F4"
+      ]
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F18",
+            "F18"
+          ],
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F20",
+            "F20"
+          ],
+          [
+            "F27",
+            "F27"
+          ],
+          [
+            "F28",
+            "F28"
+          ],
+          [
+            "F29",
+            "F29"
+          ]
+        ],
+        "seconds": 4.835,
+        "usd": 0.0959942
+      },
+      "case": "review-073",
+      "controls": [
+        {
+          "group": "exact",
+          "key": "P3",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "partial"
+        },
+        {
+          "group": "near",
+          "key": "P9",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "exact",
+          "key": "P11",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F18",
+            "F18"
+          ],
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F20",
+            "F20"
+          ],
+          [
+            "F27",
+            "F27"
+          ],
+          [
+            "F28",
+            "F28"
+          ],
+          [
+            "F29",
+            "F29"
+          ]
+        ],
+        "seconds": 7.177,
+        "usd": 0.1039662
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F26",
+          "general": "F2",
+          "tiers": [
+            "fix",
+            "follow_up"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F14",
+          "general": "F7",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F11",
+          "general": "F4",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F18",
+        "F19",
+        "F2",
+        "F20",
+        "F27",
+        "F28",
+        "F29"
+      ]
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F11",
+            "F11"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F9",
+            "F9"
+          ]
+        ],
+        "seconds": 2.477,
+        "usd": 0.0582622
+      },
+      "case": "review-078",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P3",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F11",
+            "F11"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F9",
+            "F9"
+          ]
+        ],
+        "seconds": 4.599,
+        "usd": 0.0656422
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F5",
+          "general": "F3",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F6",
+          "general": "F17",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F10",
+        "F11",
+        "F2",
+        "F9"
+      ]
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ]
+        ],
+        "seconds": 2.297,
+        "usd": 0.0632662
+      },
+      "case": "review-093",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P7",
+          "linked": true,
+          "mirrored": false,
+          "reverse": false,
+          "terra": true,
+          "verdict": "disputed"
+        },
+        {
+          "group": "exact",
+          "key": "P16",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "near",
+          "key": "P19",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "disputed"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ]
+        ],
+        "seconds": 5.186,
+        "usd": 0.0722982
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F13",
+          "general": "F9",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F7",
+          "general": "F5",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "disputed"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F4",
+          "general": "F3",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 2.523,
+        "usd": 0.0586942
+      },
+      "case": "review-044",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P2",
+          "linked": true,
+          "mirrored": true,
+          "reverse": true,
+          "terra": false,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 4.351,
+        "usd": 0.0644542
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F8",
+          "general": "F3",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F6",
+          "general": "F19",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F7",
+          "general": "F20",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F20",
+            "F20"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 1.798,
+        "usd": 0.0931102
+      },
+      "case": "review-053",
+      "controls": [
+        {
+          "group": "near",
+          "key": "P6",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "exact",
+          "key": "P10",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "disputed"
+        },
+        {
+          "group": "same_tier",
+          "key": "P14",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "exact",
+          "key": "P18",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F20",
+            "F20"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 9.111,
+        "usd": 0.1116182
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F12",
+          "general": "F7",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F28",
+          "general": "F32",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F19",
+        "F2",
+        "F20",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 2.199,
+        "usd": 0.0718342
+      },
+      "case": "review-070",
+      "controls": [
+        {
+          "group": "exact",
+          "key": "P1",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "exact",
+          "key": "P6",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 8.115,
+        "usd": 0.08781420000000001
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F14",
+          "general": "F9",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F16",
+          "general": "F3",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F24",
+          "general": "F33",
+          "tiers": [
+            "withheld",
+            "follow_up"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F22",
+          "general": "F31",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F2",
+          "general": "F6",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F17",
+          "general": "F15",
+          "tiers": [
+            "fix",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F16",
+            "F16"
+          ],
+          [
+            "F22",
+            "F22"
+          ],
+          [
+            "F23",
+            "F23"
+          ]
+        ],
+        "seconds": 2.538,
+        "usd": 0.0738542
+      },
+      "case": "review-073",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P6",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F16",
+            "F16"
+          ],
+          [
+            "F22",
+            "F22"
+          ],
+          [
+            "F23",
+            "F23"
+          ]
+        ],
+        "seconds": 7.099,
+        "usd": 0.08569020000000001
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F20",
+          "general": "F15",
+          "tiers": [
+            "ask",
+            "follow_up"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F9",
+          "general": "F6",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F16",
+        "F22",
+        "F23"
+      ]
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F4",
+            "F4"
+          ]
+        ],
+        "seconds": 2.186,
+        "usd": 0.0494982
+      },
+      "case": "review-078",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P1",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F4",
+            "F4"
+          ]
+        ],
+        "seconds": 4.468,
+        "usd": 0.0562582
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F8",
+          "general": "F12",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F7",
+          "general": "F5",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F1",
+          "general": "F10",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F10",
+        "F4"
+      ]
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ]
+        ],
+        "seconds": 4.178,
+        "usd": 0.0613582
+      },
+      "case": "review-093",
+      "controls": [
+        {
+          "group": "near",
+          "key": "P1",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ]
+        ],
+        "seconds": 6.866,
+        "usd": 0.0692742
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F16",
+          "general": "F11",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F2",
+          "general": "F18",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F3",
+          "general": "F1",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "invalid",
+          "codex": "same",
+          "focused": "F5",
+          "general": "F4",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "disputed"
+        }
+      ],
+      "shared": [
+        "F1"
+      ]
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F16",
+            "F16"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F9",
+            "F9"
+          ]
+        ],
+        "seconds": 2.052,
+        "usd": 0.0620342
+      },
+      "case": "review-103",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P1",
+          "linked": true,
+          "mirrored": true,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F16",
+            "F16"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F9",
+            "F9"
+          ]
+        ],
+        "seconds": 5.26,
+        "usd": 0.0705902
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F6",
+          "general": "F3",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F12",
+          "general": "F10",
+          "tiers": [
+            "follow_up",
+            "follow_up"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F16",
+        "F3",
+        "F9"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F7",
+            "F7"
+          ]
+        ],
+        "seconds": 1.541,
+        "usd": 0.0322622
+      },
+      "case": "review-050",
+      "controls": [
+        {
+          "group": "exact",
+          "key": "P1",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F7",
+            "F7"
+          ]
+        ],
+        "seconds": 3.011,
+        "usd": 0.0380582
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F4",
+          "general": "F11",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F2",
+          "general": "F10",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F7"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F18",
+            "F18"
+          ],
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F20",
+            "F20"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ],
+          [
+            "F6",
+            "F6"
+          ]
+        ],
+        "seconds": 3.126,
+        "usd": 0.0995342
+      },
+      "case": "review-053",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P1",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "same_tier",
+          "key": "P2",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "partial"
+        },
+        {
+          "group": "same_tier",
+          "key": "P4",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "near",
+          "key": "P15",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F18",
+            "F18"
+          ],
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F20",
+            "F20"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ],
+          [
+            "F6",
+            "F6"
+          ]
+        ],
+        "seconds": 6.835,
+        "usd": 0.1110622
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F31",
+          "general": "F36",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F30",
+          "general": "F23",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F32",
+          "general": "F25",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F11",
+          "general": "F37",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F18",
+        "F19",
+        "F2",
+        "F20",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F11",
+            "F11"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F24",
+            "F24"
+          ],
+          [
+            "F25",
+            "F25"
+          ]
+        ],
+        "seconds": 2.171,
+        "usd": 0.07273020000000001
+      },
+      "case": "review-057",
+      "controls": [
+        {
+          "group": "exact",
+          "key": "P3",
+          "linked": true,
+          "mirrored": true,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F11",
+            "F11"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F24",
+            "F24"
+          ],
+          [
+            "F25",
+            "F25"
+          ]
+        ],
+        "seconds": 6.108,
+        "usd": 0.0836102
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F7",
+          "general": "F11",
+          "tiers": [
+            "ask",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "partial",
+          "codex": "partial",
+          "focused": "F8",
+          "general": "F29",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "partial"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F11",
+        "F12",
+        "F2",
+        "F24",
+        "F25"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 3.808,
+        "usd": 0.0860062
+      },
+      "case": "review-070",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P9",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "same_tier",
+          "key": "P14",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "partial"
+        },
+        {
+          "group": "exact",
+          "key": "P15",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "disputed"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 10.389,
+        "usd": 0.1022582
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F21",
+          "general": "F40",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F18",
+          "general": "F6",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F19",
+          "general": "F7",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F29",
+          "general": "F27",
+          "tiers": [
+            "follow_up",
+            "follow_up"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F17",
+            "F17"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F31",
+            "F31"
+          ],
+          [
+            "F32",
+            "F32"
+          ],
+          [
+            "F33",
+            "F33"
+          ],
+          [
+            "F4",
+            "F4"
+          ]
+        ],
+        "seconds": 2.584,
+        "usd": 0.09129419999999999
+      },
+      "case": "review-073",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P8",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F17",
+            "F17"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F31",
+            "F31"
+          ],
+          [
+            "F32",
+            "F32"
+          ],
+          [
+            "F33",
+            "F33"
+          ],
+          [
+            "F4",
+            "F4"
+          ]
+        ],
+        "seconds": 5.459,
+        "usd": 0.1002262
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F25",
+          "general": "F23",
+          "tiers": [
+            "follow_up",
+            "follow_up"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F21",
+          "general": "F18",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F14",
+          "general": "F3",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F17",
+        "F2",
+        "F3",
+        "F31",
+        "F32",
+        "F33",
+        "F4"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F8",
+            "F8"
+          ],
+          [
+            "F9",
+            "F9"
+          ]
+        ],
+        "seconds": 2.535,
+        "usd": 0.0648702
+      },
+      "case": "review-093",
+      "controls": [
+        {
+          "group": "near",
+          "key": "P3",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "exact",
+          "key": "P8",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "exact",
+          "key": "P9",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "exact",
+          "key": "P11",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "disputed"
+        },
+        {
+          "group": "near",
+          "key": "P12",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "disputed"
+        },
+        {
+          "group": "same_tier",
+          "key": "P18",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F8",
+            "F8"
+          ],
+          [
+            "F9",
+            "F9"
+          ]
+        ],
+        "seconds": 7.127,
+        "usd": 0.0788702
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "focused": "F4",
+          "general": "F15",
+          "tiers": [
+            "ask",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F17",
+          "general": "F11",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "partial",
+          "codex": "partial",
+          "focused": "F9",
+          "general": "F14",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "partial"
+        },
+        {
+          "both_checked": true,
+          "focused": "F18",
+          "general": "F12",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "invalid",
+          "codex": "same",
+          "focused": "F3",
+          "general": "F7",
+          "tiers": [
+            "ask",
+            "fix"
+          ],
+          "verdict": "disputed"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F10",
+        "F2",
+        "F8",
+        "F9"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 2.129,
+        "usd": 0.0586182
+      },
+      "case": "review-103",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P3",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "same_tier",
+          "key": "P6",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 7.013,
+        "usd": 0.0722622
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F7",
+          "general": "F5",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F17",
+          "general": "F13",
+          "tiers": [
+            "follow_up",
+            "follow_up"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F4",
+          "general": "F23",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F3",
+          "general": "F1",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F21",
+          "general": "F20",
+          "tiers": [
+            "withheld",
+            "withheld"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F9",
+          "general": "F6",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "partial",
+          "codex": "partial",
+          "focused": "F16",
+          "general": "F12",
+          "tiers": [
+            "follow_up",
+            "follow_up"
+          ],
+          "verdict": "partial"
+        }
+      ],
+      "shared": [
+        "F19",
+        "F5"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [],
+        "seconds": 1.598,
+        "usd": 0.027638199999999998
+      },
+      "case": "review-050",
+      "controls": [
+        {
+          "group": "exact",
+          "key": "P2",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [],
+        "seconds": 3.458,
+        "usd": 0.0334942
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F6",
+          "general": "F8",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": []
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F25",
+            "F25"
+          ],
+          [
+            "F26",
+            "F26"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ],
+          [
+            "F6",
+            "F6"
+          ],
+          [
+            "F7",
+            "F7"
+          ],
+          [
+            "F8",
+            "F8"
+          ]
+        ],
+        "seconds": 3.585,
+        "usd": 0.1151422
+      },
+      "case": "review-053",
+      "controls": [
+        {
+          "group": "near",
+          "key": "P3",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "disputed"
+        },
+        {
+          "group": "near",
+          "key": "P9",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "near",
+          "key": "P13",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "exact",
+          "key": "P16",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "exact",
+          "key": "P17",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "exact",
+          "key": "P19",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "partial"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F25",
+            "F25"
+          ],
+          [
+            "F26",
+            "F26"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ],
+          [
+            "F6",
+            "F6"
+          ],
+          [
+            "F7",
+            "F7"
+          ],
+          [
+            "F8",
+            "F8"
+          ]
+        ],
+        "seconds": 9.319,
+        "usd": 0.12978620000000002
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F17",
+          "general": "F41",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F18",
+          "general": "F12",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F24",
+          "general": "F14",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F35",
+          "general": "F9",
+          "tiers": [
+            "fix",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F39",
+          "general": "F33",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F2",
+        "F25",
+        "F26",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F15",
+            "F15"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F26",
+            "F26"
+          ],
+          [
+            "F27",
+            "F27"
+          ],
+          [
+            "F28",
+            "F28"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 2.395,
+        "usd": 0.0731662
+      },
+      "case": "review-057",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P2",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F15",
+            "F15"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F26",
+            "F26"
+          ],
+          [
+            "F27",
+            "F27"
+          ],
+          [
+            "F28",
+            "F28"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 5.7,
+        "usd": 0.08520219999999999
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "partial",
+          "focused": "F8",
+          "general": "F31",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "disputed"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F14",
+          "general": "F13",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F12",
+          "general": "F33",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F10",
+          "general": "F6",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F9",
+          "general": "F32",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F15",
+        "F2",
+        "F26",
+        "F27",
+        "F28",
+        "F3"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F13",
+            "F13"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F23",
+            "F23"
+          ],
+          [
+            "F24",
+            "F24"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 2.492,
+        "usd": 0.0673182
+      },
+      "case": "review-073",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P5",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "near",
+          "key": "P7",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "near",
+          "key": "P10",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F13",
+            "F13"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F23",
+            "F23"
+          ],
+          [
+            "F24",
+            "F24"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 5.832,
+        "usd": 0.07681020000000001
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F17",
+          "general": "F14",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F22",
+          "general": "F12",
+          "tiers": [
+            "ask",
+            "follow_up"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F11",
+          "general": "F6",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F13",
+        "F2",
+        "F23",
+        "F24",
+        "F3"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F14",
+            "F14"
+          ],
+          [
+            "F15",
+            "F15"
+          ]
+        ],
+        "seconds": 2.142,
+        "usd": 0.0536422
+      },
+      "case": "review-078",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P2",
+          "linked": true,
+          "mirrored": false,
+          "reverse": false,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F14",
+            "F14"
+          ],
+          [
+            "F15",
+            "F15"
+          ]
+        ],
+        "seconds": 3.755,
+        "usd": 0.0595702
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F4",
+          "general": "F15",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F2",
+          "general": "F14",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F12",
+          "general": "F9",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F14",
+        "F15"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F9",
+            "F9"
+          ]
+        ],
+        "seconds": 2.621,
+        "usd": 0.0602982
+      },
+      "case": "review-093",
+      "controls": [
+        {
+          "group": "near",
+          "key": "P15",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "disputed"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F9",
+            "F9"
+          ]
+        ],
+        "seconds": 7.583,
+        "usd": 0.0750342
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "claude": "invalid",
+          "codex": "partial",
+          "focused": "F5",
+          "general": "F7",
+          "tiers": [
+            "ask",
+            "fix"
+          ],
+          "verdict": "disputed"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F17",
+          "general": "F11",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F4",
+          "general": "F1",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F2",
+        "F3",
+        "F9"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [],
+        "seconds": 1.156,
+        "usd": 0.027394199999999997
+      },
+      "case": "review-097",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P1",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "disputed"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [],
+        "seconds": 5.815,
+        "usd": 0.0400942
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "partial",
+          "focused": "F5",
+          "general": "F8",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "disputed"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "partial",
+          "focused": "F6",
+          "general": "F9",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "disputed"
+        },
+        {
+          "both_checked": true,
+          "focused": "F2",
+          "general": "F1",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "disputed"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F4",
+          "general": "F7",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": []
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F20",
+            "F20"
+          ],
+          [
+            "F21",
+            "F21"
+          ],
+          [
+            "F22",
+            "F22"
+          ],
+          [
+            "F23",
+            "F23"
+          ]
+        ],
+        "seconds": 3.522,
+        "usd": 0.0733462
+      },
+      "case": "review-099",
+      "controls": [
+        {
+          "group": "near",
+          "key": "P1",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "disputed"
+        },
+        {
+          "group": "exact",
+          "key": "P2",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "disputed"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F20",
+            "F20"
+          ],
+          [
+            "F21",
+            "F21"
+          ],
+          [
+            "F22",
+            "F22"
+          ],
+          [
+            "F23",
+            "F23"
+          ]
+        ],
+        "seconds": 6.809,
+        "usd": 0.08140220000000001
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F8",
+          "general": "F7",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F4",
+          "general": "F28",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "partial",
+          "codex": "distinct",
+          "focused": "F17",
+          "general": "F26",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "disputed"
+        }
+      ],
+      "shared": [
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F21",
+            "F21"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 3.2,
+        "usd": 0.0691542
+      },
+      "case": "review-106",
+      "controls": [
+        {
+          "group": "near",
+          "key": "P1",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "exact",
+          "key": "P2",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "same_tier",
+          "key": "P3",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F21",
+            "F21"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 7.86,
+        "usd": 0.08208220000000001
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F6",
+          "general": "F4",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F9",
+          "general": "F26",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F7",
+          "general": "F21",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F8",
+          "general": "F24",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F17",
+          "general": "F15",
+          "tiers": [
+            "follow_up",
+            "follow_up"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F12",
+          "general": "F10",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F10",
+        "F2",
+        "F21",
+        "F3"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 2.176,
+        "usd": 0.0566462
+      },
+      "case": "review-044",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P4",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 4.386,
+        "usd": 0.0646702
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F11",
+          "general": "F8",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F6",
+          "general": "F4",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F5",
+          "general": "F17",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F12",
+          "general": "F9",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F17",
+            "F17"
+          ],
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 6.286,
+        "usd": 0.1074262
+      },
+      "case": "review-053",
+      "controls": [
+        {
+          "group": "exact",
+          "key": "P8",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F17",
+            "F17"
+          ],
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 9.044,
+        "usd": 0.11659420000000001
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F29",
+          "general": "F33",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F16",
+          "general": "F41",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F31",
+          "general": "F35",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F17",
+        "F19",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F15",
+            "F15"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F25",
+            "F25"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 2.584,
+        "usd": 0.0771702
+      },
+      "case": "review-057",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P4",
+          "linked": true,
+          "mirrored": true,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F15",
+            "F15"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F25",
+            "F25"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 5.58,
+        "usd": 0.0862382
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F14",
+          "general": "F12",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F10",
+          "general": "F5",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "partial",
+          "codex": "partial",
+          "focused": "F11",
+          "general": "F28",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "partial"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F12",
+        "F15",
+        "F2",
+        "F25",
+        "F3"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ]
+        ],
+        "seconds": 3.522,
+        "usd": 0.0766462
+      },
+      "case": "review-070",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P4",
+          "linked": true,
+          "mirrored": true,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "same_tier",
+          "key": "P8",
+          "linked": true,
+          "mirrored": true,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "same_tier",
+          "key": "P10",
+          "linked": true,
+          "mirrored": true,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ]
+        ],
+        "seconds": 6.386,
+        "usd": 0.08574620000000001
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F7",
+          "general": "F2",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F9",
+          "general": "F3",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F16",
+          "general": "F12",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F11",
+          "general": "F31",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F21",
+          "general": "F18",
+          "tiers": [
+            "follow_up",
+            "follow_up"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F12",
+        "F2",
+        "F3",
+        "F4"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F17",
+            "F17"
+          ],
+          [
+            "F4",
+            "F4"
+          ]
+        ],
+        "seconds": 2.3,
+        "usd": 0.0551742
+      },
+      "case": "review-103",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P2",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F17",
+            "F17"
+          ],
+          [
+            "F4",
+            "F4"
+          ]
+        ],
+        "seconds": 3.892,
+        "usd": 0.0608462
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F4",
+          "general": "F5",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F13",
+          "general": "F11",
+          "tiers": [
+            "follow_up",
+            "follow_up"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F3",
+          "general": "F20",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F8",
+          "general": "F6",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F17",
+        "F4"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F17",
+            "F17"
+          ],
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F20",
+            "F20"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 3.019,
+        "usd": 0.0986342
+      },
+      "case": "review-053",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P5",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "exact",
+          "key": "P11",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F17",
+            "F17"
+          ],
+          [
+            "F19",
+            "F19"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F20",
+            "F20"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 7.236,
+        "usd": 0.1103782
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F15",
+          "general": "F6",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F30",
+          "general": "F26",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F29",
+          "general": "F31",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F11",
+          "general": "F4",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "partial",
+          "codex": "partial",
+          "focused": "F16",
+          "general": "F2",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "partial"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F17",
+        "F19",
+        "F2",
+        "F20",
+        "F3"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F13",
+            "F13"
+          ],
+          [
+            "F14",
+            "F14"
+          ],
+          [
+            "F15",
+            "F15"
+          ],
+          [
+            "F2",
+            "F2"
+          ]
+        ],
+        "seconds": 2.666,
+        "usd": 0.0621102
+      },
+      "case": "review-070",
+      "controls": [
+        {
+          "group": "near",
+          "key": "P2",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "exact",
+          "key": "P5",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "same_tier",
+          "key": "P7",
+          "linked": true,
+          "mirrored": true,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "same_tier",
+          "key": "P11",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "near",
+          "key": "P17",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F13",
+            "F13"
+          ],
+          [
+            "F14",
+            "F14"
+          ],
+          [
+            "F15",
+            "F15"
+          ],
+          [
+            "F2",
+            "F2"
+          ]
+        ],
+        "seconds": 4.476,
+        "usd": 0.0684782
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F1",
+          "general": "F4",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F12",
+          "general": "F8",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F10",
+          "general": "F5",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F11",
+          "general": "F6",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F13",
+        "F14",
+        "F15",
+        "F2"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F18",
+            "F18"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F25",
+            "F25"
+          ],
+          [
+            "F26",
+            "F26"
+          ]
+        ],
+        "seconds": 1.874,
+        "usd": 0.0923702
+      },
+      "case": "review-073",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P2",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F18",
+            "F18"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F25",
+            "F25"
+          ],
+          [
+            "F26",
+            "F26"
+          ]
+        ],
+        "seconds": 5.739,
+        "usd": 0.10279020000000001
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F22",
+          "general": "F18",
+          "tiers": [
+            "follow_up",
+            "follow_up"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F11",
+          "general": "F39",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F23",
+          "general": "F19",
+          "tiers": [
+            "follow_up",
+            "follow_up"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F8",
+          "general": "F5",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F9",
+          "general": "F6",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F10",
+        "F12",
+        "F18",
+        "F2",
+        "F25",
+        "F26"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F9",
+            "F9"
+          ]
+        ],
+        "seconds": 1.618,
+        "usd": 0.053818200000000004
+      },
+      "case": "review-078",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P4",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F9",
+            "F9"
+          ]
+        ],
+        "seconds": 3.081,
+        "usd": 0.0596142
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F6",
+          "general": "F5",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F2",
+        "F9"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F9",
+            "F9"
+          ]
+        ],
+        "seconds": 2.985,
+        "usd": 0.0710942
+      },
+      "case": "review-093",
+      "controls": [
+        {
+          "group": "same_tier",
+          "key": "P2",
+          "linked": true,
+          "mirrored": true,
+          "reverse": true,
+          "terra": true,
+          "verdict": "disputed"
+        },
+        {
+          "group": "near",
+          "key": "P10",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "exact",
+          "key": "P14",
+          "linked": false,
+          "mirrored": true,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        },
+        {
+          "group": "same_tier",
+          "key": "P17",
+          "linked": true,
+          "mirrored": false,
+          "reverse": true,
+          "terra": true,
+          "verdict": "disputed"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F9",
+            "F9"
+          ]
+        ],
+        "seconds": 5.915,
+        "usd": 0.0805302
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F6",
+          "general": "F2",
+          "tiers": [
+            "fix",
+            "fix"
+          ],
+          "verdict": "disputed"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F18",
+          "general": "F14",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "focused": "F11",
+          "general": "F10",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "disputed"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F12",
+        "F2",
+        "F3",
+        "F4",
+        "F9"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F6",
+            "F6"
+          ]
+        ],
+        "seconds": 1.279,
+        "usd": 0.029658200000000003
+      },
+      "case": "review-097",
+      "controls": [
+        {
+          "group": "exact",
+          "key": "P2",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "disputed"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F6",
+            "F6"
+          ]
+        ],
+        "seconds": 4.8,
+        "usd": 0.0384942
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "partial",
+          "focused": "F5",
+          "general": "F7",
+          "tiers": [
+            "withheld",
+            "ask"
+          ],
+          "verdict": "disputed"
+        },
+        {
+          "both_checked": true,
+          "claude": "invalid",
+          "codex": "partial",
+          "focused": "F3",
+          "general": "F2",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "disputed"
+        }
+      ],
+      "shared": [
+        "F6"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F16",
+            "F16"
+          ],
+          [
+            "F17",
+            "F17"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 2.507,
+        "usd": 0.0655182
+      },
+      "case": "review-103",
+      "controls": [
+        {
+          "group": "exact",
+          "key": "P4",
+          "linked": true,
+          "mirrored": true,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        },
+        {
+          "group": "exact",
+          "key": "P5",
+          "linked": false,
+          "mirrored": false,
+          "reverse": false,
+          "terra": false,
+          "verdict": "distinct"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F16",
+            "F16"
+          ],
+          [
+            "F17",
+            "F17"
+          ],
+          [
+            "F4",
+            "F4"
+          ],
+          [
+            "F5",
+            "F5"
+          ]
+        ],
+        "seconds": 8.09,
+        "usd": 0.08077419999999999
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F5",
+          "general": "F6",
+          "tiers": [
+            "ask",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F20",
+          "general": "F19",
+          "tiers": [
+            "withheld",
+            "withheld"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": true,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F15",
+          "general": "F11",
+          "tiers": [
+            "follow_up",
+            "follow_up"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "focused": "F4",
+          "general": "F1",
+          "tiers": [
+            "fix",
+            "ask"
+          ],
+          "verdict": "same"
+        },
+        {
+          "both_checked": false,
+          "claude": "same",
+          "codex": "same",
+          "focused": "F3",
+          "general": "F21",
+          "tiers": [
+            "withheld",
+            "fix"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F10",
+        "F16",
+        "F17",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "base": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 1.877,
+        "usd": 0.0263902
+      },
+      "case": "review-128",
+      "controls": [
+        {
+          "group": "exact",
+          "key": "P1",
+          "linked": true,
+          "mirrored": true,
+          "reverse": true,
+          "terra": true,
+          "verdict": "same"
+        }
+      ],
+      "extended": {
+        "invalid": 0,
+        "pairs": [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ],
+        "seconds": 3.281,
+        "usd": 0.031442200000000003
+      },
+      "invalid_overlaps": 0,
+      "overlaps": [
+        {
+          "both_checked": true,
+          "focused": "F4",
+          "general": "F1",
+          "tiers": [
+            "fix",
+            "ask"
+          ],
+          "verdict": "same"
+        }
+      ],
+      "shared": [
+        "F1",
+        "F3"
+      ]
+    }
+  ],
+  "stress": {
+    "checked": 994,
+    "required": {
+      "drop_focused": {
+        "fix": 20,
+        "shown": 37
+      },
+      "drop_general": {
+        "fix": 20,
+        "shown": 38
+      },
+      "original": {
+        "fix": 20,
+        "shown": 38
+      }
+    }
+  },
+  "summary": {
+    "base": {
+      "calls": 50,
+      "cross": 246,
+      "mirrored": 246,
+      "rejected": 0,
+      "seconds": 2.561,
+      "usd": 3.6592
+    },
+    "both_checked": {
+      "disputed": 9,
+      "partial": 4,
+      "same": 94
+    },
+    "by_tier": {
+      "ask+ask": {
+        "disputed": 7,
+        "partial": 1,
+        "same": 34
+      },
+      "ask+fix": {
+        "disputed": 2,
+        "same": 7
+      },
+      "ask+follow_up": {
+        "same": 4
+      },
+      "ask+withheld": {
+        "disputed": 4,
+        "same": 19
+      },
+      "fix+fix": {
+        "disputed": 2,
+        "partial": 2,
+        "same": 37
+      },
+      "fix+follow_up": {
+        "same": 1
+      },
+      "fix+withheld": {
+        "disputed": 2,
+        "partial": 3,
+        "same": 27
+      },
+      "follow_up+follow_up": {
+        "partial": 1,
+        "same": 11
+      },
+      "follow_up+withheld": {
+        "same": 1
+      },
+      "withheld+withheld": {
+        "same": 3
+      }
+    },
+    "changed_pair_sets": 1,
+    "extended": {
+      "calls": 50,
+      "cross": 246,
+      "mirrored": 245,
+      "rejected": 0,
+      "seconds": 5.8735,
+      "usd": 4.1506
+    },
+    "groups": {
+      "exact": {
+        "all": {
+          "disputed": 6,
+          "distinct": 16,
+          "partial": 2,
+          "same": 8
+        },
+        "linked": {
+          "same": 7
+        },
+        "reverse": {
+          "same": 7
+        },
+        "terra": {
+          "same": 8
+        }
+      },
+      "near": {
+        "all": {
+          "disputed": 6,
+          "distinct": 20
+        },
+        "linked": {},
+        "reverse": {},
+        "terra": {}
+      },
+      "same_tier": {
+        "all": {
+          "disputed": 4,
+          "partial": 3,
+          "same": 32
+        },
+        "linked": {
+          "disputed": 4,
+          "partial": 1,
+          "same": 32
+        },
+        "reverse": {
+          "disputed": 3,
+          "same": 31
+        },
+        "terra": {
+          "disputed": 4,
+          "same": 31
+        }
+      }
+    },
+    "overlaps": {
+      "disputed": 17,
+      "partial": 7,
+      "same": 144
+    },
+    "paired_delta_seconds": 3.031,
+    "rejected_overlaps": 0
+  }
+}

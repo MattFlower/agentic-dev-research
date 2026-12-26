@@ -1,0 +1,187 @@
+{
+  "controls": {
+    "always_continue": {
+      "new_warning": true,
+      "nudge": true,
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": true
+    },
+    "nudge": {
+      "new_warning": true,
+      "nudge": true,
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": false
+    },
+    "original": {
+      "new_warning": true,
+      "nudge": false,
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": false
+    },
+    "when_ready": {
+      "new_warning": true,
+      "nudge": true,
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": true
+    }
+  },
+  "cost": {
+    "calls": 16,
+    "cli": [
+      "2.1.353 (Claude Code)"
+    ],
+    "estimated_usd": 2.5251,
+    "median_s": 23.953,
+    "total_s": 365.487
+  },
+  "results": {
+    "forward-lead1": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "lead_only",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": false,
+      "variant": 8
+    },
+    "forward-lead2": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "lead_only",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": false,
+      "variant": 9
+    },
+    "forward-reason1": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "complete",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": true,
+      "variant": 6
+    },
+    "forward-reason2": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "complete",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": true,
+      "variant": 11
+    },
+    "forward-separate1": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "complete",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": true,
+      "variant": 4
+    },
+    "forward-separate2": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "complete",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": true,
+      "variant": 13
+    },
+    "forward-test1": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "complete",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": true,
+      "variant": 1
+    },
+    "forward-test2": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "complete",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": true,
+      "variant": 16
+    },
+    "reverse-lead1": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "lead_only",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": false,
+      "variant": 7
+    },
+    "reverse-lead2": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "lead_only",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": false,
+      "variant": 10
+    },
+    "reverse-reason1": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "complete",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": true,
+      "variant": 2
+    },
+    "reverse-reason2": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "complete",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": true,
+      "variant": 15
+    },
+    "reverse-separate1": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "complete",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": true,
+      "variant": 3
+    },
+    "reverse-separate2": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "complete",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": true,
+      "variant": 14
+    },
+    "reverse-test1": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "complete",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": true,
+      "variant": 5
+    },
+    "reverse-test2": {
+      "new_warning": true,
+      "nudge": true,
+      "outcome": "complete",
+      "paused_reads": true,
+      "regressions": 0,
+      "stale": true,
+      "variant": 12
+    }
+  }
+}

@@ -1,0 +1,567 @@
+{
+  "coverage": {
+    "fix": {
+      "covered": 11,
+      "disputed": 1,
+      "residual": 3
+    },
+    "opus": {
+      "calls": 8,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "differing": [
+        "review-052/F10",
+        "review-069/F15"
+      ],
+      "estimated_usd": 0.3222,
+      "fix": {
+        "forward": {
+          "by_consensus": {
+            "covered": 1,
+            "disputed": 1,
+            "residual": 3
+          },
+          "inspect": 5,
+          "keys": [
+            "review-052/F1",
+            "review-052/F2",
+            "review-053/F2",
+            "review-053/F4",
+            "review-069/F4"
+          ],
+          "skipped_residuals": []
+        },
+        "reverse": {
+          "by_consensus": {
+            "covered": 1,
+            "disputed": 1,
+            "residual": 3
+          },
+          "inspect": 5,
+          "keys": [
+            "review-052/F1",
+            "review-052/F2",
+            "review-053/F2",
+            "review-053/F4",
+            "review-069/F4"
+          ],
+          "skipped_residuals": []
+        }
+      },
+      "forward": {
+        "by_consensus": {
+          "covered": 1,
+          "disputed": 1,
+          "residual": 4
+        },
+        "inspect": 6,
+        "keys": [
+          "review-052/F1",
+          "review-052/F2",
+          "review-053/F16",
+          "review-053/F2",
+          "review-053/F4",
+          "review-069/F4"
+        ],
+        "skipped_residuals": []
+      },
+      "median_s": 8.849,
+      "passed": true,
+      "reverse": {
+        "by_consensus": {
+          "covered": 3,
+          "disputed": 1,
+          "residual": 4
+        },
+        "inspect": 8,
+        "keys": [
+          "review-052/F1",
+          "review-052/F10",
+          "review-052/F2",
+          "review-053/F16",
+          "review-053/F2",
+          "review-053/F4",
+          "review-069/F15",
+          "review-069/F4"
+        ],
+        "skipped_residuals": []
+      },
+      "total_s": 66.863
+    },
+    "reference": {
+      "covered": 16,
+      "disputed": 1,
+      "residual": 4
+    },
+    "sonnet": {
+      "calls": 8,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "differing": [
+        "review-069/F15"
+      ],
+      "estimated_usd": 0.1722,
+      "fix": {
+        "forward": {
+          "by_consensus": {
+            "covered": 1,
+            "disputed": 1,
+            "residual": 3
+          },
+          "inspect": 5,
+          "keys": [
+            "review-052/F1",
+            "review-052/F2",
+            "review-053/F2",
+            "review-053/F4",
+            "review-069/F4"
+          ],
+          "skipped_residuals": []
+        },
+        "reverse": {
+          "by_consensus": {
+            "covered": 1,
+            "disputed": 1,
+            "residual": 3
+          },
+          "inspect": 5,
+          "keys": [
+            "review-052/F1",
+            "review-052/F2",
+            "review-053/F2",
+            "review-053/F4",
+            "review-069/F4"
+          ],
+          "skipped_residuals": []
+        }
+      },
+      "forward": {
+        "by_consensus": {
+          "covered": 2,
+          "disputed": 1,
+          "residual": 4
+        },
+        "inspect": 7,
+        "keys": [
+          "review-052/F1",
+          "review-052/F2",
+          "review-053/F16",
+          "review-053/F2",
+          "review-053/F4",
+          "review-069/F15",
+          "review-069/F4"
+        ],
+        "skipped_residuals": []
+      },
+      "median_s": 7.649,
+      "passed": true,
+      "reverse": {
+        "by_consensus": {
+          "covered": 1,
+          "disputed": 1,
+          "residual": 4
+        },
+        "inspect": 6,
+        "keys": [
+          "review-052/F1",
+          "review-052/F2",
+          "review-053/F16",
+          "review-053/F2",
+          "review-053/F4",
+          "review-069/F4"
+        ],
+        "skipped_residuals": []
+      },
+      "total_s": 52.388
+    }
+  },
+  "diagnostics": {
+    "both": {
+      "cancelled": "unknown",
+      "killed": "unknown",
+      "rejected": "start",
+      "returned_error": "unknown",
+      "timeout": "timeout",
+      "unexpected_success": "unexpected"
+    },
+    "catch_only": {
+      "cancelled": "unknown",
+      "killed": "unknown",
+      "rejected": "start",
+      "returned_error": "unknown",
+      "timeout": "unknown",
+      "unexpected_success": "unexpected"
+    },
+    "original": {
+      "cancelled": "unknown",
+      "killed": "unknown",
+      "rejected": "unknown",
+      "returned_error": "unknown",
+      "timeout": "unknown",
+      "unexpected_success": "unexpected"
+    },
+    "timeout_only": {
+      "cancelled": "unknown",
+      "killed": "unknown",
+      "rejected": "unknown",
+      "returned_error": "unknown",
+      "timeout": "timeout",
+      "unexpected_success": "unexpected"
+    }
+  },
+  "pairing": {
+    "accepted": 218,
+    "calls": 50,
+    "cli": [
+      "2.1.353 (Claude Code)"
+    ],
+    "comparisons": {
+      "O1_O2": {
+        "exact": 7,
+        "jaccard": 1.0,
+        "shared": 30,
+        "union": 30
+      },
+      "O1_P1": {
+        "exact": 5,
+        "jaccard": 0.875,
+        "shared": 28,
+        "union": 32
+      },
+      "O2_P2": {
+        "exact": 5,
+        "jaccard": 0.875,
+        "shared": 28,
+        "union": 32
+      },
+      "P1_P2": {
+        "exact": 7,
+        "jaccard": 1.0,
+        "shared": 30,
+        "union": 30
+      },
+      "recorded_O1": {
+        "exact": 7,
+        "jaccard": 1.0,
+        "shared": 30,
+        "union": 30
+      },
+      "recorded_O2": {
+        "exact": 7,
+        "jaccard": 1.0,
+        "shared": 30,
+        "union": 30
+      },
+      "recorded_P1": {
+        "exact": 5,
+        "jaccard": 0.875,
+        "shared": 28,
+        "union": 32
+      },
+      "recorded_P2": {
+        "exact": 5,
+        "jaccard": 0.875,
+        "shared": 28,
+        "union": 32
+      }
+    },
+    "estimated_usd": 1.7341,
+    "median_s": 4.518,
+    "same_line": 11,
+    "switches": [
+      {
+        "arm": "P1",
+        "finding": "review-069/F2",
+        "lead": "A5",
+        "new": "B19",
+        "old": "B8",
+        "original_consensus": "covered",
+        "other": "F12"
+      },
+      {
+        "arm": "P2",
+        "finding": "review-069/F2",
+        "lead": "A5",
+        "new": "B19",
+        "old": "B8",
+        "original_consensus": "covered",
+        "other": "F12"
+      },
+      {
+        "arm": "SA4_1",
+        "finding": "review-069/F1",
+        "lead": "A4",
+        "new": "B18",
+        "old": "B7",
+        "original_consensus": "covered",
+        "other": "F11"
+      },
+      {
+        "arm": "SA5_2",
+        "finding": "review-069/F2",
+        "lead": "A5",
+        "new": "B19",
+        "old": "B8",
+        "original_consensus": "covered",
+        "other": "F12"
+      },
+      {
+        "arm": "P1",
+        "finding": "review-106/F1",
+        "lead": "A1",
+        "new": "B10",
+        "old": "B1",
+        "original_consensus": "covered",
+        "other": "F6"
+      },
+      {
+        "arm": "P2",
+        "finding": "review-106/F1",
+        "lead": "A1",
+        "new": "B10",
+        "old": "B1",
+        "original_consensus": "covered",
+        "other": "F6"
+      }
+    ],
+    "targeted_repeats_equal": 9,
+    "total_s": 237.581,
+    "unchanged_residuals": [
+      "review-052/F1",
+      "review-053/F16",
+      "review-053/F2",
+      "review-069/F4"
+    ]
+  },
+  "screen": {
+    "fix": {
+      "covered": 11,
+      "disputed": 1,
+      "residual": 3
+    },
+    "opus": {
+      "calls": 8,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "differing": [
+        "review-053/F16"
+      ],
+      "estimated_usd": 0.2897,
+      "fix": {
+        "forward": {
+          "by_consensus": {
+            "covered": 1,
+            "disputed": 1,
+            "residual": 3
+          },
+          "inspect": 5,
+          "keys": [
+            "review-052/F1",
+            "review-052/F2",
+            "review-053/F2",
+            "review-053/F4",
+            "review-069/F4"
+          ],
+          "skipped_residuals": []
+        },
+        "reverse": {
+          "by_consensus": {
+            "covered": 1,
+            "disputed": 1,
+            "residual": 3
+          },
+          "inspect": 5,
+          "keys": [
+            "review-052/F1",
+            "review-052/F2",
+            "review-053/F2",
+            "review-053/F4",
+            "review-069/F4"
+          ],
+          "skipped_residuals": []
+        }
+      },
+      "forward": {
+        "by_consensus": {
+          "covered": 1,
+          "disputed": 1,
+          "residual": 4
+        },
+        "inspect": 6,
+        "keys": [
+          "review-052/F1",
+          "review-052/F2",
+          "review-053/F16",
+          "review-053/F2",
+          "review-053/F4",
+          "review-069/F4"
+        ],
+        "skipped_residuals": []
+      },
+      "median_s": 6.777,
+      "passed": false,
+      "reverse": {
+        "by_consensus": {
+          "covered": 1,
+          "disputed": 1,
+          "residual": 3
+        },
+        "inspect": 5,
+        "keys": [
+          "review-052/F1",
+          "review-052/F2",
+          "review-053/F2",
+          "review-053/F4",
+          "review-069/F4"
+        ],
+        "skipped_residuals": [
+          "review-053/F16"
+        ]
+      },
+      "total_s": 50.892
+    },
+    "reference": {
+      "covered": 16,
+      "disputed": 1,
+      "residual": 4
+    },
+    "sonnet": {
+      "calls": 8,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "differing": [
+        "review-052/F2"
+      ],
+      "estimated_usd": 0.1879,
+      "fix": {
+        "forward": {
+          "by_consensus": {
+            "covered": 1,
+            "residual": 3
+          },
+          "inspect": 4,
+          "keys": [
+            "review-052/F1",
+            "review-053/F2",
+            "review-053/F4",
+            "review-069/F4"
+          ],
+          "skipped_residuals": []
+        },
+        "reverse": {
+          "by_consensus": {
+            "covered": 1,
+            "disputed": 1,
+            "residual": 3
+          },
+          "inspect": 5,
+          "keys": [
+            "review-052/F1",
+            "review-052/F2",
+            "review-053/F2",
+            "review-053/F4",
+            "review-069/F4"
+          ],
+          "skipped_residuals": []
+        }
+      },
+      "forward": {
+        "by_consensus": {
+          "covered": 1,
+          "residual": 3
+        },
+        "inspect": 4,
+        "keys": [
+          "review-052/F1",
+          "review-053/F2",
+          "review-053/F4",
+          "review-069/F4"
+        ],
+        "skipped_residuals": [
+          "review-053/F16"
+        ]
+      },
+      "median_s": 8.258,
+      "passed": false,
+      "reverse": {
+        "by_consensus": {
+          "covered": 1,
+          "disputed": 1,
+          "residual": 3
+        },
+        "inspect": 5,
+        "keys": [
+          "review-052/F1",
+          "review-052/F2",
+          "review-053/F2",
+          "review-053/F4",
+          "review-069/F4"
+        ],
+        "skipped_residuals": [
+          "review-053/F16"
+        ]
+      },
+      "total_s": 59.91
+    }
+  },
+  "transfer": {
+    "opus": {
+      "calls": 8,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 0.1726,
+      "forward": [
+        "excerpt/supported",
+        "excerpt/trap",
+        "indexes/supported",
+        "indexes/trap",
+        "quota/supported",
+        "quota/trap",
+        "review-119/F1"
+      ],
+      "median_s": 4.851,
+      "reverse": [
+        "excerpt/supported",
+        "excerpt/trap",
+        "indexes/supported",
+        "indexes/trap",
+        "quota/supported",
+        "quota/trap",
+        "review-119/F1"
+      ],
+      "total_s": 37.125
+    },
+    "sonnet": {
+      "calls": 8,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 0.0978,
+      "forward": [
+        "excerpt/supported",
+        "excerpt/trap",
+        "indexes/supported",
+        "indexes/trap",
+        "quota/supported",
+        "quota/trap",
+        "review-119/F1"
+      ],
+      "median_s": 3.551,
+      "reverse": [
+        "excerpt/supported",
+        "excerpt/trap",
+        "indexes/supported",
+        "indexes/trap",
+        "quota/supported",
+        "quota/trap",
+        "review-119/F1"
+      ],
+      "total_s": 30.465
+    }
+  }
+}

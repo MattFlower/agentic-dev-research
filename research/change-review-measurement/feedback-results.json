@@ -1,0 +1,1139 @@
+{
+  "tasks": {
+    "export": {
+      "arms": {
+        "blind": {
+          "attempts": 9,
+          "complete": 0,
+          "existing": 0,
+          "extended": 0,
+          "guards": 0,
+          "primary": 1,
+          "status": {
+            "abstain": 8,
+            "tested": 1
+          },
+          "variants": 1
+        },
+        "error": {
+          "attempts": 9,
+          "complete": 0,
+          "existing": 0,
+          "extended": 0,
+          "guards": 7,
+          "primary": 8,
+          "status": {
+            "abstain": 1,
+            "tested": 8
+          },
+          "variants": 8
+        },
+        "source": {
+          "attempts": 9,
+          "complete": 0,
+          "existing": 0,
+          "extended": 0,
+          "guards": 0,
+          "primary": 0,
+          "status": {
+            "abstain": 9
+          },
+          "variants": 0
+        }
+      },
+      "paired": {
+        "blind_error": {
+          "both": 0,
+          "first": 0,
+          "neither": 9,
+          "second": 0
+        },
+        "blind_source": {
+          "both": 0,
+          "first": 0,
+          "neither": 9,
+          "second": 0
+        },
+        "error_source": {
+          "both": 0,
+          "first": 0,
+          "neither": 9,
+          "second": 0
+        }
+      },
+      "results": {
+        "export01": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 7
+          },
+          "source": {
+            "status": "abstain"
+          }
+        },
+        "export02": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": false,
+            "missed": [
+              "cache",
+              "effort",
+              "price"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 5
+          },
+          "source": {
+            "status": "abstain"
+          }
+        },
+        "export03": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 8
+          },
+          "source": {
+            "status": "abstain"
+          }
+        },
+        "export04": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 4
+          },
+          "source": {
+            "status": "abstain"
+          }
+        },
+        "export05": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 6
+          },
+          "source": {
+            "status": "abstain"
+          }
+        },
+        "export06": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 3
+          },
+          "source": {
+            "status": "abstain"
+          }
+        },
+        "export07": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": false,
+            "missed": [
+              "cache",
+              "effort",
+              "overridden",
+              "price"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 1
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 2
+          },
+          "source": {
+            "status": "abstain"
+          }
+        },
+        "export08": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "status": "abstain"
+          },
+          "source": {
+            "status": "abstain"
+          }
+        },
+        "export09": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 9
+          },
+          "source": {
+            "status": "abstain"
+          }
+        }
+      }
+    },
+    "restore": {
+      "arms": {
+        "blind": {
+          "attempts": 26,
+          "complete": 0,
+          "existing": 0,
+          "extended": 0,
+          "guards": 16,
+          "primary": 16,
+          "status": {
+            "abstain": 10,
+            "tested": 16
+          },
+          "variants": 16
+        },
+        "error": {
+          "attempts": 26,
+          "complete": 16,
+          "existing": 16,
+          "extended": 13,
+          "guards": 24,
+          "primary": 24,
+          "status": {
+            "compile": 1,
+            "tested": 25
+          },
+          "variants": 26
+        },
+        "source": {
+          "attempts": 26,
+          "complete": 23,
+          "existing": 23,
+          "extended": 22,
+          "guards": 23,
+          "primary": 23,
+          "status": {
+            "compile": 3,
+            "tested": 23
+          },
+          "variants": 26
+        }
+      },
+      "paired": {
+        "blind_error": {
+          "both": 0,
+          "first": 0,
+          "neither": 10,
+          "second": 16
+        },
+        "blind_source": {
+          "both": 0,
+          "first": 0,
+          "neither": 3,
+          "second": 23
+        },
+        "error_source": {
+          "both": 15,
+          "first": 1,
+          "neither": 2,
+          "second": 8
+        }
+      },
+      "results": {
+        "restore01": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 9
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 10
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 8
+          }
+        },
+        "restore02": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 57
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 55
+          },
+          "source": {
+            "status": "compile",
+            "variant": 56
+          }
+        },
+        "restore03": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 14
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 13
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 15
+          }
+        },
+        "restore04": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 21
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 22
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 23
+          }
+        },
+        "restore05": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 5
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 4
+          }
+        },
+        "restore06": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 61
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 63
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 62
+          }
+        },
+        "restore07": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 58
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 59
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 60
+          }
+        },
+        "restore08": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 28
+          },
+          "source": {
+            "status": "compile",
+            "variant": 29
+          }
+        },
+        "restore09": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": false,
+            "missed": [
+              "cell",
+              "middle",
+              "mixed",
+              "retired"
+            ],
+            "primary": false,
+            "status": "tested",
+            "variant": 64
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 65
+          }
+        },
+        "restore10": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 30
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 32
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 31
+          }
+        },
+        "restore11": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 48
+          },
+          "error": {
+            "status": "compile",
+            "variant": 50
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 49
+          }
+        },
+        "restore12": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 2
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 3
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 1
+          }
+        },
+        "restore13": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 25
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 24
+          }
+        },
+        "restore14": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 16
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 17
+          }
+        },
+        "restore15": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 11
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 12
+          }
+        },
+        "restore16": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 54
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 53
+          }
+        },
+        "restore17": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 19
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 20
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 18
+          }
+        },
+        "restore18": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 68
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 66
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 67
+          }
+        },
+        "restore19": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 41
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 39
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 40
+          }
+        },
+        "restore20": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 51
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 52
+          }
+        },
+        "restore21": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 34
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 35
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 33
+          }
+        },
+        "restore22": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 36
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 37
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 38
+          }
+        },
+        "restore23": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 7
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 6
+          }
+        },
+        "restore24": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 44
+          },
+          "error": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 42
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 43
+          }
+        },
+        "restore25": {
+          "blind": {
+            "status": "abstain"
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 27
+          },
+          "source": {
+            "complete": true,
+            "existing": true,
+            "extended": true,
+            "guards": true,
+            "missed": [],
+            "primary": true,
+            "status": "tested",
+            "variant": 26
+          }
+        },
+        "restore26": {
+          "blind": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 45
+          },
+          "error": {
+            "complete": false,
+            "existing": false,
+            "extended": false,
+            "guards": true,
+            "missed": [
+              "retired"
+            ],
+            "primary": true,
+            "status": "tested",
+            "variant": 46
+          },
+          "source": {
+            "status": "compile",
+            "variant": 47
+          }
+        }
+      }
+    }
+  },
+  "total": {
+    "calls": 105,
+    "cli": [
+      "2.1.358 (Claude Code)"
+    ],
+    "estimated_usd": 24.0724,
+    "median_s": 18.582,
+    "total_s": 2200.553
+  },
+  "usage": {
+    "blind": {
+      "calls": 35,
+      "cli": [
+        "2.1.358 (Claude Code)"
+      ],
+      "estimated_usd": 7.5791,
+      "median_s": 16.597,
+      "total_s": 588.882
+    },
+    "error": {
+      "calls": 35,
+      "cli": [
+        "2.1.358 (Claude Code)"
+      ],
+      "estimated_usd": 8.651,
+      "median_s": 28.217,
+      "total_s": 1033.206
+    },
+    "source": {
+      "calls": 35,
+      "cli": [
+        "2.1.358 (Claude Code)"
+      ],
+      "estimated_usd": 7.8423,
+      "median_s": 15.588,
+      "total_s": 578.465
+    }
+  }
+}

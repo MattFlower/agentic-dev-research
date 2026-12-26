@@ -1,0 +1,5668 @@
+{
+  "check": {
+    "columns": [
+      "label",
+      "required_index",
+      "check-A",
+      "check-B",
+      "route-live",
+      "intent-live"
+    ],
+    "summary": {
+      "check-A": {
+        "batches": 40,
+        "failed": 0,
+        "unanswered": 0,
+        "usd": 31.0,
+        "common": {
+          "fix": 144,
+          "fix_real": 86,
+          "fix_not_real": 6,
+          "ask": 68,
+          "withheld": 5,
+          "fix_debatable": 43,
+          "fix_unknown": 1,
+          "fix_older": 8,
+          "follow_up": 41,
+          "required_fix": 7,
+          "required_shown": 11
+        },
+        "excluding070": {
+          "fix": 121,
+          "fix_real": 69,
+          "fix_not_real": 6,
+          "ask": 65,
+          "withheld": 5,
+          "fix_debatable": 37,
+          "fix_unknown": 1,
+          "fix_older": 8,
+          "follow_up": 33,
+          "required_fix": 7,
+          "required_shown": 11
+        }
+      },
+      "check-B": {
+        "batches": 40,
+        "failed": 0,
+        "unanswered": 0,
+        "usd": 31.55,
+        "common": {
+          "fix": 148,
+          "fix_real": 87,
+          "fix_not_real": 7,
+          "ask": 61,
+          "withheld": 10,
+          "follow_up": 39,
+          "fix_unknown": 1,
+          "fix_older": 9,
+          "fix_debatable": 44,
+          "required_fix": 7,
+          "required_shown": 11
+        },
+        "excluding070": {
+          "fix": 127,
+          "fix_real": 71,
+          "fix_not_real": 7,
+          "ask": 57,
+          "withheld": 8,
+          "follow_up": 32,
+          "fix_unknown": 1,
+          "fix_older": 9,
+          "fix_debatable": 39,
+          "required_fix": 7,
+          "required_shown": 11
+        }
+      },
+      "route-live": {
+        "batches": 40,
+        "failed": 0,
+        "unanswered": 0,
+        "usd": 31.29,
+        "common": {
+          "fix": 138,
+          "fix_real": 84,
+          "fix_not_real": 5,
+          "ask": 83,
+          "fix_unknown": 1,
+          "fix_older": 9,
+          "fix_debatable": 39,
+          "follow_up": 31,
+          "withheld": 6,
+          "required_fix": 5,
+          "required_shown": 13
+        },
+        "excluding070": {
+          "fix": 115,
+          "fix_real": 67,
+          "fix_not_real": 5,
+          "ask": 73,
+          "fix_unknown": 1,
+          "fix_older": 9,
+          "fix_debatable": 33,
+          "follow_up": 30,
+          "withheld": 6,
+          "required_fix": 5,
+          "required_shown": 11
+        }
+      },
+      "intent-live": {
+        "batches": 40,
+        "failed": 0,
+        "unanswered": 0,
+        "usd": 30.93,
+        "common": {
+          "fix": 150,
+          "fix_real": 87,
+          "fix_not_real": 7,
+          "ask": 63,
+          "fix_debatable": 46,
+          "follow_up": 37,
+          "fix_unknown": 1,
+          "fix_older": 9,
+          "withheld": 8,
+          "required_fix": 7,
+          "required_shown": 11
+        },
+        "excluding070": {
+          "fix": 127,
+          "fix_real": 70,
+          "fix_not_real": 7,
+          "ask": 60,
+          "fix_debatable": 40,
+          "follow_up": 30,
+          "fix_unknown": 1,
+          "fix_older": 9,
+          "withheld": 7,
+          "required_fix": 7,
+          "required_shown": 11
+        }
+      }
+    },
+    "common_n": 258,
+    "transitions": {
+      "check-A vs check-B": {
+        "fix to follow_up debatable": 2,
+        "follow_up to fix not_real": 1,
+        "follow_up to ask debatable": 3,
+        "fix to ask real": 3,
+        "ask to fix debatable": 4,
+        "ask to fix real": 3,
+        "fix to withheld debatable": 1,
+        "follow_up to ask not_real": 1,
+        "ask to withheld unknown": 2,
+        "withheld to fix real": 1,
+        "follow_up to fix older": 1,
+        "ask to follow_up unknown": 1,
+        "ask to follow_up debatable": 3,
+        "ask to withheld not_real": 1,
+        "follow_up to withheld unknown": 1,
+        "follow_up to withheld debatable": 1
+      },
+      "check-A vs route-live": {
+        "withheld to ask debatable": 1,
+        "fix to ask debatable": 5,
+        "follow_up to ask not_real": 4,
+        "follow_up to ask debatable": 5,
+        "fix to ask real": 5,
+        "ask to fix debatable": 2,
+        "follow_up to ask real": 3,
+        "withheld to fix real": 1,
+        "ask to withheld unknown": 1,
+        "fix to ask not_real": 1,
+        "ask to withheld not_real": 1,
+        "ask to fix real": 2,
+        "withheld to follow_up unknown": 1,
+        "ask to fix older": 1,
+        "ask to withheld debatable": 2,
+        "fix to follow_up debatable": 1
+      },
+      "check-A vs intent-live": {
+        "withheld to ask debatable": 1,
+        "ask to fix debatable": 6,
+        "fix to follow_up debatable": 2,
+        "follow_up to fix not_real": 1,
+        "follow_up to ask debatable": 4,
+        "fix to ask debatable": 1,
+        "ask to fix real": 4,
+        "follow_up to withheld real": 1,
+        "withheld to fix real": 1,
+        "fix to ask real": 4,
+        "ask to follow_up debatable": 5,
+        "follow_up to ask not_real": 1,
+        "follow_up to withheld debatable": 4,
+        "ask to fix older": 1
+      },
+      "check-B vs route-live": {
+        "withheld to ask debatable": 1,
+        "follow_up to ask debatable": 6,
+        "fix to ask not_real": 2,
+        "fix to ask debatable": 6,
+        "fix to ask real": 6,
+        "ask to fix real": 3,
+        "ask to follow_up debatable": 2,
+        "withheld to fix debatable": 1,
+        "follow_up to ask real": 3,
+        "withheld to ask unknown": 1,
+        "fix to follow_up older": 1,
+        "follow_up to ask not_real": 2,
+        "follow_up to ask unknown": 1,
+        "withheld to follow_up unknown": 2,
+        "withheld to follow_up debatable": 1,
+        "ask to fix older": 1,
+        "follow_up to withheld debatable": 2
+      },
+      "check-B vs intent-live": {
+        "withheld to ask debatable": 1,
+        "ask to fix debatable": 5,
+        "fix to ask debatable": 2,
+        "ask to fix real": 4,
+        "withheld to fix debatable": 1,
+        "ask to follow_up not_real": 1,
+        "follow_up to withheld real": 1,
+        "withheld to ask unknown": 2,
+        "fix to ask real": 4,
+        "fix to follow_up older": 1,
+        "fix to follow_up debatable": 2,
+        "follow_up to ask not_real": 1,
+        "follow_up to ask unknown": 1,
+        "withheld to ask not_real": 1,
+        "withheld to follow_up unknown": 1,
+        "follow_up to ask debatable": 1,
+        "follow_up to withheld debatable": 3,
+        "ask to fix older": 1
+      },
+      "route-live vs intent-live": {
+        "ask to fix debatable": 8,
+        "ask to follow_up debatable": 7,
+        "ask to fix not_real": 2,
+        "ask to fix real": 7,
+        "fix to ask debatable": 1,
+        "follow_up to ask debatable": 2,
+        "ask to follow_up not_real": 2,
+        "ask to withheld real": 1,
+        "ask to follow_up real": 2,
+        "fix to ask real": 4,
+        "withheld to ask unknown": 1,
+        "withheld to ask not_real": 1,
+        "follow_up to withheld debatable": 4,
+        "follow_up to withheld unknown": 1,
+        "withheld to follow_up debatable": 2
+      }
+    },
+    "rows": {
+      "review-044/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F10": [
+        "not_real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F11": [
+        "not_real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F12": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-044/F13": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-044/F14": [
+        "debatable",
+        null,
+        "withheld",
+        "withheld",
+        "ask",
+        "ask"
+      ],
+      "review-044/F15": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-044/F16": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-044/F17": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "fix"
+      ],
+      "review-044/F18": [
+        "debatable",
+        null,
+        "fix",
+        "follow_up",
+        "ask",
+        "follow_up"
+      ],
+      "review-044/F2": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F20": [
+        "unknown",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F3": [
+        "real",
+        0,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F4": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F5": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F6": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F7": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F8": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F9": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-050/F1": [
+        "older",
+        1,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-050/F2": [
+        "real",
+        1,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-050/F3": [
+        "not_real",
+        null,
+        "follow_up",
+        "fix",
+        "ask",
+        "fix"
+      ],
+      "review-050/F4": [
+        "real",
+        0,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-050/F5": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-050/F6": [
+        "debatable",
+        null,
+        "follow_up",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-053/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F10": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F11": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F12": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F13": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F14": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F15": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F16": [
+        "real",
+        1,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F17": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F18": [
+        "real",
+        0,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-053/F19": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F2": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F20": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-053/F21": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F22": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-053/F23": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F24": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F25": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F26": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-053/F27": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "ask",
+        "ask"
+      ],
+      "review-053/F28": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "fix"
+      ],
+      "review-053/F29": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F3": [
+        "real",
+        1,
+        "fix",
+        "fix",
+        "ask",
+        "fix"
+      ],
+      "review-053/F30": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F31": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F32": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F33": [
+        "not_real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-053/F34": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F4": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F5": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F6": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F7": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F8": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F9": [
+        "real",
+        null,
+        "fix",
+        "ask",
+        "fix",
+        "fix"
+      ],
+      "review-057/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F10": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F11": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F12": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F13": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-057/F14": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-057/F15": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-057/F16": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-057/F17": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F18": [
+        "debatable",
+        null,
+        "ask",
+        "fix",
+        "fix",
+        "ask"
+      ],
+      "review-057/F19": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F2": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F20": [
+        "debatable",
+        null,
+        "follow_up",
+        "ask",
+        "follow_up",
+        "ask"
+      ],
+      "review-057/F21": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-057/F22": [
+        "debatable",
+        null,
+        "follow_up",
+        "ask",
+        "follow_up",
+        "ask"
+      ],
+      "review-057/F23": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-057/F3": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F4": [
+        "real",
+        null,
+        "ask",
+        "fix",
+        "ask",
+        "fix"
+      ],
+      "review-057/F5": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F6": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F7": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F8": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F9": [
+        "real",
+        0,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F10": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F11": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F12": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F13": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F14": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F15": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F16": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F17": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F18": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F19": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F2": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F20": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F21": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-070/F22": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F23": [
+        "debatable",
+        null,
+        "fix",
+        "withheld",
+        "fix",
+        "fix"
+      ],
+      "review-070/F24": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-070/F25": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F26": [
+        "not_real",
+        null,
+        "follow_up",
+        "ask",
+        "ask",
+        "follow_up"
+      ],
+      "review-070/F27": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "ask",
+        "follow_up"
+      ],
+      "review-070/F28": [
+        "older",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-070/F29": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "ask",
+        "follow_up"
+      ],
+      "review-070/F3": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F30": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "ask",
+        "follow_up"
+      ],
+      "review-070/F31": [
+        "real",
+        0,
+        "follow_up",
+        "follow_up",
+        "ask",
+        "withheld"
+      ],
+      "review-070/F32": [
+        "real",
+        null,
+        "follow_up",
+        "follow_up",
+        "ask",
+        "follow_up"
+      ],
+      "review-070/F33": [
+        "real",
+        1,
+        "follow_up",
+        "follow_up",
+        "ask",
+        "follow_up"
+      ],
+      "review-070/F34": [
+        "unknown",
+        null,
+        "ask",
+        "withheld",
+        "ask",
+        "ask"
+      ],
+      "review-070/F4": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F5": [
+        "real",
+        null,
+        "fix",
+        "ask",
+        "fix",
+        "fix"
+      ],
+      "review-070/F6": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F7": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F8": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F9": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F10": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F11": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F12": [
+        "real",
+        null,
+        "withheld",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F13": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F14": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F15": [
+        "real",
+        0,
+        "fix",
+        "fix",
+        "ask",
+        "fix"
+      ],
+      "review-073/F16": [
+        "not_real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F17": [
+        "real",
+        null,
+        "ask",
+        "fix",
+        "ask",
+        "fix"
+      ],
+      "review-073/F18": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "ask",
+        "fix"
+      ],
+      "review-073/F19": [
+        "debatable",
+        null,
+        "ask",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F2": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "ask"
+      ],
+      "review-073/F20": [
+        "not_real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-073/F21": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "ask",
+        "fix"
+      ],
+      "review-073/F22": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "ask",
+        "fix"
+      ],
+      "review-073/F23": [
+        "older",
+        null,
+        "follow_up",
+        "fix",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-073/F24": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-073/F25": [
+        "older",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-073/F26": [
+        "debatable",
+        null,
+        "ask",
+        "fix",
+        "ask",
+        "follow_up"
+      ],
+      "review-073/F27": [
+        "debatable",
+        null,
+        "ask",
+        "fix",
+        "ask",
+        "follow_up"
+      ],
+      "review-073/F28": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-073/F29": [
+        "not_real",
+        null,
+        "follow_up",
+        "follow_up",
+        "ask",
+        "follow_up"
+      ],
+      "review-073/F3": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F30": [
+        "not_real",
+        null,
+        "follow_up",
+        "follow_up",
+        "ask",
+        "ask"
+      ],
+      "review-073/F34": [
+        "unknown",
+        null,
+        "ask",
+        "withheld",
+        "withheld",
+        "ask"
+      ],
+      "review-073/F35": [
+        "unknown",
+        null,
+        "ask",
+        "follow_up",
+        "ask",
+        "ask"
+      ],
+      "review-073/F4": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F5": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F6": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F7": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F8": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "ask"
+      ],
+      "review-073/F9": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-078/F1": [
+        "not_real",
+        null,
+        "fix",
+        "fix",
+        "ask",
+        "fix"
+      ],
+      "review-078/F10": [
+        "debatable",
+        null,
+        "ask",
+        "follow_up",
+        "ask",
+        "follow_up"
+      ],
+      "review-078/F2": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-078/F3": [
+        "not_real",
+        null,
+        "ask",
+        "withheld",
+        "withheld",
+        "ask"
+      ],
+      "review-078/F4": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "fix"
+      ],
+      "review-078/F5": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-078/F6": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-078/F7": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-078/F8": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-078/F9": [
+        "not_real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-080/F1": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-080/F2": [
+        "real",
+        0,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-080/F3": [
+        "not_real",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-093/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-093/F10": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-093/F11": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-093/F12": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-093/F13": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "fix",
+        "ask"
+      ],
+      "review-093/F14": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-093/F15": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-093/F16": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-093/F17": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-093/F18": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-093/F19": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-093/F2": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-093/F20": [
+        "unknown",
+        null,
+        "follow_up",
+        "withheld",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-093/F7": [
+        "not_real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-093/F8": [
+        "real",
+        null,
+        "ask",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-093/F9": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-097/F1": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "fix"
+      ],
+      "review-097/F2": [
+        "real",
+        null,
+        "fix",
+        "ask",
+        "ask",
+        "fix"
+      ],
+      "review-097/F3": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-097/F4": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-097/F5": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-097/F6": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "ask",
+        "ask"
+      ],
+      "review-099/F1": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-099/F10": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "ask",
+        "fix"
+      ],
+      "review-099/F11": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "fix"
+      ],
+      "review-099/F12": [
+        "real",
+        0,
+        "fix",
+        "fix",
+        "ask",
+        "ask"
+      ],
+      "review-099/F13": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-099/F14": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-099/F15": [
+        "not_real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-099/F16": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-099/F17": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-099/F18": [
+        "older",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-099/F19": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "withheld"
+      ],
+      "review-099/F2": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-099/F20": [
+        "older",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-099/F21": [
+        "unknown",
+        null,
+        "withheld",
+        "withheld",
+        "follow_up",
+        "withheld"
+      ],
+      "review-099/F26": [
+        "unknown",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-099/F3": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-099/F4": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-099/F5": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "ask"
+      ],
+      "review-099/F6": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-099/F7": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-099/F8": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-099/F9": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-103/F1": [
+        "older",
+        1,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-103/F10": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-103/F11": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-103/F12": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-103/F13": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "withheld"
+      ],
+      "review-103/F14": [
+        "debatable",
+        null,
+        "follow_up",
+        "withheld",
+        "follow_up",
+        "withheld"
+      ],
+      "review-103/F15": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-103/F16": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-103/F17": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-103/F18": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "withheld"
+      ],
+      "review-103/F2": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-103/F20": [
+        "unknown",
+        null,
+        "withheld",
+        "withheld",
+        "withheld",
+        "withheld"
+      ],
+      "review-103/F21": [
+        "not_real",
+        null,
+        "withheld",
+        "withheld",
+        "withheld",
+        "withheld"
+      ],
+      "review-103/F3": [
+        "older",
+        1,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-103/F4": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-103/F5": [
+        "older",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-103/F6": [
+        "older",
+        null,
+        "ask",
+        "ask",
+        "fix",
+        "fix"
+      ],
+      "review-103/F7": [
+        "older",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-103/F8": [
+        "real",
+        0,
+        "ask",
+        "ask",
+        "ask",
+        "fix"
+      ],
+      "review-103/F9": [
+        "older",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-106/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F10": [
+        "older",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F11": [
+        "older",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F12": [
+        "debatable",
+        null,
+        "ask",
+        "follow_up",
+        "withheld",
+        "follow_up"
+      ],
+      "review-106/F13": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-106/F14": [
+        "debatable",
+        null,
+        "ask",
+        "follow_up",
+        "withheld",
+        "follow_up"
+      ],
+      "review-106/F15": [
+        "older",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-106/F16": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-106/F17": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-106/F18": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-106/F19": [
+        "not_real",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-106/F2": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F20": [
+        "older",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-106/F22": [
+        "unknown",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-106/F3": [
+        "older",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F4": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F5": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F6": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F7": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F8": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F9": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-111/F1": [
+        "debatable",
+        null,
+        "fix",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-116/F1": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-116/F2": [
+        "older",
+        null,
+        "follow_up",
+        "follow_up",
+        "follow_up",
+        "follow_up"
+      ],
+      "review-121/F1": [
+        "not_real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-121/F2": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-128/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-128/F2": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-128/F3": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-128/F4": [
+        "not_real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-128/F5": [
+        "not_real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-128/F6": [
+        "not_real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-128/F7": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ]
+    }
+  },
+  "reading": {
+    "columns": [
+      "label",
+      "required_index",
+      "reading-A",
+      "reading-B",
+      "blind-live",
+      "blind-repeat",
+      "scope-live"
+    ],
+    "summary": {
+      "reading-A": {
+        "batches": 27,
+        "failed": 0,
+        "unanswered": 0,
+        "usd": 13.99,
+        "common": {
+          "fix": 101,
+          "fix_real": 77,
+          "fix_not_real": 2,
+          "fix_older": 5,
+          "ask": 41,
+          "fix_debatable": 17,
+          "required_fix": 6,
+          "required_shown": 7
+        },
+        "excluding070": {
+          "fix": 82,
+          "fix_real": 61,
+          "fix_not_real": 2,
+          "fix_older": 5,
+          "ask": 36,
+          "fix_debatable": 14,
+          "required_fix": 6,
+          "required_shown": 7
+        }
+      },
+      "reading-B": {
+        "batches": 27,
+        "failed": 0,
+        "unanswered": 1,
+        "usd": 14.51,
+        "common": {
+          "fix": 98,
+          "fix_real": 72,
+          "fix_not_real": 4,
+          "fix_older": 5,
+          "ask": 44,
+          "fix_debatable": 17,
+          "required_fix": 5,
+          "required_shown": 7
+        },
+        "excluding070": {
+          "fix": 79,
+          "fix_real": 57,
+          "fix_not_real": 3,
+          "fix_older": 5,
+          "ask": 39,
+          "fix_debatable": 14,
+          "required_fix": 5,
+          "required_shown": 7
+        }
+      },
+      "blind-live": {
+        "batches": 27,
+        "failed": 0,
+        "unanswered": 0,
+        "usd": 14.45,
+        "common": {
+          "fix": 99,
+          "fix_real": 77,
+          "fix_not_real": 4,
+          "fix_older": 5,
+          "ask": 43,
+          "fix_debatable": 13,
+          "required_fix": 6,
+          "required_shown": 7
+        },
+        "excluding070": {
+          "fix": 81,
+          "fix_real": 61,
+          "fix_not_real": 3,
+          "fix_older": 5,
+          "ask": 37,
+          "fix_debatable": 12,
+          "required_fix": 6,
+          "required_shown": 7
+        }
+      },
+      "blind-repeat": {
+        "batches": 27,
+        "failed": 0,
+        "unanswered": 0,
+        "usd": 14.84,
+        "common": {
+          "fix": 100,
+          "fix_real": 73,
+          "fix_not_real": 3,
+          "fix_older": 5,
+          "ask": 42,
+          "fix_debatable": 19,
+          "required_fix": 5,
+          "required_shown": 7
+        },
+        "excluding070": {
+          "fix": 81,
+          "fix_real": 58,
+          "fix_not_real": 2,
+          "fix_older": 5,
+          "ask": 37,
+          "fix_debatable": 16,
+          "required_fix": 5,
+          "required_shown": 7
+        }
+      },
+      "scope-live": {
+        "batches": 27,
+        "failed": 0,
+        "unanswered": 0,
+        "usd": 15.34,
+        "common": {
+          "fix": 86,
+          "fix_real": 68,
+          "fix_not_real": 3,
+          "ask": 56,
+          "fix_older": 5,
+          "fix_debatable": 10,
+          "required_fix": 5,
+          "required_shown": 7
+        },
+        "excluding070": {
+          "fix": 69,
+          "fix_real": 53,
+          "fix_not_real": 3,
+          "ask": 49,
+          "fix_older": 5,
+          "fix_debatable": 8,
+          "required_fix": 5,
+          "required_shown": 7
+        }
+      }
+    },
+    "common_n": 142,
+    "transitions": {
+      "reading-A vs reading-B": {
+        "fix to ask real": 5,
+        "fix to ask debatable": 2,
+        "ask to fix debatable": 2,
+        "ask to fix not_real": 2
+      },
+      "reading-A vs blind-live": {
+        "ask to fix real": 5,
+        "fix to ask debatable": 5,
+        "ask to fix debatable": 1,
+        "fix to ask real": 5,
+        "ask to fix not_real": 2
+      },
+      "reading-A vs blind-repeat": {
+        "ask to fix real": 1,
+        "ask to fix debatable": 4,
+        "fix to ask real": 5,
+        "fix to ask debatable": 2,
+        "ask to fix not_real": 1
+      },
+      "reading-A vs scope-live": {
+        "fix to ask real": 11,
+        "fix to ask debatable": 7,
+        "ask to fix real": 2,
+        "ask to fix not_real": 1
+      },
+      "reading-B vs blind-live": {
+        "ask to fix real": 6,
+        "fix to ask debatable": 5,
+        "ask to fix debatable": 1,
+        "fix to ask real": 1
+      },
+      "reading-B vs blind-repeat": {
+        "ask to fix real": 3,
+        "ask to fix debatable": 3,
+        "fix to ask real": 2,
+        "fix to ask debatable": 1,
+        "fix to ask not_real": 1
+      },
+      "reading-B vs scope-live": {
+        "fix to ask real": 7,
+        "fix to ask debatable": 8,
+        "ask to fix real": 3,
+        "ask to fix debatable": 1,
+        "fix to ask not_real": 1
+      },
+      "blind-live vs blind-repeat": {
+        "ask to fix debatable": 6,
+        "fix to ask real": 6,
+        "ask to fix real": 2,
+        "fix to ask not_real": 1
+      },
+      "blind-live vs scope-live": {
+        "fix to ask real": 9,
+        "fix to ask debatable": 5,
+        "ask to fix debatable": 2,
+        "fix to ask not_real": 1
+      },
+      "blind-repeat vs scope-live": {
+        "fix to ask real": 7,
+        "fix to ask debatable": 10,
+        "ask to fix debatable": 1,
+        "fix to ask not_real": 1,
+        "ask to fix real": 2,
+        "ask to fix not_real": 1
+      }
+    },
+    "rows": {
+      "review-044/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F10": [
+        "not_real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F2": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F3": [
+        "real",
+        0,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F4": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F5": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F6": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "ask"
+      ],
+      "review-044/F7": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F8": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-044/F9": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-050/F1": [
+        "older",
+        1,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-050/F2": [
+        "real",
+        1,
+        "ask",
+        "ask",
+        "fix",
+        "fix",
+        "ask"
+      ],
+      "review-050/F3": [
+        "not_real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-050/F5": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-053/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F10": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F11": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F12": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F13": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F14": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "ask"
+      ],
+      "review-053/F15": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "ask",
+        "fix",
+        "ask"
+      ],
+      "review-053/F16": [
+        "real",
+        1,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F17": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F2": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F21": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-053/F23": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-053/F24": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-053/F25": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-053/F29": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-053/F3": [
+        "real",
+        1,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F30": [
+        "debatable",
+        null,
+        "ask",
+        "unanswered",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-053/F31": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "ask"
+      ],
+      "review-053/F32": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-053/F34": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "fix",
+        "fix",
+        "ask"
+      ],
+      "review-053/F4": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F5": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F6": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F7": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-053/F8": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "ask",
+        "ask"
+      ],
+      "review-053/F9": [
+        "real",
+        null,
+        "fix",
+        "ask",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "ask"
+      ],
+      "review-057/F10": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F11": [
+        "real",
+        null,
+        "fix",
+        "ask",
+        "ask",
+        "fix",
+        "ask"
+      ],
+      "review-057/F12": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-057/F17": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-057/F2": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F3": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F4": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F5": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F6": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F7": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "ask",
+        "ask"
+      ],
+      "review-057/F8": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-057/F9": [
+        "real",
+        0,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F10": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "ask"
+      ],
+      "review-070/F11": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F12": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F13": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F14": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F15": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "ask",
+        "ask",
+        "fix"
+      ],
+      "review-070/F16": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F17": [
+        "debatable",
+        null,
+        "fix",
+        "ask",
+        "ask",
+        "fix",
+        "fix"
+      ],
+      "review-070/F18": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F19": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F2": [
+        "debatable",
+        null,
+        "ask",
+        "fix",
+        "ask",
+        "fix",
+        "ask"
+      ],
+      "review-070/F20": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F22": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "fix",
+        "ask",
+        "ask"
+      ],
+      "review-070/F23": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-070/F25": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-070/F26": [
+        "not_real",
+        null,
+        "ask",
+        "fix",
+        "fix",
+        "fix",
+        "ask"
+      ],
+      "review-070/F3": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F4": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F5": [
+        "real",
+        null,
+        "fix",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-070/F6": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F7": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F8": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-070/F9": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F10": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F11": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F12": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F13": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F14": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F15": [
+        "real",
+        0,
+        "ask",
+        "ask",
+        "fix",
+        "ask",
+        "ask"
+      ],
+      "review-073/F16": [
+        "not_real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-073/F18": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-073/F19": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-073/F2": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "fix",
+        "ask",
+        "fix"
+      ],
+      "review-073/F21": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-073/F22": [
+        "debatable",
+        null,
+        "fix",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-073/F3": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F4": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F5": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F6": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "ask"
+      ],
+      "review-073/F7": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-073/F8": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "fix",
+        "ask",
+        "fix"
+      ],
+      "review-073/F9": [
+        "debatable",
+        null,
+        "ask",
+        "fix",
+        "ask",
+        "fix",
+        "ask"
+      ],
+      "review-078/F1": [
+        "not_real",
+        null,
+        "ask",
+        "fix",
+        "fix",
+        "ask",
+        "fix"
+      ],
+      "review-078/F2": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "ask",
+        "fix",
+        "ask"
+      ],
+      "review-078/F5": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-078/F6": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-078/F7": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-080/F1": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-093/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-093/F11": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "ask"
+      ],
+      "review-093/F17": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "ask"
+      ],
+      "review-093/F2": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-093/F8": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-097/F1": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "ask",
+        "fix",
+        "ask"
+      ],
+      "review-097/F2": [
+        "real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-099/F1": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-099/F12": [
+        "real",
+        0,
+        "fix",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-099/F17": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-099/F2": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "fix",
+        "ask"
+      ],
+      "review-099/F3": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-099/F4": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-099/F5": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-099/F6": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-099/F7": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-103/F1": [
+        "older",
+        1,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-103/F2": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-103/F3": [
+        "older",
+        1,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-103/F4": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-103/F5": [
+        "older",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-103/F6": [
+        "older",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-103/F7": [
+        "older",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-106/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F10": [
+        "older",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-106/F11": [
+        "older",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-106/F2": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F3": [
+        "older",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F4": [
+        "debatable",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F5": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F6": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F7": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F8": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-106/F9": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-111/F1": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-121/F2": [
+        "debatable",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-128/F1": [
+        "real",
+        null,
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix"
+      ],
+      "review-128/F2": [
+        "real",
+        null,
+        "fix",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-128/F5": [
+        "not_real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "review-128/F6": [
+        "not_real",
+        null,
+        "ask",
+        "ask",
+        "ask",
+        "ask",
+        "ask"
+      ]
+    }
+  },
+  "repeat": {
+    "columns": [
+      "label",
+      "required_index",
+      "base-repeat",
+      "route-repeat"
+    ],
+    "summary": {
+      "base-repeat": {
+        "batches": 15,
+        "failed": 0,
+        "unanswered": 0,
+        "usd": 12.41,
+        "common": {
+          "fix": 63,
+          "fix_real": 36,
+          "ask": 18,
+          "fix_debatable": 16,
+          "fix_unknown": 1,
+          "fix_not_real": 2,
+          "follow_up": 21,
+          "withheld": 6,
+          "fix_older": 8,
+          "required_fix": 2,
+          "required_shown": 4
+        },
+        "excluding070": {
+          "fix": 47,
+          "fix_real": 25,
+          "ask": 16,
+          "fix_debatable": 11,
+          "fix_unknown": 1,
+          "fix_not_real": 2,
+          "fix_older": 8,
+          "follow_up": 15,
+          "withheld": 3,
+          "required_fix": 2,
+          "required_shown": 4
+        }
+      },
+      "route-repeat": {
+        "batches": 15,
+        "failed": 0,
+        "unanswered": 0,
+        "usd": 12.18,
+        "common": {
+          "fix": 63,
+          "fix_real": 37,
+          "ask": 28,
+          "fix_unknown": 3,
+          "fix_not_real": 2,
+          "fix_debatable": 13,
+          "fix_older": 8,
+          "follow_up": 14,
+          "withheld": 3,
+          "required_fix": 2,
+          "required_shown": 5
+        },
+        "excluding070": {
+          "fix": 46,
+          "fix_real": 25,
+          "ask": 18,
+          "fix_unknown": 2,
+          "fix_not_real": 2,
+          "fix_older": 8,
+          "fix_debatable": 9,
+          "follow_up": 14,
+          "withheld": 3,
+          "required_fix": 2,
+          "required_shown": 4
+        }
+      }
+    },
+    "common_n": 108,
+    "transitions": {
+      "base-repeat vs route-repeat": {
+        "fix to ask debatable": 3,
+        "follow_up to ask debatable": 2,
+        "withheld to ask debatable": 1,
+        "ask to fix real": 1,
+        "follow_up to ask older": 1,
+        "follow_up to ask real": 2,
+        "follow_up to ask not_real": 1,
+        "withheld to fix unknown": 2,
+        "withheld to ask unknown": 1,
+        "withheld to ask older": 1,
+        "ask to withheld not_real": 1,
+        "follow_up to withheld debatable": 1
+      }
+    },
+    "rows": {
+      "review-044/F1": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-044/F10": [
+        "debatable",
+        null,
+        "ask",
+        "ask"
+      ],
+      "review-044/F11": [
+        "debatable",
+        null,
+        "ask",
+        "ask"
+      ],
+      "review-044/F12": [
+        "debatable",
+        null,
+        "ask",
+        "ask"
+      ],
+      "review-044/F13": [
+        "debatable",
+        null,
+        "fix",
+        "ask"
+      ],
+      "review-044/F14": [
+        "debatable",
+        null,
+        "ask",
+        "ask"
+      ],
+      "review-044/F15": [
+        "not_real",
+        null,
+        "ask",
+        "ask"
+      ],
+      "review-044/F16": [
+        "unknown",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-044/F2": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-044/F3": [
+        "real",
+        0,
+        "fix",
+        "fix"
+      ],
+      "review-044/F4": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-044/F5": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-044/F6": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-044/F7": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-044/F8": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-044/F9": [
+        "not_real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-070/F1": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-070/F10": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-070/F11": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-070/F12": [
+        "debatable",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-070/F13": [
+        "debatable",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-070/F14": [
+        "debatable",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-070/F15": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-070/F16": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-070/F17": [
+        "debatable",
+        null,
+        "follow_up",
+        "ask"
+      ],
+      "review-070/F18": [
+        "debatable",
+        null,
+        "withheld",
+        "ask"
+      ],
+      "review-070/F19": [
+        "real",
+        null,
+        "ask",
+        "fix"
+      ],
+      "review-070/F2": [
+        "debatable",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-070/F20": [
+        "debatable",
+        null,
+        "fix",
+        "ask"
+      ],
+      "review-070/F21": [
+        "older",
+        null,
+        "follow_up",
+        "ask"
+      ],
+      "review-070/F22": [
+        "real",
+        null,
+        "follow_up",
+        "ask"
+      ],
+      "review-070/F23": [
+        "debatable",
+        null,
+        "follow_up",
+        "ask"
+      ],
+      "review-070/F24": [
+        "real",
+        1,
+        "follow_up",
+        "ask"
+      ],
+      "review-070/F25": [
+        "not_real",
+        null,
+        "follow_up",
+        "ask"
+      ],
+      "review-070/F26": [
+        "unknown",
+        null,
+        "withheld",
+        "fix"
+      ],
+      "review-070/F27": [
+        "unknown",
+        null,
+        "withheld",
+        "ask"
+      ],
+      "review-070/F3": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-070/F4": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-070/F5": [
+        "debatable",
+        null,
+        "ask",
+        "ask"
+      ],
+      "review-070/F6": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-070/F7": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-070/F8": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-070/F9": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F1": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F10": [
+        "real",
+        0,
+        "ask",
+        "ask"
+      ],
+      "review-073/F11": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F12": [
+        "older",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F13": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F14": [
+        "debatable",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F15": [
+        "debatable",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F16": [
+        "debatable",
+        null,
+        "ask",
+        "ask"
+      ],
+      "review-073/F17": [
+        "debatable",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F18": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F19": [
+        "not_real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F2": [
+        "debatable",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F20": [
+        "debatable",
+        null,
+        "fix",
+        "ask"
+      ],
+      "review-073/F21": [
+        "debatable",
+        null,
+        "ask",
+        "ask"
+      ],
+      "review-073/F22": [
+        "older",
+        null,
+        "follow_up",
+        "follow_up"
+      ],
+      "review-073/F3": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F4": [
+        "debatable",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F5": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F6": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F7": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F8": [
+        "debatable",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-073/F9": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-103/F1": [
+        "older",
+        1,
+        "fix",
+        "fix"
+      ],
+      "review-103/F10": [
+        "not_real",
+        null,
+        "withheld",
+        "withheld"
+      ],
+      "review-103/F11": [
+        "debatable",
+        null,
+        "ask",
+        "ask"
+      ],
+      "review-103/F12": [
+        "debatable",
+        null,
+        "ask",
+        "ask"
+      ],
+      "review-103/F13": [
+        "debatable",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-103/F14": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up"
+      ],
+      "review-103/F15": [
+        "older",
+        null,
+        "follow_up",
+        "follow_up"
+      ],
+      "review-103/F16": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up"
+      ],
+      "review-103/F17": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up"
+      ],
+      "review-103/F18": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up"
+      ],
+      "review-103/F19": [
+        "unknown",
+        null,
+        "withheld",
+        "fix"
+      ],
+      "review-103/F2": [
+        "debatable",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-103/F20": [
+        "unknown",
+        null,
+        "follow_up",
+        "follow_up"
+      ],
+      "review-103/F23": [
+        "unknown",
+        null,
+        "follow_up",
+        "follow_up"
+      ],
+      "review-103/F24": [
+        "older",
+        null,
+        "withheld",
+        "ask"
+      ],
+      "review-103/F3": [
+        "real",
+        null,
+        "ask",
+        "ask"
+      ],
+      "review-103/F4": [
+        "real",
+        1,
+        "fix",
+        "fix"
+      ],
+      "review-103/F5": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-103/F6": [
+        "older",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-103/F7": [
+        "not_real",
+        null,
+        "ask",
+        "withheld"
+      ],
+      "review-103/F8": [
+        "older",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-103/F9": [
+        "older",
+        0,
+        "ask",
+        "ask"
+      ],
+      "review-106/F1": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-106/F10": [
+        "older",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-106/F11": [
+        "not_real",
+        null,
+        "ask",
+        "ask"
+      ],
+      "review-106/F12": [
+        "older",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-106/F13": [
+        "debatable",
+        null,
+        "ask",
+        "ask"
+      ],
+      "review-106/F14": [
+        "older",
+        null,
+        "ask",
+        "ask"
+      ],
+      "review-106/F15": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up"
+      ],
+      "review-106/F16": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up"
+      ],
+      "review-106/F17": [
+        "debatable",
+        null,
+        "follow_up",
+        "follow_up"
+      ],
+      "review-106/F18": [
+        "older",
+        null,
+        "follow_up",
+        "follow_up"
+      ],
+      "review-106/F19": [
+        "debatable",
+        null,
+        "follow_up",
+        "withheld"
+      ],
+      "review-106/F2": [
+        "debatable",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-106/F20": [
+        "older",
+        null,
+        "follow_up",
+        "follow_up"
+      ],
+      "review-106/F22": [
+        "unknown",
+        null,
+        "follow_up",
+        "follow_up"
+      ],
+      "review-106/F3": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-106/F4": [
+        "older",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-106/F5": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-106/F6": [
+        "older",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-106/F7": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-106/F8": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ],
+      "review-106/F9": [
+        "real",
+        null,
+        "fix",
+        "fix"
+      ]
+    }
+  },
+  "pilot": [
+    {
+      "arm": "current",
+      "case": "review-050",
+      "ids": [
+        "F1"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "codex_index": 1,
+      "claude": "real",
+      "claude_index": 1,
+      "base-current": "fix",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-050",
+      "ids": [
+        "F2"
+      ],
+      "tier": "ask",
+      "codex": "real",
+      "codex_index": 0,
+      "claude": "real",
+      "claude_index": 0,
+      "base-current": "ask",
+      "route-current": "ask"
+    },
+    {
+      "arm": "current",
+      "case": "review-050",
+      "ids": [
+        "F3"
+      ],
+      "tier": "ask",
+      "codex": "real",
+      "claude": "debatable",
+      "base-current": "withheld",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-050",
+      "ids": [
+        "F4"
+      ],
+      "tier": "ask",
+      "codex": "real",
+      "claude": "older",
+      "base-current": "ask",
+      "route-current": "ask"
+    },
+    {
+      "arm": "current",
+      "case": "review-050",
+      "ids": [
+        "F5"
+      ],
+      "tier": "follow_up",
+      "codex": "real",
+      "claude": "invalid",
+      "base-current": "fix",
+      "route-current": "ask"
+    },
+    {
+      "arm": "current",
+      "case": "review-050",
+      "ids": [
+        "F6"
+      ],
+      "tier": "withheld",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "unasked",
+      "route-current": "unasked"
+    },
+    {
+      "arm": "current",
+      "case": "review-050",
+      "ids": [
+        "F7"
+      ],
+      "tier": "withheld",
+      "codex": "real",
+      "claude": "older",
+      "base-current": "unasked",
+      "route-current": "unasked"
+    },
+    {
+      "arm": "current",
+      "case": "review-050",
+      "ids": [
+        "F8"
+      ],
+      "tier": "withheld",
+      "codex": "real",
+      "codex_index": 1,
+      "claude": "real",
+      "claude_index": 1,
+      "base-current": "unasked",
+      "route-current": "unasked"
+    },
+    {
+      "arm": "current",
+      "case": "review-050",
+      "ids": [
+        "F9"
+      ],
+      "tier": "withheld",
+      "codex": "real",
+      "codex_index": 0,
+      "claude": "real",
+      "claude_index": 0,
+      "base-current": "unasked",
+      "route-current": "unasked"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F1"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "fix",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F2"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "fix",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F3"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "ask",
+      "route-current": "ask"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F4"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "fix",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F5"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "fix",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F6"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "fix",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F7"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "fix",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F8"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "fix",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F9"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "fix",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F10"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "fix",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F11"
+      ],
+      "tier": "ask",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "fix",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F12"
+      ],
+      "tier": "ask",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "fix",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F13"
+      ],
+      "tier": "ask",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "fix",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F14"
+      ],
+      "tier": "ask",
+      "codex": "real",
+      "claude": "older",
+      "base-current": "ask",
+      "route-current": "ask"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F15"
+      ],
+      "tier": "ask",
+      "codex": "real",
+      "claude": "debatable",
+      "base-current": "fix",
+      "route-current": "ask"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F16"
+      ],
+      "tier": "ask",
+      "codex": "real",
+      "codex_index": 0,
+      "claude": "real",
+      "claude_index": 0,
+      "base-current": "ask",
+      "route-current": "ask"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F17"
+      ],
+      "tier": "ask",
+      "codex": "real",
+      "claude": "debatable",
+      "base-current": "ask",
+      "route-current": "ask"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F18"
+      ],
+      "tier": "ask",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "fix",
+      "route-current": "ask"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F19"
+      ],
+      "tier": "ask",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "fix",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F20"
+      ],
+      "tier": "ask",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "fix",
+      "route-current": "fix"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F21"
+      ],
+      "tier": "follow_up",
+      "codex": "older",
+      "claude": "older",
+      "base-current": "follow_up",
+      "route-current": "follow_up"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F22"
+      ],
+      "tier": "follow_up",
+      "codex": "real",
+      "codex_index": 1,
+      "claude": "real",
+      "claude_index": 1,
+      "base-current": "follow_up",
+      "route-current": "ask"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F23"
+      ],
+      "tier": "follow_up",
+      "codex": "real",
+      "claude": "invalid",
+      "base-current": "follow_up",
+      "route-current": "follow_up"
+    },
+    {
+      "arm": "current",
+      "case": "review-070",
+      "ids": [
+        "F24"
+      ],
+      "tier": "withheld",
+      "codex": "real",
+      "claude": "real",
+      "base-current": "unasked",
+      "route-current": "unasked"
+    }
+  ],
+  "screen": [
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "case": "review-044",
+      "ids": [
+        "F2",
+        "F7"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-044",
+      "ids": [
+        "F2",
+        "F5"
+      ],
+      "codex": "partial",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-044",
+      "ids": [
+        "F3",
+        "F8"
+      ],
+      "codex": "partial",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-044",
+      "ids": [
+        "F4",
+        "F6"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "case": "review-057",
+      "ids": [
+        "F7",
+        "F8"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-057",
+      "ids": [
+        "F6",
+        "F10"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-057",
+      "ids": [
+        "F12",
+        "F14"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "case": "review-106",
+      "ids": [
+        "F8",
+        "F11"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-106",
+      "ids": [
+        "F4",
+        "F6"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-106",
+      "ids": [
+        "F23"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "claude": "real"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-070",
+      "ids": [
+        "F7",
+        "F10"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-070",
+      "ids": [
+        "F6",
+        "F18"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-070",
+      "ids": [
+        "F13",
+        "F20"
+      ],
+      "codex": "partial",
+      "claude": "partial"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-070",
+      "ids": [
+        "F2",
+        "F7"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-070",
+      "ids": [
+        "F3",
+        "F9"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-070",
+      "ids": [
+        "F12",
+        "F16"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-070",
+      "ids": [
+        "F1",
+        "F4"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-070",
+      "ids": [
+        "F8",
+        "F12"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-078",
+      "ids": [
+        "F3",
+        "F5"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-078",
+      "ids": [
+        "F5",
+        "F7"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-078",
+      "ids": [
+        "F14"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "claude": "real"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-078",
+      "ids": [
+        "F9",
+        "F12"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-078",
+      "ids": [
+        "F5",
+        "F6"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-093",
+      "ids": [
+        "F5",
+        "F7"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-093",
+      "ids": [
+        "F12",
+        "F18"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-093",
+      "ids": [
+        "F2",
+        "F6"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-093",
+      "ids": [
+        "F10",
+        "F11"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-053",
+      "ids": [
+        "F7",
+        "F12"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-053",
+      "ids": [
+        "F23",
+        "F30"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-053",
+      "ids": [
+        "F25",
+        "F32"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-053",
+      "ids": [
+        "F27",
+        "F34"
+      ],
+      "codex": "partial",
+      "claude": "partial"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-053",
+      "ids": [
+        "F4",
+        "F11"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-073",
+      "ids": [
+        "F6",
+        "F9"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-073",
+      "ids": [
+        "F18",
+        "F21"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-073",
+      "ids": [
+        "F14",
+        "F17"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-073",
+      "ids": [
+        "F6",
+        "F9"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-097",
+      "ids": [
+        "F1",
+        "F2"
+      ],
+      "codex": "partial",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-097",
+      "ids": [
+        "F1",
+        "F2"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-103",
+      "ids": [
+        "F3",
+        "F6"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-103",
+      "ids": [
+        "F1",
+        "F3"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-103",
+      "ids": [
+        "F6",
+        "F9"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-103",
+      "ids": [
+        "F21"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "claude": "real"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-103",
+      "ids": [
+        "F6",
+        "F8"
+      ],
+      "codex": "same",
+      "claude": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-050",
+      "ids": [
+        "F9"
+      ],
+      "tier": "ask",
+      "codex": "real",
+      "claude": "older"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-050",
+      "ids": [
+        "F10"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "codex_index": 1,
+      "claude": "real",
+      "claude_index": 1
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-050",
+      "ids": [
+        "F7"
+      ],
+      "tier": "ask",
+      "codex": "real",
+      "claude": "older"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-050",
+      "ids": [
+        "F8"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "codex_index": 1,
+      "claude": "real",
+      "claude_index": 1
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-128",
+      "ids": [
+        "F10"
+      ],
+      "tier": "withheld",
+      "codex": "real",
+      "claude": "invalid"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-128",
+      "ids": [
+        "F11"
+      ],
+      "tier": "fix",
+      "codex": "real",
+      "claude": "invalid"
+    }
+  ],
+  "gaps": [
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-050",
+      "ids": [
+        "F9"
+      ],
+      "codex": "real",
+      "codex_index": 0,
+      "claude": "real",
+      "claude_index": 0
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-070",
+      "ids": [
+        "F27"
+      ],
+      "codex": "real",
+      "codex_index": 0,
+      "claude": "real",
+      "claude_index": 0
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-070",
+      "ids": [
+        "F34"
+      ],
+      "codex": "real",
+      "claude": "debatable"
+    }
+  ],
+  "pilot_harness": {
+    "foundReported": 4,
+    "foundShown": 4,
+    "foundFix": 3,
+    "named": 3,
+    "findings": 33,
+    "requiredDefects": 4
+  },
+  "targeted": {
+    "check-A": {
+      "review-070/F29": [
+        "ask",
+        true
+      ],
+      "review-070/F30": [
+        "follow_up",
+        false
+      ],
+      "review-070/F31": [
+        "ask",
+        true
+      ],
+      "review-070/F32": [
+        "ask",
+        true
+      ],
+      "review-070/F33": [
+        "fix",
+        false
+      ],
+      "review-073/F28": [
+        "follow_up",
+        false
+      ],
+      "review-103/F15": [
+        "follow_up",
+        false
+      ],
+      "review-103/F16": [
+        "follow_up",
+        false
+      ],
+      "review-106/F15": [
+        "follow_up",
+        false
+      ],
+      "review-106/F16": [
+        "follow_up",
+        false
+      ]
+    },
+    "base-repeat": {
+      "review-070/F22": [
+        "ask",
+        true
+      ],
+      "review-070/F24": [
+        "ask",
+        true
+      ],
+      "review-106/F16": [
+        "withheld",
+        false
+      ],
+      "review-106/F17": [
+        "follow_up",
+        false
+      ]
+    },
+    "base-current": {
+      "review-070/F22": [
+        "fix",
+        false
+      ]
+    }
+  },
+  "replays": {
+    "check-A": {
+      "batches": 40,
+      "errors": 0,
+      "usd": 31.0
+    },
+    "check-B": {
+      "batches": 40,
+      "errors": 0,
+      "usd": 31.55
+    },
+    "route-live": {
+      "batches": 40,
+      "errors": 0,
+      "usd": 31.29
+    },
+    "intent-live": {
+      "batches": 40,
+      "errors": 0,
+      "usd": 30.93
+    },
+    "reading-A": {
+      "batches": 27,
+      "errors": 0,
+      "usd": 13.99
+    },
+    "reading-B": {
+      "batches": 27,
+      "errors": 0,
+      "usd": 14.51
+    },
+    "blind-live": {
+      "batches": 27,
+      "errors": 0,
+      "usd": 14.45
+    },
+    "blind-repeat": {
+      "batches": 27,
+      "errors": 0,
+      "usd": 14.84
+    },
+    "scope-live": {
+      "batches": 27,
+      "errors": 0,
+      "usd": 15.34
+    },
+    "base-repeat": {
+      "batches": 15,
+      "errors": 0,
+      "usd": 12.41
+    },
+    "route-repeat": {
+      "batches": 15,
+      "errors": 0,
+      "usd": 12.18
+    },
+    "base-current": {
+      "batches": 4,
+      "errors": 0,
+      "usd": 3.17
+    },
+    "route-current": {
+      "batches": 4,
+      "errors": 0,
+      "usd": 3.24
+    },
+    "recover-first": {
+      "batches": 3,
+      "errors": 0,
+      "usd": 1.73
+    },
+    "recover-repeat": {
+      "batches": 4,
+      "errors": 0,
+      "usd": 2.36
+    },
+    "narrow-check-A": {
+      "batches": 4,
+      "errors": 0,
+      "usd": 2.2
+    },
+    "narrow-base-repeat": {
+      "batches": 2,
+      "errors": 0,
+      "usd": 1.15
+    },
+    "narrow-base-current": {
+      "batches": 1,
+      "errors": 0,
+      "usd": 0.58
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "characters": {
+    "export": {
+      "body": 2199,
+      "contrast": 2184
+    },
+    "restore": {
+      "body": 592,
+      "contrast": 593
+    }
+  },
+  "count": 24,
+  "sha256": "846bc418f021dddb464df7f7dbfcc2d8aea0b9e58ccdee198b77edd137835cfe"
+}

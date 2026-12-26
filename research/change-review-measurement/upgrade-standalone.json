@@ -1,0 +1,98 @@
+{
+  "assertion": {
+    "export": {
+      "baseline_failures": 0,
+      "failures": {
+        "body1": 1,
+        "body2": 1,
+        "body3": 1,
+        "body4": 1,
+        "contrast1": 1,
+        "contrast2": 1,
+        "contrast3": 1,
+        "contrast4": 1,
+        "names1": 1,
+        "names2": 1,
+        "names3": 1,
+        "names4": 1
+      },
+      "tests": 11,
+      "variants": 6
+    },
+    "restore": {
+      "baseline_failures": 0,
+      "failures": {
+        "body1": 0,
+        "body2": 0,
+        "body3": 0,
+        "body4": 0,
+        "contrast1": 1,
+        "contrast2": 1,
+        "contrast3": 1,
+        "contrast4": 1,
+        "names1": 1,
+        "names2": 1,
+        "names3": 0,
+        "names4": 1
+      },
+      "tests": 30,
+      "variants": 12
+    }
+  },
+  "upgrade": {
+    "export": {
+      "baseline_failures": 0,
+      "failures": {
+        "both1": 1,
+        "both2": 1,
+        "both3": 1,
+        "both4": 1,
+        "control1": 1,
+        "control2": 1,
+        "control3": 1,
+        "control4": 1,
+        "lead1": 1,
+        "lead2": 1,
+        "lead3": 1,
+        "lead4": 1,
+        "names1": 1,
+        "names2": 1,
+        "names3": 1,
+        "names4": 1,
+        "other1": 1,
+        "other2": 1,
+        "other3": 1,
+        "other4": 1
+      },
+      "tests": 11,
+      "variants": 6
+    },
+    "restore": {
+      "baseline_failures": 0,
+      "failures": {
+        "both1": 1,
+        "both2": 1,
+        "both3": 1,
+        "both4": 1,
+        "control1": 1,
+        "control2": 1,
+        "control3": 1,
+        "control4": 1,
+        "lead1": 1,
+        "lead2": 1,
+        "lead3": 1,
+        "lead4": 1,
+        "names1": 1,
+        "names2": 1,
+        "names3": 0,
+        "names4": 1,
+        "other1": 1,
+        "other2": 1,
+        "other3": 1,
+        "other4": 1
+      },
+      "tests": 30,
+      "variants": 20
+    }
+  }
+}

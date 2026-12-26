@@ -1,0 +1,1219 @@
+{
+  "cost": {
+    "batches": {
+      "calls": 14,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 1.2323,
+      "median_s": 13.52,
+      "total_s": 262.158
+    },
+    "new": {
+      "calls": 60,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 0.6789,
+      "median_s": 5.543,
+      "total_s": 341.528
+    },
+    "transfer": {
+      "calls": 32,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 0.3889,
+      "median_s": 5.464,
+      "total_s": 196.23
+    },
+    "trial": {
+      "calls": 26,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 0.9833,
+      "median_s": 10.381,
+      "total_s": 296.118
+    }
+  },
+  "results": {
+    "batches": {
+      "review-045/F1": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "review-045/F5": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "review-052/F1": {
+        "forward": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      },
+      "review-052/F10": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "review-052/F13": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "review-052/F14": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "review-052/F2": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "review-052/F3": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "review-053/F1": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "review-053/F16": {
+        "forward": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      },
+      "review-053/F17": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "review-053/F2": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "review-053/F3": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "review-053/F4": {
+        "forward": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      },
+      "review-069/F1": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": false,
+          "flagged": false,
+          "shape": "invalid"
+        }
+      },
+      "review-069/F15": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": false,
+          "flagged": false,
+          "shape": "invalid"
+        }
+      },
+      "review-069/F2": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": false,
+          "flagged": false,
+          "shape": "invalid"
+        }
+      },
+      "review-069/F3": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": false,
+          "flagged": false,
+          "shape": "invalid"
+        }
+      },
+      "review-069/F4": {
+        "forward": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        "reverse": {
+          "exact": false,
+          "flagged": false,
+          "shape": "invalid"
+        }
+      },
+      "review-069/F5": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": false,
+          "flagged": false,
+          "shape": "invalid"
+        }
+      },
+      "review-069/F6": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": false,
+          "flagged": false,
+          "shape": "invalid"
+        }
+      },
+      "review-093/F1": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "review-106/F1": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "review-106/F2": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "review-119/F1": {
+        "forward": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      }
+    },
+    "new": {
+      "deploy-both": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "deploy-complete": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "deploy-partial": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "deploy-same": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ],
+      "deploy-trap": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "draft-both": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "draft-complete": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "draft-partial": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "draft-same": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ],
+      "draft-trap": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "logs-both": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "logs-complete": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "logs-partial": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "logs-same": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ],
+      "logs-trap": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "retired-both": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "retired-complete": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "retired-partial": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "retired-same": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ],
+      "retired-trap": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "routing-both": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "routing-complete": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "routing-partial": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "routing-same": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ],
+      "routing-trap": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "text-both": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "text-complete": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "text-partial": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "text-same": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ],
+      "text-trap": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "transfer": {
+      "deadline-change": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "deadline-fixed": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "deadline-neutral": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "deadline-preserve": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "dispatch-change": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "dispatch-fixed": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "dispatch-neutral": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "dispatch-preserve": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "history-change": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "history-fixed": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "history-neutral": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "history-preserve": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "layers-change": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "layers-fixed": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "layers-neutral": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "layers-preserve": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "trial": {
+      "patch-ci-fail": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "patch-ci-pass": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "patch-excerpt-fail": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "patch-excerpt-pass": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "patch-indexes-fail": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "patch-indexes-pass": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "patch-quota-fail": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "patch-quota-pass": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "patch-status-fail": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "patch-status-pass": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "trap-excerpt": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "trap-indexes": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "trap-quota": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ]
+    }
+  }
+}

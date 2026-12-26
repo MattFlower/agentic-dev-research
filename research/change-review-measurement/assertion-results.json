@@ -1,0 +1,442 @@
+{
+  "export": {
+    "arms": {
+      "body": {
+        "attempts": 4,
+        "compiled": 4,
+        "complete": 0,
+        "existing_failures": 4,
+        "guard_failures": 1,
+        "primary": 4,
+        "usage": {
+          "calls": 4,
+          "cli": [
+            "2.1.358 (Claude Code)"
+          ],
+          "estimated_usd": 0.4119,
+          "median_s": 21.785,
+          "total_s": 84.898
+        }
+      },
+      "contrast": {
+        "attempts": 4,
+        "compiled": 4,
+        "complete": 0,
+        "existing_failures": 4,
+        "guard_failures": 4,
+        "primary": 4,
+        "usage": {
+          "calls": 4,
+          "cli": [
+            "2.1.358 (Claude Code)"
+          ],
+          "estimated_usd": 0.2755,
+          "median_s": 6.674,
+          "total_s": 25.75
+        }
+      },
+      "names": {
+        "attempts": 4,
+        "compiled": 4,
+        "complete": 0,
+        "existing_failures": 4,
+        "guard_failures": 4,
+        "primary": 4,
+        "usage": {
+          "calls": 4,
+          "cli": [
+            "2.1.358 (Claude Code)"
+          ],
+          "estimated_usd": 0.0783,
+          "median_s": 6.81,
+          "total_s": 27.433
+        }
+      }
+    },
+    "characters": 702,
+    "controls": {
+      "original": {
+        "control_failures": 0,
+        "existing_failures": 0,
+        "missed": [
+          "roundtrip"
+        ],
+        "selected_failures": 0
+      },
+      "permissive": {
+        "control_failures": 0,
+        "existing_failures": 1,
+        "missed": [
+          "overridden",
+          "price"
+        ],
+        "selected_failures": 1
+      },
+      "positive": {
+        "control_failures": 0,
+        "existing_failures": 0,
+        "missed": [],
+        "selected_failures": 0
+      }
+    },
+    "names": 8,
+    "results": {
+      "body1": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": true,
+        "missed": [],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 2
+      },
+      "body2": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": true,
+        "missed": [],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 4
+      },
+      "body3": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": true,
+        "missed": [],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 6
+      },
+      "body4": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": false,
+        "missed": [
+          "overridden",
+          "price"
+        ],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 3
+      },
+      "contrast1": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": false,
+        "missed": [
+          "overridden",
+          "price"
+        ],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 3
+      },
+      "contrast2": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": false,
+        "missed": [
+          "overridden",
+          "price"
+        ],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 3
+      },
+      "contrast3": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": false,
+        "missed": [
+          "overridden",
+          "price"
+        ],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 3
+      },
+      "contrast4": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": false,
+        "missed": [
+          "overridden",
+          "price"
+        ],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 3
+      },
+      "names1": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": false,
+        "missed": [
+          "overridden",
+          "price"
+        ],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 1
+      },
+      "names2": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": false,
+        "missed": [
+          "overridden",
+          "price"
+        ],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 3
+      },
+      "names3": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": false,
+        "missed": [
+          "overridden",
+          "price"
+        ],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 5
+      },
+      "names4": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": false,
+        "missed": [
+          "overridden",
+          "price"
+        ],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 3
+      }
+    },
+    "tests": 14,
+    "variants": 6
+  },
+  "restore": {
+    "arms": {
+      "body": {
+        "attempts": 4,
+        "compiled": 4,
+        "complete": 4,
+        "existing_failures": 0,
+        "guard_failures": 0,
+        "primary": 4,
+        "usage": {
+          "calls": 4,
+          "cli": [
+            "2.1.358 (Claude Code)"
+          ],
+          "estimated_usd": 0.4538,
+          "median_s": 27.305,
+          "total_s": 110.11
+        }
+      },
+      "contrast": {
+        "attempts": 4,
+        "compiled": 4,
+        "complete": 0,
+        "existing_failures": 4,
+        "guard_failures": 0,
+        "primary": 4,
+        "usage": {
+          "calls": 4,
+          "cli": [
+            "2.1.358 (Claude Code)"
+          ],
+          "estimated_usd": 0.4392,
+          "median_s": 25.974,
+          "total_s": 109.617
+        }
+      },
+      "names": {
+        "attempts": 4,
+        "compiled": 4,
+        "complete": 1,
+        "existing_failures": 3,
+        "guard_failures": 0,
+        "primary": 4,
+        "usage": {
+          "calls": 4,
+          "cli": [
+            "2.1.358 (Claude Code)"
+          ],
+          "estimated_usd": 0.2728,
+          "median_s": 27.701,
+          "total_s": 110.609
+        }
+      }
+    },
+    "characters": 698,
+    "controls": {
+      "original": {
+        "control_failures": 0,
+        "existing_failures": 0,
+        "missed": [
+          "cell",
+          "mixed",
+          "prefer"
+        ],
+        "selected_failures": 0
+      },
+      "permissive": {
+        "control_failures": 0,
+        "existing_failures": 18,
+        "missed": [
+          "writes"
+        ],
+        "selected_failures": 0
+      },
+      "positive": {
+        "control_failures": 0,
+        "existing_failures": 0,
+        "missed": [],
+        "selected_failures": 0
+      }
+    },
+    "names": 8,
+    "results": {
+      "body1": {
+        "assigned": true,
+        "complete": true,
+        "existing_failures": 0,
+        "guards": true,
+        "missed": [],
+        "selected_failures": 0,
+        "status": "tested",
+        "variant": 2
+      },
+      "body2": {
+        "assigned": true,
+        "complete": true,
+        "existing_failures": 0,
+        "guards": true,
+        "missed": [],
+        "selected_failures": 0,
+        "status": "tested",
+        "variant": 4
+      },
+      "body3": {
+        "assigned": true,
+        "complete": true,
+        "existing_failures": 0,
+        "guards": true,
+        "missed": [],
+        "selected_failures": 0,
+        "status": "tested",
+        "variant": 9
+      },
+      "body4": {
+        "assigned": true,
+        "complete": true,
+        "existing_failures": 0,
+        "guards": true,
+        "missed": [],
+        "selected_failures": 0,
+        "status": "tested",
+        "variant": 10
+      },
+      "contrast1": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": true,
+        "missed": [],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 1
+      },
+      "contrast2": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": true,
+        "missed": [],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 5
+      },
+      "contrast3": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": true,
+        "missed": [],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 8
+      },
+      "contrast4": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": true,
+        "missed": [],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 11
+      },
+      "names1": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": true,
+        "missed": [],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 3
+      },
+      "names2": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": true,
+        "missed": [],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 6
+      },
+      "names3": {
+        "assigned": true,
+        "complete": true,
+        "existing_failures": 0,
+        "guards": true,
+        "missed": [],
+        "selected_failures": 0,
+        "status": "tested",
+        "variant": 7
+      },
+      "names4": {
+        "assigned": true,
+        "complete": false,
+        "existing_failures": 1,
+        "guards": true,
+        "missed": [],
+        "selected_failures": 1,
+        "status": "tested",
+        "variant": 12
+      }
+    },
+    "tests": 34,
+    "variants": 12
+  }
+}

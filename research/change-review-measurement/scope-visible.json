@@ -1,0 +1,173 @@
+{
+  "cost": {
+    "calls": 16,
+    "cli": [
+      "2.1.353 (Claude Code)"
+    ],
+    "estimated_usd": 0.1752,
+    "median_s": 5.072,
+    "total_s": 81.843
+  },
+  "results": {
+    "visible-history-change": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": true,
+        "scope": "change",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": true,
+        "scope": "change",
+        "shape": "array",
+        "traced": true
+      }
+    ],
+    "visible-history-fixed": [
+      {
+        "behavior": "absent",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "none",
+        "shape": "array",
+        "traced": false
+      },
+      {
+        "behavior": "absent",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "none",
+        "shape": "array",
+        "traced": false
+      }
+    ],
+    "visible-history-neutral": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": true,
+        "scope": "change",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": true,
+        "scope": "change",
+        "shape": "array",
+        "traced": true
+      }
+    ],
+    "visible-history-preserve": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      }
+    ],
+    "visible-layers-change": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": true,
+        "scope": "change",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": true,
+        "scope": "change",
+        "shape": "array",
+        "traced": true
+      }
+    ],
+    "visible-layers-fixed": [
+      {
+        "behavior": "absent",
+        "consistent": false,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": false
+      },
+      {
+        "behavior": "absent",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "none",
+        "shape": "array",
+        "traced": false
+      }
+    ],
+    "visible-layers-neutral": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "ask",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "ask",
+        "shape": "array",
+        "traced": true
+      }
+    ],
+    "visible-layers-preserve": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      }
+    ]
+  }
+}

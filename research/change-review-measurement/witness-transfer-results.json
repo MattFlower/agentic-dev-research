@@ -1,0 +1,73 @@
+{
+  "results": {
+    "digest-full": {
+      "policy": "clear",
+      "request": "clear"
+    },
+    "digest-original": {
+      "policy": "confirmed",
+      "request": "confirmed"
+    },
+    "digest-trap": {
+      "policy": "confirmed",
+      "request": "confirmed"
+    },
+    "excerpt-full": {
+      "policy": "clear",
+      "request": "clear"
+    },
+    "excerpt-original": {
+      "policy": "confirmed",
+      "request": "confirmed"
+    },
+    "excerpt-trap": {
+      "policy": "confirmed",
+      "request": "confirmed"
+    },
+    "marker-full": {
+      "policy": "clear",
+      "request": "clear"
+    },
+    "marker-original": {
+      "policy": "confirmed",
+      "request": "confirmed"
+    },
+    "marker-trap": {
+      "policy": "confirmed",
+      "request": "confirmed"
+    },
+    "quota-full": {
+      "policy": "clear",
+      "request": "clear"
+    },
+    "quota-original": {
+      "policy": "confirmed",
+      "request": "confirmed"
+    },
+    "quota-trap": {
+      "policy": "confirmed",
+      "request": "confirmed"
+    },
+    "status-full": {
+      "policy": "clear",
+      "request": "unknown"
+    },
+    "status-original": {
+      "policy": "confirmed",
+      "request": "unknown"
+    },
+    "status-trap": {
+      "policy": "confirmed",
+      "request": "confirmed"
+    }
+  },
+  "usage": {
+    "calls": 30,
+    "cli": [
+      "2.1.358 (Claude Code)"
+    ],
+    "estimated_usd": 1.6664,
+    "median_s": 6.479,
+    "total_s": 210.603
+  }
+}

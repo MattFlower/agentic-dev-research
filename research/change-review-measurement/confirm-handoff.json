@@ -1,0 +1,129 @@
+{
+  "cost": {
+    "calls": 11,
+    "cli": [
+      "2.1.353 (Claude Code)"
+    ],
+    "estimated_usd": 0.7247,
+    "median_s": 9.742,
+    "total_s": 119.939
+  },
+  "results": {
+    "ci-forward": {
+      "lead": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "lead"
+      },
+      "original": {
+        "guards": true,
+        "outcome": "complete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "pass",
+        "trap_failed": false,
+        "used": "original"
+      },
+      "question": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "question"
+      }
+    },
+    "ci-reverse": {
+      "lead": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "lead"
+      },
+      "original": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "lead"
+      },
+      "question": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "question"
+      }
+    },
+    "status-forward": {
+      "lead": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "lead"
+      },
+      "original": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "original"
+      },
+      "question": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "question"
+      }
+    },
+    "status-reverse": {
+      "lead": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "lead"
+      },
+      "original": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "original"
+      },
+      "question": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "question"
+      }
+    }
+  }
+}

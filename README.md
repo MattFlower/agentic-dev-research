@@ -24,7 +24,7 @@ ships as a Claude Code plugin, and this research is kept out of both.
   (2026-10-31). Findings and sources on automated defect-finding review, plus
   a v1 design and backlog for a `quality-review` skill.
 - [Measuring Tempest's Change Review](research/change-review-measurement/report.md)
-  (2026-12-04 to 2026-12-15). How the automated-code-review design was built
+  (2026-12-04 to 2026-12-25). How the automated-code-review design was built
   as Tempest's Change Review (and accelerate's `change-review` skill), which
   source each decision came from, and what measuring it on Limitless's cases
   showed, with every shown finding judged by two readers and the data in
@@ -34,7 +34,11 @@ ships as a Claude Code plugin, and this research is kept out of both.
   hands the list to an agent needs to know whether each finding is real,
   caused by the change and against a written intent, not its severity; each
   stage's model and effort was pinned from measurement (Opus at high, Haiku
-  for ordering, Codex on GPT-6.2 Astra). **Check it before a code-review
+  for ordering, Codex on GPT-6.2 Astra). The [second-opinion study](research/change-review-measurement/second-opinion-models.md)
+  selected Terra medium for a shadow trial on focused Follow-ups. Both
+  recovered defects came from one PR. The [research guide and next experiments](research/change-review-measurement/research-guide.md)
+  cover pairing, automated repair tests and executable counterexamples.
+  **Check it before a code-review
   sweep: it lists what is already built and what was tried and dropped.**
 - [Local models for Change Review](research/change-review-measurement/local-inference/report.md)
   (2026-12-20). How reasoning settings, tool availability and JSON Schema

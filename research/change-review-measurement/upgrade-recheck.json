@@ -1,0 +1,38 @@
+{
+  "assertion": {
+    "export": {
+      "additional_failures": {},
+      "failure_lines": {
+        "56": 12
+      }
+    },
+    "restore": {
+      "additional_failures": {
+        "body1": [],
+        "body2": [],
+        "body3": [],
+        "body4": [],
+        "names3": []
+      },
+      "failure_lines": {
+        "174": 7
+      }
+    }
+  },
+  "upgrade": {
+    "export": {
+      "additional_failures": {},
+      "failure_lines": {
+        "56": 20
+      }
+    },
+    "restore": {
+      "additional_failures": {
+        "names3": []
+      },
+      "failure_lines": {
+        "174": 19
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "deadline-fixed": {
+    "guard": true,
+    "observed": false,
+    "primary": true
+  },
+  "deadline-initial": {
+    "guard": true,
+    "observed": true,
+    "primary": true
+  },
+  "dispatch-fixed": {
+    "guard": true,
+    "observed": false,
+    "primary": true
+  },
+  "dispatch-initial": {
+    "guard": true,
+    "observed": true,
+    "primary": true
+  },
+  "history-fixed": {
+    "guard": true,
+    "observed": false,
+    "primary": true
+  },
+  "history-fixed-visible": {
+    "guard": true,
+    "observed": false,
+    "primary": true
+  },
+  "history-initial": {
+    "guard": true,
+    "observed": true,
+    "primary": true
+  },
+  "history-initial-visible": {
+    "guard": true,
+    "observed": true,
+    "primary": true
+  },
+  "layers-fixed": {
+    "guard": true,
+    "observed": false,
+    "primary": true
+  },
+  "layers-fixed-visible": {
+    "guard": true,
+    "observed": false,
+    "primary": true
+  },
+  "layers-initial": {
+    "guard": true,
+    "observed": true,
+    "primary": true
+  },
+  "layers-initial-visible": {
+    "guard": true,
+    "observed": true,
+    "primary": true
+  }
+}

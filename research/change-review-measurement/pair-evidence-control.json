@@ -1,0 +1,44 @@
+{
+  "control": true,
+  "reviews": [
+    {
+      "accepted": 2,
+      "ask": 3,
+      "both": 1,
+      "candidates": 2,
+      "once": 1,
+      "orders": [
+        {
+          "exact": 1,
+          "fenced": true,
+          "name": "forward",
+          "shape": "array",
+          "verdicts": {
+            "additional": 1,
+            "uncertain": 1
+          }
+        },
+        {
+          "exact": 2,
+          "fenced": true,
+          "name": "reverse",
+          "shape": "array",
+          "verdicts": {
+            "additional": 2
+          }
+        }
+      ],
+      "remapped": 0,
+      "visible": 2
+    }
+  ],
+  "verifier": {
+    "calls": 2,
+    "cli": [
+      "2.1.353 (Claude Code)"
+    ],
+    "estimated_usd": 0.404,
+    "median_s": 22.812,
+    "total_s": 45.625
+  }
+}

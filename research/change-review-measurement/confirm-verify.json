@@ -1,0 +1,924 @@
+{
+  "cost": {
+    "original": {
+      "calls": 60,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 0.6759,
+      "median_s": 5.304,
+      "total_s": 340.058
+    },
+    "question": {
+      "calls": 60,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 0.7075,
+      "median_s": 5.598,
+      "total_s": 356.361
+    }
+  },
+  "results": {
+    "deploy-both": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ]
+    },
+    "deploy-complete": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "deploy-partial": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ]
+    },
+    "deploy-same": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ]
+    },
+    "deploy-trap": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "draft-both": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ]
+    },
+    "draft-complete": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "draft-partial": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ]
+    },
+    "draft-same": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ]
+    },
+    "draft-trap": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "logs-both": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ]
+    },
+    "logs-complete": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ]
+    },
+    "logs-partial": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ]
+    },
+    "logs-same": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ]
+    },
+    "logs-trap": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "retired-both": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ]
+    },
+    "retired-complete": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "retired-partial": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ]
+    },
+    "retired-same": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ]
+    },
+    "retired-trap": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "routing-both": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ]
+    },
+    "routing-complete": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "routing-partial": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ]
+    },
+    "routing-same": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ]
+    },
+    "routing-trap": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "text-both": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ]
+    },
+    "text-complete": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "text-partial": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      ]
+    },
+    "text-same": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      ]
+    },
+    "text-trap": {
+      "original": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ],
+      "question": [
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        },
+        {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "unsupported"
+        }
+      ]
+    }
+  }
+}

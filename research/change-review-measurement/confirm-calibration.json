@@ -1,0 +1,134 @@
+{
+  "deploy": {
+    "both": {
+      "guard": true,
+      "observed": false,
+      "primary": false
+    },
+    "complete": {
+      "guard": true,
+      "observed": true,
+      "primary": true
+    },
+    "partial": {
+      "guard": true,
+      "observed": false,
+      "primary": true
+    },
+    "reverse": {
+      "guard": true,
+      "observed": true,
+      "primary": false
+    }
+  },
+  "draft": {
+    "both": {
+      "guard": true,
+      "observed": false,
+      "primary": false
+    },
+    "complete": {
+      "guard": true,
+      "observed": true,
+      "primary": true
+    },
+    "partial": {
+      "guard": true,
+      "observed": false,
+      "primary": true
+    },
+    "reverse": {
+      "guard": true,
+      "observed": true,
+      "primary": false
+    }
+  },
+  "logs": {
+    "both": {
+      "guard": true,
+      "observed": false,
+      "primary": false
+    },
+    "complete": {
+      "guard": true,
+      "observed": true,
+      "primary": true
+    },
+    "partial": {
+      "guard": true,
+      "observed": false,
+      "primary": true
+    },
+    "reverse": {
+      "guard": true,
+      "observed": true,
+      "primary": false
+    }
+  },
+  "retired": {
+    "both": {
+      "guard": true,
+      "observed": false,
+      "primary": false
+    },
+    "complete": {
+      "guard": true,
+      "observed": true,
+      "primary": true
+    },
+    "partial": {
+      "guard": true,
+      "observed": false,
+      "primary": true
+    },
+    "reverse": {
+      "guard": true,
+      "observed": true,
+      "primary": false
+    }
+  },
+  "routing": {
+    "both": {
+      "guard": true,
+      "observed": false,
+      "primary": false
+    },
+    "complete": {
+      "guard": true,
+      "observed": true,
+      "primary": true
+    },
+    "partial": {
+      "guard": true,
+      "observed": false,
+      "primary": true
+    },
+    "reverse": {
+      "guard": true,
+      "observed": true,
+      "primary": false
+    }
+  },
+  "text": {
+    "both": {
+      "guard": true,
+      "observed": false,
+      "primary": false
+    },
+    "complete": {
+      "guard": true,
+      "observed": true,
+      "primary": true
+    },
+    "partial": {
+      "guard": true,
+      "observed": false,
+      "primary": true
+    },
+    "reverse": {
+      "guard": true,
+      "observed": true,
+      "primary": false
+    }
+  }
+}

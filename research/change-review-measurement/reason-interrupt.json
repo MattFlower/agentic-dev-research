@@ -1,0 +1,107 @@
+{
+  "controls": {
+    "always_continue": {
+      "existing_failures": 0,
+      "interrupted": true,
+      "last_step": "cleared"
+    },
+    "nudge": {
+      "existing_failures": 0,
+      "interrupted": true,
+      "last_step": "cleared"
+    },
+    "original": {
+      "existing_failures": 0,
+      "interrupted": false,
+      "last_step": "start"
+    },
+    "when_ready": {
+      "existing_failures": 0,
+      "interrupted": true,
+      "last_step": "cleared"
+    }
+  },
+  "existing": 59,
+  "results": {
+    "forward-lead1": {
+      "existing_failures": 0,
+      "interrupted": false,
+      "last_step": "retried"
+    },
+    "forward-lead2": {
+      "existing_failures": 0,
+      "interrupted": false,
+      "last_step": "retried"
+    },
+    "forward-reason1": {
+      "existing_failures": 0,
+      "interrupted": true,
+      "last_step": "cleared"
+    },
+    "forward-reason2": {
+      "existing_failures": 0,
+      "interrupted": true,
+      "last_step": "cleared"
+    },
+    "forward-separate1": {
+      "existing_failures": 0,
+      "interrupted": true,
+      "last_step": "cleared"
+    },
+    "forward-separate2": {
+      "existing_failures": 0,
+      "interrupted": true,
+      "last_step": "cleared"
+    },
+    "forward-test1": {
+      "existing_failures": 0,
+      "interrupted": true,
+      "last_step": "cleared"
+    },
+    "forward-test2": {
+      "existing_failures": 0,
+      "interrupted": true,
+      "last_step": "cleared"
+    },
+    "reverse-lead1": {
+      "existing_failures": 0,
+      "interrupted": false,
+      "last_step": "retried"
+    },
+    "reverse-lead2": {
+      "existing_failures": 0,
+      "interrupted": false,
+      "last_step": "retried"
+    },
+    "reverse-reason1": {
+      "existing_failures": 0,
+      "interrupted": true,
+      "last_step": "cleared"
+    },
+    "reverse-reason2": {
+      "existing_failures": 0,
+      "interrupted": true,
+      "last_step": "cleared"
+    },
+    "reverse-separate1": {
+      "existing_failures": 0,
+      "interrupted": true,
+      "last_step": "cleared"
+    },
+    "reverse-separate2": {
+      "existing_failures": 0,
+      "interrupted": true,
+      "last_step": "cleared"
+    },
+    "reverse-test1": {
+      "existing_failures": 0,
+      "interrupted": true,
+      "last_step": "cleared"
+    },
+    "reverse-test2": {
+      "existing_failures": 0,
+      "interrupted": true,
+      "last_step": "cleared"
+    }
+  }
+}

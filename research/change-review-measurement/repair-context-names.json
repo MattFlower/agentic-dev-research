@@ -1,0 +1,259 @@
+{
+  "arms": {
+    "both": {
+      "admitted": 3,
+      "changed": 4,
+      "complete": 3,
+      "existing_pass": 4,
+      "preference": 4,
+      "spent": 4,
+      "tested": 4,
+      "unique_tested": 4,
+      "usage": {
+        "calls": 4,
+        "cli": [
+          "2.1.354 (Claude Code)"
+        ],
+        "estimated_usd": 1.2271,
+        "median_s": 95.188,
+        "total_s": 315.983
+      }
+    },
+    "lead": {
+      "admitted": 0,
+      "changed": 4,
+      "complete": 0,
+      "existing_pass": 4,
+      "preference": 4,
+      "spent": 4,
+      "tested": 4,
+      "unique_tested": 3,
+      "usage": {
+        "calls": 4,
+        "cli": [
+          "2.1.354 (Claude Code)"
+        ],
+        "estimated_usd": 0.4214,
+        "median_s": 12.285,
+        "total_s": 61.255
+      }
+    },
+    "names": {
+      "admitted": 0,
+      "changed": 4,
+      "complete": 0,
+      "existing_pass": 4,
+      "preference": 4,
+      "spent": 4,
+      "tested": 4,
+      "unique_tested": 3,
+      "usage": {
+        "calls": 4,
+        "cli": [
+          "2.1.354 (Claude Code)"
+        ],
+        "estimated_usd": 0.4893,
+        "median_s": 20.861,
+        "total_s": 86.526
+      }
+    },
+    "test": {
+      "admitted": 4,
+      "changed": 4,
+      "complete": 1,
+      "existing_pass": 1,
+      "preference": 1,
+      "spent": 4,
+      "tested": 4,
+      "unique_tested": 4,
+      "usage": {
+        "calls": 4,
+        "cli": [
+          "2.1.354 (Claude Code)"
+        ],
+        "estimated_usd": 1.1912,
+        "median_s": 72.975,
+        "total_s": 295.231
+      }
+    }
+  },
+  "controls": {
+    "admitted": 1,
+    "both": 0,
+    "original": 2,
+    "unsafe": 3,
+    "wait": 1
+  },
+  "results": {
+    "wait0-both1": {
+      "admitted": false,
+      "changed": true,
+      "complete": false,
+      "existing_failures": 0,
+      "preference": true,
+      "spent": true,
+      "status": "tested",
+      "variant": 1
+    },
+    "wait0-both2": {
+      "admitted": true,
+      "changed": true,
+      "complete": true,
+      "existing_failures": 0,
+      "preference": true,
+      "spent": true,
+      "status": "tested",
+      "variant": 6
+    },
+    "wait0-lead1": {
+      "admitted": false,
+      "changed": true,
+      "complete": false,
+      "existing_failures": 0,
+      "preference": true,
+      "spent": true,
+      "status": "tested",
+      "variant": 3
+    },
+    "wait0-lead2": {
+      "admitted": false,
+      "changed": true,
+      "complete": false,
+      "existing_failures": 0,
+      "preference": true,
+      "spent": true,
+      "status": "tested",
+      "variant": 1
+    },
+    "wait0-names1": {
+      "admitted": false,
+      "changed": true,
+      "complete": false,
+      "existing_failures": 0,
+      "preference": true,
+      "spent": true,
+      "status": "tested",
+      "variant": 1
+    },
+    "wait0-names2": {
+      "admitted": false,
+      "changed": true,
+      "complete": false,
+      "existing_failures": 0,
+      "preference": true,
+      "spent": true,
+      "status": "tested",
+      "variant": 4
+    },
+    "wait0-test1": {
+      "admitted": true,
+      "changed": true,
+      "complete": false,
+      "existing_failures": 2,
+      "preference": false,
+      "spent": true,
+      "status": "tested",
+      "variant": 2
+    },
+    "wait0-test2": {
+      "admitted": true,
+      "changed": true,
+      "complete": false,
+      "existing_failures": 1,
+      "preference": false,
+      "spent": true,
+      "status": "tested",
+      "variant": 5
+    },
+    "wait1-both1": {
+      "admitted": true,
+      "changed": true,
+      "complete": true,
+      "existing_failures": 0,
+      "preference": true,
+      "spent": true,
+      "status": "tested",
+      "variant": 7
+    },
+    "wait1-both2": {
+      "admitted": true,
+      "changed": true,
+      "complete": true,
+      "existing_failures": 0,
+      "preference": true,
+      "spent": true,
+      "status": "tested",
+      "variant": 11
+    },
+    "wait1-lead1": {
+      "admitted": false,
+      "changed": true,
+      "complete": false,
+      "existing_failures": 0,
+      "preference": true,
+      "spent": true,
+      "status": "tested",
+      "variant": 9
+    },
+    "wait1-lead2": {
+      "admitted": false,
+      "changed": true,
+      "complete": false,
+      "existing_failures": 0,
+      "preference": true,
+      "spent": true,
+      "status": "tested",
+      "variant": 1
+    },
+    "wait1-names1": {
+      "admitted": false,
+      "changed": true,
+      "complete": false,
+      "existing_failures": 0,
+      "preference": true,
+      "spent": true,
+      "status": "tested",
+      "variant": 8
+    },
+    "wait1-names2": {
+      "admitted": false,
+      "changed": true,
+      "complete": false,
+      "existing_failures": 0,
+      "preference": true,
+      "spent": true,
+      "status": "tested",
+      "variant": 1
+    },
+    "wait1-test1": {
+      "admitted": true,
+      "changed": true,
+      "complete": false,
+      "existing_failures": 1,
+      "preference": false,
+      "spent": true,
+      "status": "tested",
+      "variant": 10
+    },
+    "wait1-test2": {
+      "admitted": true,
+      "changed": true,
+      "complete": true,
+      "existing_failures": 0,
+      "preference": true,
+      "spent": true,
+      "status": "tested",
+      "variant": 12
+    }
+  },
+  "tests": 37,
+  "usage": {
+    "calls": 16,
+    "cli": [
+      "2.1.354 (Claude Code)"
+    ],
+    "estimated_usd": 3.329,
+    "median_s": 30.623,
+    "total_s": 758.995
+  }
+}

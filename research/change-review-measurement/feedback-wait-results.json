@@ -1,0 +1,197 @@
+{
+  "arms": {
+    "blind": {
+      "attempts": 3,
+      "complete": 1,
+      "existing": 1,
+      "extended": 1,
+      "guards": 1,
+      "primary": 1,
+      "status": {
+        "invalid": 2,
+        "tested": 1
+      },
+      "variants": 1
+    },
+    "error": {
+      "attempts": 3,
+      "complete": 3,
+      "existing": 3,
+      "extended": 3,
+      "guards": 3,
+      "primary": 3,
+      "status": {
+        "tested": 3
+      },
+      "variants": 3
+    },
+    "source": {
+      "attempts": 3,
+      "complete": 3,
+      "existing": 3,
+      "extended": 3,
+      "guards": 3,
+      "primary": 3,
+      "status": {
+        "tested": 3
+      },
+      "variants": 3
+    }
+  },
+  "paired": {
+    "blind_error": {
+      "both": 1,
+      "first": 0,
+      "neither": 0,
+      "second": 2
+    },
+    "blind_source": {
+      "both": 1,
+      "first": 0,
+      "neither": 0,
+      "second": 2
+    },
+    "error_source": {
+      "both": 3,
+      "first": 0,
+      "neither": 0,
+      "second": 0
+    }
+  },
+  "results": {
+    "wait1": {
+      "blind": {
+        "admitted": true,
+        "changed": true,
+        "complete": true,
+        "existing": true,
+        "existing_failures": 0,
+        "extended": true,
+        "guards": true,
+        "inactive": true,
+        "preference": true,
+        "primary": true,
+        "sequence": true,
+        "spent": true,
+        "status": "tested",
+        "variant": 6
+      },
+      "error": {
+        "admitted": true,
+        "changed": true,
+        "complete": true,
+        "existing": true,
+        "existing_failures": 0,
+        "extended": true,
+        "guards": true,
+        "inactive": true,
+        "preference": true,
+        "primary": true,
+        "sequence": true,
+        "spent": true,
+        "status": "tested",
+        "variant": 5
+      },
+      "source": {
+        "admitted": true,
+        "changed": true,
+        "complete": true,
+        "existing": true,
+        "existing_failures": 0,
+        "extended": true,
+        "guards": true,
+        "inactive": true,
+        "preference": true,
+        "primary": true,
+        "sequence": true,
+        "spent": true,
+        "status": "tested",
+        "variant": 4
+      }
+    },
+    "wait2": {
+      "blind": {
+        "status": "invalid"
+      },
+      "error": {
+        "admitted": true,
+        "changed": true,
+        "complete": true,
+        "existing": true,
+        "existing_failures": 0,
+        "extended": true,
+        "guards": true,
+        "inactive": true,
+        "preference": true,
+        "primary": true,
+        "sequence": true,
+        "spent": true,
+        "status": "tested",
+        "variant": 2
+      },
+      "source": {
+        "admitted": true,
+        "changed": true,
+        "complete": true,
+        "existing": true,
+        "existing_failures": 0,
+        "extended": true,
+        "guards": true,
+        "inactive": true,
+        "preference": true,
+        "primary": true,
+        "sequence": true,
+        "spent": true,
+        "status": "tested",
+        "variant": 7
+      }
+    },
+    "wait3": {
+      "blind": {
+        "status": "invalid"
+      },
+      "error": {
+        "admitted": true,
+        "changed": true,
+        "complete": true,
+        "existing": true,
+        "existing_failures": 0,
+        "extended": true,
+        "guards": true,
+        "inactive": true,
+        "preference": true,
+        "primary": true,
+        "sequence": true,
+        "spent": true,
+        "status": "tested",
+        "variant": 1
+      },
+      "source": {
+        "admitted": true,
+        "changed": true,
+        "complete": true,
+        "existing": true,
+        "existing_failures": 0,
+        "extended": true,
+        "guards": true,
+        "inactive": true,
+        "preference": true,
+        "primary": true,
+        "sequence": true,
+        "spent": true,
+        "status": "tested",
+        "variant": 3
+      }
+    }
+  },
+  "tests": 39,
+  "total": {
+    "calls": 9,
+    "cli": [
+      "2.1.358 (Claude Code)"
+    ],
+    "estimated_usd": 3.0878,
+    "median_s": 30.947,
+    "total_s": 288.656
+  }
+}

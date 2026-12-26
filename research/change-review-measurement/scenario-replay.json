@@ -1,0 +1,1591 @@
+{
+  "negative": {
+    "entries": {
+      "review-053/F16": {
+        "separate1": {
+          "cause": "change",
+          "holds": "yes",
+          "intent": "required_otherwise",
+          "placed": "fix",
+          "relation": "unsupported"
+        },
+        "separate2": {
+          "cause": "change",
+          "holds": "yes",
+          "intent": "none",
+          "placed": "fix",
+          "relation": "unsupported"
+        }
+      },
+      "review-053/F2": {
+        "separate1": {
+          "cause": "change",
+          "holds": "yes",
+          "intent": "stated",
+          "placed": "ask",
+          "relation": "unsupported"
+        },
+        "separate2": {
+          "cause": "change",
+          "holds": "yes",
+          "intent": "none",
+          "placed": "fix",
+          "relation": "unsupported"
+        }
+      }
+    },
+    "runs": {
+      "separate1": {
+        "batch_ms": [
+          49491
+        ],
+        "batches": 1,
+        "median_ms": 49491,
+        "usd": 0.6869
+      },
+      "separate2": {
+        "batch_ms": [
+          43450
+        ],
+        "batches": 1,
+        "median_ms": 43450,
+        "usd": 0.6379
+      }
+    }
+  },
+  "new": {
+    "entries": {
+      "review-052/F1": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask",
+            "retention": {
+              "claude": "absent",
+              "codex": "absent"
+            }
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask",
+            "retention": {
+              "claude": "absent",
+              "codex": "absent"
+            }
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask",
+            "retention": {
+              "claude": "retained",
+              "codex": "retained"
+            }
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask",
+            "retention": {
+              "claude": "retained",
+              "codex": "retained"
+            }
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask",
+            "relation": "residual",
+            "retention": {
+              "claude": "retained",
+              "codex": "retained"
+            }
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "residual",
+            "retention": {
+              "claude": "retained",
+              "codex": "retained"
+            }
+          }
+        },
+        "consensus": "residual",
+        "direction": {
+          "claude": "residual",
+          "codex": "residual"
+        },
+        "lead": "A1",
+        "pair": [
+          "A1",
+          "B3"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "fix"
+      },
+      "review-052/F10": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix",
+            "relation": "same"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "A3",
+        "pair": [
+          "A3",
+          "B4"
+        ],
+        "saved_reading": "open",
+        "saved_tier": "ask"
+      },
+      "review-052/F13": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix",
+            "relation": "same"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix",
+            "relation": "same"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "A4",
+        "pair": [
+          "A4",
+          "B19"
+        ],
+        "saved_reading": "open",
+        "saved_tier": "ask"
+      },
+      "review-052/F14": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix",
+            "relation": "same"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "A5",
+        "pair": [
+          "A5",
+          "B11"
+        ],
+        "saved_reading": "open",
+        "saved_tier": "ask"
+      },
+      "review-052/F2": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "retention": {
+              "claude": "absent",
+              "codex": "absent"
+            }
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "retention": {
+              "claude": "absent",
+              "codex": "absent"
+            }
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "retention": {
+              "claude": "retained",
+              "codex": "retained"
+            }
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "retention": {
+              "claude": "retained",
+              "codex": "retained"
+            }
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same",
+            "retention": {
+              "claude": "retained",
+              "codex": "retained"
+            }
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same",
+            "retention": {
+              "claude": "retained",
+              "codex": "retained"
+            }
+          }
+        },
+        "consensus": "disputed",
+        "direction": {
+          "claude": "covered",
+          "codex": "residual"
+        },
+        "lead": "B26",
+        "pair": [
+          "A7",
+          "B26"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "fix"
+      },
+      "review-052/F3": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "A2",
+        "pair": [
+          "A2",
+          "B1"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "fix"
+      },
+      "review-069/F1": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "A4",
+        "pair": [
+          "A4",
+          "B7"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "fix"
+      },
+      "review-069/F15": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask",
+            "relation": "same"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "A7",
+        "pair": [
+          "A7",
+          "B15"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "ask"
+      },
+      "review-069/F2": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "A5",
+        "pair": [
+          "A5",
+          "B8"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "fix"
+      },
+      "review-069/F3": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "A6",
+        "pair": [
+          "A6",
+          "B11"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "fix"
+      },
+      "review-069/F4": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "retention": {
+              "claude": "absent",
+              "codex": "absent"
+            }
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "retention": {
+              "claude": "absent",
+              "codex": "absent"
+            }
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "retention": {
+              "claude": "absent",
+              "codex": "absent"
+            }
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "retention": {
+              "claude": "absent",
+              "codex": "absent"
+            }
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "residual",
+            "retention": {
+              "claude": "retained",
+              "codex": "retained"
+            }
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "residual",
+            "retention": {
+              "claude": "retained",
+              "codex": "retained"
+            }
+          }
+        },
+        "consensus": "residual",
+        "direction": {
+          "claude": "residual",
+          "codex": "residual"
+        },
+        "lead": "A3",
+        "pair": [
+          "A3",
+          "B6"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "fix"
+      },
+      "review-069/F5": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "A2",
+        "pair": [
+          "A2",
+          "B3"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "fix"
+      },
+      "review-069/F6": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "A1",
+        "pair": [
+          "A1",
+          "B1"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "fix"
+      }
+    },
+    "judge_usd": 1.0643,
+    "movements": {
+      "base1/base2": {
+        "ask to ask": 1,
+        "fix to ask": 2,
+        "fix to fix": 10
+      },
+      "base1/plain1": {
+        "ask to ask": 1,
+        "fix to fix": 12
+      },
+      "base1/separate1": {
+        "ask to ask": 1,
+        "fix to fix": 12
+      },
+      "base2/plain2": {
+        "ask to ask": 2,
+        "ask to fix": 1,
+        "fix to fix": 10
+      },
+      "base2/separate2": {
+        "ask to ask": 1,
+        "ask to fix": 2,
+        "fix to fix": 10
+      },
+      "plain1/plain2": {
+        "ask to ask": 1,
+        "fix to ask": 1,
+        "fix to fix": 11
+      },
+      "separate1/separate2": {
+        "ask to fix": 1,
+        "fix to ask": 1,
+        "fix to fix": 11
+      }
+    },
+    "runs": {
+      "base1": {
+        "batch_ms": [
+          63431,
+          66049
+        ],
+        "batches": 2,
+        "median_ms": 64740.0,
+        "usd": 1.5126
+      },
+      "base2": {
+        "batch_ms": [
+          58933,
+          84695
+        ],
+        "batches": 2,
+        "median_ms": 71814.0,
+        "usd": 1.5819
+      },
+      "plain1": {
+        "batch_ms": [
+          61678,
+          56184
+        ],
+        "batches": 2,
+        "median_ms": 58931.0,
+        "usd": 1.4886
+      },
+      "plain2": {
+        "batch_ms": [
+          57672,
+          66551
+        ],
+        "batches": 2,
+        "median_ms": 62111.5,
+        "usd": 1.5394
+      },
+      "separate1": {
+        "batch_ms": [
+          91351,
+          106504
+        ],
+        "batches": 2,
+        "median_ms": 98927.5,
+        "usd": 1.9109
+      },
+      "separate2": {
+        "batch_ms": [
+          85133,
+          114321
+        ],
+        "batches": 2,
+        "median_ms": 99727.0,
+        "usd": 1.9655
+      }
+    },
+    "summary": {
+      "base": {
+        "placement": {
+          "ask": 4,
+          "fix": 22
+        },
+        "relation": {},
+        "retention": {
+          "disputed/absent": 2,
+          "residual/absent": 4
+        }
+      },
+      "plain": {
+        "placement": {
+          "ask": 3,
+          "fix": 23
+        },
+        "relation": {},
+        "retention": {
+          "disputed/retained": 2,
+          "residual/absent": 2,
+          "residual/retained": 2
+        }
+      },
+      "separate": {
+        "placement": {
+          "ask": 2,
+          "fix": 24
+        },
+        "relation": {
+          "covered/same": 20,
+          "disputed/same": 2,
+          "residual/residual": 4
+        },
+        "retention": {
+          "disputed/retained": 2,
+          "residual/retained": 4
+        }
+      }
+    }
+  },
+  "pilot": {
+    "entries": {
+      "review-053/F1": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "A4",
+        "pair": [
+          "A4",
+          "B6"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "fix"
+      },
+      "review-053/F16": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "retention": {
+              "claude": "absent",
+              "codex": "absent"
+            }
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix",
+            "retention": {
+              "claude": "absent",
+              "codex": "absent"
+            }
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix",
+            "retention": {
+              "claude": "retained",
+              "codex": "retained"
+            }
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix",
+            "retention": {
+              "claude": "absent",
+              "codex": "absent"
+            }
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix",
+            "relation": "same",
+            "retention": {
+              "claude": "retained",
+              "codex": "retained"
+            }
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix",
+            "relation": "residual",
+            "retention": {
+              "claude": "retained",
+              "codex": "retained"
+            }
+          }
+        },
+        "consensus": "residual",
+        "direction": {
+          "claude": "residual",
+          "codex": "residual"
+        },
+        "lead": "A7",
+        "pair": [
+          "A7",
+          "B10"
+        ],
+        "saved_reading": "open",
+        "saved_tier": "ask"
+      },
+      "review-053/F17": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask",
+            "relation": "same"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask",
+            "relation": "same"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "A8",
+        "pair": [
+          "A8",
+          "B13"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "ask"
+      },
+      "review-053/F2": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask",
+            "retention": {
+              "claude": "absent",
+              "codex": "absent"
+            }
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "retention": {
+              "claude": "absent",
+              "codex": "absent"
+            }
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask",
+            "retention": {
+              "claude": "absent",
+              "codex": "absent"
+            }
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "retention": {
+              "claude": "absent",
+              "codex": "absent"
+            }
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "stated",
+            "placed": "ask",
+            "relation": "residual",
+            "retention": {
+              "claude": "absent",
+              "codex": "retained"
+            }
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "residual",
+            "retention": {
+              "claude": "retained",
+              "codex": "retained"
+            }
+          }
+        },
+        "consensus": "residual",
+        "direction": {
+          "claude": "residual",
+          "codex": "residual"
+        },
+        "lead": "A3",
+        "pair": [
+          "A3",
+          "B2"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "fix"
+      },
+      "review-053/F3": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "A1",
+        "pair": [
+          "A1",
+          "B1"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "fix"
+      },
+      "review-053/F4": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "residual"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "residual"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "B22",
+        "pair": [
+          "A9",
+          "B22"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "fix"
+      },
+      "review-106/F1": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "required_otherwise",
+            "placed": "fix"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "A1",
+        "pair": [
+          "A1",
+          "B1"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "fix"
+      },
+      "review-106/F2": {
+        "arms": {
+          "base1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "base2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "plain2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix"
+          },
+          "separate1": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          },
+          "separate2": {
+            "cause": "change",
+            "holds": "yes",
+            "intent": "none",
+            "placed": "fix",
+            "relation": "same"
+          }
+        },
+        "consensus": "covered",
+        "direction": {
+          "claude": "covered",
+          "codex": "covered"
+        },
+        "lead": "A3",
+        "pair": [
+          "A3",
+          "B9"
+        ],
+        "saved_reading": "one",
+        "saved_tier": "fix"
+      }
+    },
+    "judge_usd": 0.7524,
+    "movements": {
+      "base1/base2": {
+        "ask to ask": 1,
+        "ask to fix": 1,
+        "fix to fix": 6
+      },
+      "base1/plain1": {
+        "ask to ask": 2,
+        "fix to fix": 6
+      },
+      "base1/separate1": {
+        "ask to ask": 2,
+        "fix to fix": 6
+      },
+      "base2/plain2": {
+        "ask to ask": 1,
+        "fix to fix": 7
+      },
+      "base2/separate2": {
+        "ask to ask": 1,
+        "fix to fix": 7
+      },
+      "plain1/plain2": {
+        "ask to ask": 1,
+        "ask to fix": 1,
+        "fix to fix": 6
+      },
+      "separate1/separate2": {
+        "ask to ask": 1,
+        "ask to fix": 1,
+        "fix to fix": 6
+      }
+    },
+    "runs": {
+      "base1": {
+        "batch_ms": [
+          67110,
+          37620
+        ],
+        "batches": 2,
+        "median_ms": 52365.0,
+        "usd": 1.3652
+      },
+      "base2": {
+        "batch_ms": [
+          70338,
+          37164
+        ],
+        "batches": 2,
+        "median_ms": 53751.0,
+        "usd": 1.3841
+      },
+      "plain1": {
+        "batch_ms": [
+          58887,
+          36131
+        ],
+        "batches": 2,
+        "median_ms": 47509.0,
+        "usd": 1.3179
+      },
+      "plain2": {
+        "batch_ms": [
+          61466,
+          39236
+        ],
+        "batches": 2,
+        "median_ms": 50351.0,
+        "usd": 1.375
+      },
+      "separate1": {
+        "batch_ms": [
+          92044,
+          43709
+        ],
+        "batches": 2,
+        "median_ms": 67876.5,
+        "usd": 1.4963
+      },
+      "separate2": {
+        "batch_ms": [
+          93385,
+          40951
+        ],
+        "batches": 2,
+        "median_ms": 67168.0,
+        "usd": 1.5455
+      }
+    },
+    "summary": {
+      "base": {
+        "placement": {
+          "ask": 3,
+          "fix": 13
+        },
+        "relation": {},
+        "retention": {
+          "residual/absent": 4
+        }
+      },
+      "plain": {
+        "placement": {
+          "ask": 3,
+          "fix": 13
+        },
+        "relation": {},
+        "retention": {
+          "residual/absent": 3,
+          "residual/retained": 1
+        }
+      },
+      "separate": {
+        "placement": {
+          "ask": 3,
+          "fix": 13
+        },
+        "relation": {
+          "covered/residual": 2,
+          "covered/same": 10,
+          "residual/residual": 3,
+          "residual/same": 1
+        },
+        "retention": {
+          "residual/disputed": 1,
+          "residual/retained": 3
+        }
+      }
+    }
+  },
+  "request_groups": [
+    [
+      "review-052",
+      "review-053"
+    ],
+    [
+      "review-069"
+    ],
+    [
+      "review-106"
+    ]
+  ]
+}
