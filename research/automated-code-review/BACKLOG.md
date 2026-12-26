@@ -1,5 +1,7 @@
 # Code review skill — backlog
 
+*Sweep 2026-12-22: task-oriented repository navigation map (C51), evidence note on C30, Loud Alarms caution for C47 in the report. Opened 2026-12-22.*
+
 *Draft 1, 2026-10-31.*
 
 **How this is ranked.** By expected gain per unit of effort, where gain is judged blocking recall on real
@@ -882,6 +884,25 @@ is unchanged.
       43%. ⚠️ Vendor. No per-ablation numbers. The per-step model result is on C27. The miss
       breakdown (30 of their own PRs, 24 human-caught problems, none found) is on item 8.
       **Also relevant to limitless.**
+    - **Evidence note (2026-12-22 sweep), not a new item.** CodeRabbit, "Claude Opus 5.6
+      and Sonnet 5.6 for code review: Low effort is the new xHigh"
+      ([post](https://www.coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review),
+      Juan Pablo Flores and Gowtham Kishore Vijay, Dec 21, 2026;
+      [report.md](report.md) §2.4). Vendor harness. New evaluation set that the post
+      says is not comparable with its earlier posts. The post does not state the
+      number of PRs. On Claude 5.6, recall barely moves with effort: Opus 5.6 between
+      73.0% and 75.5% from Low to xHigh, Sonnet 5.6 between 70.3% and 71.6%, a 1.3
+      point Low-to-xHigh gap for each. On 5.5, effort mattered: Opus 5.5 went from
+      39.2% at Low to 64.5% at xHigh. At High, Opus 5.6 posted 20.3 comments per PR
+      at 38.5% precision, against 12.3 and 54.7% for Opus 5.5. Before verification,
+      Opus 5.6 at High produced 31.5 comments per PR at 28.8% precision; verification
+      cut that to 20.3 posted comments at 38.5% precision, and recall fell from 82.6%
+      to 75.5%. Implication: this item's effort arms should be rerun if the reviewer
+      model changes to 5.6; the 5.5 result that high beats low may not carry over.
+      Caution next to filtering: that verification step raised precision and cut
+      posted volume, and it also dropped recall. The rejected reproduce-or-drop
+      filter is not reopened here. **Also relevant to limitless** (it runs at medium
+      effort). C30's body above is not otherwise edited.
 
 *2026-11-25 sweep.*
 
@@ -1933,6 +1954,74 @@ are not edited here.
   95.2% of actioned comments while filtering 22.3% of non-actioned ones (random OSS
   splits, 95% validation-recall policy). Caveat: "actioned" is not a real major or
   blocker defect under our rubric. C23's body is not edited here.
+
+*2026-12-22 sweep.* Sits at the end of section C. Rechecked origin/main and open pull
+requests on 2026-12-22. Open [PR #75](https://github.com/MattFlower/agentic-dev-research/pull/75)
+uses C47 and C48. Open [PR #77](https://github.com/MattFlower/agentic-dev-research/pull/77)
+uses C49 and C50. Those items are not edited here. The highest section-C item on main is
+46, and no open PR uses 51, so this is 51.
+
+51. **Task-oriented repository navigation map before the reviewer explores** — `proposed`,
+    cost M. **Also relevant to limitless** (if limitless review explores repository
+    context).
+    Ranks low-to-mid in section C. Cost is M. The evidence is comment-match F1 on 56
+    held-out PRs, not known-defect recall, and the DeepSeek-V4-Flash RAVEN row is
+    missing from the paper's comparison tables. It stays behind C1, C2, the harness
+    (item 1), C30, and C47 (open PR #75; that item is not edited here). C47 is how a
+    recall edge from more comments is told from a real gain. Ahead of C50 (open
+    PR #77), which has no measurement. The knowledge half of the same paper is not
+    this item: it sits next to C6, C21, C42, and the Kleene extracted-rules note in
+    [report.md](report.md) §2.3.
+    - **Idea:** Before the reviewer explores the repository, build a compact
+      navigation map of entities related to the change (name, type, file path,
+      callers/callees/containing entities), retrieved by hybrid semantic + structural
+      graph propagation, and refined by a sufficiency check that stops when the
+      stated information needs are located. The reviewer then opens code on demand.
+      Separately, the paper distills earlier reviews into reusable review knowledge
+      (case units, rule units, review procedures). Treat that knowledge half as
+      adjacent to existing rule items (C6 base-commit rules, C21 miss-to-rule, C42
+      path-targeted rules, and the Kleene extracted-rules note in report.md), not as
+      a new rules proposal. The new piece is the navigation map.
+    - **Source:** RAVEN: Repository-Aware Code Review via Context Navigation and
+      Reusable Review Knowledge, [arXiv 2612.34761](https://arxiv.org/abs/2612.34761)
+      ([HTML](https://arxiv.org/html/2612.34761); Li, Wang, Thongtanunam, Wang, Zou,
+      Qi, Liang, Chen; Tianjin University, Melbourne, Huawei; submitted 2026-12-21).
+      Opened 2026-12-22. [report.md](report.md) §2.1.
+    - **Why:** Out-of-diff and cross-file bugs are the hard cases
+      ([report.md](report.md) §2.1). A map of where to look is cheaper than unguided
+      exploration, and the ablation's tool-call drop is the efficiency claim. Recall
+      rose while precision fell, so this is a recall lever, and it must be scored at
+      matched comment counts (C47, open PR #75) rather than by F1 alone. AACR-Bench,
+      temporally split: 144 historical PRs for knowledge, 56 held-out PRs with 449
+      positive and 197 negative examples. Metric is AACR-Bench comment matching
+      (line and semantic), judged in part by DeepSeek-V4-Flash. This is agreement
+      with reference review comments, not known-defect recall. Table 4, positive
+      partition, semantic F1: RAVEN GPT-5.6-Terra 16.77% vs best same-backbone
+      baseline (OpenCodeReview GPT-5.6-Terra 11.10%); RAVEN Claude-Sonnet-5 28.09%
+      vs OpenCodeReview Claude-Sonnet-5 18.95%. The DeepSeek-V4-Flash RAVEN row is
+      absent from Table 4 and from the negative-partition table, while the abstract
+      claims an average across three LLMs. Ablation on DeepSeek-V4-Flash (Table 7):
+      full RAVEN semantic F1 22.16%, recall 17.37%, 255 generated comments. Without
+      navigation: semantic F1 13.31% (relative −39.9%), recall 8.02%, 92 comments,
+      precision higher (39.13% vs 30.59%). Exploration tool calls fell from 67.93 to
+      48.69 with navigation. Without review knowledge was the largest drop (semantic
+      F1 −53.3% relative) but that variant generated only 53 comments, so part of
+      the gap is output volume. Adding a secondary verification pass lowered
+      semantic F1 by 8.8% relative while raising line-level F1 by 2.9%. Human
+      evaluation IH-score: RAVEN 56.14% vs OpenCodeReview 39.76%, AACR 38.00%,
+      Codex Review 43.08%.
+    - **Test:** On the v1 eval (item 1), compare the current reviewer with and
+      without a precomputed navigation map. Report blocking recall, clean-PR false
+      alarms, comments per PR, and exploration tool calls. Compare recall at
+      matched comment counts. Do not adopt on comment-match F1. Do not contaminate
+      escapes-heldout.
+    - **Cost:** M.
+    - **Caveats:** Comment-generation benchmark, not escaped defects. 56 PRs.
+      Missing DeepSeek row in the comparison tables. Ablations change how many
+      comments are generated, so F1 mixes ranking quality with volume. Academic
+      system, not a production reviewer. Table 7's full DeepSeek RAVEN row (255
+      comments, semantic F1 22.16%) matches Table 4's OpenCodeReview DeepSeek row
+      on those figures. The human evaluation used the GPT-5.6-Terra versions.
 
 ---
 
