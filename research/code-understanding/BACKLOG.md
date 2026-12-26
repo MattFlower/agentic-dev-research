@@ -296,6 +296,10 @@ factory's deliver/review stages.
   `/review-quiz` is a comprehension quiz with answers and source references. The README also
   lists a source-linked tour, a code map, and a stick-figure comic. The reading order is #8.
   Evidence: `vendor`. See "Changes (2026-12-10 sweep)".
+- **/kt, three questions on the short version (2026-12-23).** The same skill as
+  #9. The short example ends with 3 "Check yourself" questions, each with a
+  hidden answer. The multiple-choice block at the end of the page stays.
+  Evidence: indie/early. See "Changes (2026-12-23 sweep)".
 - **code-slowmo predict-next, and legibify flashcards (2026-12-07).** code-slowmo, on #9, puts a
   couple of "guess what happens next" steps in the line-by-line run. That is the same
   predict-then-run move as the PRIMM note above. legibify, on #19, has a quiz that turns into
@@ -618,6 +622,10 @@ reading Matt Pocock's `teach`.*
   workflow can comment a lesson link on each ready pull request. Evidence: `vendor`,
   unverified claims. No launch date on the pages read. "Every claim tied to its code" is #11.
   The Decisions step is #5. See "Changes (2026-12-14 sweep)".
+- **/kt, a lesson for a first day (2026-12-23).** The same skill as #9. One
+  command explains a module or a pull request to a developer who has never seen
+  the code. Short and full depths are #9. Not a second course. Evidence:
+  indie/early. See "Changes (2026-12-23 sweep)".
 
 - **Intraview (2026-11-30).** A VS Code extension. Tours are agent-generated and stored as JSON in
   the repo. "Tours live as JSON files in your repo." "Intraview detects drift when the underlying
@@ -816,6 +824,34 @@ reading Matt Pocock's `teach`.*
   `not stated` gaps. Make sure no decision entry leaks a held-back finding. On one real limitless or
   accelerate session diff, check whether the author's explanation names a mismatch with an ADR or a
   rules file, and score a second reader on the quiz with that entry and without it.
+- **Prompt maps, emitted during generation (2026-12-23).** The same paper as #18.
+  The LLM is asked to emit the prompt map while it generates the code, not after.
+  That is a session-time link from a line to a requirement. The decision log
+  stays the author's why. Evidence: preprint (empirical). See "Changes
+  (2026-12-23 sweep)".
+- **Auto mode, choices among valid options (2026-12-23).** Chen, Zhu, and Zheng,
+  "Who Is Watching Now, LLM or Human? How People Supervise AI Agents Once
+  Approval Is Automated" ([arXiv 2612.36092](https://arxiv.org/abs/2612.36092)),
+  published 2026-12-22. 88,787 tasks and 1,142,417 tool calls from real Claude
+  Code sessions covering the arrival of auto mode. File-edit refusals were about
+  3.5%. In 29% of default-mode refusals developers typed text. Of 437 typed
+  texts, 64% redirected approach, scope, or sequence (only 5% cited danger), 88%
+  stated a previously unstated requirement, 69% chose among valid options, and
+  the agent followed the text in 86% of cases. The automated classifier blocked
+  ordinary commands 5.7 times less often and carried no new human instruction.
+  Among 47 developers switching to auto mode, the share of tasks with a refusal
+  fell 2.3 percentage points from 4.0%, with no clear offsetting increase in
+  plan feedback or interruptions. A post-hoc walkthrough needs the agent's
+  choices among valid options surfaced explicitly. Evidence: preprint (field
+  study). See "Changes (2026-12-23 sweep)".
+- **Twing, review the decisions behind the code (2026-12-23).**
+  [twing.dev](https://twing.dev),
+  [Twing-dev/twing-cli](https://github.com/Twing-dev/twing-cli), MIT. GitHub API
+  at 2026-12-23T13:31:56Z: 12 stars. One-command background capture for Claude
+  Code, Codex, and OpenCode. Turns coding-agent conversations into shared
+  diagrams, extracted design-decision reviews ("review the decisions behind the
+  code" rather than line by line), and pre-merge cross-agent conflict detection.
+  Evidence: early vendor/indie. See "Changes (2026-12-23 sweep)".
 - **GitHub artifacts when there is no session (2026-11-18).** Nevo, Raz, and Yorav ground an LLM
   explanation in pull request descriptions, issue descriptions and discussions, and commit messages.
   The pipeline extracts that context, explains the code's purpose, and validates the explanation. A
@@ -1004,6 +1040,28 @@ reading Matt Pocock's `teach`.*
   quote explains. Evidence: `vendor`. No user numbers on the pages read. What's affected
   is #21. The walkthrough is #19 and #4. Checked references are #11. Since you last looked
   is #17. The Review tab is handed off. See "Changes (2026-12-16 sweep)".
+- **Prompt maps, lines back to requirements (2026-12-23).** Kiecker, Richter, and
+  Grunske, "When LLMs Are the Compiler: Evaluating the Faithfulness of LLM-Generated
+  Prompt Maps" ([arXiv 2612.37100](https://arxiv.org/abs/2612.37100)), published
+  2026-12-22. During generation the LLM emits a compiler-style prompt map from
+  generated code lines back to individual prompt requirements. Faithfulness is
+  checked by altering a requirement and regenerating, across 3 models and 2
+  benchmarks. Emitting prompt maps did not significantly change pass@1 (improved
+  on 1 model/benchmark). Tests detecting an altered requirement executed its
+  mapped code in 89–92% of cases. Coverage-guided testing raised prompt-level
+  regression detection from 22.2% to 32.6% on HumanEval+ and 16.7% to 18.2% on
+  LiveCodeBench. Fault localization required inspecting on average 1.93 lines
+  (HumanEval+) and 3.94 lines (LiveCodeBench). The paper observes that LLMs omit
+  the link to a mutated requirement when they do not implement it. This item
+  still quotes the author verbatim and lists changed files no quote explains.
+  The mutation check is #11. The map emitted during generation is #5. Evidence:
+  preprint (empirical). See "Changes (2026-12-23 sweep)".
+- **Auto mode, a requirement first stated in a refusal (2026-12-23).** The same
+  field study as #5. Of 437 texts typed at a default-mode refusal, 88% stated a
+  requirement the developer had not given before. A requirement that first
+  appears in a refusal is not in the author's quoted sentences. The decision
+  list stays on #5. This item is not rewritten. Evidence: preprint (field
+  study). See "Changes (2026-12-23 sweep)".
 - **Why it helps:** A reviewer can see where the pull request's story and the diff disagree. That is the
   drive-by, and the file the description forgot. #5 records why a choice was made. This item records
   which changed files no stated intent covers.
@@ -1219,6 +1277,17 @@ reading Matt Pocock's `teach`.*
   touches and how the calls between them changed. A click names the file, and the reader can drill
   down. Parts the task asks for that the code does not have yet are #18. Evidence: `practitioner`,
   unverified. See "Changes (2026-12-07 sweep)".
+- **SpannerCG, blast radius from a shared graph (2026-12-23).**
+  [cloudspannerecosystem/spannercg](https://github.com/cloudspannerecosystem/spannercg),
+  MIT. GitHub API at 2026-12-23T13:31:56Z: 2,841 stars. Google Cloud blog,
+  December 18, 2026
+  ([post](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner)).
+  A shared deterministic code graph (functions, calls, dependencies) served
+  over MCP to Claude Code and Codex, on cloud Spanner or local Spanner Omni.
+  One call returns source, call paths, and blast radius, for cloned and
+  uncloned repos. Primarily agent-facing. Usable as a deterministic graph
+  backend for a human blast-radius map. Call-graph order is #8. Evidence:
+  `vendor` + `engagement` (stars). See "Changes (2026-12-23 sweep)".
 - **drawio-skill, diagrams from code (2026-12-09).** The same post as #3
   ([X](https://x.com/Ldataengineer/status/2130630650814165096), 6 likes when checked).
   Regenerating repo architecture diagrams from the code on every commit. Low evidence.
@@ -1369,6 +1438,10 @@ reading Matt Pocock's `teach`.*
   current target branch. The sample's coverage table is one row per path, estimated by reading
   the code and the tests in the diff. The page says no tests were run. Evidence: `vendor`,
   self-built, weak. See "Changes (2026-12-15 sweep)".
+  **SpannerCG, call paths (2026-12-23).** The same graph as #7. One call
+  returns source, call paths, and blast radius. A call-graph walk the page
+  can follow. Blast radius stays on #7. Evidence: `vendor` + `engagement`
+  (stars). See "Changes (2026-12-23 sweep)".
   **LeadDev, where to look (2026-11-26).** Key takeaways on
   [The AI Code Review Report 2026](https://leaddev.com/the-ai-code-review-report-2026):
   26% "fully understand the AI code they review", and 68% "don't always know which changes
@@ -1534,6 +1607,20 @@ reading Matt Pocock's `teach`.*
   explanation. That checker is a cheap lint for this item's newcomer depth. The predict-next steps
   are #1. The line-by-line run is #4 and #15. Explaining a repo from one question, not only a diff,
   is #3. Evidence: `vendor`, unverified. See "Changes (2026-12-07 sweep)".
+- **/kt, short and full in one file (2026-12-23).** Agent skill, MIT
+  ([repo](https://github.com/ivanzotov/kt),
+  [example](https://ivanzotov.github.io/kt-example/)). GitHub API at
+  2026-12-23T13:31:56Z: 1 star, created 2026-12-22. One command writes a
+  standalone HTML file, or a PDF or a narrated video. Two depths, toggled by
+  default. Short: 14 pages, about 10 minutes, for a reviewer or the first day
+  (what changed, who talks to whom, the main path, one method to know, the main
+  failure, 3 questions). Full: 65 pages, about 45 minutes, for the developer who
+  will change the code (7 chapters, including practice). The reader picks the
+  depth. This item would pick it from git signals.
+  [X](https://x.com/ivanzotov/status/2135507640843165985): 1 like, 2 bookmarks
+  (fxtwitter 2026-12-23). Evidence: indie/early (low engagement, concrete UX
+  pattern). The lesson is #3. The 3 questions are #1. PDF and video are #15.
+  See "Changes (2026-12-23 sweep)".
 
 ### 10. Per-repo explanation rules file — `proposed`, cost S, target HR
 - **Idea:** a repo-owned rules file the page must satisfy. Example: a migration must get a deploy note and a
@@ -1683,6 +1770,11 @@ reading Matt Pocock's `teach`.*
   returns is checked against the worktree. What fails is dropped." "The agent never
   supplies code text." Evidence: `vendor`. No user numbers on the pages read. See
   "Changes (2026-12-16 sweep)".
+- **Prompt maps, a line tied to a requirement (2026-12-23).** The same paper as
+  #18. Tests detecting an altered requirement executed its mapped code in 89–92%
+  of cases. A prompt map is a claim that a line implements a requirement. The
+  mutation check is one way to test that claim. Evidence: preprint (empirical).
+  See "Changes (2026-12-23 sweep)".
 - **tldraw MCP, a drawn flow (2026-12-16).**
   [@tldraw](https://x.com/tldraw/status/2132869306639859825), 2026-12-15. fxtwitter on
   2026-12-16: 22 likes, 10 bookmarks. "We asked an agent in Cursor to diagram the video
@@ -2363,6 +2455,11 @@ numbered item. Notes:
   status moves, the analysis draws the state diagram. code-slowmo's line-by-line run with values,
   and the Puck example pages, are #4. Evidence: `vendor`, unverified. See "Changes (2026-12-07
   sweep)".
+- **/kt, PDF and narrated video (2026-12-23).** The same skill as #9. HTML is
+  the default. PDF and a narrated video are optional formats of the same pages.
+  The example draws arrows from JSON fields to the screen, and a 4-step failure
+  walkthrough (cause, consequences, solution). Evidence: indie/early. See
+  "Changes (2026-12-23 sweep)".
 - **GitDiagram explainer video (2026-12-10).**
   [ahmedkhaleel2004/gitdiagram](https://github.com/ahmedkhaleel2004/gitdiagram), MIT. GitHub
   API at 2026-12-10T13:34:12Z: `stargazers_count` 19675, `forks_count` 1491. The README says
@@ -3791,6 +3888,72 @@ so it can merge with open PR #13, which rewrites that header for the 2026-11-06 
   job is a rule on the decision log plus a lesson stop. A new number would shift the items PR #13 cites.
 - Left off the ranked list: Kiln's codebase-onboard line (0 likes, 25 views on the same mirror read).
   Already covered by the onboarding skills on #3.
+
+## Changes (2026-12-23 sweep)
+
+This section sits after the 2026-12-10 changelog and before the 2026-12-15 changelog. Open
+pull request [#76](https://github.com/MattFlower/agentic-dev-research/pull/76) inserts its
+2026-12-17 changelog after the 2026-12-16 section, adds #22 between #19 and #15, and appends
+on #1 (after Productive Friction), #11 (after tldraw), #15 (after GitDiagram), #16, #17
+(after Code Visualizer), #19, and #21 (after Codex Capture). Open pull request
+[#78](https://github.com/MattFlower/agentic-dev-research/pull/78) appends its 2026-12-18
+changelog at the end of the file, and inserts on #1 before Why it helps, on #5 (after
+Productive Friction), #6, #8 (before #9), #11, #15 (after the Idea bullet), #17 (after the
+Theseus digest), #19, and #21 (after the Idea bullet). Open pull request
+[#81](https://github.com/MattFlower/agentic-dev-research/pull/81) inserts its 2026-12-21
+changelog before the 2026-12-14 section, and inserts on #1 after Code Bearings, on #2, #3
+(after drawio-skill), #5 (after Estes), #18 (after PR Atlas), and #21 (after Code
+Visualizer). Open pull request
+[#83](https://github.com/MattFlower/agentic-dev-research/pull/83) inserts its 2026-12-22
+changelog after the 2026-12-07 section, and inserts on #1 after Diff Broker, on #3 after
+Intraview, on #7 after the drawn-map bullet, on #8 after the inside-out bullet, on #17
+after Diff Broker, and on #21 after grsp. This sweep does not edit those anchors. Source
+lines sit on #1 after Code Unpacked, on #3 after Infrascene, on #5 after Test, on #7 after
+the Corgi architecture map, on #8 after AdversaryPR, on #9 after code-slowmo, on #11 after
+grsp, on #15 after Corgi, and on #18 after grsp. #22 is not on `main` and is not edited.
+The /kt README's Artifacts-tab sentence is in the note only. The draft header is unchanged.
+There is no `RESEARCH.md`. No new numbered row. Notes:
+[`notes/sweep-2026-12-23.md`](notes/sweep-2026-12-23.md).
+
+- #18 Intent map. Kiecker, Richter, and Grunske, "When LLMs Are the Compiler"
+  ([arXiv 2612.37100](https://arxiv.org/abs/2612.37100)), published 2026-12-22.
+  Prompt map from generated lines back to prompt requirements, checked by
+  requirement mutation across 3 models and 2 benchmarks. pass@1 unchanged except
+  one model/benchmark. Detecting tests executed mapped code in 89–92% of cases.
+  Coverage-guided testing: 22.2% to 32.6% on HumanEval+, 16.7% to 18.2% on
+  LiveCodeBench. Fault localization: 1.93 lines and 3.94 lines. Evidence:
+  preprint (empirical). Cross-refs on #11 and #5.
+- #5 Decision log, and #18. Chen, Zhu, and Zheng, auto-mode oversight
+  ([arXiv 2612.36092](https://arxiv.org/abs/2612.36092)), published 2026-12-22.
+  88,787 tasks, 1,142,417 tool calls. File-edit refusals about 3.5%. Of 437
+  typed texts, 64% redirected approach/scope/sequence, 88% stated a previously
+  unstated requirement, 69% chose among valid options, agent followed in 86%.
+  Classifier blocked ordinary commands 5.7 times less often. 47 developers:
+  refusal share fell 2.3 percentage points from 4.0%. Surface choices among
+  valid options on a post-hoc walkthrough. Evidence: preprint (field study).
+- #9 Two-depth background. /kt
+  ([repo](https://github.com/ivanzotov/kt),
+  [example](https://ivanzotov.github.io/kt-example/)). MIT. GitHub API
+  2026-12-23: 1 star, created 2026-12-22. Short: 14 pages, about 10 minutes.
+  Full: 65 pages, about 45 minutes, 7 chapters. X: 1 like, 2 bookmarks.
+  Evidence: indie/early. Cross-refs on #3, #1, and #15. Artifacts tab noted
+  for open PR #76's #22. #22 not edited.
+- #5 Decision log. Twing ([twing.dev](https://twing.dev),
+  [twing-cli](https://github.com/Twing-dev/twing-cli)). MIT. GitHub API
+  2026-12-23: 12 stars. Background capture for Claude Code, Codex, and
+  OpenCode. Shared diagrams, design-decision reviews, pre-merge cross-agent
+  conflict detection. Evidence: early vendor/indie.
+- #7 Blast radius, and #8 call-graph order. SpannerCG
+  ([repo](https://github.com/cloudspannerecosystem/spannercg)). MIT. GitHub
+  API 2026-12-23: 2,841 stars. Blog dated December 18, 2026. Shared
+  deterministic code graph over MCP. One-call source, call-path, and
+  blast-radius queries. Evidence: vendor release with strong GitHub traction.
+- Hand-off. arXiv:2612.34761 RAVEN and arXiv:2612.05271 VeilPRBench,
+  resurfaced 2026-12-23. Review quality. Not added to the hand-off list.
+- Trial merges of #76, #78, #81, and #83 into this branch were clean, including
+  all four on one throwaway. The throwaway was deleted. Nothing from those
+  branches is in this one.
+- Rank: unchanged. No new row.
 
 ## Changes (2026-12-15 sweep)
 
