@@ -1,5 +1,9 @@
 # Code review skill — backlog
 
+*Sweep 2026-12-24: Validation Bench v0.1 external eval slice and two-family judged
+precision (C52), evidence notes on item 8 and C16 (arXiv 2612.37939), Greptile v6
+vendor note on C2. Opened 2026-12-24.*
+
 *Draft 1, 2026-10-31.*
 
 **How this is ranked.** By expected gain per unit of effort, where gain is judged blocking recall on real
@@ -198,6 +202,31 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   every other gain, after matching the model to the step (C27), came from giving the reviewer
   what a human already knows: the ticket, and code outside the diff. ⚠️ Vendor. No
   per-ablation numbers.
+- **Evidence note (2026-12-24 sweep), not a new item.** Lev Zyurikov and Maria
+  Khodorchenko (ITMO University), "One Session or Many? Comparing How LLM Agents
+  Search Code for Specification Violations"
+  ([arXiv 2612.37939](https://arxiv.org/abs/2612.37939), Dec 22, 2026;
+  [report.md](report.md) §2.5). 87 SWE-bench instances from 6 Python repos, with
+  natural-language specs. NVIDIA Nemotron 3.5 Super VL 120B A12B at temperature 0.
+  Same-model LLM judge. Six workflows. Direct (one session for all requirements)
+  found 18/87 (20.7%, 43 incomplete, 631.21M tokens). Direct + Criteria (spec-only
+  acceptance criteria) found 14/87 (54 incomplete, 304.36M tokens, p=0.34).
+  Partitioned (a separate session per planner-formed requirement group) found
+  26/87 (29.9%, fewest incomplete at 36, 961.87M tokens; McNemar exact two-sided
+  p=0.096, suggestive, not established). Partitioned + Mapper found 24/87 (50
+  incomplete, 729.99M tokens, −24% tokens). Partitioned + Critic found 22/87 (47
+  incomplete, 911.23M tokens, 11–21% fewer findings). Full Pipeline found 20/87
+  (57 incomplete, 718.89M tokens). Union across all 6 workflows: 34/87. On fixed
+  repo versions: 0 fixed issues reported, 82% fewer findings. Author-acknowledged
+  caveats: spec-to-repo task with no PR diff; single open model; unvalidated
+  same-model judge; no precision or false-positive ground truth; run-to-run
+  variance of 4 targets (Full Pipeline detected 20 vs 24 on two runs of the same
+  base commits), as large as the mapper and critic stage effects. Every added
+  stage also increased incomplete reviews by 7–14. For this item, splitting
+  requirements into separate sessions beat one monolithic session (suggestive,
+  p=0.096), while spec-only criteria rewriting hurt. The mapper and critic
+  numbers are on C16. ⚠️ Thin for PR review: no diff, one open model, judge not
+  checked against humans.
 
 ### 9. Trust-boundary attack pass — `rejected as a third added sample (limitless dev screen)`, cost M
 - = Report **Option D** / Plan **T6**. Security 0/12 (research/14); redaction gaps 5 of 47 pilot findings
@@ -1109,6 +1138,14 @@ is unchanged.
      configuration is evaluated for precision and recall against its latency and cost. No
      numbers given. Vendor self-report. **Also relevant to limitless.**
 
+   - **Vendor note (2026-12-24 sweep), not a new item.** Greptile v6
+     ([post](https://www.greptile.com/blog/greptile-v6), Rohan Kumar, Dec 23, 2026;
+     [report.md](report.md) §2.2) combines a custom mixture of frontier models.
+     On Validation Bench it claims 83.3% P0/P1 recall at 81.5% precision (Apex),
+     and 69.8% at $1/review (Base, against Codex Astra 6.3 xhigh at 69.6% and
+     $2.68). ⚠️ Vendor headline numbers on its own benchmark. No per-ablation
+     breakdown. The bench itself is C52. **Also relevant to limitless.**
+
 - **Note 2026-11-19, item 3 (re-review only the fix diff):**
   [arXiv 2611.23275](https://arxiv.org/abs/2611.23275), *AI Code Review Requires Revision-Aware
   Evidence of Concern Resolution* (Reval). A policy that stopped checking a concern after first
@@ -1486,6 +1523,22 @@ is unchanged.
       matched cost by the existing +5 bar.
     - **Rank:** Below the cheap S items, near C9 and C11. The likely gain is a recall-for-cost trade
       extra samples may already buy, so this is an M comparison that may miss +5.
+    - **Evidence note (2026-12-24 sweep), not a new item.** Same paper as the item 8
+      note (Zyurikov and Khodorchenko, [arXiv 2612.37939](https://arxiv.org/abs/2612.37939),
+      Dec 22, 2026; [report.md](report.md) §2.5). Partitioned sessions (a separate
+      session per planner-formed requirement group) found 26/87 against 18/87 for
+      one session over all requirements (McNemar exact two-sided p=0.096,
+      suggestive, not established), at 961.87M tokens against 631.21M. Adding a
+      code-aware mapper or a critic on top of partitioned discovery did not raise
+      detection: Partitioned + Mapper 24/87, Partitioned + Critic 22/87, Full
+      Pipeline 20/87. The mapper cut tokens by 24% and the critic removed 11–21%
+      of findings. Those stage effects sit inside run-to-run noise: Full Pipeline
+      detected 20 vs 24 on two runs of the same base commits. Every added stage
+      also increased incomplete reviews by 7–14. Same caution for C45's second
+      pass: an extra mapper or critic stage is not shown to help, and it raised
+      incomplete runs. Spec-to-repo, no PR diff, one open model, unvalidated
+      same-model judge, no precision ground truth. C16's body is not otherwise
+      edited. C45's body is not edited here.
 
 15. **Deterministic coverage enforcement for large diffs** — `proposed`, cost S–M. Also helps limitless
     (the same skipped-file failure mode applies to its reviewer on large factory diffs).
@@ -1933,6 +1986,76 @@ are not edited here.
   95.2% of actioned comments while filtering 22.3% of non-actioned ones (random OSS
   splits, 95% validation-recall policy). Caveat: "actioned" is not a real major or
   blocker defect under our rubric. C23's body is not edited here.
+
+*2026-12-24 sweep.* Sits at the end of section C. Rechecked origin/main and open
+pull requests on 2026-12-24. Open
+[PR #75](https://github.com/MattFlower/agentic-dev-research/pull/75) uses C47 and
+C48. Open [PR #77](https://github.com/MattFlower/agentic-dev-research/pull/77)
+uses C49 and C50. Open
+[PR #82](https://github.com/MattFlower/agentic-dev-research/pull/82) uses C51.
+Open [PR #80](https://github.com/MattFlower/agentic-dev-research/pull/80) and
+open [PR #84](https://github.com/MattFlower/agentic-dev-research/pull/84) add
+notes on item 6 and report notes. Those items and notes are not edited here.
+The highest section-C item on main is 46, and open PRs #75, #77, and #82 hold
+C47–C51, so this is 52.
+
+52. **Validation Bench v0.1 as an external eval slice, with two-family judged
+    precision for unmatched findings** — `proposed`, cost M. **Also relevant to
+    limitless.**
+    Ranks high in section C among external eval sets, alongside C10 (ReviewBench
+    smoke), C35 (VeilPRBench), and C39 (Cloudflare security-audit bench). Behind
+    item 1 / C19 (core eval harness and plumbing) and C34 (answer-lookup guard).
+    Ahead of C11 and C16.
+    - **Idea:** Run our reviewer, and limitless, on a stratified slice or the
+      full 168-PR set of Validation Bench v0.1, behind the C34 network and
+      answer-lookup guard. Adopt its two-family unmatched-finding judge: two
+      different model families must independently agree that an unmatched comment
+      is a real PR-introduced bug. Pair that with our own clean-PR false-alarm
+      fixtures (C18).
+    - **Source:** Rohan S. Kumar, Erel Ozen, Nikita Agarwal, "Introducing
+      Validation Bench v0.1" ([site](https://validationbench.com), Dec 23, 2026)
+      and the open-source Apache-2.0 repo
+      ([repo](https://github.com/greptileai/validation-bench)). Companion vendor
+      launch: Rohan Kumar, "Introducing Greptile v6"
+      ([post](https://www.greptile.com/blog/greptile-v6), Dec 23, 2026). Opened
+      2026-12-24. [report.md](report.md) §2.4.
+    - **Why:** 168 merged PRs across 36 OSS repos (merged Jul 1–Oct 22, 2026;
+      median 5 files / 179 LOC; 33 PRs > 1,000 LOC), 1,046 verified bugs: 3 P0,
+      224 P1 (227 critical/severe), 819 P2 minor. Sourced to limit
+      single-reviewer attribution bias: 174 bugs (169 P0/P1) from subsequent
+      fixes and reverts; 424 (43 P0/P1) from frontier models (Opus 5.5, GPT-6
+      Astra, Gemini 4 Neon); 448 (15 P0/P1) from commercial reviewers
+      (CodeRabbit, Qodo, Cursor Bugbot). Zero bugs sourced exclusively from
+      Greptile (4 Greptile-only findings excluded). Commercial-reviewer bugs
+      required at least 2 of 3 frontier models to verify as real and
+      PR-introduced; blind cross-family severity rating. Attribution-bias
+      evidence: every reviewer except Greptile scored higher recall on bugs
+      attributed to itself or its model family than on the remaining bugs
+      (Opus 5.5 xhigh 88.2% vs 71.3%; Codex Astra 6.3 xhigh 72.7% vs 69.3%;
+      Qodo 74.1% vs 25.1%; CodeRabbit 33.3% vs 11.1%). Also critiques GitHub
+      ReviewBench: 98/181 (54.1%) of high-severity bugs attributed to Copilot,
+      and default grounded precision ignores hallucinated unmatched comments.
+      Two-family judged precision: unmatched comments are independently checked
+      by Claude Code (Opus 5.5) and Codex (GPT-6.2 Sol); both must agree the
+      comment identifies a real P0–P2 bug in code changed or made reachable by
+      the PR. Recall is P0+P1 via a Claude Sonnet 5.5 cross-file matcher, across
+      up to 3 independent attempts per PR. This is an external known-bug slice
+      with a precision rule that scores unmatched comments, which ReviewBench's
+      default grounded precision does not.
+    - **Test:** Run the v1 reviewer on a stratified 30–50 PR subset, blocking
+      GitHub and web access per C34, alongside clean-PR fixtures (C18). Check
+      P0/P1 recall, two-family judged precision, and agreement between the
+      two-family judge and a human spot-check on 30 unmatched comments. Do not
+      contaminate escapes-heldout.
+    - **Caveats:** ⚠️ Vendor-built (Greptile), despite the Apache-2.0 dataset
+      and graders and the exclusion of Greptile-only findings. Selection bias:
+      every PR in v0.1 has at least one P0/P1 bug (zero clean PRs), so it
+      cannot measure false-alarm rate on bug-free PRs — must pair with C18 trap
+      clean fixtures. Training cutoff contamination: 80% of PRs merged before
+      Oct 2026; Greptile excluded Claude Sonnet 5.6 / Opus 5.6 from headline
+      comparisons for this reason. Benchmark exposure: web-enabled reviewers
+      can still find later fixes via search unless network-blocked (reinforces
+      C34).
 
 ---
 
