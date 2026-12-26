@@ -43,6 +43,14 @@ remaining question is whether a reviewer can discover which behavior
 to check without seeing that input list. Keep the live review unchanged
 while testing that separately.
 
+[That study](unaided-results.md) ran the same day. An ordinary review
+raised 11 of 13 known defects and showed 9. A second run raised 9 and
+showed 7. Two defects never came up in either run, though a reviewer
+told what to test found both. Two more were found each time and
+withheld. With only the request and the list of inputs, a model guessed
+11 of the 13 without any code, so naming the behavior is much of the
+work.
+
 ## Results on 2026-12-24
 
 **The automatically selected test file caught every observed regression

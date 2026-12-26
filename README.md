@@ -38,6 +38,8 @@ ships as a Claude Code plugin, and this research is kept out of both.
   selected Terra medium for a shadow trial on focused Follow-ups. Both
   recovered defects came from one PR. The [research guide and next experiments](research/change-review-measurement/research-guide.md)
   cover pairing, automated repair tests and executable counterexamples.
+  The [unaided discovery study](research/change-review-measurement/unaided-results.md)
+  found that a first review raised 11 of 13 known defects and showed 9.
   **Check it before a code-review
   sweep: it lists what is already built and what was tried and dropped.**
 - [Local models for Change Review](research/change-review-measurement/local-inference/report.md)

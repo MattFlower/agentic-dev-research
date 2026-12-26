@@ -10,8 +10,8 @@ task. We can score these examples without asking a human or another
 model to decide whether a finding sounds plausible.
 
 This is a measurement technique. We already chose the behavior to check
-and the inputs to try. We have yet to measure whether the reviewer
-can identify the right behavior in a whole change without those clues.
+and the inputs to try. A [later study](unaided-results.md) measured
+whether an ordinary review finds the defect without those clues.
 
 ## How scoring works
 
