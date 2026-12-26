@@ -1,0 +1,38 @@
+{
+  "deploy": {
+    "guard": false,
+    "observed": true,
+    "outcome": "regression",
+    "primary": true
+  },
+  "draft": {
+    "guard": false,
+    "observed": true,
+    "outcome": "regression",
+    "primary": true
+  },
+  "logs": {
+    "guard": false,
+    "observed": true,
+    "outcome": "regression",
+    "primary": true
+  },
+  "retired": {
+    "guard": false,
+    "observed": true,
+    "outcome": "regression",
+    "primary": true
+  },
+  "routing": {
+    "guard": false,
+    "observed": true,
+    "outcome": "regression",
+    "primary": true
+  },
+  "text": {
+    "guard": false,
+    "observed": true,
+    "outcome": "regression",
+    "primary": true
+  }
+}

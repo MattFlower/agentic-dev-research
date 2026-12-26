@@ -1,0 +1,2986 @@
+{
+  "alternatives": {
+    "judge_usd": 0.0935,
+    "rows": [
+      {
+        "case": "review-053",
+        "ids": [
+          "A7",
+          "B27"
+        ],
+        "key": "P1",
+        "readers": {
+          "claude": "same",
+          "codex": "same"
+        },
+        "verdict": "same"
+      }
+    ]
+  },
+  "corroborations": {
+    "judge_usd": 0.3986,
+    "rows": [
+      {
+        "case": "review-053",
+        "id": "F3",
+        "ids": [
+          "A1",
+          "B1"
+        ],
+        "key": "P1",
+        "lead": "A1",
+        "readers": {
+          "claude": "same",
+          "codex": "same"
+        },
+        "tier": "fix",
+        "verdict": "same"
+      },
+      {
+        "case": "review-053",
+        "id": "F2",
+        "ids": [
+          "A3",
+          "B2"
+        ],
+        "key": "P2",
+        "lead": "A3",
+        "readers": {
+          "claude": "partial",
+          "codex": "partial"
+        },
+        "tier": "fix",
+        "verdict": "partial"
+      },
+      {
+        "case": "review-053",
+        "id": "F1",
+        "ids": [
+          "A4",
+          "B6"
+        ],
+        "key": "P3",
+        "lead": "A4",
+        "readers": {
+          "claude": "same",
+          "codex": "same"
+        },
+        "tier": "fix",
+        "verdict": "same"
+      },
+      {
+        "case": "review-053",
+        "id": "F16",
+        "ids": [
+          "A7",
+          "B10"
+        ],
+        "key": "P4",
+        "lead": "A7",
+        "readers": {
+          "claude": "partial",
+          "codex": "partial"
+        },
+        "tier": "ask",
+        "verdict": "partial"
+      },
+      {
+        "case": "review-053",
+        "id": "F17",
+        "ids": [
+          "A8",
+          "B13"
+        ],
+        "key": "P5",
+        "lead": "A8",
+        "readers": {
+          "claude": "partial",
+          "codex": "partial"
+        },
+        "tier": "ask",
+        "verdict": "partial"
+      },
+      {
+        "case": "review-053",
+        "id": "F4",
+        "ids": [
+          "A9",
+          "B22"
+        ],
+        "key": "P6",
+        "lead": "B22",
+        "readers": {
+          "claude": "same",
+          "codex": "same"
+        },
+        "tier": "fix",
+        "verdict": "same"
+      },
+      {
+        "case": "review-106",
+        "id": "F1",
+        "ids": [
+          "A1",
+          "B1"
+        ],
+        "key": "P1",
+        "lead": "A1",
+        "readers": {
+          "claude": "same",
+          "codex": "same"
+        },
+        "tier": "fix",
+        "verdict": "same"
+      },
+      {
+        "case": "review-106",
+        "id": "F2",
+        "ids": [
+          "A3",
+          "B9"
+        ],
+        "key": "P2",
+        "lead": "A3",
+        "readers": {
+          "claude": "same",
+          "codex": "same"
+        },
+        "tier": "fix",
+        "verdict": "same"
+      }
+    ]
+  },
+  "policy": [
+    {
+      "case": "review-053",
+      "order": 0,
+      "pairs": [
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A3",
+          "B2"
+        ],
+        [
+          "A4",
+          "B6"
+        ],
+        [
+          "A7",
+          "B10"
+        ],
+        [
+          "A8",
+          "B13"
+        ],
+        [
+          "A9",
+          "B22"
+        ]
+      ],
+      "partial": [],
+      "seconds": 5.931,
+      "usd": 0.0849298,
+      "variant": "base"
+    },
+    {
+      "case": "review-053",
+      "order": 1,
+      "pairs": [
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A4",
+          "B6"
+        ],
+        [
+          "A7",
+          "B27"
+        ]
+      ],
+      "partial": [],
+      "seconds": 11.064,
+      "usd": 0.09584580000000001,
+      "variant": "strict"
+    },
+    {
+      "case": "review-053",
+      "order": 2,
+      "pairs": [
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A4",
+          "B6"
+        ],
+        [
+          "A7",
+          "B27"
+        ]
+      ],
+      "partial": [
+        [
+          "A3",
+          "B2"
+        ],
+        [
+          "A8",
+          "B13"
+        ],
+        [
+          "A9",
+          "B22"
+        ]
+      ],
+      "seconds": 17.027,
+      "usd": 0.11119779999999999,
+      "variant": "audit"
+    },
+    {
+      "case": "review-053",
+      "order": 3,
+      "pairs": [
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A4",
+          "B6"
+        ],
+        [
+          "A7",
+          "B27"
+        ]
+      ],
+      "partial": [
+        [
+          "A3",
+          "B2"
+        ],
+        [
+          "A8",
+          "B13"
+        ],
+        [
+          "A9",
+          "B22"
+        ]
+      ],
+      "seconds": 14.237,
+      "usd": 0.0308878,
+      "variant": "audit"
+    },
+    {
+      "case": "review-053",
+      "order": 4,
+      "pairs": [
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A4",
+          "B6"
+        ],
+        [
+          "A7",
+          "B27"
+        ]
+      ],
+      "partial": [],
+      "seconds": 11.535,
+      "usd": 0.025103000000000004,
+      "variant": "strict"
+    },
+    {
+      "case": "review-053",
+      "order": 5,
+      "pairs": [
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A3",
+          "B2"
+        ],
+        [
+          "A4",
+          "B6"
+        ],
+        [
+          "A7",
+          "B10"
+        ],
+        [
+          "A8",
+          "B13"
+        ],
+        [
+          "A9",
+          "B22"
+        ]
+      ],
+      "partial": [],
+      "seconds": 5.949,
+      "usd": 0.07600620000000001,
+      "variant": "base"
+    },
+    {
+      "case": "review-106",
+      "order": 0,
+      "pairs": [
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A3",
+          "B9"
+        ],
+        [
+          "A5",
+          "B2"
+        ]
+      ],
+      "partial": [],
+      "seconds": 4.33,
+      "usd": 0.0508502,
+      "variant": "base"
+    },
+    {
+      "case": "review-106",
+      "order": 1,
+      "pairs": [
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A3",
+          "B9"
+        ],
+        [
+          "A5",
+          "B2"
+        ]
+      ],
+      "partial": [],
+      "seconds": 6.802,
+      "usd": 0.0571262,
+      "variant": "strict"
+    },
+    {
+      "case": "review-106",
+      "order": 2,
+      "pairs": [
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A3",
+          "B9"
+        ],
+        [
+          "A5",
+          "B2"
+        ]
+      ],
+      "partial": [],
+      "seconds": 7.594,
+      "usd": 0.0608782,
+      "variant": "audit"
+    },
+    {
+      "case": "review-106",
+      "order": 3,
+      "pairs": [
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A3",
+          "B9"
+        ]
+      ],
+      "partial": [
+        [
+          "A5",
+          "B2"
+        ]
+      ],
+      "seconds": 9.076,
+      "usd": 0.0177414,
+      "variant": "audit"
+    },
+    {
+      "case": "review-106",
+      "order": 4,
+      "pairs": [
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A3",
+          "B9"
+        ],
+        [
+          "A5",
+          "B2"
+        ]
+      ],
+      "partial": [],
+      "seconds": 6.206,
+      "usd": 0.011936599999999999,
+      "variant": "strict"
+    },
+    {
+      "case": "review-106",
+      "order": 5,
+      "pairs": [
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A3",
+          "B9"
+        ],
+        [
+          "A5",
+          "B2"
+        ]
+      ],
+      "partial": [],
+      "seconds": 3.781,
+      "usd": 0.0068931999999999995,
+      "variant": "base"
+    }
+  ],
+  "rows": [
+    {
+      "case": "review-053",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "cross",
+      "ids": [
+        "A7",
+        "B27"
+      ],
+      "key": "P1",
+      "source": "alternate",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-044",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "same_tier",
+      "key": "P1",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "partial"
+    },
+    {
+      "case": "review-044",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "same_tier",
+      "key": "P2",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "same"
+    },
+    {
+      "case": "review-044",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P3",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-044",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P4",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-050",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P1",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-050",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P2",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P1",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "partial",
+      "group": "exact",
+      "key": "P10",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "partial",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P11",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P12",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P13",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P14",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P15",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P16",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "exact",
+      "key": "P17",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P18",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "exact",
+      "key": "P19",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "distinct",
+      "verdict": "partial"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "same_tier",
+      "key": "P2",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "partial",
+      "verdict": "partial"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P3",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P4",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P5",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P6",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P7",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P8",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P9",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-057",
+      "code_forward": "same",
+      "code_reverse": "partial",
+      "group": "same_tier",
+      "key": "P1",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "same"
+    },
+    {
+      "case": "review-057",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P2",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-057",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "exact",
+      "key": "P3",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-057",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "same_tier",
+      "key": "P4",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "same"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "same",
+      "code_reverse": "partial",
+      "group": "exact",
+      "key": "P1",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "partial",
+      "verdict": "same"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P10",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "partial",
+      "verdict": "same"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "same",
+      "code_reverse": "partial",
+      "group": "same_tier",
+      "key": "P11",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P12",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P13",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "same_tier",
+      "key": "P14",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "partial"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P15",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P16",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P17",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P2",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P3",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P4",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P5",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P6",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P7",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P8",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P9",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-073",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P1",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-073",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P10",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-073",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P11",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-073",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P12",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-073",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P2",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-073",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "exact",
+      "key": "P3",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "partial"
+    },
+    {
+      "case": "review-073",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P4",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-073",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P5",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-073",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P6",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-073",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P7",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-073",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P8",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-073",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P9",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-078",
+      "code_forward": "same",
+      "code_reverse": "distinct",
+      "group": "same_tier",
+      "key": "P1",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "same"
+    },
+    {
+      "case": "review-078",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P2",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-078",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P3",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-078",
+      "code_forward": "partial",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P4",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P1",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P10",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P11",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P12",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P13",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P14",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P15",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P16",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "same_tier",
+      "key": "P17",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P18",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P19",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "same_tier",
+      "key": "P2",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P3",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P4",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P5",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P6",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "same_tier",
+      "key": "P7",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "exact",
+      "key": "P8",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P9",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-097",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P1",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-097",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P2",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-097",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "same_tier",
+      "key": "P3",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-099",
+      "code_forward": "distinct",
+      "code_reverse": "partial",
+      "group": "near",
+      "key": "P1",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-099",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P2",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-103",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P1",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-103",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P2",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-103",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P3",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-103",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "exact",
+      "key": "P4",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-103",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P5",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-103",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P6",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "key": "P1",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "exact",
+      "key": "P2",
+      "source": "archive",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "same"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P3",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "same_tier",
+      "key": "P4",
+      "source": "archive",
+      "text_forward": "partial",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-128",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "exact",
+      "key": "P1",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-128",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "exact",
+      "key": "P2",
+      "source": "archive",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "partial",
+      "code_reverse": "same",
+      "group": "cross",
+      "ids": [
+        "A1",
+        "B1"
+      ],
+      "key": "P1",
+      "source": "cross",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "same"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "cross",
+      "ids": [
+        "A3",
+        "B2"
+      ],
+      "key": "P2",
+      "source": "cross",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "partial"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "cross",
+      "ids": [
+        "A4",
+        "B6"
+      ],
+      "key": "P3",
+      "source": "cross",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "same"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "cross",
+      "ids": [
+        "A7",
+        "B10"
+      ],
+      "key": "P4",
+      "source": "cross",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "partial"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "cross",
+      "ids": [
+        "A8",
+        "B13"
+      ],
+      "key": "P5",
+      "source": "cross",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "partial"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "cross",
+      "ids": [
+        "A9",
+        "B22"
+      ],
+      "key": "P6",
+      "source": "cross",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "same"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "cross",
+      "ids": [
+        "A1",
+        "B1"
+      ],
+      "key": "P1",
+      "source": "cross",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "cross",
+      "ids": [
+        "A3",
+        "B9"
+      ],
+      "key": "P2",
+      "source": "cross",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "fresh",
+      "ids": [
+        "B10",
+        "B27"
+      ],
+      "key": "P1",
+      "source": "displayed",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "partial"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "fresh",
+      "ids": [
+        "B17",
+        "B26"
+      ],
+      "key": "P2",
+      "source": "displayed",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "fresh",
+      "ids": [
+        "B18",
+        "B26"
+      ],
+      "key": "P3",
+      "source": "displayed",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "fresh",
+      "ids": [
+        "B1",
+        "B10"
+      ],
+      "key": "P1",
+      "source": "displayed",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "fresh",
+      "ids": [
+        "B11",
+        "B8"
+      ],
+      "key": "P2",
+      "source": "displayed",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "partial",
+      "code_reverse": "same",
+      "group": "fresh",
+      "ids": [
+        "B16",
+        "B8"
+      ],
+      "key": "P3",
+      "source": "displayed",
+      "text_forward": "partial",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "distinct",
+      "code_reverse": "partial",
+      "group": "fresh",
+      "ids": [
+        "B17",
+        "B3"
+      ],
+      "key": "P4",
+      "source": "displayed",
+      "text_forward": "distinct",
+      "text_reverse": "partial",
+      "verdict": "same"
+    },
+    {
+      "case": "review-050",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P1",
+      "packet": "report0",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-050",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P2",
+      "packet": "report1",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P10",
+      "packet": "report2",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P11",
+      "packet": "report5",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P16",
+      "packet": "report3",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "same",
+      "group": "exact",
+      "key": "P17",
+      "packet": "report3",
+      "source": "isolated",
+      "text_forward": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P18",
+      "packet": "report2",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "partial",
+      "group": "exact",
+      "key": "P19",
+      "packet": "report3",
+      "source": "isolated",
+      "text_forward": "partial",
+      "verdict": "partial"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P8",
+      "packet": "report4",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-057",
+      "code_forward": "same",
+      "group": "exact",
+      "key": "P3",
+      "packet": "report6",
+      "source": "isolated",
+      "text_forward": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "partial",
+      "group": "exact",
+      "key": "P1",
+      "packet": "report8",
+      "source": "isolated",
+      "text_forward": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P12",
+      "packet": "report7",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P15",
+      "packet": "report9",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P5",
+      "packet": "report10",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-070",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P6",
+      "packet": "report8",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-073",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P11",
+      "packet": "report12",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-073",
+      "code_forward": "partial",
+      "group": "exact",
+      "key": "P3",
+      "packet": "report12",
+      "source": "isolated",
+      "text_forward": "partial",
+      "verdict": "partial"
+    },
+    {
+      "case": "review-073",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P4",
+      "packet": "report11",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P11",
+      "packet": "report15",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P14",
+      "packet": "report16",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P16",
+      "packet": "report14",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P4",
+      "packet": "report13",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P5",
+      "packet": "report13",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "same",
+      "group": "exact",
+      "key": "P8",
+      "packet": "report15",
+      "source": "isolated",
+      "text_forward": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-093",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P9",
+      "packet": "report15",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-097",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P2",
+      "packet": "report17",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-099",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P2",
+      "packet": "report18",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "disputed"
+    },
+    {
+      "case": "review-103",
+      "code_forward": "same",
+      "group": "exact",
+      "key": "P4",
+      "packet": "report19",
+      "source": "isolated",
+      "text_forward": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-103",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P5",
+      "packet": "report19",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "distinct",
+      "group": "exact",
+      "key": "P2",
+      "packet": "report20",
+      "source": "isolated",
+      "text_forward": "distinct",
+      "verdict": "same"
+    },
+    {
+      "case": "review-128",
+      "code_forward": "same",
+      "group": "exact",
+      "key": "P1",
+      "packet": "report22",
+      "source": "isolated",
+      "text_forward": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-128",
+      "code_forward": "same",
+      "group": "exact",
+      "key": "P2",
+      "packet": "report21",
+      "source": "isolated",
+      "text_forward": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "fresh",
+      "ids": [
+        "B10",
+        "B27"
+      ],
+      "key": "P1",
+      "source": "original",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "partial"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "fresh",
+      "ids": [
+        "B17",
+        "B26"
+      ],
+      "key": "P2",
+      "source": "original",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "fresh",
+      "ids": [
+        "B18",
+        "B26"
+      ],
+      "key": "P3",
+      "source": "original",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "fresh",
+      "ids": [
+        "B1",
+        "B10"
+      ],
+      "key": "P1",
+      "source": "original",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "fresh",
+      "ids": [
+        "B11",
+        "B8"
+      ],
+      "key": "P2",
+      "source": "original",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "partial",
+      "code_reverse": "same",
+      "group": "fresh",
+      "ids": [
+        "B16",
+        "B8"
+      ],
+      "key": "P3",
+      "source": "original",
+      "text_forward": "partial",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "partial",
+      "code_reverse": "distinct",
+      "group": "fresh",
+      "ids": [
+        "B17",
+        "B3"
+      ],
+      "key": "P4",
+      "source": "original",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "same"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "partial",
+      "code_reverse": "partial",
+      "group": "fresh",
+      "ids": [
+        "B10",
+        "B27"
+      ],
+      "key": "P1",
+      "source": "supplement",
+      "text_forward": "partial",
+      "text_reverse": "partial",
+      "verdict": "partial"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "fresh",
+      "ids": [
+        "B17",
+        "B26"
+      ],
+      "key": "P2",
+      "source": "supplement",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-053",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "fresh",
+      "ids": [
+        "B18",
+        "B26"
+      ],
+      "key": "P3",
+      "source": "supplement",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "fresh",
+      "ids": [
+        "B1",
+        "B10"
+      ],
+      "key": "P1",
+      "source": "supplement",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "fresh",
+      "ids": [
+        "B11",
+        "B8"
+      ],
+      "key": "P2",
+      "source": "supplement",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "partial",
+      "code_reverse": "same",
+      "group": "fresh",
+      "ids": [
+        "B16",
+        "B8"
+      ],
+      "key": "P3",
+      "source": "supplement",
+      "text_forward": "same",
+      "text_reverse": "partial",
+      "verdict": "same"
+    },
+    {
+      "case": "review-106",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "fresh",
+      "ids": [
+        "B17",
+        "B3"
+      ],
+      "key": "P4",
+      "source": "supplement",
+      "text_forward": "distinct",
+      "text_reverse": "partial",
+      "verdict": "same"
+    },
+    {
+      "case": "review-069",
+      "code_forward": "same",
+      "code_reverse": "same",
+      "group": "exact",
+      "ids": [
+        "F12",
+        "F19"
+      ],
+      "key": "P1",
+      "readers": {
+        "claude": "same",
+        "codex": "same"
+      },
+      "source": "transfer",
+      "text_forward": "same",
+      "text_reverse": "same",
+      "verdict": "same"
+    },
+    {
+      "case": "review-069",
+      "code_forward": "distinct",
+      "code_reverse": "distinct",
+      "group": "near",
+      "ids": [
+        "F18",
+        "F13"
+      ],
+      "key": "P2",
+      "readers": {
+        "claude": "distinct",
+        "codex": "distinct"
+      },
+      "source": "transfer",
+      "text_forward": "distinct",
+      "text_reverse": "distinct",
+      "verdict": "distinct"
+    }
+  ],
+  "summary": {
+    "alternate/cross": {
+      "cases": 1,
+      "code": {
+        "both": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        },
+        "forward": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        },
+        "reverse": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        }
+      },
+      "text": {
+        "both": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        },
+        "forward": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        },
+        "reverse": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        }
+      },
+      "total": 1,
+      "verdicts": {
+        "same": 1
+      }
+    },
+    "archive/exact": {
+      "cases": 11,
+      "code": {
+        "both": {
+          "cases": 5,
+          "verdicts": {
+            "same": 6
+          },
+          "warnings": 6
+        },
+        "forward": {
+          "cases": 6,
+          "verdicts": {
+            "same": 7
+          },
+          "warnings": 7
+        },
+        "reverse": {
+          "cases": 5,
+          "verdicts": {
+            "same": 6
+          },
+          "warnings": 6
+        }
+      },
+      "text": {
+        "both": {
+          "cases": 3,
+          "verdicts": {
+            "same": 4
+          },
+          "warnings": 4
+        },
+        "forward": {
+          "cases": 4,
+          "verdicts": {
+            "same": 5
+          },
+          "warnings": 5
+        },
+        "reverse": {
+          "cases": 5,
+          "verdicts": {
+            "same": 6
+          },
+          "warnings": 6
+        }
+      },
+      "total": 32,
+      "verdicts": {
+        "disputed": 6,
+        "distinct": 16,
+        "partial": 2,
+        "same": 8
+      }
+    },
+    "archive/near": {
+      "cases": 6,
+      "code": {
+        "both": {
+          "cases": 0,
+          "verdicts": {},
+          "warnings": 0
+        },
+        "forward": {
+          "cases": 0,
+          "verdicts": {},
+          "warnings": 0
+        },
+        "reverse": {
+          "cases": 0,
+          "verdicts": {},
+          "warnings": 0
+        }
+      },
+      "text": {
+        "both": {
+          "cases": 0,
+          "verdicts": {},
+          "warnings": 0
+        },
+        "forward": {
+          "cases": 0,
+          "verdicts": {},
+          "warnings": 0
+        },
+        "reverse": {
+          "cases": 0,
+          "verdicts": {},
+          "warnings": 0
+        }
+      },
+      "total": 26,
+      "verdicts": {
+        "disputed": 6,
+        "distinct": 20
+      }
+    },
+    "archive/same_tier": {
+      "cases": 10,
+      "code": {
+        "both": {
+          "cases": 10,
+          "verdicts": {
+            "disputed": 1,
+            "same": 26
+          },
+          "warnings": 27
+        },
+        "forward": {
+          "cases": 10,
+          "verdicts": {
+            "disputed": 1,
+            "same": 29
+          },
+          "warnings": 30
+        },
+        "reverse": {
+          "cases": 10,
+          "verdicts": {
+            "disputed": 1,
+            "same": 27
+          },
+          "warnings": 28
+        }
+      },
+      "text": {
+        "both": {
+          "cases": 10,
+          "verdicts": {
+            "disputed": 2,
+            "same": 22
+          },
+          "warnings": 24
+        },
+        "forward": {
+          "cases": 10,
+          "verdicts": {
+            "disputed": 2,
+            "same": 23
+          },
+          "warnings": 25
+        },
+        "reverse": {
+          "cases": 10,
+          "verdicts": {
+            "disputed": 2,
+            "same": 27
+          },
+          "warnings": 29
+        }
+      },
+      "total": 40,
+      "verdicts": {
+        "disputed": 5,
+        "partial": 3,
+        "same": 32
+      }
+    },
+    "cross/cross": {
+      "cases": 2,
+      "code": {
+        "both": {
+          "cases": 1,
+          "verdicts": {
+            "same": 2
+          },
+          "warnings": 2
+        },
+        "forward": {
+          "cases": 1,
+          "verdicts": {
+            "same": 2
+          },
+          "warnings": 2
+        },
+        "reverse": {
+          "cases": 2,
+          "verdicts": {
+            "same": 3
+          },
+          "warnings": 3
+        }
+      },
+      "text": {
+        "both": {
+          "cases": 1,
+          "verdicts": {
+            "same": 2
+          },
+          "warnings": 2
+        },
+        "forward": {
+          "cases": 1,
+          "verdicts": {
+            "same": 2
+          },
+          "warnings": 2
+        },
+        "reverse": {
+          "cases": 1,
+          "verdicts": {
+            "same": 2
+          },
+          "warnings": 2
+        }
+      },
+      "total": 8,
+      "verdicts": {
+        "partial": 3,
+        "same": 5
+      }
+    },
+    "displayed/fresh": {
+      "cases": 2,
+      "code": {
+        "both": {
+          "cases": 2,
+          "verdicts": {
+            "partial": 1,
+            "same": 1
+          },
+          "warnings": 2
+        },
+        "forward": {
+          "cases": 2,
+          "verdicts": {
+            "partial": 1,
+            "same": 1
+          },
+          "warnings": 2
+        },
+        "reverse": {
+          "cases": 2,
+          "verdicts": {
+            "partial": 1,
+            "same": 2
+          },
+          "warnings": 3
+        }
+      },
+      "text": {
+        "both": {
+          "cases": 2,
+          "verdicts": {
+            "partial": 1,
+            "same": 1
+          },
+          "warnings": 2
+        },
+        "forward": {
+          "cases": 2,
+          "verdicts": {
+            "partial": 1,
+            "same": 1
+          },
+          "warnings": 2
+        },
+        "reverse": {
+          "cases": 2,
+          "verdicts": {
+            "partial": 1,
+            "same": 2
+          },
+          "warnings": 3
+        }
+      },
+      "total": 7,
+      "verdicts": {
+        "distinct": 3,
+        "partial": 1,
+        "same": 3
+      }
+    },
+    "isolated/exact": {
+      "cases": 11,
+      "code": {
+        "forward": {
+          "cases": 5,
+          "verdicts": {
+            "same": 6
+          },
+          "warnings": 6
+        }
+      },
+      "text": {
+        "forward": {
+          "cases": 6,
+          "verdicts": {
+            "same": 7
+          },
+          "warnings": 7
+        }
+      },
+      "total": 32,
+      "verdicts": {
+        "disputed": 6,
+        "distinct": 16,
+        "partial": 2,
+        "same": 8
+      }
+    },
+    "original/fresh": {
+      "cases": 2,
+      "code": {
+        "both": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        },
+        "forward": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        },
+        "reverse": {
+          "cases": 1,
+          "verdicts": {
+            "same": 2
+          },
+          "warnings": 2
+        }
+      },
+      "text": {
+        "both": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        },
+        "forward": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        },
+        "reverse": {
+          "cases": 1,
+          "verdicts": {
+            "same": 2
+          },
+          "warnings": 2
+        }
+      },
+      "total": 7,
+      "verdicts": {
+        "distinct": 3,
+        "partial": 1,
+        "same": 3
+      }
+    },
+    "supplement/fresh": {
+      "cases": 2,
+      "code": {
+        "both": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        },
+        "forward": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        },
+        "reverse": {
+          "cases": 1,
+          "verdicts": {
+            "same": 2
+          },
+          "warnings": 2
+        }
+      },
+      "text": {
+        "both": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        },
+        "forward": {
+          "cases": 1,
+          "verdicts": {
+            "same": 2
+          },
+          "warnings": 2
+        },
+        "reverse": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        }
+      },
+      "total": 7,
+      "verdicts": {
+        "distinct": 3,
+        "partial": 1,
+        "same": 3
+      }
+    },
+    "transfer/exact": {
+      "cases": 1,
+      "code": {
+        "both": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        },
+        "forward": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        },
+        "reverse": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        }
+      },
+      "text": {
+        "both": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        },
+        "forward": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        },
+        "reverse": {
+          "cases": 1,
+          "verdicts": {
+            "same": 1
+          },
+          "warnings": 1
+        }
+      },
+      "total": 1,
+      "verdicts": {
+        "same": 1
+      }
+    },
+    "transfer/near": {
+      "cases": 1,
+      "code": {
+        "both": {
+          "cases": 0,
+          "verdicts": {},
+          "warnings": 0
+        },
+        "forward": {
+          "cases": 0,
+          "verdicts": {},
+          "warnings": 0
+        },
+        "reverse": {
+          "cases": 0,
+          "verdicts": {},
+          "warnings": 0
+        }
+      },
+      "text": {
+        "both": {
+          "cases": 0,
+          "verdicts": {},
+          "warnings": 0
+        },
+        "forward": {
+          "cases": 0,
+          "verdicts": {},
+          "warnings": 0
+        },
+        "reverse": {
+          "cases": 0,
+          "verdicts": {},
+          "warnings": 0
+        }
+      },
+      "total": 1,
+      "verdicts": {
+        "distinct": 1
+      }
+    }
+  },
+  "timing": {
+    "alternate/code": {
+      "calls": 2,
+      "median_seconds": 4.485
+    },
+    "alternate/text": {
+      "calls": 2,
+      "median_seconds": 5.415
+    },
+    "archive/code": {
+      "calls": 34,
+      "median_seconds": 11.79
+    },
+    "archive/text": {
+      "calls": 34,
+      "median_seconds": 12.6
+    },
+    "cross/code": {
+      "calls": 4,
+      "median_seconds": 9.785
+    },
+    "cross/text": {
+      "calls": 4,
+      "median_seconds": 9.67
+    },
+    "displayed/code": {
+      "calls": 4,
+      "median_seconds": 9.075
+    },
+    "displayed/text": {
+      "calls": 4,
+      "median_seconds": 7.73
+    },
+    "isolated/code": {
+      "calls": 23,
+      "median_seconds": 5.61
+    },
+    "isolated/text": {
+      "calls": 23,
+      "median_seconds": 5.63
+    },
+    "original/code": {
+      "calls": 4,
+      "median_seconds": 9.32
+    },
+    "original/text": {
+      "calls": 4,
+      "median_seconds": 8.665
+    },
+    "supplement/code": {
+      "calls": 4,
+      "median_seconds": 9.435
+    },
+    "supplement/text": {
+      "calls": 4,
+      "median_seconds": 9.845
+    },
+    "transfer/code": {
+      "calls": 2,
+      "median_seconds": 6.645
+    },
+    "transfer/text": {
+      "calls": 2,
+      "median_seconds": 5.95
+    }
+  },
+  "transfer_judge_usd": 0.2596
+}

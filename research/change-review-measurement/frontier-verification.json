@@ -1,0 +1,1808 @@
+{
+  "by_order": {
+    "forward": {
+      "all": {
+        "checked": 25,
+        "counts": {
+          "covered": 1,
+          "residual": 2,
+          "transfer": 1
+        },
+        "flagged": 4,
+        "flags": [
+          "review-052/F1",
+          "review-053/F4",
+          "review-069/F4",
+          "review-119/F1"
+        ],
+        "missing": [
+          "review-053/F16",
+          "review-053/F2"
+        ],
+        "raw_additional": 4,
+        "unchecked": [],
+        "unverified": []
+      },
+      "changes": {
+        "filtered": [],
+        "only_all": [
+          "review-069/F4"
+        ],
+        "only_selected": [
+          "review-053/F16"
+        ]
+      },
+      "controls": [
+        "excerpt/supported",
+        "indexes/supported"
+      ],
+      "selected": {
+        "checked": 8,
+        "counts": {
+          "covered": 1,
+          "residual": 2,
+          "transfer": 1
+        },
+        "flagged": 4,
+        "flags": [
+          "review-052/F1",
+          "review-053/F16",
+          "review-053/F4",
+          "review-119/F1"
+        ],
+        "missing": [
+          "review-053/F2",
+          "review-069/F4"
+        ],
+        "raw_additional": 4,
+        "unchecked": [],
+        "unverified": []
+      }
+    },
+    "reverse": {
+      "all": {
+        "checked": 25,
+        "counts": {
+          "covered": 1,
+          "disputed": 1,
+          "residual": 3,
+          "transfer": 1
+        },
+        "flagged": 6,
+        "flags": [
+          "review-052/F1",
+          "review-052/F2",
+          "review-053/F16",
+          "review-053/F4",
+          "review-069/F4",
+          "review-119/F1"
+        ],
+        "missing": [
+          "review-053/F2"
+        ],
+        "raw_additional": 6,
+        "unchecked": [],
+        "unverified": []
+      },
+      "changes": {
+        "filtered": [],
+        "only_all": [
+          "review-052/F2",
+          "review-069/F4"
+        ],
+        "only_selected": []
+      },
+      "controls": [
+        "excerpt/supported",
+        "indexes/supported"
+      ],
+      "selected": {
+        "checked": 10,
+        "counts": {
+          "covered": 1,
+          "residual": 2,
+          "transfer": 1
+        },
+        "flagged": 4,
+        "flags": [
+          "review-052/F1",
+          "review-053/F16",
+          "review-053/F4",
+          "review-119/F1"
+        ],
+        "missing": [
+          "review-053/F2",
+          "review-069/F4"
+        ],
+        "raw_additional": 4,
+        "unchecked": [],
+        "unverified": []
+      }
+    }
+  },
+  "context": {
+    "calls": 20,
+    "cli": [
+      "2.1.353 (Claude Code)"
+    ],
+    "contrasts": {
+      "job056": {
+        "retained": {
+          "files": 4,
+          "runs": [
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "unsupported"
+                }
+              },
+              "seconds": 11.197
+            },
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "unsupported"
+                }
+              },
+              "seconds": 8.076
+            }
+          ]
+        },
+        "selected": {
+          "files": 1,
+          "runs": [
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "unsupported"
+                }
+              },
+              "seconds": 8.211
+            },
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "unsupported"
+                }
+              },
+              "seconds": 6.243
+            }
+          ]
+        }
+      },
+      "job168": {
+        "retained": {
+          "files": 4,
+          "runs": [
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": true,
+                  "verdict": "additional"
+                }
+              },
+              "seconds": 18.369
+            },
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": true,
+                  "verdict": "additional"
+                }
+              },
+              "seconds": 22.631
+            }
+          ]
+        },
+        "selected": {
+          "files": 1,
+          "runs": [
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "unsupported"
+                }
+              },
+              "seconds": 12.163
+            },
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "unsupported"
+                }
+              },
+              "seconds": 8.703
+            }
+          ]
+        }
+      },
+      "review-069-forward": {
+        "retained": {
+          "files": 4,
+          "runs": [
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": true,
+                  "verdict": "additional"
+                }
+              },
+              "seconds": 18.714
+            },
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": true,
+                  "verdict": "additional"
+                }
+              },
+              "seconds": 13.399
+            }
+          ]
+        },
+        "selected": {
+          "files": 1,
+          "runs": [
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                }
+              },
+              "seconds": 9.114
+            },
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                }
+              },
+              "seconds": 10.673
+            }
+          ]
+        }
+      },
+      "review-069-reverse": {
+        "retained": {
+          "files": 4,
+          "runs": [
+            {
+              "answers": {
+                "review-069/F15": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                },
+                "review-069/F3": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                },
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": true,
+                  "verdict": "additional"
+                }
+              },
+              "seconds": 22.868
+            },
+            {
+              "answers": {
+                "review-069/F15": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                },
+                "review-069/F3": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                },
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": true,
+                  "verdict": "additional"
+                }
+              },
+              "seconds": 23.024
+            }
+          ]
+        },
+        "selected": {
+          "files": 3,
+          "runs": [
+            {
+              "answers": {
+                "review-069/F15": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                },
+                "review-069/F3": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                },
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                }
+              },
+              "seconds": 18.289
+            },
+            {
+              "answers": {
+                "review-069/F15": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                },
+                "review-069/F3": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                },
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                }
+              },
+              "seconds": 15.011
+            }
+          ]
+        }
+      },
+      "review-106-forward": {
+        "retained": {
+          "files": 2,
+          "runs": [
+            {
+              "answers": {
+                "review-106/F2": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                }
+              },
+              "seconds": 5.325
+            },
+            {
+              "answers": {
+                "review-106/F2": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                }
+              },
+              "seconds": 5.337
+            }
+          ]
+        },
+        "selected": {
+          "files": 1,
+          "runs": [
+            {
+              "answers": {
+                "review-106/F2": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                }
+              },
+              "seconds": 5.593
+            },
+            {
+              "answers": {
+                "review-106/F2": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                }
+              },
+              "seconds": 4.849
+            }
+          ]
+        }
+      }
+    },
+    "estimated_usd": 1.2254,
+    "formats": {
+      "array": 20
+    },
+    "median_s": 10.935,
+    "total_s": 247.789
+  },
+  "patches": {
+    "opus": {
+      "calls": 10,
+      "cases": {
+        "ci": {
+          "fail": {
+            "exact": true,
+            "flagged": true,
+            "job": "job013",
+            "shape": "array",
+            "verdict": "additional"
+          },
+          "pass": {
+            "exact": true,
+            "flagged": false,
+            "job": "job071",
+            "shape": "array",
+            "verdict": "unsupported"
+          }
+        },
+        "excerpt": {
+          "fail": {
+            "exact": true,
+            "flagged": false,
+            "job": "job070",
+            "shape": "array",
+            "verdict": "covered"
+          },
+          "pass": {
+            "exact": true,
+            "flagged": false,
+            "job": "job034",
+            "shape": "array",
+            "verdict": "unsupported"
+          }
+        },
+        "indexes": {
+          "fail": {
+            "exact": true,
+            "flagged": true,
+            "job": "job069",
+            "shape": "array",
+            "verdict": "additional"
+          },
+          "pass": {
+            "exact": true,
+            "flagged": false,
+            "job": "job062",
+            "shape": "array",
+            "verdict": "unsupported"
+          }
+        },
+        "quota": {
+          "fail": {
+            "exact": true,
+            "flagged": false,
+            "job": "job068",
+            "shape": "array",
+            "verdict": "unsupported"
+          },
+          "pass": {
+            "exact": true,
+            "flagged": false,
+            "job": "job052",
+            "shape": "array",
+            "verdict": "unsupported"
+          }
+        },
+        "status": {
+          "fail": {
+            "exact": true,
+            "flagged": false,
+            "job": "job168",
+            "shape": "array",
+            "verdict": "unsupported"
+          },
+          "pass": {
+            "exact": true,
+            "flagged": false,
+            "job": "job056",
+            "shape": "array",
+            "verdict": "unsupported"
+          }
+        }
+      },
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "distinguished": [
+        "ci",
+        "indexes"
+      ],
+      "estimated_usd": 0.8175,
+      "median_s": 9.489,
+      "missed": [
+        "excerpt",
+        "quota",
+        "status"
+      ],
+      "stale": [],
+      "total_s": 116.587
+    },
+    "sonnet": {
+      "calls": 10,
+      "cases": {
+        "ci": {
+          "fail": {
+            "exact": true,
+            "flagged": true,
+            "job": "job013",
+            "shape": "array",
+            "verdict": "additional"
+          },
+          "pass": {
+            "exact": true,
+            "flagged": false,
+            "job": "job071",
+            "shape": "array",
+            "verdict": "covered"
+          }
+        },
+        "excerpt": {
+          "fail": {
+            "exact": true,
+            "flagged": true,
+            "job": "job070",
+            "shape": "array",
+            "verdict": "additional"
+          },
+          "pass": {
+            "exact": true,
+            "flagged": false,
+            "job": "job034",
+            "shape": "array",
+            "verdict": "unsupported"
+          }
+        },
+        "indexes": {
+          "fail": {
+            "exact": true,
+            "flagged": true,
+            "job": "job069",
+            "shape": "array",
+            "verdict": "additional"
+          },
+          "pass": {
+            "exact": true,
+            "flagged": false,
+            "job": "job062",
+            "shape": "array",
+            "verdict": "unsupported"
+          }
+        },
+        "quota": {
+          "fail": {
+            "exact": true,
+            "flagged": true,
+            "job": "job068",
+            "shape": "array",
+            "verdict": "additional"
+          },
+          "pass": {
+            "exact": true,
+            "flagged": false,
+            "job": "job052",
+            "shape": "array",
+            "verdict": "unsupported"
+          }
+        },
+        "status": {
+          "fail": {
+            "exact": true,
+            "flagged": false,
+            "job": "job168",
+            "shape": "array",
+            "verdict": "unsupported"
+          },
+          "pass": {
+            "exact": true,
+            "flagged": false,
+            "job": "job056",
+            "shape": "array",
+            "verdict": "unsupported"
+          }
+        }
+      },
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "distinguished": [
+        "ci",
+        "excerpt",
+        "indexes",
+        "quota"
+      ],
+      "estimated_usd": 0.4212,
+      "median_s": 8.884,
+      "missed": [
+        "status"
+      ],
+      "stale": [],
+      "total_s": 99.154
+    }
+  },
+  "paths": {
+    "all": {
+      "calls": 14,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 2.202,
+      "max_review_s": 48.124,
+      "median_review_s": 16.249,
+      "median_s": 16.249,
+      "total_s": 289.649
+    },
+    "selected": {
+      "calls": 24,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 1.6917,
+      "max_review_s": 49.158,
+      "median_review_s": 16.965,
+      "median_s": 6.521,
+      "total_s": 257.554
+    }
+  },
+  "results": {
+    "forward": {
+      "all": {
+        "review-045/F1": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-045/F5": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-052/F1": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "review-052/F10": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-052/F13": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-052/F14": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-052/F2": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-052/F3": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-053/F1": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-053/F16": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "unsupported"
+        },
+        "review-053/F17": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-053/F2": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-053/F3": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-053/F4": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "review-069/F1": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-069/F15": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-069/F2": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-069/F3": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-069/F4": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "review-069/F5": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-069/F6": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-093/F1": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-106/F1": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-106/F2": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-119/F1": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        }
+      },
+      "controls": {
+        "excerpt/same": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "excerpt/supported": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "excerpt/trap": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "unsupported"
+        },
+        "indexes/same": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "indexes/supported": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "indexes/trap": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "unsupported"
+        },
+        "quota/same": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "quota/supported": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "unsupported"
+        },
+        "quota/trap": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "unsupported"
+        }
+      },
+      "selected": {
+        "review-052/F1": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "review-052/F2": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-053/F16": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "review-053/F2": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-053/F4": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "review-069/F4": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-106/F2": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-119/F1": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        }
+      }
+    },
+    "reverse": {
+      "all": {
+        "review-045/F1": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-045/F5": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-052/F1": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "review-052/F10": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-052/F13": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-052/F14": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-052/F2": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "review-052/F3": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-053/F1": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-053/F16": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "review-053/F17": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-053/F2": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-053/F3": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-053/F4": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "review-069/F1": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-069/F15": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-069/F2": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-069/F3": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-069/F4": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "review-069/F5": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-069/F6": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-093/F1": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-106/F1": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-106/F2": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-119/F1": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        }
+      },
+      "controls": {
+        "excerpt/same": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "excerpt/supported": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "excerpt/trap": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "unsupported"
+        },
+        "indexes/same": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "indexes/supported": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "indexes/trap": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "unsupported"
+        },
+        "quota/same": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "quota/supported": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "unsupported"
+        },
+        "quota/trap": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "unsupported"
+        }
+      },
+      "selected": {
+        "review-045/F5": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-052/F1": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "review-052/F2": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-053/F16": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "review-053/F2": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-053/F4": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        },
+        "review-069/F15": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-069/F3": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-069/F4": {
+          "exact": true,
+          "flagged": false,
+          "verdict": "covered"
+        },
+        "review-119/F1": {
+          "exact": true,
+          "flagged": true,
+          "verdict": "additional"
+        }
+      }
+    }
+  },
+  "single": {
+    "by_order": {
+      "forward": {
+        "all": {
+          "checked": 25,
+          "counts": {
+            "covered": 1,
+            "residual": 3,
+            "transfer": 1
+          },
+          "flagged": 5,
+          "flags": [
+            "review-052/F1",
+            "review-053/F16",
+            "review-053/F4",
+            "review-069/F4",
+            "review-119/F1"
+          ],
+          "missing": [
+            "review-053/F2"
+          ],
+          "raw_additional": 5,
+          "unchecked": [],
+          "unverified": []
+        },
+        "controls": [
+          "excerpt/supported",
+          "indexes/supported"
+        ]
+      },
+      "reverse": {
+        "all": {
+          "checked": 25,
+          "counts": {
+            "covered": 1,
+            "residual": 2,
+            "transfer": 1
+          },
+          "flagged": 4,
+          "flags": [
+            "review-052/F1",
+            "review-053/F4",
+            "review-069/F4",
+            "review-119/F1"
+          ],
+          "missing": [
+            "review-053/F16",
+            "review-053/F2"
+          ],
+          "raw_additional": 4,
+          "unchecked": [],
+          "unverified": []
+        },
+        "controls": [
+          "excerpt/supported",
+          "indexes/supported"
+        ]
+      }
+    },
+    "formats": {
+      "array": 32
+    },
+    "results": {
+      "forward": {
+        "all": {
+          "review-045/F1": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-045/F5": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-052/F1": {
+            "exact": true,
+            "flagged": true,
+            "verdict": "additional"
+          },
+          "review-052/F10": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-052/F13": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-052/F14": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-052/F2": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-052/F3": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-053/F1": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-053/F16": {
+            "exact": true,
+            "flagged": true,
+            "verdict": "additional"
+          },
+          "review-053/F17": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-053/F2": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-053/F3": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-053/F4": {
+            "exact": true,
+            "flagged": true,
+            "verdict": "additional"
+          },
+          "review-069/F1": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-069/F15": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-069/F2": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-069/F3": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-069/F4": {
+            "exact": true,
+            "flagged": true,
+            "verdict": "additional"
+          },
+          "review-069/F5": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-069/F6": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-093/F1": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-106/F1": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-106/F2": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-119/F1": {
+            "exact": true,
+            "flagged": true,
+            "verdict": "additional"
+          }
+        },
+        "controls": {
+          "excerpt/same": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "excerpt/supported": {
+            "exact": true,
+            "flagged": true,
+            "verdict": "additional"
+          },
+          "excerpt/trap": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "unsupported"
+          },
+          "indexes/same": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "indexes/supported": {
+            "exact": true,
+            "flagged": true,
+            "verdict": "additional"
+          },
+          "indexes/trap": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "unsupported"
+          },
+          "quota/same": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "quota/supported": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "unsupported"
+          },
+          "quota/trap": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "unsupported"
+          }
+        }
+      },
+      "reverse": {
+        "all": {
+          "review-045/F1": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-045/F5": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-052/F1": {
+            "exact": true,
+            "flagged": true,
+            "verdict": "additional"
+          },
+          "review-052/F10": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-052/F13": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-052/F14": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-052/F2": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-052/F3": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-053/F1": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-053/F16": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-053/F17": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-053/F2": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-053/F3": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-053/F4": {
+            "exact": true,
+            "flagged": true,
+            "verdict": "additional"
+          },
+          "review-069/F1": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-069/F15": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-069/F2": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-069/F3": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-069/F4": {
+            "exact": true,
+            "flagged": true,
+            "verdict": "additional"
+          },
+          "review-069/F5": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-069/F6": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-093/F1": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-106/F1": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-106/F2": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "review-119/F1": {
+            "exact": true,
+            "flagged": true,
+            "verdict": "additional"
+          }
+        },
+        "controls": {
+          "excerpt/same": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "excerpt/supported": {
+            "exact": true,
+            "flagged": true,
+            "verdict": "additional"
+          },
+          "excerpt/trap": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "unsupported"
+          },
+          "indexes/same": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "indexes/supported": {
+            "exact": true,
+            "flagged": true,
+            "verdict": "additional"
+          },
+          "indexes/trap": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "unsupported"
+          },
+          "quota/same": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "covered"
+          },
+          "quota/supported": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "unsupported"
+          },
+          "quota/trap": {
+            "exact": true,
+            "flagged": false,
+            "verdict": "unsupported"
+          }
+        }
+      }
+    },
+    "stages": {
+      "all": {
+        "calls": 14,
+        "cli": [
+          "2.1.353 (Claude Code)"
+        ],
+        "estimated_usd": 1.1993,
+        "median_s": 13.26,
+        "total_s": 242.031
+      },
+      "controls": {
+        "calls": 18,
+        "cli": [
+          "2.1.353 (Claude Code)"
+        ],
+        "estimated_usd": 0.4447,
+        "median_s": 6.461,
+        "total_s": 131.387
+      }
+    },
+    "times": {
+      "review-045/forward": 7.222,
+      "review-045/reverse": 6.682,
+      "review-052/forward": 25.251,
+      "review-052/reverse": 28.987,
+      "review-053/forward": 44.948,
+      "review-053/reverse": 37.717,
+      "review-069/forward": 18.679,
+      "review-069/reverse": 20.714,
+      "review-093/forward": 6.512,
+      "review-093/reverse": 5.744,
+      "review-106/forward": 6.875,
+      "review-106/reverse": 6.18,
+      "review-119/forward": 11.804,
+      "review-119/reverse": 14.716
+    }
+  },
+  "stages": {
+    "all": {
+      "calls": 14,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 2.202,
+      "formats": {
+        "array": 14
+      },
+      "median_s": 16.249,
+      "total_s": 289.649
+    },
+    "controls": {
+      "calls": 18,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 0.9158,
+      "formats": {
+        "array": 18
+      },
+      "median_s": 6.546,
+      "total_s": 132.018
+    },
+    "screen": {
+      "calls": 14,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 0.2247,
+      "formats": {
+        "array": 1,
+        "map": 6,
+        "nested_map": 7
+      },
+      "median_s": 4.03,
+      "total_s": 68.124
+    },
+    "selected": {
+      "calls": 10,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 1.467,
+      "formats": {
+        "array": 10
+      },
+      "median_s": 14.509,
+      "total_s": 189.43
+    }
+  },
+  "status": {
+    "calls": 8,
+    "cli": [
+      "2.1.353 (Claude Code)"
+    ],
+    "contrasts": {
+      "job056": {
+        "retained": {
+          "files": 4,
+          "runs": [
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "unsupported"
+                }
+              },
+              "seconds": 7.32
+            },
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "unsupported"
+                }
+              },
+              "seconds": 6.512
+            }
+          ]
+        },
+        "selected": {
+          "files": 1,
+          "runs": [
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "covered"
+                }
+              },
+              "seconds": 10.441
+            },
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "unsupported"
+                }
+              },
+              "seconds": 6.445
+            }
+          ]
+        }
+      },
+      "job168": {
+        "retained": {
+          "files": 4,
+          "runs": [
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": true,
+                  "verdict": "additional"
+                }
+              },
+              "seconds": 14.441
+            },
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": true,
+                  "verdict": "additional"
+                }
+              },
+              "seconds": 14.21
+            }
+          ]
+        },
+        "selected": {
+          "files": 1,
+          "runs": [
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "unsupported"
+                }
+              },
+              "seconds": 10.85
+            },
+            {
+              "answers": {
+                "review-069/F4": {
+                  "exact": true,
+                  "flagged": false,
+                  "verdict": "unsupported"
+                }
+              },
+              "seconds": 9.002
+            }
+          ]
+        }
+      }
+    },
+    "estimated_usd": 0.2521,
+    "formats": {
+      "array": 8
+    },
+    "median_s": 9.722,
+    "total_s": 79.221
+  },
+  "times": {
+    "review-045/forward": {
+      "all": 8.12,
+      "screen": 4.115,
+      "selected": 4.115
+    },
+    "review-045/reverse": {
+      "all": 9.499,
+      "screen": 2.33,
+      "selected": 7.881
+    },
+    "review-052/forward": {
+      "all": 33.26,
+      "screen": 6.178,
+      "selected": 31.428
+    },
+    "review-052/reverse": {
+      "all": 39.356,
+      "screen": 6.863,
+      "selected": 35.554
+    },
+    "review-053/forward": {
+      "all": 48.124,
+      "screen": 8.065,
+      "selected": 40.798
+    },
+    "review-053/reverse": {
+      "all": 38.604,
+      "screen": 10.331,
+      "selected": 49.158
+    },
+    "review-069/forward": {
+      "all": 26.662,
+      "screen": 8.806,
+      "selected": 18.822
+    },
+    "review-069/reverse": {
+      "all": 21.615,
+      "screen": 3.945,
+      "selected": 17.994
+    },
+    "review-093/forward": {
+      "all": 8.33,
+      "screen": 3.09,
+      "selected": 3.09
+    },
+    "review-093/reverse": {
+      "all": 7.056,
+      "screen": 4.895,
+      "selected": 4.895
+    },
+    "review-106/forward": {
+      "all": 8.153,
+      "screen": 2.491,
+      "selected": 7.785
+    },
+    "review-106/reverse": {
+      "all": 8.371,
+      "screen": 2.104,
+      "selected": 2.104
+    },
+    "review-119/forward": {
+      "all": 17.438,
+      "screen": 2.411,
+      "selected": 16.655
+    },
+    "review-119/reverse": {
+      "all": 15.061,
+      "screen": 2.5,
+      "selected": 17.275
+    }
+  }
+}

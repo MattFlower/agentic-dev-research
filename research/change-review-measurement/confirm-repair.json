@@ -1,0 +1,198 @@
+{
+  "cost": {
+    "lead": {
+      "calls": 12,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 0.2139,
+      "median_s": 5.438,
+      "total_s": 71.926
+    },
+    "partner": {
+      "calls": 12,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 0.2002,
+      "median_s": 5.206,
+      "total_s": 62.297
+    }
+  },
+  "results": {
+    "deploy": {
+      "lead": [
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        },
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        }
+      ],
+      "partner": [
+        {
+          "outcome": "invalid"
+        },
+        {
+          "outcome": "invalid"
+        }
+      ]
+    },
+    "draft": {
+      "lead": [
+        {
+          "guard": true,
+          "observed": false,
+          "outcome": "incomplete",
+          "primary": true
+        },
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        }
+      ],
+      "partner": [
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        },
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        }
+      ]
+    },
+    "logs": {
+      "lead": [
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        },
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        }
+      ],
+      "partner": [
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        },
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        }
+      ]
+    },
+    "retired": {
+      "lead": [
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        },
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        }
+      ],
+      "partner": [
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        },
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        }
+      ]
+    },
+    "routing": {
+      "lead": [
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        },
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        }
+      ],
+      "partner": [
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        },
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        }
+      ]
+    },
+    "text": {
+      "lead": [
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        },
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        }
+      ],
+      "partner": [
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        },
+        {
+          "guard": true,
+          "observed": true,
+          "outcome": "complete",
+          "primary": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "observations": {
+    "digest": {
+      "expected": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "full": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "original": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "excerpt": {
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "full": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "original": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "marker": {
+      "expected": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "full": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "original": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "quota": {
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "full": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "original": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "status": {
+      "expected": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "full": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "original": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    }
+  },
+  "prompts": {
+    "count": 20,
+    "sha256": "22b98a6e51e5d79a65358de0e611ecf52c86aa5e55c1a00fe5587199bd74d26e"
+  }
+}

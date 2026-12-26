@@ -1,0 +1,127 @@
+{
+  "controls": true,
+  "cost": {
+    "calls": 8,
+    "cli": [
+      "2.1.354 (Claude Code)"
+    ],
+    "estimated_usd": 0.3379,
+    "median_s": 8.492,
+    "total_s": 56.556
+  },
+  "results": [
+    {
+      "disposition": "other_fix",
+      "orders": [
+        [
+          "same",
+          [
+            [
+              "covered",
+              "F1"
+            ],
+            [
+              "covered",
+              "F1"
+            ]
+          ]
+        ],
+        [
+          "same",
+          [
+            [
+              "covered",
+              "F1"
+            ],
+            [
+              "covered",
+              "F1"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "disposition": "pending",
+      "orders": [
+        [
+          "same",
+          [
+            [
+              "pending",
+              "F18"
+            ],
+            [
+              "pending",
+              "F18"
+            ]
+          ]
+        ],
+        [
+          "same",
+          [
+            [
+              "pending",
+              "F18"
+            ],
+            [
+              "pending",
+              "F18"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "disposition": "inspect",
+      "orders": [
+        [
+          "same",
+          [
+            [
+              "distinct",
+              ""
+            ],
+            [
+              "distinct",
+              ""
+            ]
+          ]
+        ],
+        [
+          "same",
+          [
+            [
+              "distinct",
+              ""
+            ],
+            [
+              "distinct",
+              ""
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "disposition": "incomplete",
+      "orders": [
+        null,
+        [
+          "same",
+          [
+            [
+              "distinct",
+              ""
+            ],
+            [
+              "distinct",
+              ""
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "supplement": false
+}

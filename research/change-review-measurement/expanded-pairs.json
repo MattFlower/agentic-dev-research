@@ -1,0 +1,309 @@
+{
+  "reviews": [
+    {
+      "accepted": 4,
+      "eligible": 2,
+      "kind": "real",
+      "missing": 1,
+      "pending": 8,
+      "remapped": 4,
+      "status": "missing_source",
+      "visible": 4
+    },
+    {
+      "accepted": 3,
+      "both": 0,
+      "eligible": 0,
+      "kind": "real",
+      "once": 0,
+      "orders": [
+        {
+          "fenced": true,
+          "order": "forward",
+          "status": "accepted",
+          "verdicts": {
+            "covered": 1
+          }
+        },
+        {
+          "fenced": false,
+          "order": "reverse",
+          "status": "accepted",
+          "verdicts": {
+            "covered": 1
+          }
+        }
+      ],
+      "pending": 8,
+      "remapped": 0,
+      "status": "complete",
+      "visible": 1
+    },
+    {
+      "accepted": 4,
+      "both": 0,
+      "eligible": 2,
+      "kind": "real",
+      "once": 0,
+      "orders": [
+        {
+          "fenced": true,
+          "order": "forward",
+          "status": "accepted",
+          "verdicts": {
+            "covered": 2
+          }
+        },
+        {
+          "fenced": true,
+          "order": "reverse",
+          "status": "accepted",
+          "verdicts": {
+            "covered": 2
+          }
+        }
+      ],
+      "pending": 5,
+      "remapped": 0,
+      "status": "complete",
+      "visible": 2
+    },
+    {
+      "accepted": 6,
+      "both": 0,
+      "eligible": 2,
+      "kind": "real",
+      "once": 0,
+      "orders": [
+        {
+          "fenced": true,
+          "order": "forward",
+          "status": "accepted",
+          "verdicts": {
+            "covered": 4
+          }
+        },
+        {
+          "fenced": true,
+          "order": "reverse",
+          "status": "accepted",
+          "verdicts": {
+            "covered": 4
+          }
+        }
+      ],
+      "pending": 7,
+      "remapped": 3,
+      "status": "complete",
+      "visible": 4
+    },
+    {
+      "accepted": 1,
+      "both": 0,
+      "eligible": 0,
+      "kind": "real",
+      "once": 0,
+      "orders": [
+        {
+          "fenced": true,
+          "order": "forward",
+          "status": "accepted",
+          "verdicts": {
+            "covered": 1
+          }
+        },
+        {
+          "fenced": true,
+          "order": "reverse",
+          "status": "accepted",
+          "verdicts": {
+            "covered": 1
+          }
+        }
+      ],
+      "pending": 4,
+      "remapped": 1,
+      "status": "complete",
+      "visible": 1
+    },
+    {
+      "accepted": 0,
+      "eligible": 0,
+      "kind": "clean",
+      "pending": 0,
+      "remapped": 0,
+      "status": "empty",
+      "visible": 0
+    },
+    {
+      "accepted": 0,
+      "eligible": 0,
+      "kind": "real",
+      "pending": 2,
+      "remapped": 0,
+      "status": "empty",
+      "visible": 0
+    },
+    {
+      "accepted": 0,
+      "eligible": 0,
+      "kind": "real",
+      "pending": 1,
+      "remapped": 0,
+      "status": "empty",
+      "visible": 0
+    },
+    {
+      "accepted": 2,
+      "both": 0,
+      "eligible": 1,
+      "kind": "real",
+      "once": 0,
+      "orders": [
+        {
+          "fenced": false,
+          "order": "forward",
+          "status": "accepted",
+          "verdicts": {
+            "covered": 1
+          }
+        },
+        {
+          "fenced": true,
+          "order": "reverse",
+          "status": "accepted",
+          "verdicts": {
+            "covered": 1
+          }
+        }
+      ],
+      "pending": 1,
+      "remapped": 0,
+      "status": "complete",
+      "visible": 1
+    },
+    {
+      "accepted": 0,
+      "eligible": 0,
+      "kind": "clean",
+      "pending": 7,
+      "remapped": 0,
+      "status": "empty",
+      "visible": 0
+    },
+    {
+      "accepted": 6,
+      "both": 0,
+      "eligible": 3,
+      "kind": "real",
+      "once": 0,
+      "orders": [
+        {
+          "fenced": true,
+          "order": "forward",
+          "status": "accepted",
+          "verdicts": {
+            "covered": 4
+          }
+        },
+        {
+          "fenced": true,
+          "order": "reverse",
+          "status": "accepted",
+          "verdicts": {
+            "covered": 4
+          }
+        }
+      ],
+      "pending": 5,
+      "remapped": 1,
+      "status": "complete",
+      "visible": 4
+    },
+    {
+      "accepted": 1,
+      "both": 0,
+      "eligible": 0,
+      "kind": "clean",
+      "once": 0,
+      "orders": [
+        {
+          "fenced": true,
+          "order": "forward",
+          "status": "accepted",
+          "verdicts": {
+            "covered": 1
+          }
+        },
+        {
+          "fenced": true,
+          "order": "reverse",
+          "status": "accepted",
+          "verdicts": {
+            "covered": 1
+          }
+        }
+      ],
+      "pending": 0,
+      "remapped": 0,
+      "status": "complete",
+      "visible": 1
+    },
+    {
+      "accepted": 0,
+      "eligible": 0,
+      "kind": "clean",
+      "pending": 1,
+      "remapped": 0,
+      "status": "empty",
+      "visible": 0
+    },
+    {
+      "accepted": 2,
+      "eligible": 0,
+      "kind": "real",
+      "pending": 1,
+      "remapped": 0,
+      "status": "empty",
+      "visible": 0
+    },
+    {
+      "accepted": 1,
+      "eligible": 0,
+      "kind": "clean",
+      "pending": 3,
+      "remapped": 0,
+      "status": "empty",
+      "visible": 0
+    }
+  ],
+  "supplement": false,
+  "totals": {
+    "accepted": 30,
+    "eligible": 10,
+    "flagged_both": 0,
+    "flagged_once": 0,
+    "flagged_requests": 0,
+    "measured_eligible": 8,
+    "measured_requests": 14,
+    "measured_visible": 14,
+    "pending": 53,
+    "remapped": 9,
+    "requests": 15,
+    "statuses": {
+      "complete": 7,
+      "empty": 7,
+      "missing_source": 1
+    },
+    "visible": 18
+  },
+  "verifier": {
+    "calls": 14,
+    "cli": [
+      "2.1.354 (Claude Code)"
+    ],
+    "estimated_usd": 0.8157,
+    "median_s": 8.287,
+    "total_s": 112.356
+  }
+}

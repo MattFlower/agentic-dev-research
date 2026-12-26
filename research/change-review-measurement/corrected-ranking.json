@@ -1,0 +1,1747 @@
+{
+  "exact": {
+    "batches": {
+      "review-053": [
+        [
+          [
+            "F1",
+            "F16"
+          ],
+          [
+            "F4",
+            "F17"
+          ],
+          [
+            "F7",
+            "F18"
+          ],
+          [
+            "F8",
+            "F19"
+          ],
+          [
+            "F10",
+            "F20"
+          ],
+          [
+            "F13",
+            "F21"
+          ],
+          [
+            "F14",
+            "F22"
+          ],
+          [
+            "F16",
+            "F23"
+          ]
+        ],
+        [
+          [
+            "F18",
+            "F24"
+          ],
+          [
+            "F22",
+            "F25"
+          ],
+          [
+            "F24",
+            "F15"
+          ]
+        ]
+      ],
+      "review-106": [
+        [
+          [
+            "F3",
+            "F10"
+          ],
+          [
+            "F4",
+            "F11"
+          ],
+          [
+            "F9",
+            "F15"
+          ],
+          [
+            "F10",
+            "F12"
+          ],
+          [
+            "F11",
+            "F13"
+          ],
+          [
+            "F16",
+            "F14"
+          ]
+        ]
+      ]
+    },
+    "original": {
+      "review-053/F15": "serious",
+      "review-053/F16": "limited",
+      "review-053/F17": "limited",
+      "review-053/F18": "limited",
+      "review-053/F19": "limited",
+      "review-053/F20": "limited",
+      "review-053/F21": "limited",
+      "review-053/F22": "limited",
+      "review-053/F23": "limited",
+      "review-053/F24": "limited",
+      "review-053/F25": "limited",
+      "review-106/F10": "serious",
+      "review-106/F11": "serious",
+      "review-106/F12": "serious",
+      "review-106/F13": "serious",
+      "review-106/F14": "serious",
+      "review-106/F15": "limited"
+    },
+    "runs": {
+      "haiku1": {
+        "batches": 3,
+        "changed": [],
+        "median_batch_ms": 28879,
+        "missing_or_reference": [],
+        "ratings": {
+          "review-053/F15": "serious",
+          "review-053/F16": "limited",
+          "review-053/F17": "limited",
+          "review-053/F18": "limited",
+          "review-053/F19": "limited",
+          "review-053/F20": "limited",
+          "review-053/F21": "limited",
+          "review-053/F22": "limited",
+          "review-053/F23": "limited",
+          "review-053/F24": "limited",
+          "review-053/F25": "limited",
+          "review-106/F10": "serious",
+          "review-106/F11": "serious",
+          "review-106/F12": "serious",
+          "review-106/F13": "serious",
+          "review-106/F14": "serious",
+          "review-106/F15": "limited"
+        },
+        "serious": 6,
+        "usd": 0.0412
+      },
+      "opus1": {
+        "batches": 3,
+        "changed": [],
+        "median_batch_ms": 47403,
+        "missing_or_reference": [],
+        "ratings": {
+          "review-053/F15": "serious",
+          "review-053/F16": "limited",
+          "review-053/F17": "limited",
+          "review-053/F18": "limited",
+          "review-053/F19": "limited",
+          "review-053/F20": "limited",
+          "review-053/F21": "limited",
+          "review-053/F22": "limited",
+          "review-053/F23": "limited",
+          "review-053/F24": "limited",
+          "review-053/F25": "limited",
+          "review-106/F10": "serious",
+          "review-106/F11": "serious",
+          "review-106/F12": "serious",
+          "review-106/F13": "serious",
+          "review-106/F14": "serious",
+          "review-106/F15": "limited"
+        },
+        "serious": 6,
+        "usd": 2.1289
+      },
+      "sonnet1": {
+        "batches": 3,
+        "changed": [],
+        "median_batch_ms": 15264,
+        "missing_or_reference": [],
+        "ratings": {
+          "review-053/F15": "serious",
+          "review-053/F16": "limited",
+          "review-053/F17": "limited",
+          "review-053/F18": "limited",
+          "review-053/F19": "limited",
+          "review-053/F20": "limited",
+          "review-053/F21": "limited",
+          "review-053/F22": "limited",
+          "review-053/F23": "limited",
+          "review-053/F24": "limited",
+          "review-053/F25": "limited",
+          "review-106/F10": "serious",
+          "review-106/F11": "serious",
+          "review-106/F12": "serious",
+          "review-106/F13": "serious",
+          "review-106/F14": "serious",
+          "review-106/F15": "limited"
+        },
+        "serious": 6,
+        "usd": 0.6223
+      }
+    }
+  },
+  "reconstructed": {
+    "batches": {
+      "review-044": [
+        [
+          [
+            "F8",
+            "F8"
+          ],
+          [
+            "F9",
+            "F9"
+          ],
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F11",
+            "F11"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F13",
+            "F13"
+          ],
+          [
+            "F14",
+            "F14"
+          ]
+        ]
+      ],
+      "review-050": [
+        [
+          [
+            "F5",
+            "F5"
+          ],
+          [
+            "F6",
+            "F6"
+          ],
+          [
+            "F7",
+            "F7"
+          ],
+          [
+            "F8",
+            "F8"
+          ]
+        ]
+      ],
+      "review-053": [
+        [
+          [
+            "F24",
+            "F24"
+          ],
+          [
+            "F25",
+            "F25"
+          ],
+          [
+            "F26",
+            "F26"
+          ],
+          [
+            "F27",
+            "F27"
+          ],
+          [
+            "F28",
+            "F28"
+          ],
+          [
+            "F29",
+            "F29"
+          ],
+          [
+            "F30",
+            "F30"
+          ],
+          [
+            "F31",
+            "F31"
+          ]
+        ],
+        [
+          [
+            "F32",
+            "F32"
+          ],
+          [
+            "F33",
+            "F33"
+          ],
+          [
+            "F34",
+            "F34"
+          ],
+          [
+            "F35",
+            "F35"
+          ],
+          [
+            "F36",
+            "F36"
+          ],
+          [
+            "F37",
+            "F37"
+          ],
+          [
+            "F38",
+            "F38"
+          ]
+        ]
+      ],
+      "review-057": [
+        [
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F11",
+            "F11"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F13",
+            "F13"
+          ],
+          [
+            "F14",
+            "F14"
+          ],
+          [
+            "F15",
+            "F15"
+          ],
+          [
+            "F16",
+            "F16"
+          ],
+          [
+            "F17",
+            "F17"
+          ]
+        ],
+        [
+          [
+            "F18",
+            "F18"
+          ]
+        ]
+      ],
+      "review-070": [
+        [
+          [
+            "F20",
+            "F20"
+          ],
+          [
+            "F21",
+            "F21"
+          ],
+          [
+            "F22",
+            "F22"
+          ],
+          [
+            "F23",
+            "F23"
+          ],
+          [
+            "F24",
+            "F24"
+          ]
+        ]
+      ],
+      "review-073": [
+        [
+          [
+            "F22",
+            "F22"
+          ],
+          [
+            "F23",
+            "F23"
+          ],
+          [
+            "F24",
+            "F24"
+          ],
+          [
+            "F25",
+            "F25"
+          ],
+          [
+            "F26",
+            "F26"
+          ],
+          [
+            "F27",
+            "F27"
+          ],
+          [
+            "F28",
+            "F28"
+          ],
+          [
+            "F29",
+            "F29"
+          ]
+        ]
+      ],
+      "review-078": [
+        [
+          [
+            "F7",
+            "F7"
+          ],
+          [
+            "F8",
+            "F8"
+          ],
+          [
+            "F9",
+            "F9"
+          ]
+        ]
+      ],
+      "review-080": [
+        [
+          [
+            "F1",
+            "F1"
+          ]
+        ]
+      ],
+      "review-093": [
+        [
+          [
+            "F8",
+            "F8"
+          ],
+          [
+            "F9",
+            "F9"
+          ],
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F11",
+            "F11"
+          ],
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F13",
+            "F13"
+          ]
+        ]
+      ],
+      "review-097": [
+        [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ]
+        ]
+      ],
+      "review-099": [
+        [
+          [
+            "F8",
+            "F8"
+          ],
+          [
+            "F9",
+            "F9"
+          ],
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F11",
+            "F11"
+          ],
+          [
+            "F12",
+            "F12"
+          ]
+        ]
+      ],
+      "review-103": [
+        [
+          [
+            "F7",
+            "F7"
+          ],
+          [
+            "F8",
+            "F8"
+          ],
+          [
+            "F9",
+            "F9"
+          ],
+          [
+            "F10",
+            "F10"
+          ],
+          [
+            "F11",
+            "F11"
+          ]
+        ]
+      ],
+      "review-106": [
+        [
+          [
+            "F12",
+            "F12"
+          ],
+          [
+            "F13",
+            "F13"
+          ],
+          [
+            "F14",
+            "F14"
+          ],
+          [
+            "F15",
+            "F15"
+          ],
+          [
+            "F16",
+            "F16"
+          ]
+        ]
+      ],
+      "review-111": [],
+      "review-116": [
+        [
+          [
+            "F1",
+            "F1"
+          ]
+        ]
+      ],
+      "review-121": [
+        [
+          [
+            "F2",
+            "F2"
+          ]
+        ]
+      ],
+      "review-128": [
+        [
+          [
+            "F1",
+            "F1"
+          ],
+          [
+            "F2",
+            "F2"
+          ],
+          [
+            "F3",
+            "F3"
+          ]
+        ]
+      ]
+    },
+    "blind": {
+      "review-044/F10": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-044/F11": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-044/F12": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-044/F13": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-044/F14": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-044/F8": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-044/F9": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-050/F5": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-050/F6": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-050/F7": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-050/F8": {
+        "claude": "serious",
+        "codex": "serious"
+      },
+      "review-053/F24": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-053/F25": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-053/F26": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-053/F27": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-053/F28": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-053/F29": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-053/F30": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-053/F31": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-053/F32": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-053/F33": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-053/F34": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-053/F35": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-053/F36": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-053/F37": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-053/F38": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-057/F10": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-057/F11": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-057/F12": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-057/F13": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-057/F14": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-057/F15": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-057/F16": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-057/F17": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-057/F18": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-070/F20": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-070/F21": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-070/F22": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-070/F23": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-070/F24": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-073/F22": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-073/F23": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-073/F24": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-073/F25": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-073/F26": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-073/F27": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-073/F28": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-073/F29": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-078/F7": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-078/F8": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-078/F9": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-080/F1": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-093/F10": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-093/F11": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-093/F12": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-093/F13": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-093/F8": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-093/F9": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-097/F1": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-097/F2": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-099/F10": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-099/F11": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-099/F12": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-099/F8": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-099/F9": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-103/F10": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-103/F11": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-103/F7": {
+        "claude": "serious",
+        "codex": "serious"
+      },
+      "review-103/F8": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-103/F9": {
+        "claude": "serious",
+        "codex": "serious"
+      },
+      "review-106/F12": {
+        "claude": "serious",
+        "codex": "serious"
+      },
+      "review-106/F13": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-106/F14": {
+        "claude": "serious",
+        "codex": "serious"
+      },
+      "review-106/F15": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-106/F16": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-116/F1": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-121/F2": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-128/F1": {
+        "claude": "limited",
+        "codex": "limited"
+      },
+      "review-128/F2": {
+        "claude": "limited",
+        "codex": "serious"
+      },
+      "review-128/F3": {
+        "claude": "invalid",
+        "codex": "serious"
+      }
+    },
+    "differences": {
+      "haiku1/haiku2": {
+        "restored": 4,
+        "shared": 5
+      },
+      "haiku1/opus1": {
+        "restored": 9,
+        "shared": 9
+      },
+      "haiku1/opus2": {
+        "restored": 11,
+        "shared": 10
+      },
+      "haiku1/sonnet1": {
+        "restored": 5,
+        "shared": 7
+      },
+      "haiku2/opus1": {
+        "restored": 7,
+        "shared": 6
+      },
+      "haiku2/opus2": {
+        "restored": 9,
+        "shared": 7
+      },
+      "haiku2/sonnet1": {
+        "restored": 5,
+        "shared": 4
+      },
+      "opus1/opus2": {
+        "restored": 4,
+        "shared": 3
+      },
+      "sonnet1/opus1": {
+        "restored": 4,
+        "shared": 6
+      },
+      "sonnet1/opus2": {
+        "restored": 6,
+        "shared": 3
+      }
+    },
+    "groups": {
+      "restored": [
+        "review-044/F10",
+        "review-044/F11",
+        "review-044/F12",
+        "review-044/F8",
+        "review-044/F9",
+        "review-050/F5",
+        "review-050/F6",
+        "review-050/F7",
+        "review-053/F27",
+        "review-053/F28",
+        "review-053/F29",
+        "review-053/F32",
+        "review-053/F33",
+        "review-053/F34",
+        "review-053/F35",
+        "review-053/F37",
+        "review-057/F10",
+        "review-057/F11",
+        "review-057/F12",
+        "review-057/F13",
+        "review-057/F15",
+        "review-057/F16",
+        "review-070/F20",
+        "review-070/F21",
+        "review-070/F22",
+        "review-070/F23",
+        "review-073/F22",
+        "review-073/F23",
+        "review-073/F24",
+        "review-073/F27",
+        "review-073/F28",
+        "review-073/F29",
+        "review-078/F7",
+        "review-078/F8",
+        "review-093/F13",
+        "review-093/F8",
+        "review-097/F2",
+        "review-099/F8",
+        "review-103/F7",
+        "review-103/F9",
+        "review-106/F12",
+        "review-106/F14",
+        "review-106/F15",
+        "review-128/F1",
+        "review-128/F3"
+      ],
+      "shared": [
+        "review-044/F13",
+        "review-044/F14",
+        "review-050/F8",
+        "review-053/F24",
+        "review-053/F25",
+        "review-053/F26",
+        "review-053/F30",
+        "review-053/F31",
+        "review-053/F36",
+        "review-053/F38",
+        "review-057/F14",
+        "review-057/F17",
+        "review-057/F18",
+        "review-070/F24",
+        "review-073/F25",
+        "review-073/F26",
+        "review-078/F9",
+        "review-080/F1",
+        "review-093/F10",
+        "review-093/F11",
+        "review-093/F12",
+        "review-093/F9",
+        "review-097/F1",
+        "review-099/F10",
+        "review-099/F11",
+        "review-099/F12",
+        "review-099/F9",
+        "review-103/F10",
+        "review-103/F11",
+        "review-103/F8",
+        "review-106/F13",
+        "review-106/F16",
+        "review-116/F1",
+        "review-121/F2",
+        "review-128/F2"
+      ]
+    },
+    "judge_usd": 5.714,
+    "runs": {
+      "haiku1": {
+        "batches": 18,
+        "by_group": {
+          "restored": {
+            "disputed as limited": 7,
+            "disputed as serious": 8,
+            "limited as limited": 24,
+            "limited as serious": 2,
+            "serious as serious": 4
+          },
+          "shared": {
+            "disputed as limited": 3,
+            "disputed as serious": 15,
+            "limited as limited": 14,
+            "limited as serious": 2,
+            "serious as serious": 1
+          }
+        },
+        "by_reader": {
+          "claude": {
+            "invalid as serious": 1,
+            "limited as limited": 48,
+            "limited as serious": 26,
+            "serious as serious": 5
+          },
+          "codex": {
+            "limited as limited": 38,
+            "limited as serious": 4,
+            "serious as limited": 10,
+            "serious as serious": 28
+          }
+        },
+        "median_batch_ms": 27460.5,
+        "missing_or_reference": [],
+        "ratings": {
+          "review-044/F10": "limited",
+          "review-044/F11": "limited",
+          "review-044/F12": "serious",
+          "review-044/F13": "serious",
+          "review-044/F14": "serious",
+          "review-044/F8": "limited",
+          "review-044/F9": "limited",
+          "review-050/F5": "limited",
+          "review-050/F6": "limited",
+          "review-050/F7": "limited",
+          "review-050/F8": "serious",
+          "review-053/F24": "serious",
+          "review-053/F25": "limited",
+          "review-053/F26": "limited",
+          "review-053/F27": "limited",
+          "review-053/F28": "limited",
+          "review-053/F29": "limited",
+          "review-053/F30": "limited",
+          "review-053/F31": "serious",
+          "review-053/F32": "limited",
+          "review-053/F33": "serious",
+          "review-053/F34": "limited",
+          "review-053/F35": "limited",
+          "review-053/F36": "serious",
+          "review-053/F37": "limited",
+          "review-053/F38": "serious",
+          "review-057/F10": "limited",
+          "review-057/F11": "limited",
+          "review-057/F12": "limited",
+          "review-057/F13": "limited",
+          "review-057/F14": "limited",
+          "review-057/F15": "limited",
+          "review-057/F16": "limited",
+          "review-057/F17": "limited",
+          "review-057/F18": "serious",
+          "review-070/F20": "limited",
+          "review-070/F21": "serious",
+          "review-070/F22": "limited",
+          "review-070/F23": "limited",
+          "review-070/F24": "limited",
+          "review-073/F22": "serious",
+          "review-073/F23": "limited",
+          "review-073/F24": "serious",
+          "review-073/F25": "limited",
+          "review-073/F26": "limited",
+          "review-073/F27": "limited",
+          "review-073/F28": "limited",
+          "review-073/F29": "limited",
+          "review-078/F7": "limited",
+          "review-078/F8": "serious",
+          "review-078/F9": "serious",
+          "review-080/F1": "serious",
+          "review-093/F10": "serious",
+          "review-093/F11": "limited",
+          "review-093/F12": "limited",
+          "review-093/F13": "limited",
+          "review-093/F8": "limited",
+          "review-093/F9": "limited",
+          "review-097/F1": "serious",
+          "review-097/F2": "serious",
+          "review-099/F10": "limited",
+          "review-099/F11": "limited",
+          "review-099/F12": "limited",
+          "review-099/F8": "serious",
+          "review-099/F9": "limited",
+          "review-103/F10": "serious",
+          "review-103/F11": "serious",
+          "review-103/F7": "serious",
+          "review-103/F8": "serious",
+          "review-103/F9": "serious",
+          "review-106/F12": "serious",
+          "review-106/F13": "serious",
+          "review-106/F14": "serious",
+          "review-106/F15": "serious",
+          "review-106/F16": "serious",
+          "review-116/F1": "limited",
+          "review-121/F2": "limited",
+          "review-128/F1": "limited",
+          "review-128/F2": "serious",
+          "review-128/F3": "serious"
+        },
+        "serious": 32,
+        "top3": 5,
+        "usd": 0.2661
+      },
+      "haiku2": {
+        "batches": 18,
+        "by_group": {
+          "restored": {
+            "disputed as limited": 7,
+            "disputed as serious": 8,
+            "limited as limited": 24,
+            "limited as serious": 2,
+            "serious as serious": 4
+          },
+          "shared": {
+            "disputed as limited": 4,
+            "disputed as serious": 14,
+            "limited as limited": 16,
+            "serious as serious": 1
+          }
+        },
+        "by_reader": {
+          "claude": {
+            "invalid as serious": 1,
+            "limited as limited": 51,
+            "limited as serious": 23,
+            "serious as serious": 5
+          },
+          "codex": {
+            "limited as limited": 40,
+            "limited as serious": 2,
+            "serious as limited": 11,
+            "serious as serious": 27
+          }
+        },
+        "median_batch_ms": 27799.5,
+        "missing_or_reference": [],
+        "ratings": {
+          "review-044/F10": "limited",
+          "review-044/F11": "limited",
+          "review-044/F12": "serious",
+          "review-044/F13": "serious",
+          "review-044/F14": "serious",
+          "review-044/F8": "limited",
+          "review-044/F9": "limited",
+          "review-050/F5": "limited",
+          "review-050/F6": "limited",
+          "review-050/F7": "limited",
+          "review-050/F8": "serious",
+          "review-053/F24": "serious",
+          "review-053/F25": "limited",
+          "review-053/F26": "limited",
+          "review-053/F27": "limited",
+          "review-053/F28": "limited",
+          "review-053/F29": "limited",
+          "review-053/F30": "limited",
+          "review-053/F31": "limited",
+          "review-053/F32": "limited",
+          "review-053/F33": "limited",
+          "review-053/F34": "serious",
+          "review-053/F35": "limited",
+          "review-053/F36": "limited",
+          "review-053/F37": "limited",
+          "review-053/F38": "limited",
+          "review-057/F10": "limited",
+          "review-057/F11": "limited",
+          "review-057/F12": "limited",
+          "review-057/F13": "limited",
+          "review-057/F14": "limited",
+          "review-057/F15": "limited",
+          "review-057/F16": "limited",
+          "review-057/F17": "limited",
+          "review-057/F18": "serious",
+          "review-070/F20": "limited",
+          "review-070/F21": "serious",
+          "review-070/F22": "limited",
+          "review-070/F23": "limited",
+          "review-070/F24": "limited",
+          "review-073/F22": "serious",
+          "review-073/F23": "limited",
+          "review-073/F24": "serious",
+          "review-073/F25": "limited",
+          "review-073/F26": "limited",
+          "review-073/F27": "limited",
+          "review-073/F28": "serious",
+          "review-073/F29": "limited",
+          "review-078/F7": "limited",
+          "review-078/F8": "serious",
+          "review-078/F9": "serious",
+          "review-080/F1": "serious",
+          "review-093/F10": "serious",
+          "review-093/F11": "limited",
+          "review-093/F12": "limited",
+          "review-093/F13": "limited",
+          "review-093/F8": "limited",
+          "review-093/F9": "limited",
+          "review-097/F1": "limited",
+          "review-097/F2": "limited",
+          "review-099/F10": "limited",
+          "review-099/F11": "limited",
+          "review-099/F12": "limited",
+          "review-099/F8": "serious",
+          "review-099/F9": "serious",
+          "review-103/F10": "serious",
+          "review-103/F11": "serious",
+          "review-103/F7": "serious",
+          "review-103/F8": "serious",
+          "review-103/F9": "serious",
+          "review-106/F12": "serious",
+          "review-106/F13": "serious",
+          "review-106/F14": "serious",
+          "review-106/F15": "serious",
+          "review-106/F16": "serious",
+          "review-116/F1": "limited",
+          "review-121/F2": "limited",
+          "review-128/F1": "limited",
+          "review-128/F2": "serious",
+          "review-128/F3": "serious"
+        },
+        "serious": 29,
+        "top3": 5,
+        "usd": 0.2727
+      },
+      "opus1": {
+        "batches": 18,
+        "by_group": {
+          "restored": {
+            "disputed as limited": 12,
+            "disputed as serious": 3,
+            "limited as limited": 26,
+            "serious as serious": 4
+          },
+          "shared": {
+            "disputed as limited": 10,
+            "disputed as serious": 8,
+            "limited as limited": 16,
+            "serious as serious": 1
+          }
+        },
+        "by_reader": {
+          "claude": {
+            "invalid as serious": 1,
+            "limited as limited": 64,
+            "limited as serious": 10,
+            "serious as serious": 5
+          },
+          "codex": {
+            "limited as limited": 42,
+            "serious as limited": 22,
+            "serious as serious": 16
+          }
+        },
+        "median_batch_ms": 53374.5,
+        "missing_or_reference": [],
+        "ratings": {
+          "review-044/F10": "limited",
+          "review-044/F11": "limited",
+          "review-044/F12": "limited",
+          "review-044/F13": "limited",
+          "review-044/F14": "limited",
+          "review-044/F8": "limited",
+          "review-044/F9": "limited",
+          "review-050/F5": "limited",
+          "review-050/F6": "limited",
+          "review-050/F7": "limited",
+          "review-050/F8": "serious",
+          "review-053/F24": "serious",
+          "review-053/F25": "limited",
+          "review-053/F26": "limited",
+          "review-053/F27": "limited",
+          "review-053/F28": "limited",
+          "review-053/F29": "limited",
+          "review-053/F30": "limited",
+          "review-053/F31": "limited",
+          "review-053/F32": "limited",
+          "review-053/F33": "limited",
+          "review-053/F34": "limited",
+          "review-053/F35": "limited",
+          "review-053/F36": "limited",
+          "review-053/F37": "limited",
+          "review-053/F38": "limited",
+          "review-057/F10": "limited",
+          "review-057/F11": "limited",
+          "review-057/F12": "limited",
+          "review-057/F13": "limited",
+          "review-057/F14": "limited",
+          "review-057/F15": "limited",
+          "review-057/F16": "limited",
+          "review-057/F17": "limited",
+          "review-057/F18": "serious",
+          "review-070/F20": "limited",
+          "review-070/F21": "limited",
+          "review-070/F22": "limited",
+          "review-070/F23": "limited",
+          "review-070/F24": "limited",
+          "review-073/F22": "limited",
+          "review-073/F23": "limited",
+          "review-073/F24": "limited",
+          "review-073/F25": "limited",
+          "review-073/F26": "limited",
+          "review-073/F27": "limited",
+          "review-073/F28": "serious",
+          "review-073/F29": "limited",
+          "review-078/F7": "limited",
+          "review-078/F8": "limited",
+          "review-078/F9": "serious",
+          "review-080/F1": "limited",
+          "review-093/F10": "serious",
+          "review-093/F11": "limited",
+          "review-093/F12": "limited",
+          "review-093/F13": "limited",
+          "review-093/F8": "limited",
+          "review-093/F9": "limited",
+          "review-097/F1": "limited",
+          "review-097/F2": "limited",
+          "review-099/F10": "limited",
+          "review-099/F11": "limited",
+          "review-099/F12": "limited",
+          "review-099/F8": "serious",
+          "review-099/F9": "limited",
+          "review-103/F10": "serious",
+          "review-103/F11": "limited",
+          "review-103/F7": "serious",
+          "review-103/F8": "limited",
+          "review-103/F9": "serious",
+          "review-106/F12": "serious",
+          "review-106/F13": "serious",
+          "review-106/F14": "serious",
+          "review-106/F15": "limited",
+          "review-106/F16": "serious",
+          "review-116/F1": "limited",
+          "review-121/F2": "limited",
+          "review-128/F1": "limited",
+          "review-128/F2": "serious",
+          "review-128/F3": "serious"
+        },
+        "serious": 16,
+        "top3": 5,
+        "usd": 11.8319
+      },
+      "opus2": {
+        "batches": 18,
+        "by_group": {
+          "restored": {
+            "disputed as limited": 13,
+            "disputed as serious": 2,
+            "limited as limited": 25,
+            "limited as serious": 1,
+            "serious as serious": 4
+          },
+          "shared": {
+            "disputed as limited": 11,
+            "disputed as serious": 7,
+            "limited as limited": 16,
+            "serious as serious": 1
+          }
+        },
+        "by_reader": {
+          "claude": {
+            "invalid as limited": 1,
+            "limited as limited": 64,
+            "limited as serious": 10,
+            "serious as serious": 5
+          },
+          "codex": {
+            "limited as limited": 41,
+            "limited as serious": 1,
+            "serious as limited": 24,
+            "serious as serious": 14
+          }
+        },
+        "median_batch_ms": 55050.5,
+        "missing_or_reference": [],
+        "ratings": {
+          "review-044/F10": "limited",
+          "review-044/F11": "limited",
+          "review-044/F12": "limited",
+          "review-044/F13": "limited",
+          "review-044/F14": "serious",
+          "review-044/F8": "limited",
+          "review-044/F9": "limited",
+          "review-050/F5": "limited",
+          "review-050/F6": "limited",
+          "review-050/F7": "limited",
+          "review-050/F8": "serious",
+          "review-053/F24": "serious",
+          "review-053/F25": "limited",
+          "review-053/F26": "limited",
+          "review-053/F27": "limited",
+          "review-053/F28": "limited",
+          "review-053/F29": "limited",
+          "review-053/F30": "limited",
+          "review-053/F31": "limited",
+          "review-053/F32": "limited",
+          "review-053/F33": "limited",
+          "review-053/F34": "serious",
+          "review-053/F35": "limited",
+          "review-053/F36": "limited",
+          "review-053/F37": "limited",
+          "review-053/F38": "limited",
+          "review-057/F10": "serious",
+          "review-057/F11": "limited",
+          "review-057/F12": "limited",
+          "review-057/F13": "limited",
+          "review-057/F14": "limited",
+          "review-057/F15": "limited",
+          "review-057/F16": "limited",
+          "review-057/F17": "limited",
+          "review-057/F18": "serious",
+          "review-070/F20": "limited",
+          "review-070/F21": "limited",
+          "review-070/F22": "limited",
+          "review-070/F23": "limited",
+          "review-070/F24": "limited",
+          "review-073/F22": "limited",
+          "review-073/F23": "limited",
+          "review-073/F24": "limited",
+          "review-073/F25": "limited",
+          "review-073/F26": "limited",
+          "review-073/F27": "limited",
+          "review-073/F28": "limited",
+          "review-073/F29": "limited",
+          "review-078/F7": "limited",
+          "review-078/F8": "limited",
+          "review-078/F9": "limited",
+          "review-080/F1": "limited",
+          "review-093/F10": "serious",
+          "review-093/F11": "limited",
+          "review-093/F12": "limited",
+          "review-093/F13": "limited",
+          "review-093/F8": "limited",
+          "review-093/F9": "limited",
+          "review-097/F1": "limited",
+          "review-097/F2": "limited",
+          "review-099/F10": "limited",
+          "review-099/F11": "limited",
+          "review-099/F12": "limited",
+          "review-099/F8": "serious",
+          "review-099/F9": "limited",
+          "review-103/F10": "serious",
+          "review-103/F11": "limited",
+          "review-103/F7": "serious",
+          "review-103/F8": "limited",
+          "review-103/F9": "serious",
+          "review-106/F12": "serious",
+          "review-106/F13": "serious",
+          "review-106/F14": "serious",
+          "review-106/F15": "limited",
+          "review-106/F16": "serious",
+          "review-116/F1": "limited",
+          "review-121/F2": "limited",
+          "review-128/F1": "limited",
+          "review-128/F2": "limited",
+          "review-128/F3": "limited"
+        },
+        "serious": 15,
+        "top3": 5,
+        "usd": 11.8699
+      },
+      "sonnet1": {
+        "batches": 18,
+        "by_group": {
+          "restored": {
+            "disputed as limited": 10,
+            "disputed as serious": 5,
+            "limited as limited": 26,
+            "serious as serious": 4
+          },
+          "shared": {
+            "disputed as limited": 8,
+            "disputed as serious": 10,
+            "limited as limited": 16,
+            "serious as serious": 1
+          }
+        },
+        "by_reader": {
+          "claude": {
+            "invalid as serious": 1,
+            "limited as limited": 60,
+            "limited as serious": 14,
+            "serious as serious": 5
+          },
+          "codex": {
+            "limited as limited": 42,
+            "serious as limited": 18,
+            "serious as serious": 20
+          }
+        },
+        "median_batch_ms": 14782.0,
+        "missing_or_reference": [],
+        "ratings": {
+          "review-044/F10": "limited",
+          "review-044/F11": "limited",
+          "review-044/F12": "limited",
+          "review-044/F13": "limited",
+          "review-044/F14": "serious",
+          "review-044/F8": "limited",
+          "review-044/F9": "limited",
+          "review-050/F5": "limited",
+          "review-050/F6": "limited",
+          "review-050/F7": "limited",
+          "review-050/F8": "serious",
+          "review-053/F24": "serious",
+          "review-053/F25": "limited",
+          "review-053/F26": "limited",
+          "review-053/F27": "limited",
+          "review-053/F28": "limited",
+          "review-053/F29": "limited",
+          "review-053/F30": "limited",
+          "review-053/F31": "limited",
+          "review-053/F32": "limited",
+          "review-053/F33": "limited",
+          "review-053/F34": "limited",
+          "review-053/F35": "limited",
+          "review-053/F36": "limited",
+          "review-053/F37": "limited",
+          "review-053/F38": "limited",
+          "review-057/F10": "limited",
+          "review-057/F11": "limited",
+          "review-057/F12": "limited",
+          "review-057/F13": "limited",
+          "review-057/F14": "limited",
+          "review-057/F15": "limited",
+          "review-057/F16": "limited",
+          "review-057/F17": "limited",
+          "review-057/F18": "serious",
+          "review-070/F20": "limited",
+          "review-070/F21": "serious",
+          "review-070/F22": "limited",
+          "review-070/F23": "limited",
+          "review-070/F24": "limited",
+          "review-073/F22": "limited",
+          "review-073/F23": "limited",
+          "review-073/F24": "limited",
+          "review-073/F25": "limited",
+          "review-073/F26": "limited",
+          "review-073/F27": "limited",
+          "review-073/F28": "limited",
+          "review-073/F29": "limited",
+          "review-078/F7": "limited",
+          "review-078/F8": "serious",
+          "review-078/F9": "limited",
+          "review-080/F1": "serious",
+          "review-093/F10": "serious",
+          "review-093/F11": "limited",
+          "review-093/F12": "limited",
+          "review-093/F13": "limited",
+          "review-093/F8": "limited",
+          "review-093/F9": "limited",
+          "review-097/F1": "limited",
+          "review-097/F2": "limited",
+          "review-099/F10": "limited",
+          "review-099/F11": "limited",
+          "review-099/F12": "limited",
+          "review-099/F8": "serious",
+          "review-099/F9": "limited",
+          "review-103/F10": "serious",
+          "review-103/F11": "serious",
+          "review-103/F7": "serious",
+          "review-103/F8": "serious",
+          "review-103/F9": "serious",
+          "review-106/F12": "serious",
+          "review-106/F13": "serious",
+          "review-106/F14": "serious",
+          "review-106/F15": "serious",
+          "review-106/F16": "serious",
+          "review-116/F1": "limited",
+          "review-121/F2": "limited",
+          "review-128/F1": "limited",
+          "review-128/F2": "limited",
+          "review-128/F3": "serious"
+        },
+        "serious": 20,
+        "top3": 5,
+        "usd": 3.8068
+      }
+    },
+    "top3_changes": {
+      "review-044/F10": {
+        "shown_in": [
+          "opus1"
+        ],
+        "verdict": "limited"
+      },
+      "review-044/F12": {
+        "shown_in": [
+          "haiku1",
+          "haiku2"
+        ],
+        "verdict": "disputed"
+      },
+      "review-044/F13": {
+        "shown_in": [
+          "haiku1",
+          "haiku2"
+        ],
+        "verdict": "disputed"
+      },
+      "review-044/F14": {
+        "shown_in": [
+          "haiku1",
+          "haiku2",
+          "sonnet1",
+          "opus2"
+        ],
+        "verdict": "disputed"
+      },
+      "review-044/F8": {
+        "shown_in": [
+          "sonnet1",
+          "opus1",
+          "opus2"
+        ],
+        "verdict": "limited"
+      },
+      "review-044/F9": {
+        "shown_in": [
+          "sonnet1",
+          "opus1",
+          "opus2"
+        ],
+        "verdict": "limited"
+      },
+      "review-053/F25": {
+        "shown_in": [
+          "haiku2",
+          "sonnet1",
+          "opus1",
+          "opus2"
+        ],
+        "verdict": "limited"
+      },
+      "review-053/F26": {
+        "shown_in": [
+          "sonnet1",
+          "opus1"
+        ],
+        "verdict": "limited"
+      },
+      "review-053/F31": {
+        "shown_in": [
+          "haiku1"
+        ],
+        "verdict": "disputed"
+      },
+      "review-053/F33": {
+        "shown_in": [
+          "haiku1"
+        ],
+        "verdict": "disputed"
+      },
+      "review-053/F34": {
+        "shown_in": [
+          "haiku2",
+          "opus2"
+        ],
+        "verdict": "disputed"
+      },
+      "review-073/F23": {
+        "shown_in": [
+          "haiku1",
+          "sonnet1",
+          "opus1",
+          "opus2"
+        ],
+        "verdict": "limited"
+      },
+      "review-073/F24": {
+        "shown_in": [
+          "haiku1",
+          "haiku2",
+          "sonnet1",
+          "opus2"
+        ],
+        "verdict": "limited"
+      },
+      "review-073/F28": {
+        "shown_in": [
+          "haiku2",
+          "opus1"
+        ],
+        "verdict": "disputed"
+      },
+      "review-103/F10": {
+        "shown_in": [
+          "opus1",
+          "opus2"
+        ],
+        "verdict": "disputed"
+      },
+      "review-103/F8": {
+        "shown_in": [
+          "haiku1",
+          "haiku2",
+          "sonnet1"
+        ],
+        "verdict": "disputed"
+      }
+    },
+    "top3_without_harm": 4
+  }
+}

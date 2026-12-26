@@ -17,6 +17,267 @@ machine (`~/tempest/change-review-eval/`) by `tools/sync-data.py`, which leaves 
 refuses anything naming a held-out case. The harness is `crates/tempest-core/examples/review_eval.rs`
 in tempest3; `AI_DOCS/change-review.md` there describes it.
 
+Start with the [research guide and next experiments](research-guide.md)
+for the decisions, strongest results and limits of each study.
+
+## Results on 2026-12-25
+
+**An existing test can help the editor repair a regression, but a
+green run can leave the assigned bug in place.** On [one retry with
+Opus](feedback-results.md), sending the failure plus the test recovered
+23 of 26 restore edits, all three scheduling regressions and none of
+nine export edits. On five further tasks the first ranked file detected
+only one of four deliberately over-broad repairs with usable baselines.
+One file failed before any edit.
+
+On the [nine matched retries](astra-feedback.md), the failure plus
+test led to five complete repairs for Opus and six for GPT-6 Astra.
+The account did not offer Neon or the pinned GPT-6.2 Astra. Keep the
+model comparison separate from the larger Opus experiment.
+
+[Executable counterexamples](discovery-results.md) provided an
+independent check. Given an original request, a file, an observable and
+a bounded list of inputs, Opus reproduced nine of ten defects and
+cleared four of five corrected controls. It abstained twice. The
+remaining question is whether a reviewer can discover which behavior
+to check without seeing that input list. Keep the live review unchanged
+while testing that separately.
+
+## Results on 2026-12-24
+
+**The automatically selected test file caught every observed regression
+on two upgrade requests.** In [64 repair attempts](upgrade-repairs.md),
+58 edits broke an existing test. Running the first ranked file alone
+caught all 35 distinct failing edits. The unmodified code also passed
+both selected suites, so we still need independent checks of the
+reported defect. Giving Opus the selected test body helped on one
+request and produced no complete repairs on the other. The next
+experiment should measure whether returning a failing assertion
+helps a second attempt.
+
+The [merged development capture change](capture-audit.md#verification-after-merge)
+reproduced coverage of all 15 reports and all 18 visible pairs.
+
+## Results on 2026-12-23
+
+**The paired scenario and existing test names helped in different
+ways.** In the [four-way scheduling experiment](repair-context.md)
+the scenario alone produced four repairs that fixed the cancellation.
+Three broke an existing behavior. Including the existing routing test
+names with the scenario produced three complete repairs in four
+attempts. Without the scenario, none of eight attempts fixed the
+cancellation. This was one selected request. Keep the live workflow
+unchanged while testing the combination on other requests.
+
+The [capture audit](capture-audit.md) replays 15 historical reviews
+and checks that paired source capture adds only the one missing file
+from the exact reviewed tree. It tests the archive against conflicting
+working-copy text and reuses the original verifier responses.
+
+## Results on 2026-12-21
+
+**Preserve both file paths in development captures before changing
+repair instructions.** The [expanded paired-evidence study](expanded-pairs.md)
+found no additional test among eight eligible pairs in 14 replayable
+requests. An omitted source file blocked the fifteenth review. Replaying
+that review with the exact missing Git blob surfaced one new scenario.
+In an exploratory repair trial, seven of eight edits given the scenario
+handled it, but only four passed all 36 checks. Three broke live changes
+to provider preference. The earlier poller result held up when the
+fixer saw the full assignment. Keep real reviews unchanged.
+
+## Results on 2026-12-20
+
+**Check the whole assignment before claiming a repair benefit.**
+The [native pair replay](pair-evidence.md) found two visible pairs
+across three more requests. Both were covered in both orders. In a
+separate control I exchanged their secondary accounts. One looked
+additional in both orders even though the other Fix already described
+it. Keep both original accounts for offline comparison and measure
+extra behavior against everything the fixer was already assigned.
+
+**A second test improved one real paired repair.** In the
+[full-file handoff study](reason-transfer.md), all four lead-only
+Opus edits restored a missed poll but left an obsolete access warning.
+All 12 edits given the extra scenario fixed both, including after
+a failed request and retry. Adding the reason gave no further gain
+here or on four controlled pairs. The earlier CI result and this
+poller result share a request. Keep testing on independent changes
+before altering live behavior.
+
+**Test whether the explanation helps the fixer.** In the
+[confirmation study](confirmation.md), the extra question changed
+none of 60 matched Sonnet decisions on six more requests. On a
+separate full-file CI case, Opus passed a stronger second check in
+3/4 attempts with Sonnet’s explanation and 0/4 with the test alone.
+A second full-file case showed no verified improvement. Keep the
+original verifier and live fix instructions unchanged.
+
+**Test one extra question about what a passing lead test might miss.**
+In the [scope and behavior study](scope-trial.md), the added question
+distinguished 10/10 matched repair versions, up from 9/10 with the
+baseline. The difference came from one repeat. Both found the same
+three of four prior omissions. Separating behavior and scope revealed
+a useful CI test but distinguished only 7/10 repair versions. Freeze
+the one-question variant for confirmation on new development requests.
+Keep live decisions unchanged.
+
+**Keep source context when checking paired accounts.** In the
+[code verification follow-up](frontier-verification.md), Sonnet checking
+all 25 pairs cost less than screening first and sending selected pairs
+to Opus. Filtering also dropped a file needed to spot incorrect status
+advice. Restoring it recovered the finding in four matched Opus calls.
+A separate poller test demonstrated that one repair can cover two
+symptoms while a narrower repair leaves one behind. Use Sonnet on all
+pairs as the next offline baseline. Keep live behavior unchanged.
+
+**Ask which test the lead description would miss.** In the
+[frontier pairing and screening study](frontier-screen.md), shuffling
+reviewer lists exposed none of four known omissions. Sonnet and Opus
+both flagged all four in both orders when asked about regression tests.
+Both also flagged all three misleading controls. Try Sonnet for offline
+triage followed by code verification. Keep live decisions unchanged.
+
+**Prefer direct Qwen4 8-bit on Splash with reasoning off for the next
+offline harm trial.** All 18 batches ran faster than oQ6h, preserving
+the top three findings on every report. One response repeated an ID.
+Offering Codex tools made the model request actions on 35/48 one-shot
+tasks. Removing those tools restored complete harm coverage.
+[The paired study](qwen4-splash.md) also measures the effect of
+separate thinking budgets and native JSON Schema enforcement.
+Keep the live reviewers unchanged.
+
+## Results on 2026-12-19
+
+**Qwen4 oQ6h with reasoning off merits another harm-ranking trial.**
+It returned all 80 ratings in 18 batches, flagged all five agreed
+serious findings and promoted one of 42 agreed limited findings.
+Low reasoning left 11 ratings missing. The [pairing and parser replay](qwen4-pairing.md)
+also found different handling of conflicting pair proposals in the
+benchmark and Tempest. These results support further offline evaluation.
+Keep the current live models.
+
+**Measure which account survives Pairing.** In a [local model replay](partner-swap.md)
+all 30 originally paired Claude findings kept partners across two
+orders. Five changed Codex partners. One extra pairing joined two
+independently reproducible behaviors. Preserve both descriptions in
+evaluation and measure what actually reaches the checker.
+
+**Check what a proposed duplicate would lose.** In the
+[two-stage excerpt replay](pair-excerpt.md), 13 distinct patches
+preserved a test name but lost diagnostic detail. All came from
+constructed prompts about names. All 40 attempts using actual Fix
+findings preserved both. This supplies a test for lost information
+before experimenting with consolidation.
+
+**Show why a review received credit.** Tempest credited all three fresh
+dev reviews at Fix on location alone. In one case a nearby clipping
+bug earned credit for a missing failure marker. All eight repairs fixed
+clipping and missed the marker. The [native prototype](tools/credit_probe.rs)
+preserved the existing scores on 20 reports while separating named and
+location-only matches. Add this breakdown to offline grading first.
+The [repair study](handoff.md) found gains from supplying an extra
+scenario under controlled conditions, but the real reports gave no
+reason to change what the fixer sees.
+
+**Verify the extra claim before extending a fix.** In the
+[five-case stress test](repair-stress.md), supplying misleading advice
+caused seven regressions in 20 attempts. Asking the fixer to check it
+against the code produced none in 20, though verified repairs on
+supported inputs fell from 18 to 14. A separate Terra screen suppressed
+nearly every useful extension. Test the verification instruction with
+relevant code context on fresh requests before changing live behavior.
+
+**Test whether the fix works on both reported scenarios.** In the
+[offline repair trial](fix-outcomes.md) all 32 edits passed the existing
+focused tests and fixed the lead scenario. All 16 lead-only edits failed
+the additional scenario. With the other reviewer's checked explanation,
+12 passed both and four had unscored wording. These were two selected
+dev cases. Expand to unrelated cases and misleading extra explanations
+before changing live instructions. The scorer requires no owner ratings.
+
+## Results on 2026-12-18
+
+**Keep Haiku high for harm ranking.** The [corrected comparison](corrected-ranking.md)
+restored 45 Ask first entries, including four of the five findings both
+readers rated serious. Haiku, Sonnet and Opus put all five in the first
+three positions on their respective reports. Readers split on 33 of 80
+entries. The Accelerate port of Tempest #168 and #169 mapped all 451
+ratings across reconstructed inputs and two fresh reviews.
+
+**Keep duplicate detection separate from corroboration.** The
+[post-check trial](pairing-after-check.md) found seven of eight known
+Fix/Ask conflicts, matching the extended Pairing prompt. On fresh inputs
+both approaches and a repeated Terra check linked two findings that
+needed different repairs. Keep each finding visible and test conflict
+warnings against code before changing the report.
+
+The [code-aware comparison](conflict-context.md) traced one apparent
+duplicate to an omitted scenario. Both readers judged three of eight
+visible cross-reviewer matches on two selected PRs to be partial. The
+lead account left out an extra trigger in two. Restoring the missing
+scenario solved the pending-check example in all four trials. A stricter
+Pairing prompt also dropped a valid match. Test preserving both accounts
+for the checker before adding a warning or changing corroboration.
+
+The [checker comparison](scenario-replay.md) tested 21 visible pairs
+from four dev reviews covering three requests. Both readers identified
+four extra triggers that a narrow lead repair would miss. Across two
+passes they agreed that a separate explanation preserved seven of eight,
+compared with three when merely including the other scenario and zero
+with the original input. Two first-stage Ask decisions moved to Fix
+against the repeat baseline. Keep any additional assessment in shadow
+mode, independent of the normal fix list.
+
+## Decision on 2026-12-17
+
+**Implement an opt-in shadow trial of GPT-6.1 Terra at medium effort in Tempest and Accelerate.**
+The [model comparison and implementation plan](second-opinion-models.md) cover one question.
+When a focused check finds an older problem in a newly added file, does the change give that
+problem a new way to reach someone? Record when Terra would recommend **Ask first**.
+Leave the visible report and the agent's fix list unchanged.
+
+Tempest merged the trial in PR #165 (`aa5b21a`). It is off by default in 0.51.0.
+The Accelerate port started after re-review landed in `9e43711`.
+
+The [original plan](next-experiments.md) and [offline screens](offline-results.md) led to
+[paired checker experiments](live-results.md). Across 17 dev PRs, asking the main checker to
+compare routes increased required defects shown from 11 to 13 but reduced required defects in
+Fix from seven to five. A targeted replay recovered both while preserving all seven. Both gains
+came from one PR. Seven additional dev reviews yielded one eligible claim and the judges
+disagreed about it. Evidence from unrelated changes is still needed before promoting findings.
+
+## When Fix and Ask first disagree
+
+The [cross-tier investigation](tier-conflicts.md) found 32 candidate pairs in 23 of 119
+saved reports. The [blind comparison](decision-study.md) identified eight shared repairs.
+Terra medium flagged eight in one order and seven in reverse using the finding text alone.
+Two decisions about whether the agent could safely fix those shared problems were disputed.
+Test conflict warnings separately from the Follow-up trial. Preserve the original entries.
+
+The [extended Pairing trial](pairing-trial.md) tested identifying overlaps during the existing
+call. It identified seven of the eight known conflicts on reconstructed reviewer lists.
+Treat a proposed link as a lead. One description can include an additional obligation
+and a required finding can be paired with one that would stay hidden. Keep the checker
+inputs and the count of independent reviewers unchanged while testing this.
+
+The [evidence audit](evidence-audit.md) also found that an explanation can point to the
+wrong finding after sorting. In the [ranking replay](ranking-replay.md), requiring each
+explanation to stand alone reduced ID mentions from eight to zero over two full passes
+of 64 findings. The replay at the time missed 21 of 51 Ask first entries in those
+reviews. Tempest and Accelerate now record the inputs for new reports. Treat
+reconstructed older inputs separately. On [45 citation checks](decision-study.md#does-the-quotation-justify-the-exact-behaviour)
+the readers agreed on the action just 12 times. Keep the owner involved when evidence
+is unavailable or disputed.
+
+After Tempest shipped the explanation and replay changes, the
+[Accelerate port checks](port-checks.md) found two ways an incomplete replay can
+appear to agree and a quotation that can hide a pre-existing issue. The saved dev
+reports contained no verified quotation with that particular omission.
+The [expanded audit](port-audit.md) preserved all 2,024 citation results under
+the proposed rule. It also found that the historical harm experiment covered
+only 35 of the 80 findings in the current reconstruction of its input reports.
+
 ## Local inference
 
 The [local model study](local-inference/report.md) compares NemoChonk and Qwen4

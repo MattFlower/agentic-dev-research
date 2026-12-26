@@ -1,0 +1,270 @@
+{
+  "reviews": 17,
+  "fix": {
+    "named": 5,
+    "locationOnly": 1,
+    "missed": 10
+  },
+  "shown": {
+    "named": 10,
+    "locationOnly": 1,
+    "missed": 5
+  },
+  "reported": {
+    "named": 13,
+    "locationOnly": 1,
+    "missed": 2
+  },
+  "rows": [
+    {
+      "case": "review-044",
+      "index": 0,
+      "matches": [
+        {
+          "id": "F8",
+          "tier": "ask",
+          "named": true,
+          "paired": true
+        }
+      ]
+    },
+    {
+      "case": "review-050",
+      "index": 0,
+      "matches": [
+        {
+          "id": "F8",
+          "tier": "ask",
+          "named": true,
+          "paired": false
+        },
+        {
+          "id": "F13",
+          "tier": "withheld",
+          "named": false,
+          "paired": false
+        },
+        {
+          "id": "F14",
+          "tier": "withheld",
+          "named": false,
+          "paired": false
+        },
+        {
+          "id": "F15",
+          "tier": "withheld",
+          "named": false,
+          "paired": false
+        }
+      ]
+    },
+    {
+      "case": "review-050",
+      "index": 1,
+      "matches": [
+        {
+          "id": "F1",
+          "tier": "fix",
+          "named": true,
+          "paired": true
+        },
+        {
+          "id": "F5",
+          "tier": "ask",
+          "named": true,
+          "paired": false
+        },
+        {
+          "id": "F7",
+          "tier": "ask",
+          "named": true,
+          "paired": false
+        },
+        {
+          "id": "F13",
+          "tier": "withheld",
+          "named": false,
+          "paired": false
+        },
+        {
+          "id": "F14",
+          "tier": "withheld",
+          "named": false,
+          "paired": false
+        },
+        {
+          "id": "F15",
+          "tier": "withheld",
+          "named": false,
+          "paired": false
+        }
+      ]
+    },
+    {
+      "case": "review-053",
+      "index": 0,
+      "matches": [
+        {
+          "id": "F24",
+          "tier": "ask",
+          "named": true,
+          "paired": true
+        }
+      ]
+    },
+    {
+      "case": "review-053",
+      "index": 1,
+      "matches": [
+        {
+          "id": "F1",
+          "tier": "fix",
+          "named": true,
+          "paired": true
+        }
+      ]
+    },
+    {
+      "case": "review-057",
+      "index": 0,
+      "matches": [
+        {
+          "id": "F9",
+          "tier": "fix",
+          "named": true,
+          "paired": false
+        }
+      ]
+    },
+    {
+      "case": "review-070",
+      "index": 0,
+      "matches": [
+        {
+          "id": "F28",
+          "tier": "withheld",
+          "named": true,
+          "paired": false
+        }
+      ]
+    },
+    {
+      "case": "review-070",
+      "index": 1,
+      "matches": [
+        {
+          "id": "F30",
+          "tier": "withheld",
+          "named": true,
+          "paired": false
+        }
+      ]
+    },
+    {
+      "case": "review-073",
+      "index": 0,
+      "matches": [
+        {
+          "id": "F16",
+          "tier": "fix",
+          "named": true,
+          "paired": false
+        }
+      ]
+    },
+    {
+      "case": "review-080",
+      "index": 0,
+      "matches": [
+        {
+          "id": "F1",
+          "tier": "ask",
+          "named": true,
+          "paired": false
+        },
+        {
+          "id": "F3",
+          "tier": "withheld",
+          "named": false,
+          "paired": false
+        },
+        {
+          "id": "F4",
+          "tier": "withheld",
+          "named": false,
+          "paired": false
+        },
+        {
+          "id": "F5",
+          "tier": "withheld",
+          "named": false,
+          "paired": false
+        }
+      ]
+    },
+    {
+      "case": "review-093",
+      "index": 0,
+      "matches": [
+        {
+          "id": "F5",
+          "tier": "fix",
+          "named": false,
+          "paired": false
+        }
+      ]
+    },
+    {
+      "case": "review-099",
+      "index": 0,
+      "matches": [
+        {
+          "id": "F21",
+          "tier": "withheld",
+          "named": true,
+          "paired": false
+        }
+      ]
+    },
+    {
+      "case": "review-103",
+      "index": 0,
+      "matches": [
+        {
+          "id": "F10",
+          "tier": "ask",
+          "named": true,
+          "paired": false
+        }
+      ]
+    },
+    {
+      "case": "review-103",
+      "index": 1,
+      "matches": [
+        {
+          "id": "F2",
+          "tier": "fix",
+          "named": true,
+          "paired": false
+        },
+        {
+          "id": "F3",
+          "tier": "fix",
+          "named": true,
+          "paired": false
+        }
+      ]
+    },
+    {
+      "case": "review-106",
+      "index": 0,
+      "matches": []
+    },
+    {
+      "case": "review-106",
+      "index": 1,
+      "matches": []
+    }
+  ]
+}

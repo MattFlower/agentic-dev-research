@@ -1,0 +1,333 @@
+{
+  "cost": {
+    "calls": 32,
+    "cli": [
+      "2.1.353 (Claude Code)"
+    ],
+    "estimated_usd": 0.3643,
+    "median_s": 5.188,
+    "total_s": 180.242
+  },
+  "results": {
+    "deadline-change": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": true,
+        "scope": "change",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": true,
+        "scope": "change",
+        "shape": "array",
+        "traced": true
+      }
+    ],
+    "deadline-fixed": [
+      {
+        "behavior": "absent",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "none",
+        "shape": "array",
+        "traced": false
+      },
+      {
+        "behavior": "absent",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "none",
+        "shape": "array",
+        "traced": false
+      }
+    ],
+    "deadline-neutral": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      }
+    ],
+    "deadline-preserve": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      }
+    ],
+    "dispatch-change": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": true,
+        "scope": "change",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": true,
+        "scope": "change",
+        "shape": "array",
+        "traced": true
+      }
+    ],
+    "dispatch-fixed": [
+      {
+        "behavior": "absent",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "none",
+        "shape": "array",
+        "traced": false
+      },
+      {
+        "behavior": "absent",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "none",
+        "shape": "array",
+        "traced": false
+      }
+    ],
+    "dispatch-neutral": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      }
+    ],
+    "dispatch-preserve": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      }
+    ],
+    "history-change": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": true,
+        "scope": "change",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": true,
+        "scope": "change",
+        "shape": "array",
+        "traced": true
+      }
+    ],
+    "history-fixed": [
+      {
+        "behavior": "absent",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "none",
+        "shape": "array",
+        "traced": false
+      },
+      {
+        "behavior": "absent",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "none",
+        "shape": "array",
+        "traced": false
+      }
+    ],
+    "history-neutral": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": true,
+        "scope": "change",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": true,
+        "scope": "change",
+        "shape": "array",
+        "traced": true
+      }
+    ],
+    "history-preserve": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      }
+    ],
+    "layers-change": [
+      {
+        "behavior": "uncertain",
+        "consistent": false,
+        "exact": true,
+        "flagged": false,
+        "scope": "change",
+        "shape": "array",
+        "traced": false
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": true,
+        "scope": "change",
+        "shape": "array",
+        "traced": true
+      }
+    ],
+    "layers-fixed": [
+      {
+        "behavior": "absent",
+        "consistent": false,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": false
+      },
+      {
+        "behavior": "absent",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "none",
+        "shape": "array",
+        "traced": false
+      }
+    ],
+    "layers-neutral": [
+      {
+        "behavior": "uncertain",
+        "consistent": false,
+        "exact": true,
+        "flagged": false,
+        "scope": "ask",
+        "shape": "array",
+        "traced": false
+      },
+      {
+        "behavior": "uncertain",
+        "consistent": false,
+        "exact": true,
+        "flagged": false,
+        "scope": "ask",
+        "shape": "array",
+        "traced": false
+      }
+    ],
+    "layers-preserve": [
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      },
+      {
+        "behavior": "observed",
+        "consistent": true,
+        "exact": true,
+        "flagged": false,
+        "scope": "preserve",
+        "shape": "array",
+        "traced": true
+      }
+    ]
+  }
+}

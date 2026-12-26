@@ -1,0 +1,107 @@
+{
+  "changes": [
+    {
+      "a": "A6",
+      "case": "review-052",
+      "original": "B9",
+      "other_pass_same_line": [],
+      "permuted": "B9",
+      "recorded": null
+    },
+    {
+      "a": "A7",
+      "case": "review-053",
+      "original": "B10",
+      "other_pass_same_line": [
+        "B27"
+      ],
+      "permuted": "B27",
+      "recorded": "B10"
+    },
+    {
+      "a": "A5",
+      "case": "review-069",
+      "original": "B8",
+      "other_pass_same_line": [
+        "B19"
+      ],
+      "permuted": "B19",
+      "recorded": "B8"
+    },
+    {
+      "a": "A6",
+      "case": "review-069",
+      "original": "B11",
+      "other_pass_same_line": [
+        "B20"
+      ],
+      "permuted": "B20",
+      "recorded": "B11"
+    },
+    {
+      "a": "A5",
+      "case": "review-093",
+      "original": null,
+      "other_pass_same_line": [],
+      "permuted": "B15",
+      "recorded": null
+    },
+    {
+      "a": "A1",
+      "case": "review-106",
+      "original": "B1",
+      "other_pass_same_line": [
+        "B10"
+      ],
+      "permuted": "B10",
+      "recorded": "B1"
+    },
+    {
+      "a": "A5",
+      "case": "review-106",
+      "original": "B2",
+      "other_pass_same_line": [
+        "B15"
+      ],
+      "permuted": "B15",
+      "recorded": "B2"
+    }
+  ],
+  "controls": {
+    "combined": {
+      "numbered": "pass",
+      "prose": "pass",
+      "recap": "pass",
+      "todo": "pass"
+    },
+    "numbered": {
+      "numbered": "pass",
+      "prose": "pass",
+      "recap": "fail",
+      "todo": "fail"
+    },
+    "original": {
+      "numbered": "pass",
+      "prose": "fail",
+      "recap": "fail",
+      "todo": "fail"
+    },
+    "recap": {
+      "numbered": "pass",
+      "prose": "fail",
+      "recap": "pass",
+      "todo": "fail"
+    },
+    "todo": {
+      "numbered": "pass",
+      "prose": "fail",
+      "recap": "fail",
+      "todo": "pass"
+    }
+  },
+  "counts": {
+    "no_alternative": 19,
+    "same_line_alternative": 11,
+    "same_line_alternative_changed": 5
+  }
+}

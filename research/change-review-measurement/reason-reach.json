@@ -1,0 +1,311 @@
+{
+  "counts": {
+    "all": 25,
+    "both": 3,
+    "candidate": 15,
+    "fix": 18,
+    "no_same_file_ask": 1
+  },
+  "results": {
+    "review-045/F1": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "fix"
+    },
+    "review-045/F5": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "ask"
+    },
+    "review-052/F1": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": true,
+        "reverse": true
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "fix"
+    },
+    "review-052/F10": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": false,
+      "security": false,
+      "tier": "ask"
+    },
+    "review-052/F13": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "ask"
+    },
+    "review-052/F14": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "ask"
+    },
+    "review-052/F2": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": true,
+      "tier": "fix"
+    },
+    "review-052/F3": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "fix"
+    },
+    "review-053/F1": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "fix"
+    },
+    "review-053/F16": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": true,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "ask"
+    },
+    "review-053/F17": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": false,
+      "security": false,
+      "tier": "ask"
+    },
+    "review-053/F2": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "fix"
+    },
+    "review-053/F3": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "fix"
+    },
+    "review-053/F4": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": true,
+        "reverse": true
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "fix"
+    },
+    "review-069/F1": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "fix"
+    },
+    "review-069/F15": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "ask"
+    },
+    "review-069/F2": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "fix"
+    },
+    "review-069/F3": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "fix"
+    },
+    "review-069/F4": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": false,
+      "orders": {
+        "forward": true,
+        "reverse": true
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "fix"
+    },
+    "review-069/F5": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": false,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "fix"
+    },
+    "review-069/F6": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": false,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "fix"
+    },
+    "review-093/F1": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": true,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "fix"
+    },
+    "review-106/F1": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": false,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": true,
+      "tier": "fix"
+    },
+    "review-106/F2": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": false,
+      "orders": {
+        "forward": false,
+        "reverse": false
+      },
+      "same_file": true,
+      "security": false,
+      "tier": "fix"
+    },
+    "review-119/F1": {
+      "checked": true,
+      "grounded": true,
+      "has_ask": false,
+      "orders": {
+        "forward": true,
+        "reverse": true
+      },
+      "same_file": true,
+      "security": true,
+      "tier": "fix"
+    }
+  }
+}

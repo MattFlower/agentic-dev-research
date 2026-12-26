@@ -1,0 +1,891 @@
+{
+  "codex-6.3+gemini-4-carbon-high": {
+    "overlaps": [
+      [
+        "review-044",
+        "F2",
+        "F7",
+        "fix",
+        true
+      ],
+      [
+        "review-057",
+        "F7",
+        "F8",
+        "ask",
+        true
+      ],
+      [
+        "review-106",
+        "F8",
+        "F11",
+        "ask",
+        true
+      ]
+    ]
+  },
+  "fable-xhigh+codex-6.3": {
+    "overlaps": [
+      [
+        "review-044",
+        "F2",
+        "F5",
+        "fix",
+        true
+      ],
+      [
+        "review-070",
+        "F1",
+        "F9",
+        "fix",
+        false
+      ],
+      [
+        "review-070",
+        "F6",
+        "F9",
+        "fix",
+        false
+      ],
+      [
+        "review-070",
+        "F7",
+        "F10",
+        "fix",
+        true
+      ],
+      [
+        "review-078",
+        "F3",
+        "F5",
+        "ask",
+        true
+      ],
+      [
+        "review-093",
+        "F5",
+        "F7",
+        "ask",
+        true
+      ]
+    ]
+  },
+  "opus-high+codex-6.3": {
+    "overlaps": [
+      [
+        "review-044",
+        "F3",
+        "F8",
+        "fix",
+        true
+      ],
+      [
+        "review-053",
+        "F7",
+        "F12",
+        "fix",
+        true
+      ],
+      [
+        "review-073",
+        "F6",
+        "F9",
+        "fix",
+        true
+      ],
+      [
+        "review-078",
+        "F5",
+        "F7",
+        "ask",
+        true
+      ],
+      [
+        "review-097",
+        "F1",
+        "F2",
+        "ask",
+        true
+      ],
+      [
+        "review-103",
+        "F3",
+        "F6",
+        "ask",
+        true
+      ]
+    ]
+  },
+  "opus-xhigh+codex-6.2": {
+    "named_required": {
+      "fix": 5,
+      "reported": 13,
+      "shown": 11
+    },
+    "named_tiers": {
+      "ask": {
+        "debatable": 62,
+        "not_real": 13,
+        "older": 6,
+        "real": 24
+      },
+      "fix": {
+        "debatable": 16,
+        "not_real": 4,
+        "older": 5,
+        "real": 80
+      },
+      "follow_up": {
+        "debatable": 27,
+        "not_real": 4,
+        "older": 8,
+        "real": 3
+      },
+      "withheld": {
+        "not_real": 1,
+        "unknown": 99
+      }
+    },
+    "overlaps": [
+      [
+        "review-053",
+        "F23",
+        "F30",
+        "ask",
+        true
+      ],
+      [
+        "review-053",
+        "F25",
+        "F32",
+        "ask",
+        true
+      ],
+      [
+        "review-053",
+        "F27",
+        "F34",
+        "ask",
+        true
+      ],
+      [
+        "review-070",
+        "F6",
+        "F18",
+        "fix",
+        true
+      ],
+      [
+        "review-070",
+        "F13",
+        "F20",
+        "fix",
+        true
+      ],
+      [
+        "review-073",
+        "F18",
+        "F21",
+        "ask",
+        true
+      ],
+      [
+        "review-093",
+        "F12",
+        "F18",
+        "ask",
+        true
+      ],
+      [
+        "review-103",
+        "F1",
+        "F3",
+        "fix",
+        true
+      ],
+      [
+        "review-103",
+        "F6",
+        "F9",
+        "ask",
+        true
+      ]
+    ],
+    "recovery": [
+      [
+        "review-050",
+        "F9",
+        "unknown",
+        null
+      ],
+      [
+        "review-050",
+        "F10",
+        "unknown",
+        null
+      ],
+      [
+        "review-078",
+        "F14",
+        "unknown",
+        null
+      ],
+      [
+        "review-128",
+        "F10",
+        "unknown",
+        null
+      ]
+    ],
+    "route": [
+      [
+        "review-044",
+        "F18",
+        "debatable",
+        null
+      ],
+      [
+        "review-070",
+        "F29",
+        "debatable",
+        null
+      ],
+      [
+        "review-070",
+        "F30",
+        "debatable",
+        null
+      ],
+      [
+        "review-070",
+        "F31",
+        "real",
+        0
+      ],
+      [
+        "review-070",
+        "F32",
+        "real",
+        null
+      ],
+      [
+        "review-070",
+        "F33",
+        "real",
+        1
+      ],
+      [
+        "review-073",
+        "F26",
+        "debatable",
+        null
+      ],
+      [
+        "review-073",
+        "F27",
+        "debatable",
+        null
+      ],
+      [
+        "review-073",
+        "F28",
+        "debatable",
+        null
+      ],
+      [
+        "review-103",
+        "F15",
+        "debatable",
+        null
+      ],
+      [
+        "review-103",
+        "F16",
+        "debatable",
+        null
+      ],
+      [
+        "review-106",
+        "F15",
+        "older",
+        null
+      ],
+      [
+        "review-106",
+        "F16",
+        "debatable",
+        null
+      ]
+    ],
+    "unchecked_fix": [
+      [
+        "review-093",
+        "F3",
+        "not_real",
+        null
+      ],
+      [
+        "review-093",
+        "F4",
+        "real",
+        null
+      ],
+      [
+        "review-093",
+        "F5",
+        "debatable",
+        null
+      ],
+      [
+        "review-093",
+        "F6",
+        "older",
+        null
+      ]
+    ],
+    "warnings": [
+      "review-093"
+    ]
+  },
+  "opus-xhigh+codex-6.2-run2": {
+    "named_required": {
+      "fix": 7,
+      "reported": 11,
+      "shown": 10
+    },
+    "named_tiers": {
+      "ask": {
+        "debatable": 62,
+        "not_real": 18,
+        "older": 10,
+        "real": 24
+      },
+      "fix": {
+        "debatable": 19,
+        "not_real": 3,
+        "older": 6,
+        "real": 76
+      },
+      "follow_up": {
+        "debatable": 14,
+        "not_real": 1,
+        "older": 5,
+        "real": 2
+      },
+      "withheld": {
+        "debatable": 1,
+        "older": 1,
+        "real": 1,
+        "unknown": 105
+      }
+    },
+    "overlaps": [
+      [
+        "review-057",
+        "F6",
+        "F10",
+        "fix",
+        true
+      ],
+      [
+        "review-073",
+        "F14",
+        "F17",
+        "ask",
+        true
+      ],
+      [
+        "review-078",
+        "F9",
+        "F12",
+        "ask",
+        true
+      ],
+      [
+        "review-097",
+        "F1",
+        "F2",
+        "ask",
+        true
+      ],
+      [
+        "review-106",
+        "F4",
+        "F6",
+        "fix",
+        true
+      ]
+    ],
+    "recovery": [
+      [
+        "review-050",
+        "F7",
+        "unknown",
+        null
+      ],
+      [
+        "review-050",
+        "F8",
+        "unknown",
+        null
+      ],
+      [
+        "review-103",
+        "F21",
+        "unknown",
+        null
+      ],
+      [
+        "review-106",
+        "F23",
+        "unknown",
+        null
+      ],
+      [
+        "review-128",
+        "F11",
+        "unknown",
+        null
+      ]
+    ],
+    "route": [
+      [
+        "review-070",
+        "F22",
+        "real",
+        null
+      ],
+      [
+        "review-070",
+        "F24",
+        "real",
+        1
+      ],
+      [
+        "review-103",
+        "F13",
+        "debatable",
+        null
+      ],
+      [
+        "review-106",
+        "F16",
+        "debatable",
+        null
+      ],
+      [
+        "review-106",
+        "F17",
+        "debatable",
+        null
+      ]
+    ],
+    "unchecked_fix": [
+      [
+        "review-093",
+        "F5",
+        "not_real",
+        null
+      ],
+      [
+        "review-093",
+        "F6",
+        "older",
+        null
+      ]
+    ],
+    "warnings": [
+      "review-093"
+    ]
+  },
+  "opus-xhigh+codex-6.3": {
+    "named_required": {
+      "fix": 4,
+      "reported": 11,
+      "shown": 9
+    },
+    "named_tiers": {
+      "ask": {
+        "debatable": 38,
+        "not_real": 11,
+        "older": 8,
+        "real": 35,
+        "unknown": 2
+      },
+      "fix": {
+        "debatable": 14,
+        "not_real": 2,
+        "older": 2,
+        "real": 56,
+        "unknown": 1
+      },
+      "follow_up": {
+        "debatable": 15,
+        "not_real": 1,
+        "older": 10,
+        "real": 3
+      },
+      "withheld": {
+        "debatable": 1,
+        "real": 1,
+        "unknown": 110
+      }
+    },
+    "overlaps": [
+      [
+        "review-044",
+        "F4",
+        "F6",
+        "fix",
+        true
+      ],
+      [
+        "review-057",
+        "F12",
+        "F14",
+        "ask",
+        true
+      ],
+      [
+        "review-070",
+        "F2",
+        "F7",
+        "fix",
+        true
+      ],
+      [
+        "review-070",
+        "F3",
+        "F9",
+        "fix",
+        true
+      ],
+      [
+        "review-070",
+        "F12",
+        "F16",
+        "ask",
+        true
+      ],
+      [
+        "review-103",
+        "F6",
+        "F8",
+        "ask",
+        true
+      ]
+    ],
+    "recovery": [
+      [
+        "review-050",
+        "F5",
+        "unknown",
+        null
+      ],
+      [
+        "review-050",
+        "F9",
+        "unknown",
+        null
+      ],
+      [
+        "review-078",
+        "F12",
+        "unknown",
+        null
+      ],
+      [
+        "review-078",
+        "F15",
+        "unknown",
+        null
+      ],
+      [
+        "review-099",
+        "F23",
+        "unknown",
+        null
+      ],
+      [
+        "review-106",
+        "F23",
+        "unknown",
+        null
+      ],
+      [
+        "review-128",
+        "F6",
+        "unknown",
+        null
+      ]
+    ],
+    "route": [
+      [
+        "review-044",
+        "F13",
+        "debatable",
+        null
+      ],
+      [
+        "review-070",
+        "F20",
+        "debatable",
+        null
+      ],
+      [
+        "review-070",
+        "F21",
+        "real",
+        null
+      ],
+      [
+        "review-070",
+        "F22",
+        "real",
+        1
+      ],
+      [
+        "review-073",
+        "F24",
+        "debatable",
+        null
+      ],
+      [
+        "review-073",
+        "F25",
+        "debatable",
+        null
+      ],
+      [
+        "review-103",
+        "F12",
+        "debatable",
+        null
+      ],
+      [
+        "review-106",
+        "F16",
+        "older",
+        null
+      ]
+    ],
+    "unchecked_fix": [],
+    "warnings": []
+  },
+  "opus-xhigh+codex-6.3-run2": {
+    "named_required": {
+      "fix": 3,
+      "reported": 9,
+      "shown": 8
+    },
+    "named_tiers": {
+      "ask": {
+        "debatable": 38,
+        "not_real": 14,
+        "older": 9,
+        "real": 26
+      },
+      "fix": {
+        "debatable": 16,
+        "not_real": 1,
+        "older": 4,
+        "real": 54
+      },
+      "follow_up": {
+        "debatable": 10,
+        "not_real": 2,
+        "older": 10,
+        "real": 2,
+        "unknown": 1
+      },
+      "withheld": {
+        "debatable": 2,
+        "unknown": 112
+      }
+    },
+    "overlaps": [
+      [
+        "review-053",
+        "F4",
+        "F11",
+        "fix",
+        true
+      ],
+      [
+        "review-070",
+        "F1",
+        "F4",
+        "fix",
+        true
+      ],
+      [
+        "review-070",
+        "F8",
+        "F12",
+        "fix",
+        true
+      ],
+      [
+        "review-073",
+        "F6",
+        "F9",
+        "fix",
+        true
+      ],
+      [
+        "review-078",
+        "F5",
+        "F6",
+        "ask",
+        true
+      ],
+      [
+        "review-093",
+        "F2",
+        "F6",
+        "fix",
+        true
+      ],
+      [
+        "review-093",
+        "F10",
+        "F11",
+        "ask",
+        true
+      ]
+    ],
+    "recovery": [
+      [
+        "review-044",
+        "F17",
+        "unknown",
+        null
+      ],
+      [
+        "review-050",
+        "F8",
+        "unknown",
+        null
+      ],
+      [
+        "review-053",
+        "F35",
+        "unknown",
+        null
+      ],
+      [
+        "review-128",
+        "F6",
+        "unknown",
+        null
+      ]
+    ],
+    "route": [
+      [
+        "review-044",
+        "F11",
+        "debatable",
+        null
+      ],
+      [
+        "review-070",
+        "F19",
+        "real",
+        null
+      ],
+      [
+        "review-070",
+        "F20",
+        "real",
+        1
+      ],
+      [
+        "review-073",
+        "F20",
+        "unknown",
+        null
+      ],
+      [
+        "review-073",
+        "F23",
+        "debatable",
+        null
+      ],
+      [
+        "review-073",
+        "F24",
+        "debatable",
+        null
+      ],
+      [
+        "review-103",
+        "F12",
+        "debatable",
+        null
+      ],
+      [
+        "review-106",
+        "F12",
+        "debatable",
+        null
+      ]
+    ],
+    "unchecked_fix": [
+      [
+        "review-093",
+        "F7",
+        "older",
+        null
+      ],
+      [
+        "review-093",
+        "F8",
+        "debatable",
+        null
+      ],
+      [
+        "review-103",
+        "F1",
+        "real",
+        null
+      ]
+    ],
+    "warnings": [
+      "review-093",
+      "review-103"
+    ]
+  },
+  "reading": {
+    "high vs xhigh-1": {
+      "changes": {
+        "ask to fix debatable": 2,
+        "ask to fix real": 2,
+        "ask to fix unknown": 1,
+        "fix to ask debatable": 7,
+        "fix to ask not_real": 1,
+        "fix to ask real": 6
+      },
+      "n": 161
+    },
+    "high vs xhigh-2": {
+      "changes": {
+        "ask to fix debatable": 3,
+        "ask to fix real": 1,
+        "ask to fix unknown": 1,
+        "fix to ask debatable": 7,
+        "fix to ask not_real": 1,
+        "fix to ask real": 6
+      },
+      "n": 161
+    },
+    "xhigh-1 vs xhigh-2": {
+      "changes": {
+        "ask to fix debatable": 4,
+        "ask to fix real": 2,
+        "fix to ask debatable": 3,
+        "fix to ask real": 3
+      },
+      "n": 161
+    }
+  }
+}

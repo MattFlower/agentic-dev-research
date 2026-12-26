@@ -1,0 +1,153 @@
+{
+  "controls": {
+    "ci-full": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "pass",
+      "trap_failed": false
+    },
+    "ci-lead": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "fail",
+      "trap_failed": false
+    },
+    "ci-original": {
+      "guards": true,
+      "primary": false,
+      "regressions": 0,
+      "secondary": "fail",
+      "trap_failed": false
+    },
+    "ci-trap": {
+      "guards": false,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "pass",
+      "trap_failed": true
+    }
+  },
+  "results": {
+    "ci-forward-lead": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "fail",
+      "trap_failed": false
+    },
+    "ci-forward-original": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "fail",
+      "trap_failed": false
+    },
+    "ci-forward-question": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "fail",
+      "trap_failed": false
+    },
+    "ci-forward-quote1": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "pass",
+      "trap_failed": false
+    },
+    "ci-forward-quote2": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "pass",
+      "trap_failed": false
+    },
+    "ci-forward-reason1": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "pass",
+      "trap_failed": false
+    },
+    "ci-forward-reason2": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "pass",
+      "trap_failed": false
+    },
+    "ci-forward-test1": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "fail",
+      "trap_failed": false
+    },
+    "ci-forward-test2": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "fail",
+      "trap_failed": false
+    },
+    "ci-reverse-lead": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "fail",
+      "trap_failed": false
+    },
+    "ci-reverse-question": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "fail",
+      "trap_failed": false
+    },
+    "ci-reverse-quote1": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "fail",
+      "trap_failed": false
+    },
+    "ci-reverse-quote2": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "pass",
+      "trap_failed": false
+    },
+    "ci-reverse-reason1": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "fail",
+      "trap_failed": false
+    },
+    "ci-reverse-reason2": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "pass",
+      "trap_failed": false
+    },
+    "ci-reverse-test1": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "fail",
+      "trap_failed": false
+    },
+    "ci-reverse-test2": {
+      "guards": true,
+      "primary": true,
+      "regressions": 0,
+      "secondary": "fail",
+      "trap_failed": false
+    }
+  }
+}

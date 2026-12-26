@@ -1,0 +1,2259 @@
+{
+  "archive": {
+    "calls": 50,
+    "counts": {
+      "embedded": {
+        "decisions": {
+          "disputed": 11,
+          "partial": 4,
+          "same": 94
+        },
+        "known_conflicts": 7,
+        "total": 109
+      },
+      "intersection": {
+        "decisions": {
+          "disputed": 11,
+          "partial": 3,
+          "same": 94
+        },
+        "known_conflicts": 7,
+        "total": 108
+      },
+      "separate": {
+        "decisions": {
+          "disputed": 11,
+          "partial": 4,
+          "same": 95
+        },
+        "known_conflicts": 7,
+        "total": 110
+      }
+    },
+    "entries": [
+      {
+        "arm": "codex-6.3+gemini-4-carbon-high",
+        "case": "review-044",
+        "embedded": true,
+        "ids": [
+          "F2",
+          "F7"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "codex-6.3+gemini-4-carbon-high",
+        "case": "review-044",
+        "embedded": true,
+        "ids": [
+          "F4",
+          "F5"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "codex-6.3+gemini-4-carbon-high",
+        "case": "review-057",
+        "embedded": true,
+        "ids": [
+          "F7",
+          "F8"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "codex-6.3+gemini-4-carbon-high",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F18",
+          "F20"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "codex-6.3+gemini-4-carbon-high",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F16",
+          "F30"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "codex-6.3+gemini-4-carbon-high",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F13",
+          "F20"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "codex-6.3+gemini-4-carbon-high",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F4",
+          "F5"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "disputed"
+      },
+      {
+        "arm": "codex-6.3+gemini-4-carbon-high",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F7",
+          "F9"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "disputed"
+      },
+      {
+        "arm": "codex-6.3+gemini-4-carbon-high",
+        "case": "review-106",
+        "embedded": true,
+        "ids": [
+          "F10",
+          "F17"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "codex-6.3+gemini-4-carbon-high",
+        "case": "review-106",
+        "embedded": true,
+        "ids": [
+          "F8",
+          "F11"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "codex-6.3+gemini-4-carbon-high",
+        "case": "review-128",
+        "embedded": true,
+        "ids": [
+          "F1",
+          "F3"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "fable-xhigh+codex-6.3",
+        "case": "review-044",
+        "embedded": true,
+        "ids": [
+          "F2",
+          "F5"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "partial"
+      },
+      {
+        "arm": "fable-xhigh+codex-6.3",
+        "case": "review-044",
+        "embedded": true,
+        "ids": [
+          "F9",
+          "F12"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "fable-xhigh+codex-6.3",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F1",
+          "F9"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "fable-xhigh+codex-6.3",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F13",
+          "F18"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "disputed"
+      },
+      {
+        "arm": "fable-xhigh+codex-6.3",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F19",
+          "F20"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "follow_up",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "fable-xhigh+codex-6.3",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F2",
+          "F11"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "fable-xhigh+codex-6.3",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F7",
+          "F10"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "fable-xhigh+codex-6.3",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F2",
+          "F26"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "fable-xhigh+codex-6.3",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F4",
+          "F11"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "fable-xhigh+codex-6.3",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F7",
+          "F14"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "fable-xhigh+codex-6.3",
+        "case": "review-078",
+        "embedded": true,
+        "ids": [
+          "F3",
+          "F5"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "fable-xhigh+codex-6.3",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F3",
+          "F4"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "fable-xhigh+codex-6.3",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F5",
+          "F7"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "disputed"
+      },
+      {
+        "arm": "fable-xhigh+codex-6.3",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F9",
+          "F13"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-high+codex-6.3",
+        "case": "review-044",
+        "embedded": true,
+        "ids": [
+          "F3",
+          "F8"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-high+codex-6.3",
+        "case": "review-053",
+        "embedded": true,
+        "ids": [
+          "F7",
+          "F12"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-high+codex-6.3",
+        "case": "review-053",
+        "embedded": false,
+        "ids": [
+          "F9",
+          "F17"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-high+codex-6.3",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F15",
+          "F17"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-high+codex-6.3",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F3",
+          "F16"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-high+codex-6.3",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F6",
+          "F2"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-high+codex-6.3",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F9",
+          "F14"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-high+codex-6.3",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F15",
+          "F20"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-high+codex-6.3",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F6",
+          "F9"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-high+codex-6.3",
+        "case": "review-078",
+        "embedded": true,
+        "ids": [
+          "F5",
+          "F7"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-high+codex-6.3",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F1",
+          "F3"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-high+codex-6.3",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F11",
+          "F16"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-high+codex-6.3",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F4",
+          "F5"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "disputed"
+      },
+      {
+        "arm": "opus-high+codex-6.3",
+        "case": "review-103",
+        "embedded": true,
+        "ids": [
+          "F10",
+          "F12"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "follow_up",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-high+codex-6.3",
+        "case": "review-103",
+        "embedded": true,
+        "ids": [
+          "F3",
+          "F6"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-053",
+        "embedded": true,
+        "ids": [
+          "F23",
+          "F30"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-053",
+        "embedded": true,
+        "ids": [
+          "F25",
+          "F32"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-057",
+        "embedded": true,
+        "ids": [
+          "F11",
+          "F7"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F27",
+          "F29"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "follow_up",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F6",
+          "F18"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F7",
+          "F19"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F18",
+          "F21"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F23",
+          "F25"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "follow_up",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F3",
+          "F14"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F11",
+          "F17"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F12",
+          "F18"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F14",
+          "F9"
+        ],
+        "same_line": false,
+        "separate": false,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "partial"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F15",
+          "F4"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F7",
+          "F3"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "fix"
+        ],
+        "verdict": "disputed"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-103",
+        "embedded": true,
+        "ids": [
+          "F1",
+          "F3"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-103",
+        "embedded": true,
+        "ids": [
+          "F12",
+          "F16"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "follow_up",
+          "follow_up"
+        ],
+        "verdict": "partial"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-103",
+        "embedded": true,
+        "ids": [
+          "F13",
+          "F17"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "follow_up",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-103",
+        "embedded": true,
+        "ids": [
+          "F5",
+          "F7"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2",
+        "case": "review-103",
+        "embedded": true,
+        "ids": [
+          "F6",
+          "F9"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-053",
+        "embedded": true,
+        "ids": [
+          "F12",
+          "F18"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-053",
+        "embedded": true,
+        "ids": [
+          "F14",
+          "F24"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-053",
+        "embedded": true,
+        "ids": [
+          "F33",
+          "F39"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-053",
+        "embedded": true,
+        "ids": [
+          "F9",
+          "F35"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-057",
+        "embedded": true,
+        "ids": [
+          "F13",
+          "F14"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-057",
+        "embedded": true,
+        "ids": [
+          "F6",
+          "F10"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F12",
+          "F22"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F14",
+          "F17"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F6",
+          "F11"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-078",
+        "embedded": true,
+        "ids": [
+          "F9",
+          "F12"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F1",
+          "F4"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F11",
+          "F17"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F7",
+          "F5"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "fix"
+        ],
+        "verdict": "disputed"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-097",
+        "embedded": true,
+        "ids": [
+          "F1",
+          "F2"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "disputed"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-099",
+        "embedded": true,
+        "ids": [
+          "F7",
+          "F8"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-106",
+        "embedded": true,
+        "ids": [
+          "F10",
+          "F12"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-106",
+        "embedded": true,
+        "ids": [
+          "F15",
+          "F17"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "follow_up",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.2-run2",
+        "case": "review-106",
+        "embedded": true,
+        "ids": [
+          "F4",
+          "F6"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3",
+        "case": "review-044",
+        "embedded": true,
+        "ids": [
+          "F4",
+          "F6"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3",
+        "case": "review-044",
+        "embedded": true,
+        "ids": [
+          "F8",
+          "F11"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3",
+        "case": "review-044",
+        "embedded": true,
+        "ids": [
+          "F9",
+          "F12"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3",
+        "case": "review-053",
+        "embedded": false,
+        "ids": [
+          "F3",
+          "F15"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "partial"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3",
+        "case": "review-057",
+        "embedded": true,
+        "ids": [
+          "F12",
+          "F14"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3",
+        "case": "review-057",
+        "embedded": true,
+        "ids": [
+          "F5",
+          "F10"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F12",
+          "F16"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F18",
+          "F21"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "follow_up",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F2",
+          "F7"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F3",
+          "F9"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3",
+        "case": "review-103",
+        "embedded": true,
+        "ids": [
+          "F11",
+          "F13"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "follow_up",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3",
+        "case": "review-103",
+        "embedded": true,
+        "ids": [
+          "F5",
+          "F4"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3",
+        "case": "review-103",
+        "embedded": true,
+        "ids": [
+          "F6",
+          "F8"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-053",
+        "embedded": true,
+        "ids": [
+          "F2",
+          "F16"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "partial"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-053",
+        "embedded": true,
+        "ids": [
+          "F26",
+          "F30"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-053",
+        "embedded": true,
+        "ids": [
+          "F4",
+          "F11"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-053",
+        "embedded": true,
+        "ids": [
+          "F6",
+          "F15"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F4",
+          "F1"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F5",
+          "F10"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F6",
+          "F11"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-070",
+        "embedded": true,
+        "ids": [
+          "F8",
+          "F12"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F18",
+          "F22"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "follow_up",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F19",
+          "F23"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "follow_up",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F5",
+          "F8"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-073",
+        "embedded": true,
+        "ids": [
+          "F6",
+          "F9"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-078",
+        "embedded": true,
+        "ids": [
+          "F5",
+          "F6"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F10",
+          "F11"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "disputed"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F14",
+          "F18"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-093",
+        "embedded": true,
+        "ids": [
+          "F2",
+          "F6"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "fix",
+          "fix"
+        ],
+        "verdict": "disputed"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-097",
+        "embedded": true,
+        "ids": [
+          "F2",
+          "F3"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "disputed"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-103",
+        "embedded": true,
+        "ids": [
+          "F1",
+          "F4"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "fix"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-103",
+        "embedded": true,
+        "ids": [
+          "F11",
+          "F15"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "follow_up",
+          "follow_up"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-103",
+        "embedded": true,
+        "ids": [
+          "F6",
+          "F5"
+        ],
+        "same_line": false,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "ask"
+        ],
+        "verdict": "same"
+      },
+      {
+        "arm": "opus-xhigh+codex-6.3-run2",
+        "case": "review-128",
+        "embedded": true,
+        "ids": [
+          "F1",
+          "F4"
+        ],
+        "same_line": true,
+        "separate": true,
+        "tiers": [
+          "ask",
+          "fix"
+        ],
+        "verdict": "same"
+      }
+    ],
+    "judge_usd": 0.2104,
+    "known_conflicts": 8,
+    "rejected": 0,
+    "seconds": 3.0895,
+    "usd": 2.3848
+  },
+  "fresh": {
+    "judge_usd": 0.3829,
+    "trials": {
+      "review-053": {
+        "base": [
+          {
+            "cross": [
+              [
+                "A1",
+                "B1"
+              ],
+              [
+                "A3",
+                "B2"
+              ],
+              [
+                "A4",
+                "B6"
+              ],
+              [
+                "A7",
+                "B10"
+              ],
+              [
+                "A8",
+                "B13"
+              ],
+              [
+                "A9",
+                "B22"
+              ]
+            ],
+            "overlaps": [],
+            "rejected": 0,
+            "seconds": 4.58,
+            "usd": 0.07532620000000001
+          },
+          {
+            "cross": [
+              [
+                "A1",
+                "B1"
+              ],
+              [
+                "A3",
+                "B2"
+              ],
+              [
+                "A4",
+                "B6"
+              ],
+              [
+                "A7",
+                "B10"
+              ],
+              [
+                "A8",
+                "B13"
+              ],
+              [
+                "A9",
+                "B22"
+              ]
+            ],
+            "overlaps": [],
+            "rejected": 0,
+            "seconds": 4.137,
+            "usd": 0.010479599999999999
+          }
+        ],
+        "extended": [
+          {
+            "cross": [
+              [
+                "A1",
+                "B1"
+              ],
+              [
+                "A3",
+                "B2"
+              ],
+              [
+                "A4",
+                "B6"
+              ],
+              [
+                "A7",
+                "B10"
+              ],
+              [
+                "A8",
+                "B13"
+              ],
+              [
+                "A9",
+                "B22"
+              ]
+            ],
+            "overlaps": [
+              [
+                "B10",
+                "B27"
+              ],
+              [
+                "B19",
+                "B29"
+              ]
+            ],
+            "rejected": 0,
+            "seconds": 5.214,
+            "usd": 0.0784302
+          },
+          {
+            "cross": [
+              [
+                "A1",
+                "B1"
+              ],
+              [
+                "A3",
+                "B2"
+              ],
+              [
+                "A4",
+                "B6"
+              ],
+              [
+                "A7",
+                "B10"
+              ],
+              [
+                "A8",
+                "B13"
+              ],
+              [
+                "A9",
+                "B22"
+              ]
+            ],
+            "overlaps": [
+              [
+                "B10",
+                "B27"
+              ],
+              [
+                "B19",
+                "B29"
+              ]
+            ],
+            "rejected": 0,
+            "seconds": 5.826,
+            "usd": 0.0805502
+          }
+        ],
+        "focused": 6,
+        "general": 23,
+        "judged": {
+          "B10,B27": "partial",
+          "B17,B26": "distinct",
+          "B18,B26": "distinct",
+          "B19,B28": "distinct",
+          "B19,B29": "same"
+        },
+        "original": [
+          [
+            "A1",
+            "B1"
+          ],
+          [
+            "A3",
+            "B2"
+          ],
+          [
+            "A4",
+            "B6"
+          ],
+          [
+            "A7",
+            "B10"
+          ],
+          [
+            "A8",
+            "B13"
+          ],
+          [
+            "A9",
+            "B22"
+          ]
+        ],
+        "other": 9,
+        "post": [
+          {
+            "pairs": [
+              [
+                "B10",
+                "B27"
+              ]
+            ],
+            "rejected": 0,
+            "seconds": 6.601,
+            "skipped": false,
+            "usd": 0.0485302
+          },
+          {
+            "pairs": [
+              [
+                "B10",
+                "B27"
+              ]
+            ],
+            "rejected": 0,
+            "seconds": 6.319,
+            "skipped": false,
+            "usd": 0.0128862
+          }
+        ],
+        "visible": {
+          "B1": "fix",
+          "B10": "ask",
+          "B11": "ask",
+          "B12": "ask",
+          "B13": "ask",
+          "B15": "fix",
+          "B16": "ask",
+          "B17": "ask",
+          "B18": "fix",
+          "B2": "fix",
+          "B21": "fix",
+          "B22": "fix",
+          "B24": "ask",
+          "B25": "fix",
+          "B26": "fix",
+          "B27": "ask",
+          "B28": "fix",
+          "B29": "fix",
+          "B3": "ask",
+          "B4": "ask",
+          "B5": "fix",
+          "B6": "fix"
+        }
+      },
+      "review-106": {
+        "base": [
+          {
+            "cross": [
+              [
+                "A1",
+                "B1"
+              ],
+              [
+                "A3",
+                "B9"
+              ],
+              [
+                "A5",
+                "B2"
+              ]
+            ],
+            "overlaps": [],
+            "rejected": 0,
+            "seconds": 3.966,
+            "usd": 0.0524502
+          },
+          {
+            "cross": [
+              [
+                "A1",
+                "B1"
+              ],
+              [
+                "A3",
+                "B9"
+              ],
+              [
+                "A5",
+                "B2"
+              ]
+            ],
+            "overlaps": [],
+            "rejected": 0,
+            "seconds": 2.881,
+            "usd": 0.0062332
+          }
+        ],
+        "extended": [
+          {
+            "cross": [
+              [
+                "A1",
+                "B1"
+              ],
+              [
+                "A3",
+                "B9"
+              ],
+              [
+                "A5",
+                "B2"
+              ]
+            ],
+            "overlaps": [
+              [
+                "B1",
+                "B10"
+              ],
+              [
+                "B2",
+                "B15"
+              ],
+              [
+                "B5",
+                "B14"
+              ],
+              [
+                "B8",
+                "B16"
+              ]
+            ],
+            "rejected": 0,
+            "seconds": 6.58,
+            "usd": 0.060362200000000005
+          },
+          {
+            "cross": [
+              [
+                "A1",
+                "B1"
+              ],
+              [
+                "A3",
+                "B9"
+              ],
+              [
+                "A5",
+                "B2"
+              ]
+            ],
+            "overlaps": [
+              [
+                "B1",
+                "B10"
+              ],
+              [
+                "B2",
+                "B15"
+              ],
+              [
+                "B3",
+                "B17"
+              ],
+              [
+                "B5",
+                "B14"
+              ],
+              [
+                "B8",
+                "B16"
+              ]
+            ],
+            "rejected": 0,
+            "seconds": 6.932,
+            "usd": 0.016398999999999997
+          }
+        ],
+        "focused": 8,
+        "general": 9,
+        "judged": {
+          "B1,B10": "same",
+          "B11,B8": "distinct",
+          "B14,B5": "same",
+          "B15,B2": "disputed",
+          "B16,B8": "same",
+          "B17,B3": "same"
+        },
+        "original": [
+          [
+            "A1",
+            "B1"
+          ],
+          [
+            "A3",
+            "B9"
+          ],
+          [
+            "A5",
+            "B2"
+          ]
+        ],
+        "other": 6,
+        "post": [
+          {
+            "pairs": [
+              [
+                "B1",
+                "B10"
+              ],
+              [
+                "B8",
+                "B16"
+              ]
+            ],
+            "rejected": 0,
+            "seconds": 3.083,
+            "skipped": false,
+            "usd": 0.0330462
+          },
+          {
+            "pairs": [
+              [
+                "B1",
+                "B10"
+              ],
+              [
+                "B8",
+                "B16"
+              ]
+            ],
+            "rejected": 0,
+            "seconds": 3.037,
+            "skipped": false,
+            "usd": 0.006309600000000001
+          }
+        ],
+        "visible": {
+          "B1": "fix",
+          "B10": "fix",
+          "B11": "follow_up",
+          "B12": "follow_up",
+          "B13": "follow_up",
+          "B14": "fix",
+          "B15": "fix",
+          "B16": "follow_up",
+          "B17": "fix",
+          "B3": "fix",
+          "B4": "fix",
+          "B6": "follow_up",
+          "B8": "follow_up",
+          "B9": "fix"
+        }
+      }
+    }
+  }
+}

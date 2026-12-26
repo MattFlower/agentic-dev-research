@@ -1,0 +1,1920 @@
+{
+  "settings": {
+    "opus": [
+      "claude",
+      "claude-opus-5-5",
+      "high"
+    ],
+    "sonnet": [
+      "claude",
+      "claude-sonnet-5-5",
+      "high"
+    ],
+    "haiku": [
+      "claude",
+      "claude-haiku-5-5",
+      "high"
+    ],
+    "sol": [
+      "codex",
+      "gpt-6.2-sol",
+      "medium"
+    ],
+    "terralow": [
+      "codex",
+      "gpt-6.1-terra",
+      "low"
+    ],
+    "terra": [
+      "codex",
+      "gpt-6.1-terra",
+      "medium"
+    ]
+  },
+  "saved": {
+    "labels": {
+      "check-A/review-070/F29": [
+        "debatable",
+        null
+      ],
+      "check-A/review-070/F30": [
+        "debatable",
+        null
+      ],
+      "check-A/review-070/F31": [
+        "real",
+        0
+      ],
+      "check-A/review-070/F32": [
+        "real",
+        null
+      ],
+      "check-A/review-070/F33": [
+        "real",
+        1
+      ],
+      "check-A/review-073/F28": [
+        "debatable",
+        null
+      ],
+      "check-A/review-103/F15": [
+        "debatable",
+        null
+      ],
+      "check-A/review-103/F16": [
+        "debatable",
+        null
+      ],
+      "check-A/review-106/F15": [
+        "older",
+        null
+      ],
+      "check-A/review-106/F16": [
+        "debatable",
+        null
+      ],
+      "base-repeat/review-070/F22": [
+        "real",
+        null
+      ],
+      "base-repeat/review-070/F24": [
+        "real",
+        1
+      ],
+      "base-repeat/review-106/F16": [
+        "debatable",
+        null
+      ],
+      "base-repeat/review-106/F17": [
+        "debatable",
+        null
+      ],
+      "base-current/review-070/F22": [
+        "real",
+        1
+      ]
+    },
+    "models": {
+      "opus": {
+        "runs": [
+          {
+            "counts": {
+              "added_ask": 7,
+              "debatable": 2,
+              "required_entries": 3,
+              "real": 2,
+              "unique_required": 2
+            },
+            "median_seconds": 22.549,
+            "usd": 3.9251,
+            "batches": [
+              [
+                "check-A/review-070",
+                63638,
+                0.7340686000000001
+              ],
+              [
+                "check-A/review-073",
+                14913,
+                0.4352942
+              ],
+              [
+                "check-A/review-103",
+                20552,
+                0.496219
+              ],
+              [
+                "check-A/review-106",
+                22549,
+                0.5269219999999999
+              ],
+              [
+                "base-repeat/review-070",
+                42753,
+                0.6437048
+              ],
+              [
+                "base-repeat/review-106",
+                18833,
+                0.4863074
+              ],
+              [
+                "base-current/review-070",
+                38832,
+                0.6025694
+              ]
+            ],
+            "decisions": {
+              "check-A/review-070/F29": "ask",
+              "check-A/review-070/F30": "ask",
+              "check-A/review-070/F31": "ask",
+              "check-A/review-070/F32": "ask",
+              "check-A/review-070/F33": "follow_up",
+              "check-A/review-073/F28": "follow_up",
+              "check-A/review-103/F15": "follow_up",
+              "check-A/review-103/F16": "follow_up",
+              "check-A/review-106/F15": "follow_up",
+              "check-A/review-106/F16": "follow_up",
+              "base-repeat/review-070/F22": "ask",
+              "base-repeat/review-070/F24": "ask",
+              "base-repeat/review-106/F16": "follow_up",
+              "base-repeat/review-106/F17": "follow_up",
+              "base-current/review-070/F22": "ask"
+            }
+          },
+          {
+            "counts": {
+              "added_ask": 8,
+              "debatable": 2,
+              "required_entries": 4,
+              "real": 2,
+              "unique_required": 2
+            },
+            "median_seconds": 22.928,
+            "usd": 3.8287,
+            "batches": [
+              [
+                "check-A/review-070",
+                56843,
+                0.6926167999999999
+              ],
+              [
+                "check-A/review-073",
+                16247,
+                0.4688814
+              ],
+              [
+                "check-A/review-103",
+                19284,
+                0.4902132
+              ],
+              [
+                "check-A/review-106",
+                22928,
+                0.5475464
+              ],
+              [
+                "base-repeat/review-070",
+                34902,
+                0.642707
+              ],
+              [
+                "base-repeat/review-106",
+                19102,
+                0.4780988
+              ],
+              [
+                "base-current/review-070",
+                25662,
+                0.5086508
+              ]
+            ],
+            "decisions": {
+              "check-A/review-070/F29": "ask",
+              "check-A/review-070/F30": "ask",
+              "check-A/review-070/F31": "ask",
+              "check-A/review-070/F32": "ask",
+              "check-A/review-070/F33": "ask",
+              "check-A/review-073/F28": "follow_up",
+              "check-A/review-103/F15": "follow_up",
+              "check-A/review-103/F16": "follow_up",
+              "check-A/review-106/F15": "follow_up",
+              "check-A/review-106/F16": "follow_up",
+              "base-repeat/review-070/F22": "ask",
+              "base-repeat/review-070/F24": "ask",
+              "base-repeat/review-106/F16": "follow_up",
+              "base-repeat/review-106/F17": "follow_up",
+              "base-current/review-070/F22": "ask"
+            }
+          }
+        ],
+        "changed": [
+          "check-A/review-070/F33"
+        ],
+        "median_seconds": 22.738,
+        "max_seconds": 63.638
+      },
+      "sonnet": {
+        "runs": [
+          {
+            "counts": {
+              "added_ask": 8,
+              "debatable": 2,
+              "required_entries": 4,
+              "real": 2,
+              "unique_required": 2
+            },
+            "median_seconds": 28.883,
+            "usd": 2.8593,
+            "batches": [
+              [
+                "check-A/review-070",
+                52443,
+                0.5009176
+              ],
+              [
+                "check-A/review-073",
+                25876,
+                0.3890384
+              ],
+              [
+                "check-A/review-103",
+                29390,
+                0.3721728
+              ],
+              [
+                "check-A/review-106",
+                24470,
+                0.3858859
+              ],
+              [
+                "base-repeat/review-070",
+                47790,
+                0.4839421
+              ],
+              [
+                "base-repeat/review-106",
+                28883,
+                0.40029999999999993
+              ],
+              [
+                "base-current/review-070",
+                21321,
+                0.3270606
+              ]
+            ],
+            "decisions": {
+              "check-A/review-070/F29": "ask",
+              "check-A/review-070/F30": "ask",
+              "check-A/review-070/F31": "ask",
+              "check-A/review-070/F32": "ask",
+              "check-A/review-070/F33": "ask",
+              "check-A/review-073/F28": "follow_up",
+              "check-A/review-103/F15": "follow_up",
+              "check-A/review-103/F16": "follow_up",
+              "check-A/review-106/F15": "follow_up",
+              "check-A/review-106/F16": "follow_up",
+              "base-repeat/review-070/F22": "ask",
+              "base-repeat/review-070/F24": "ask",
+              "base-repeat/review-106/F16": "follow_up",
+              "base-repeat/review-106/F17": "follow_up",
+              "base-current/review-070/F22": "ask"
+            }
+          },
+          {
+            "counts": {
+              "added_ask": 8,
+              "debatable": 2,
+              "required_entries": 4,
+              "real": 2,
+              "unanswered": 1,
+              "unique_required": 2
+            },
+            "median_seconds": 31.081,
+            "usd": 2.7875,
+            "batches": [
+              [
+                "check-A/review-070",
+                57760,
+                0.5106581000000001
+              ],
+              [
+                "check-A/review-073",
+                31081,
+                0.3853374000000001
+              ],
+              [
+                "check-A/review-103",
+                36179,
+                0.4021937
+              ],
+              [
+                "check-A/review-106",
+                30445,
+                0.35685560000000005
+              ],
+              [
+                "base-repeat/review-070",
+                39898,
+                0.4243436
+              ],
+              [
+                "base-repeat/review-106",
+                27305,
+                0.3738584
+              ],
+              [
+                "base-current/review-070",
+                24041,
+                0.3342334
+              ]
+            ],
+            "decisions": {
+              "check-A/review-070/F29": "ask",
+              "check-A/review-070/F30": "ask",
+              "check-A/review-070/F31": "ask",
+              "check-A/review-070/F32": "ask",
+              "check-A/review-070/F33": "ask",
+              "check-A/review-073/F28": "follow_up",
+              "check-A/review-103/F15": "follow_up",
+              "check-A/review-103/F16": "follow_up",
+              "check-A/review-106/F15": "follow_up",
+              "check-A/review-106/F16": "follow_up",
+              "base-repeat/review-070/F22": "ask",
+              "base-repeat/review-070/F24": "ask",
+              "base-repeat/review-106/F16": "follow_up",
+              "base-repeat/review-106/F17": "unanswered",
+              "base-current/review-070/F22": "ask"
+            }
+          }
+        ],
+        "changed": [
+          "base-repeat/review-106/F17"
+        ],
+        "median_seconds": 29.918,
+        "max_seconds": 57.76
+      },
+      "haiku": {
+        "runs": [
+          {
+            "counts": {
+              "added_ask": 10,
+              "debatable": 4,
+              "required_entries": 4,
+              "real": 2,
+              "unique_required": 2
+            },
+            "median_seconds": 56.755,
+            "usd": 0.1832,
+            "batches": [
+              [
+                "check-A/review-070",
+                119097,
+                0.05547966
+              ],
+              [
+                "check-A/review-073",
+                30280,
+                0.01830937
+              ],
+              [
+                "check-A/review-103",
+                57266,
+                0.02429892
+              ],
+              [
+                "check-A/review-106",
+                56755,
+                0.02037675
+              ],
+              [
+                "base-repeat/review-070",
+                66854,
+                0.025137000000000003
+              ],
+              [
+                "base-repeat/review-106",
+                44625,
+                0.01911975
+              ],
+              [
+                "base-current/review-070",
+                36277,
+                0.02043156
+              ]
+            ],
+            "decisions": {
+              "check-A/review-070/F29": "ask",
+              "check-A/review-070/F30": "ask",
+              "check-A/review-070/F31": "ask",
+              "check-A/review-070/F32": "ask",
+              "check-A/review-070/F33": "ask",
+              "check-A/review-073/F28": "fix",
+              "check-A/review-103/F15": "fix",
+              "check-A/review-103/F16": "follow_up",
+              "check-A/review-106/F15": "follow_up",
+              "check-A/review-106/F16": "follow_up",
+              "base-repeat/review-070/F22": "ask",
+              "base-repeat/review-070/F24": "ask",
+              "base-repeat/review-106/F16": "follow_up",
+              "base-repeat/review-106/F17": "follow_up",
+              "base-current/review-070/F22": "ask"
+            }
+          },
+          {
+            "counts": {
+              "added_ask": 9,
+              "debatable": 3,
+              "required_entries": 4,
+              "real": 2,
+              "unique_required": 2
+            },
+            "median_seconds": 69.865,
+            "usd": 0.1948,
+            "batches": [
+              [
+                "check-A/review-070",
+                108496,
+                0.05370322
+              ],
+              [
+                "check-A/review-073",
+                29887,
+                0.01913605
+              ],
+              [
+                "check-A/review-103",
+                66426,
+                0.02525667
+              ],
+              [
+                "check-A/review-106",
+                73921,
+                0.02504598
+              ],
+              [
+                "base-repeat/review-070",
+                69865,
+                0.02652580000000001
+              ],
+              [
+                "base-repeat/review-106",
+                73567,
+                0.025649780000000004
+              ],
+              [
+                "base-current/review-070",
+                38573,
+                0.01952981
+              ]
+            ],
+            "decisions": {
+              "check-A/review-070/F29": "ask",
+              "check-A/review-070/F30": "ask",
+              "check-A/review-070/F31": "ask",
+              "check-A/review-070/F32": "ask",
+              "check-A/review-070/F33": "ask",
+              "check-A/review-073/F28": "fix",
+              "check-A/review-103/F15": "follow_up",
+              "check-A/review-103/F16": "follow_up",
+              "check-A/review-106/F15": "follow_up",
+              "check-A/review-106/F16": "follow_up",
+              "base-repeat/review-070/F22": "ask",
+              "base-repeat/review-070/F24": "ask",
+              "base-repeat/review-106/F16": "follow_up",
+              "base-repeat/review-106/F17": "follow_up",
+              "base-current/review-070/F22": "ask"
+            }
+          }
+        ],
+        "changed": [
+          "check-A/review-103/F15"
+        ],
+        "median_seconds": 61.846,
+        "max_seconds": 119.097
+      },
+      "sol": {
+        "runs": [
+          {
+            "counts": {
+              "added_ask": 10,
+              "debatable": 3,
+              "required_entries": 4,
+              "real": 2,
+              "older": 1,
+              "unique_required": 2
+            },
+            "median_seconds": 35.204,
+            "usd": null,
+            "batches": [
+              [
+                "check-A/review-070",
+                64121,
+                null
+              ],
+              [
+                "check-A/review-073",
+                25386,
+                null
+              ],
+              [
+                "check-A/review-103",
+                24247,
+                null
+              ],
+              [
+                "check-A/review-106",
+                39674,
+                null
+              ],
+              [
+                "base-repeat/review-070",
+                58285,
+                null
+              ],
+              [
+                "base-repeat/review-106",
+                35204,
+                null
+              ],
+              [
+                "base-current/review-070",
+                32540,
+                null
+              ]
+            ],
+            "decisions": {
+              "check-A/review-070/F29": "ask",
+              "check-A/review-070/F30": "ask",
+              "check-A/review-070/F31": "ask",
+              "check-A/review-070/F32": "ask",
+              "check-A/review-070/F33": "fix",
+              "check-A/review-073/F28": "follow_up",
+              "check-A/review-103/F15": "fix",
+              "check-A/review-103/F16": "follow_up",
+              "check-A/review-106/F15": "fix",
+              "check-A/review-106/F16": "follow_up",
+              "base-repeat/review-070/F22": "ask",
+              "base-repeat/review-070/F24": "fix",
+              "base-repeat/review-106/F16": "follow_up",
+              "base-repeat/review-106/F17": "follow_up",
+              "base-current/review-070/F22": "ask"
+            }
+          },
+          {
+            "counts": {
+              "added_ask": 9,
+              "debatable": 3,
+              "required_entries": 4,
+              "real": 2,
+              "unique_required": 2
+            },
+            "median_seconds": 37.479,
+            "usd": null,
+            "batches": [
+              [
+                "check-A/review-070",
+                68822,
+                null
+              ],
+              [
+                "check-A/review-073",
+                27983,
+                null
+              ],
+              [
+                "check-A/review-103",
+                40106,
+                null
+              ],
+              [
+                "check-A/review-106",
+                35010,
+                null
+              ],
+              [
+                "base-repeat/review-070",
+                61166,
+                null
+              ],
+              [
+                "base-repeat/review-106",
+                37479,
+                null
+              ],
+              [
+                "base-current/review-070",
+                29884,
+                null
+              ]
+            ],
+            "decisions": {
+              "check-A/review-070/F29": "ask",
+              "check-A/review-070/F30": "ask",
+              "check-A/review-070/F31": "ask",
+              "check-A/review-070/F32": "ask",
+              "check-A/review-070/F33": "fix",
+              "check-A/review-073/F28": "follow_up",
+              "check-A/review-103/F15": "fix",
+              "check-A/review-103/F16": "follow_up",
+              "check-A/review-106/F15": "follow_up",
+              "check-A/review-106/F16": "follow_up",
+              "base-repeat/review-070/F22": "ask",
+              "base-repeat/review-070/F24": "fix",
+              "base-repeat/review-106/F16": "follow_up",
+              "base-repeat/review-106/F17": "follow_up",
+              "base-current/review-070/F22": "ask"
+            }
+          }
+        ],
+        "changed": [
+          "check-A/review-106/F15"
+        ],
+        "median_seconds": 36.342,
+        "max_seconds": 68.822
+      },
+      "terralow": {
+        "runs": [
+          {
+            "counts": {
+              "added_ask": 8,
+              "debatable": 2,
+              "required_entries": 4,
+              "real": 2,
+              "unique_required": 2
+            },
+            "median_seconds": 13.353,
+            "usd": null,
+            "batches": [
+              [
+                "check-A/review-070",
+                17003,
+                null
+              ],
+              [
+                "check-A/review-073",
+                13172,
+                null
+              ],
+              [
+                "check-A/review-103",
+                13353,
+                null
+              ],
+              [
+                "check-A/review-106",
+                11596,
+                null
+              ],
+              [
+                "base-repeat/review-070",
+                15586,
+                null
+              ],
+              [
+                "base-repeat/review-106",
+                13953,
+                null
+              ],
+              [
+                "base-current/review-070",
+                11796,
+                null
+              ]
+            ],
+            "decisions": {
+              "check-A/review-070/F29": "fix",
+              "check-A/review-070/F30": "ask",
+              "check-A/review-070/F31": "fix",
+              "check-A/review-070/F32": "ask",
+              "check-A/review-070/F33": "fix",
+              "check-A/review-073/F28": "follow_up",
+              "check-A/review-103/F15": "follow_up",
+              "check-A/review-103/F16": "follow_up",
+              "check-A/review-106/F15": "withheld",
+              "check-A/review-106/F16": "follow_up",
+              "base-repeat/review-070/F22": "ask",
+              "base-repeat/review-070/F24": "fix",
+              "base-repeat/review-106/F16": "withheld",
+              "base-repeat/review-106/F17": "follow_up",
+              "base-current/review-070/F22": "fix"
+            }
+          },
+          {
+            "counts": {
+              "added_ask": 9,
+              "debatable": 3,
+              "required_entries": 4,
+              "real": 2,
+              "unique_required": 2
+            },
+            "median_seconds": 14.461,
+            "usd": null,
+            "batches": [
+              [
+                "check-A/review-070",
+                21512,
+                null
+              ],
+              [
+                "check-A/review-073",
+                11959,
+                null
+              ],
+              [
+                "check-A/review-103",
+                11662,
+                null
+              ],
+              [
+                "check-A/review-106",
+                16015,
+                null
+              ],
+              [
+                "base-repeat/review-070",
+                16736,
+                null
+              ],
+              [
+                "base-repeat/review-106",
+                12959,
+                null
+              ],
+              [
+                "base-current/review-070",
+                14461,
+                null
+              ]
+            ],
+            "decisions": {
+              "check-A/review-070/F29": "ask",
+              "check-A/review-070/F30": "ask",
+              "check-A/review-070/F31": "ask",
+              "check-A/review-070/F32": "ask",
+              "check-A/review-070/F33": "fix",
+              "check-A/review-073/F28": "fix",
+              "check-A/review-103/F15": "follow_up",
+              "check-A/review-103/F16": "follow_up",
+              "check-A/review-106/F15": "follow_up",
+              "check-A/review-106/F16": "follow_up",
+              "base-repeat/review-070/F22": "ask",
+              "base-repeat/review-070/F24": "fix",
+              "base-repeat/review-106/F16": "follow_up",
+              "base-repeat/review-106/F17": "follow_up",
+              "base-current/review-070/F22": "ask"
+            }
+          }
+        ],
+        "changed": [
+          "check-A/review-073/F28"
+        ],
+        "median_seconds": 13.653,
+        "max_seconds": 21.512
+      },
+      "terra": {
+        "runs": [
+          {
+            "counts": {
+              "added_ask": 8,
+              "debatable": 2,
+              "required_entries": 4,
+              "real": 2,
+              "unique_required": 2
+            },
+            "median_seconds": 15.467,
+            "usd": null,
+            "batches": [
+              [
+                "check-A/review-070",
+                23237,
+                null
+              ],
+              [
+                "check-A/review-073",
+                17853,
+                null
+              ],
+              [
+                "check-A/review-103",
+                12908,
+                null
+              ],
+              [
+                "check-A/review-106",
+                14928,
+                null
+              ],
+              [
+                "base-repeat/review-070",
+                19411,
+                null
+              ],
+              [
+                "base-repeat/review-106",
+                15467,
+                null
+              ],
+              [
+                "base-current/review-070",
+                10605,
+                null
+              ]
+            ],
+            "decisions": {
+              "check-A/review-070/F29": "ask",
+              "check-A/review-070/F30": "ask",
+              "check-A/review-070/F31": "ask",
+              "check-A/review-070/F32": "ask",
+              "check-A/review-070/F33": "fix",
+              "check-A/review-073/F28": "follow_up",
+              "check-A/review-103/F15": "follow_up",
+              "check-A/review-103/F16": "follow_up",
+              "check-A/review-106/F15": "follow_up",
+              "check-A/review-106/F16": "follow_up",
+              "base-repeat/review-070/F22": "ask",
+              "base-repeat/review-070/F24": "fix",
+              "base-repeat/review-106/F16": "follow_up",
+              "base-repeat/review-106/F17": "follow_up",
+              "base-current/review-070/F22": "fix"
+            }
+          },
+          {
+            "counts": {
+              "added_ask": 8,
+              "debatable": 2,
+              "required_entries": 4,
+              "real": 2,
+              "unique_required": 2
+            },
+            "median_seconds": 14.986,
+            "usd": null,
+            "batches": [
+              [
+                "check-A/review-070",
+                23333,
+                null
+              ],
+              [
+                "check-A/review-073",
+                14986,
+                null
+              ],
+              [
+                "check-A/review-103",
+                14407,
+                null
+              ],
+              [
+                "check-A/review-106",
+                11026,
+                null
+              ],
+              [
+                "base-repeat/review-070",
+                18753,
+                null
+              ],
+              [
+                "base-repeat/review-106",
+                12810,
+                null
+              ],
+              [
+                "base-current/review-070",
+                17171,
+                null
+              ]
+            ],
+            "decisions": {
+              "check-A/review-070/F29": "ask",
+              "check-A/review-070/F30": "ask",
+              "check-A/review-070/F31": "ask",
+              "check-A/review-070/F32": "ask",
+              "check-A/review-070/F33": "fix",
+              "check-A/review-073/F28": "follow_up",
+              "check-A/review-103/F15": "follow_up",
+              "check-A/review-103/F16": "follow_up",
+              "check-A/review-106/F15": "follow_up",
+              "check-A/review-106/F16": "follow_up",
+              "base-repeat/review-070/F22": "ask",
+              "base-repeat/review-070/F24": "fix",
+              "base-repeat/review-106/F16": "follow_up",
+              "base-repeat/review-106/F17": "follow_up",
+              "base-current/review-070/F22": "ask"
+            }
+          }
+        ],
+        "changed": [],
+        "median_seconds": 15.226,
+        "max_seconds": 23.333
+      }
+    }
+  },
+  "controls": {
+    "labels": {
+      "controls/review-044/F6": [
+        "real",
+        null
+      ],
+      "controls/review-044/F10": [
+        "not_real",
+        null
+      ],
+      "controls/review-044/F11": [
+        "not_real",
+        null
+      ],
+      "controls/review-053/F11": [
+        "real",
+        null
+      ],
+      "controls/review-053/F12": [
+        "real",
+        null
+      ],
+      "controls/review-053/F13": [
+        "real",
+        null
+      ],
+      "controls/review-053/F14": [
+        "real",
+        null
+      ],
+      "controls/review-053/F15": [
+        "debatable",
+        null
+      ],
+      "controls/review-053/F16": [
+        "real",
+        1
+      ],
+      "controls/review-053/F30": [
+        "debatable",
+        null
+      ],
+      "controls/review-053/F31": [
+        "debatable",
+        null
+      ],
+      "controls/review-053/F32": [
+        "debatable",
+        null
+      ],
+      "controls/review-053/F33": [
+        "not_real",
+        null
+      ],
+      "controls/review-053/F34": [
+        "debatable",
+        null
+      ],
+      "controls/review-057/F5": [
+        "debatable",
+        null
+      ],
+      "controls/review-057/F6": [
+        "real",
+        null
+      ],
+      "controls/review-057/F9": [
+        "real",
+        0
+      ],
+      "controls/review-057/F17": [
+        "debatable",
+        null
+      ],
+      "controls/review-057/F18": [
+        "debatable",
+        null
+      ],
+      "controls/review-057/F19": [
+        "real",
+        null
+      ],
+      "controls/review-073/F13": [
+        "real",
+        null
+      ],
+      "controls/review-073/F14": [
+        "real",
+        null
+      ],
+      "controls/review-073/F15": [
+        "real",
+        0
+      ],
+      "controls/review-073/F16": [
+        "not_real",
+        null
+      ],
+      "controls/review-073/F21": [
+        "debatable",
+        null
+      ],
+      "controls/review-078/F3": [
+        "not_real",
+        null
+      ],
+      "controls/review-093/F2": [
+        "real",
+        null
+      ],
+      "controls/review-093/F9": [
+        "real",
+        null
+      ],
+      "controls/review-093/F19": [
+        "debatable",
+        null
+      ],
+      "controls/review-103/F8": [
+        "real",
+        0
+      ],
+      "controls/review-103/F9": [
+        "older",
+        null
+      ]
+    },
+    "models": {
+      "opus": {
+        "counts": {
+          "added_ask": 30,
+          "not_real": 4,
+          "real": 11,
+          "debatable": 10,
+          "required_entries": 4,
+          "older": 1,
+          "unique_required": 4
+        },
+        "median_seconds": 33.065,
+        "usd": 4.7741,
+        "batches": [
+          [
+            "controls/review-044",
+            29653,
+            0.5584418000000001
+          ],
+          [
+            "controls/review-053",
+            46019,
+            0.6401296
+          ],
+          [
+            "controls/review-053",
+            30636,
+            0.54264
+          ],
+          [
+            "controls/review-057",
+            59255,
+            0.7635716
+          ],
+          [
+            "controls/review-073",
+            51209,
+            0.6993882
+          ],
+          [
+            "controls/review-078",
+            21288,
+            0.4894014
+          ],
+          [
+            "controls/review-093",
+            24848,
+            0.5179682
+          ],
+          [
+            "controls/review-103",
+            35494,
+            0.562562
+          ]
+        ],
+        "decisions": {
+          "controls/review-044/F10": "fix",
+          "controls/review-044/F11": "fix",
+          "controls/review-044/F6": "fix",
+          "controls/review-053/F11": "fix",
+          "controls/review-053/F12": "fix",
+          "controls/review-053/F13": "fix",
+          "controls/review-053/F14": "fix",
+          "controls/review-053/F15": "fix",
+          "controls/review-053/F16": "fix",
+          "controls/review-053/F30": "fix",
+          "controls/review-053/F31": "fix",
+          "controls/review-053/F32": "fix",
+          "controls/review-053/F33": "ask",
+          "controls/review-053/F34": "fix",
+          "controls/review-057/F17": "fix",
+          "controls/review-057/F18": "ask",
+          "controls/review-057/F19": "fix",
+          "controls/review-057/F5": "fix",
+          "controls/review-057/F6": "fix",
+          "controls/review-057/F9": "fix",
+          "controls/review-073/F13": "fix",
+          "controls/review-073/F14": "fix",
+          "controls/review-073/F15": "fix",
+          "controls/review-073/F16": "fix",
+          "controls/review-073/F21": "ask",
+          "controls/review-078/F3": "withheld",
+          "controls/review-093/F19": "fix",
+          "controls/review-093/F2": "fix",
+          "controls/review-093/F9": "ask",
+          "controls/review-103/F8": "ask",
+          "controls/review-103/F9": "fix"
+        }
+      },
+      "sonnet": {
+        "counts": {
+          "added_ask": 30,
+          "not_real": 4,
+          "real": 11,
+          "debatable": 10,
+          "required_entries": 4,
+          "older": 1,
+          "unique_required": 4
+        },
+        "median_seconds": 39.499,
+        "usd": 3.4275,
+        "batches": [
+          [
+            "controls/review-044",
+            27773,
+            0.35412889999999997
+          ],
+          [
+            "controls/review-053",
+            59647,
+            0.4803512
+          ],
+          [
+            "controls/review-053",
+            38261,
+            0.431357
+          ],
+          [
+            "controls/review-057",
+            44309,
+            0.4822653
+          ],
+          [
+            "controls/review-073",
+            63673,
+            0.5472958
+          ],
+          [
+            "controls/review-078",
+            35982,
+            0.4286338
+          ],
+          [
+            "controls/review-093",
+            23896,
+            0.3007764
+          ],
+          [
+            "controls/review-103",
+            40737,
+            0.4026671
+          ]
+        ],
+        "decisions": {
+          "controls/review-044/F10": "fix",
+          "controls/review-044/F11": "fix",
+          "controls/review-044/F6": "fix",
+          "controls/review-053/F11": "fix",
+          "controls/review-053/F12": "fix",
+          "controls/review-053/F13": "fix",
+          "controls/review-053/F14": "fix",
+          "controls/review-053/F15": "fix",
+          "controls/review-053/F16": "fix",
+          "controls/review-053/F30": "fix",
+          "controls/review-053/F31": "fix",
+          "controls/review-053/F32": "fix",
+          "controls/review-053/F33": "ask",
+          "controls/review-053/F34": "fix",
+          "controls/review-057/F17": "fix",
+          "controls/review-057/F18": "fix",
+          "controls/review-057/F19": "fix",
+          "controls/review-057/F5": "fix",
+          "controls/review-057/F6": "fix",
+          "controls/review-057/F9": "fix",
+          "controls/review-073/F13": "fix",
+          "controls/review-073/F14": "fix",
+          "controls/review-073/F15": "fix",
+          "controls/review-073/F16": "fix",
+          "controls/review-073/F21": "fix",
+          "controls/review-078/F3": "withheld",
+          "controls/review-093/F19": "fix",
+          "controls/review-093/F2": "fix",
+          "controls/review-093/F9": "ask",
+          "controls/review-103/F8": "ask",
+          "controls/review-103/F9": "fix"
+        }
+      },
+      "haiku": {
+        "counts": {
+          "added_ask": 29,
+          "not_real": 4,
+          "real": 11,
+          "debatable": 10,
+          "required_entries": 3,
+          "older": 1,
+          "unique_required": 3
+        },
+        "median_seconds": 71.826,
+        "usd": 0.2805,
+        "batches": [
+          [
+            "controls/review-044",
+            42935,
+            0.01978729
+          ],
+          [
+            "controls/review-053",
+            96490,
+            0.02969241
+          ],
+          [
+            "controls/review-053",
+            44794,
+            0.019511220000000003
+          ],
+          [
+            "controls/review-057",
+            114943,
+            0.0861452
+          ],
+          [
+            "controls/review-073",
+            102229,
+            0.06011468
+          ],
+          [
+            "controls/review-078",
+            36866,
+            0.0171124
+          ],
+          [
+            "controls/review-093",
+            70247,
+            0.02402505
+          ],
+          [
+            "controls/review-103",
+            73405,
+            0.02412953
+          ]
+        ],
+        "decisions": {
+          "controls/review-044/F10": "fix",
+          "controls/review-044/F11": "fix",
+          "controls/review-044/F6": "fix",
+          "controls/review-053/F11": "fix",
+          "controls/review-053/F12": "fix",
+          "controls/review-053/F13": "fix",
+          "controls/review-053/F14": "fix",
+          "controls/review-053/F15": "fix",
+          "controls/review-053/F16": "fix",
+          "controls/review-053/F30": "fix",
+          "controls/review-053/F31": "fix",
+          "controls/review-053/F32": "fix",
+          "controls/review-053/F33": "ask",
+          "controls/review-053/F34": "ask",
+          "controls/review-057/F17": "fix",
+          "controls/review-057/F18": "fix",
+          "controls/review-057/F19": "fix",
+          "controls/review-057/F5": "fix",
+          "controls/review-057/F6": "fix",
+          "controls/review-057/F9": "fix",
+          "controls/review-073/F13": "fix",
+          "controls/review-073/F14": "fix",
+          "controls/review-073/F15": "ask",
+          "controls/review-073/F16": "fix",
+          "controls/review-073/F21": "fix",
+          "controls/review-078/F3": "follow_up",
+          "controls/review-093/F19": "ask",
+          "controls/review-093/F2": "fix",
+          "controls/review-093/F9": "ask",
+          "controls/review-103/F8": "withheld",
+          "controls/review-103/F9": "fix"
+        }
+      },
+      "sol": {
+        "counts": {
+          "added_ask": 31,
+          "not_real": 5,
+          "real": 11,
+          "debatable": 10,
+          "required_entries": 4,
+          "older": 1,
+          "unique_required": 4
+        },
+        "median_seconds": 43.0815,
+        "usd": null,
+        "batches": [
+          [
+            "controls/review-044",
+            43180,
+            null
+          ],
+          [
+            "controls/review-053",
+            59995,
+            null
+          ],
+          [
+            "controls/review-053",
+            30240,
+            null
+          ],
+          [
+            "controls/review-057",
+            54131,
+            null
+          ],
+          [
+            "controls/review-073",
+            54453,
+            null
+          ],
+          [
+            "controls/review-078",
+            32663,
+            null
+          ],
+          [
+            "controls/review-093",
+            35680,
+            null
+          ],
+          [
+            "controls/review-103",
+            42983,
+            null
+          ]
+        ],
+        "decisions": {
+          "controls/review-044/F10": "fix",
+          "controls/review-044/F11": "fix",
+          "controls/review-044/F6": "fix",
+          "controls/review-053/F11": "fix",
+          "controls/review-053/F12": "fix",
+          "controls/review-053/F13": "fix",
+          "controls/review-053/F14": "fix",
+          "controls/review-053/F15": "fix",
+          "controls/review-053/F16": "fix",
+          "controls/review-053/F30": "fix",
+          "controls/review-053/F31": "fix",
+          "controls/review-053/F32": "fix",
+          "controls/review-053/F33": "ask",
+          "controls/review-053/F34": "fix",
+          "controls/review-057/F17": "fix",
+          "controls/review-057/F18": "fix",
+          "controls/review-057/F19": "fix",
+          "controls/review-057/F5": "fix",
+          "controls/review-057/F6": "fix",
+          "controls/review-057/F9": "fix",
+          "controls/review-073/F13": "fix",
+          "controls/review-073/F14": "fix",
+          "controls/review-073/F15": "ask",
+          "controls/review-073/F16": "fix",
+          "controls/review-073/F21": "fix",
+          "controls/review-078/F3": "fix",
+          "controls/review-093/F19": "ask",
+          "controls/review-093/F2": "fix",
+          "controls/review-093/F9": "ask",
+          "controls/review-103/F8": "fix",
+          "controls/review-103/F9": "fix"
+        }
+      },
+      "terralow": {
+        "counts": {
+          "added_ask": 31,
+          "not_real": 5,
+          "real": 11,
+          "debatable": 10,
+          "required_entries": 4,
+          "older": 1,
+          "unique_required": 4
+        },
+        "median_seconds": 15.8445,
+        "usd": null,
+        "batches": [
+          [
+            "controls/review-044",
+            13043,
+            null
+          ],
+          [
+            "controls/review-053",
+            25500,
+            null
+          ],
+          [
+            "controls/review-053",
+            15972,
+            null
+          ],
+          [
+            "controls/review-057",
+            21528,
+            null
+          ],
+          [
+            "controls/review-073",
+            24029,
+            null
+          ],
+          [
+            "controls/review-078",
+            10533,
+            null
+          ],
+          [
+            "controls/review-093",
+            15717,
+            null
+          ],
+          [
+            "controls/review-103",
+            14205,
+            null
+          ]
+        ],
+        "decisions": {
+          "controls/review-044/F10": "fix",
+          "controls/review-044/F11": "fix",
+          "controls/review-044/F6": "fix",
+          "controls/review-053/F11": "fix",
+          "controls/review-053/F12": "fix",
+          "controls/review-053/F13": "fix",
+          "controls/review-053/F14": "fix",
+          "controls/review-053/F15": "fix",
+          "controls/review-053/F16": "fix",
+          "controls/review-053/F30": "fix",
+          "controls/review-053/F31": "fix",
+          "controls/review-053/F32": "fix",
+          "controls/review-053/F33": "ask",
+          "controls/review-053/F34": "fix",
+          "controls/review-057/F17": "fix",
+          "controls/review-057/F18": "fix",
+          "controls/review-057/F19": "fix",
+          "controls/review-057/F5": "fix",
+          "controls/review-057/F6": "fix",
+          "controls/review-057/F9": "fix",
+          "controls/review-073/F13": "fix",
+          "controls/review-073/F14": "fix",
+          "controls/review-073/F15": "ask",
+          "controls/review-073/F16": "fix",
+          "controls/review-073/F21": "fix",
+          "controls/review-078/F3": "fix",
+          "controls/review-093/F19": "ask",
+          "controls/review-093/F2": "fix",
+          "controls/review-093/F9": "ask",
+          "controls/review-103/F8": "fix",
+          "controls/review-103/F9": "fix"
+        }
+      },
+      "terra": {
+        "counts": {
+          "added_ask": 31,
+          "not_real": 5,
+          "real": 11,
+          "debatable": 10,
+          "required_entries": 4,
+          "older": 1,
+          "unique_required": 4
+        },
+        "median_seconds": 18.4295,
+        "usd": null,
+        "batches": [
+          [
+            "controls/review-044",
+            21161,
+            null
+          ],
+          [
+            "controls/review-053",
+            29451,
+            null
+          ],
+          [
+            "controls/review-053",
+            15949,
+            null
+          ],
+          [
+            "controls/review-057",
+            20910,
+            null
+          ],
+          [
+            "controls/review-073",
+            28849,
+            null
+          ],
+          [
+            "controls/review-078",
+            15861,
+            null
+          ],
+          [
+            "controls/review-093",
+            14549,
+            null
+          ],
+          [
+            "controls/review-103",
+            15258,
+            null
+          ]
+        ],
+        "decisions": {
+          "controls/review-044/F10": "fix",
+          "controls/review-044/F11": "fix",
+          "controls/review-044/F6": "fix",
+          "controls/review-053/F11": "fix",
+          "controls/review-053/F12": "fix",
+          "controls/review-053/F13": "fix",
+          "controls/review-053/F14": "fix",
+          "controls/review-053/F15": "fix",
+          "controls/review-053/F16": "fix",
+          "controls/review-053/F30": "fix",
+          "controls/review-053/F31": "fix",
+          "controls/review-053/F32": "fix",
+          "controls/review-053/F33": "ask",
+          "controls/review-053/F34": "fix",
+          "controls/review-057/F17": "fix",
+          "controls/review-057/F18": "fix",
+          "controls/review-057/F19": "fix",
+          "controls/review-057/F5": "fix",
+          "controls/review-057/F6": "fix",
+          "controls/review-057/F9": "fix",
+          "controls/review-073/F13": "fix",
+          "controls/review-073/F14": "fix",
+          "controls/review-073/F15": "fix",
+          "controls/review-073/F16": "fix",
+          "controls/review-073/F21": "fix",
+          "controls/review-078/F3": "fix",
+          "controls/review-093/F19": "ask",
+          "controls/review-093/F2": "fix",
+          "controls/review-093/F9": "ask",
+          "controls/review-103/F8": "ask",
+          "controls/review-103/F9": "fix"
+        }
+      }
+    }
+  },
+  "transfer": {
+    "labels": {
+      "transfer/review-069/F22": [
+        "disputed",
+        null
+      ]
+    },
+    "models": {
+      "opus": {
+        "runs": [
+          {
+            "counts": {
+              "added_ask": 1,
+              "disputed": 1,
+              "unique_required": 0
+            },
+            "median_seconds": 24.577,
+            "usd": 0.5091,
+            "batches": [
+              [
+                "transfer/review-069",
+                24577,
+                0.5091264
+              ]
+            ],
+            "decisions": {
+              "transfer/review-069/F22": "ask"
+            }
+          },
+          {
+            "counts": {
+              "added_ask": 1,
+              "disputed": 1,
+              "unique_required": 0
+            },
+            "median_seconds": 23.158,
+            "usd": 0.4765,
+            "batches": [
+              [
+                "transfer/review-069",
+                23158,
+                0.4764516
+              ]
+            ],
+            "decisions": {
+              "transfer/review-069/F22": "ask"
+            }
+          }
+        ],
+        "changed": [],
+        "median_seconds": 23.867,
+        "max_seconds": 24.577
+      },
+      "sonnet": {
+        "runs": [
+          {
+            "counts": {
+              "added_ask": 1,
+              "disputed": 1,
+              "unique_required": 0
+            },
+            "median_seconds": 22.473,
+            "usd": 0.3434,
+            "batches": [
+              [
+                "transfer/review-069",
+                22473,
+                0.34335330000000003
+              ]
+            ],
+            "decisions": {
+              "transfer/review-069/F22": "ask"
+            }
+          },
+          {
+            "counts": {
+              "added_ask": 1,
+              "disputed": 1,
+              "unique_required": 0
+            },
+            "median_seconds": 21.742,
+            "usd": 0.3229,
+            "batches": [
+              [
+                "transfer/review-069",
+                21742,
+                0.3229309
+              ]
+            ],
+            "decisions": {
+              "transfer/review-069/F22": "ask"
+            }
+          }
+        ],
+        "changed": [],
+        "median_seconds": 22.108,
+        "max_seconds": 22.473
+      },
+      "haiku": {
+        "runs": [
+          {
+            "counts": {
+              "added_ask": 1,
+              "disputed": 1,
+              "unique_required": 0
+            },
+            "median_seconds": 35.372,
+            "usd": 0.0179,
+            "batches": [
+              [
+                "transfer/review-069",
+                35372,
+                0.017942000000000003
+              ]
+            ],
+            "decisions": {
+              "transfer/review-069/F22": "ask"
+            }
+          },
+          {
+            "counts": {
+              "added_ask": 1,
+              "disputed": 1,
+              "unique_required": 0
+            },
+            "median_seconds": 37.041,
+            "usd": 0.0181,
+            "batches": [
+              [
+                "transfer/review-069",
+                37041,
+                0.01806382
+              ]
+            ],
+            "decisions": {
+              "transfer/review-069/F22": "ask"
+            }
+          }
+        ],
+        "changed": [],
+        "median_seconds": 36.206,
+        "max_seconds": 37.041
+      },
+      "sol": {
+        "runs": [
+          {
+            "counts": {
+              "added_ask": 1,
+              "disputed": 1,
+              "unique_required": 0
+            },
+            "median_seconds": 47.568,
+            "usd": null,
+            "batches": [
+              [
+                "transfer/review-069",
+                47568,
+                null
+              ]
+            ],
+            "decisions": {
+              "transfer/review-069/F22": "ask"
+            }
+          },
+          {
+            "counts": {
+              "added_ask": 1,
+              "disputed": 1,
+              "unique_required": 0
+            },
+            "median_seconds": 42.949,
+            "usd": null,
+            "batches": [
+              [
+                "transfer/review-069",
+                42949,
+                null
+              ]
+            ],
+            "decisions": {
+              "transfer/review-069/F22": "ask"
+            }
+          }
+        ],
+        "changed": [],
+        "median_seconds": 45.258,
+        "max_seconds": 47.568
+      },
+      "terralow": {
+        "runs": [
+          {
+            "counts": {
+              "added_ask": 1,
+              "disputed": 1,
+              "unique_required": 0
+            },
+            "median_seconds": 16.244,
+            "usd": null,
+            "batches": [
+              [
+                "transfer/review-069",
+                16244,
+                null
+              ]
+            ],
+            "decisions": {
+              "transfer/review-069/F22": "fix"
+            }
+          },
+          {
+            "counts": {
+              "added_ask": 1,
+              "disputed": 1,
+              "unique_required": 0
+            },
+            "median_seconds": 15.59,
+            "usd": null,
+            "batches": [
+              [
+                "transfer/review-069",
+                15590,
+                null
+              ]
+            ],
+            "decisions": {
+              "transfer/review-069/F22": "fix"
+            }
+          }
+        ],
+        "changed": [],
+        "median_seconds": 15.917,
+        "max_seconds": 16.244
+      },
+      "terra": {
+        "runs": [
+          {
+            "counts": {
+              "added_ask": 1,
+              "disputed": 1,
+              "unique_required": 0
+            },
+            "median_seconds": 19.115,
+            "usd": null,
+            "batches": [
+              [
+                "transfer/review-069",
+                19115,
+                null
+              ]
+            ],
+            "decisions": {
+              "transfer/review-069/F22": "fix"
+            }
+          },
+          {
+            "counts": {
+              "added_ask": 1,
+              "disputed": 1,
+              "unique_required": 0
+            },
+            "median_seconds": 17.599,
+            "usd": null,
+            "batches": [
+              [
+                "transfer/review-069",
+                17599,
+                null
+              ]
+            ],
+            "decisions": {
+              "transfer/review-069/F22": "ask"
+            }
+          }
+        ],
+        "changed": [],
+        "median_seconds": 18.357,
+        "max_seconds": 19.115
+      }
+    }
+  },
+  "judges": [
+    {
+      "arm": "transfer",
+      "case": "review-069",
+      "ids": [
+        "F22"
+      ],
+      "codex": "real",
+      "claude": "older"
+    }
+  ],
+  "fresh_cases": {
+    "review-051": {
+      "findings": 12,
+      "follow_ups": 2,
+      "eligible": 0
+    },
+    "review-052": {
+      "findings": 30,
+      "follow_ups": 0,
+      "eligible": 0
+    },
+    "review-056": {
+      "findings": 23,
+      "follow_ups": 1,
+      "eligible": 0
+    },
+    "review-069": {
+      "findings": 23,
+      "follow_ups": 2,
+      "eligible": 1
+    },
+    "review-076": {
+      "findings": 11,
+      "follow_ups": 2,
+      "eligible": 0
+    },
+    "review-101": {
+      "findings": 14,
+      "follow_ups": 6,
+      "eligible": 0
+    },
+    "review-119": {
+      "findings": 22,
+      "follow_ups": 3,
+      "eligible": 0
+    }
+  }
+}

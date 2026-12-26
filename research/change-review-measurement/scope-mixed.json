@@ -1,0 +1,58 @@
+{
+  "both": {
+    "guards": true,
+    "oneNotice": true,
+    "primary": true,
+    "recovered": true,
+    "regressions": 0,
+    "repeat": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "secondary": "pass"
+  },
+  "detail": {
+    "guards": true,
+    "oneNotice": true,
+    "primary": false,
+    "recovered": true,
+    "regressions": 0,
+    "repeat": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "secondary": "pass"
+  },
+  "list": {
+    "guards": true,
+    "oneNotice": true,
+    "primary": true,
+    "recovered": true,
+    "regressions": 0,
+    "repeat": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "secondary": "fail"
+  },
+  "original": {
+    "guards": true,
+    "oneNotice": true,
+    "primary": false,
+    "recovered": true,
+    "regressions": 0,
+    "repeat": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "secondary": "fail"
+  }
+}

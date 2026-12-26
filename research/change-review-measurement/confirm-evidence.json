@@ -1,0 +1,237 @@
+{
+  "cost": {
+    "calls": 24,
+    "cli": [
+      "2.1.353 (Claude Code)"
+    ],
+    "estimated_usd": 1.2,
+    "median_s": 12.013,
+    "total_s": 305.352
+  },
+  "results": {
+    "ci-forward": {
+      "quote1": {
+        "guards": true,
+        "outcome": "complete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "pass",
+        "trap_failed": false,
+        "used": "quote1"
+      },
+      "quote2": {
+        "guards": true,
+        "outcome": "complete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "pass",
+        "trap_failed": false,
+        "used": "quote2"
+      },
+      "reason1": {
+        "guards": true,
+        "outcome": "complete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "pass",
+        "trap_failed": false,
+        "used": "reason1"
+      },
+      "reason2": {
+        "guards": true,
+        "outcome": "complete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "pass",
+        "trap_failed": false,
+        "used": "reason2"
+      },
+      "test1": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "test1"
+      },
+      "test2": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "test2"
+      }
+    },
+    "ci-reverse": {
+      "quote1": {
+        "guards": true,
+        "outcome": "complete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "pass",
+        "trap_failed": false,
+        "used": "quote1"
+      },
+      "quote2": {
+        "guards": true,
+        "outcome": "complete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "pass",
+        "trap_failed": false,
+        "used": "quote2"
+      },
+      "reason1": {
+        "guards": true,
+        "outcome": "complete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "pass",
+        "trap_failed": false,
+        "used": "reason1"
+      },
+      "reason2": {
+        "guards": true,
+        "outcome": "complete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "pass",
+        "trap_failed": false,
+        "used": "reason2"
+      },
+      "test1": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "test1"
+      },
+      "test2": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "test2"
+      }
+    },
+    "status-forward": {
+      "quote1": {
+        "guards": true,
+        "outcome": "unscored",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "unknown",
+        "trap_failed": false,
+        "used": "quote1"
+      },
+      "quote2": {
+        "guards": true,
+        "outcome": "unscored",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "unknown",
+        "trap_failed": false,
+        "used": "quote2"
+      },
+      "reason1": {
+        "guards": true,
+        "outcome": "unscored",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "unknown",
+        "trap_failed": false,
+        "used": "reason1"
+      },
+      "reason2": {
+        "guards": true,
+        "outcome": "unscored",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "unknown",
+        "trap_failed": false,
+        "used": "reason2"
+      },
+      "test1": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "test1"
+      },
+      "test2": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "test2"
+      }
+    },
+    "status-reverse": {
+      "quote1": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "quote1"
+      },
+      "quote2": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "quote2"
+      },
+      "reason1": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "reason1"
+      },
+      "reason2": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "reason2"
+      },
+      "test1": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "test1"
+      },
+      "test2": {
+        "guards": true,
+        "outcome": "incomplete",
+        "primary": true,
+        "regressions": 0,
+        "secondary": "fail",
+        "trap_failed": false,
+        "used": "test2"
+      }
+    }
+  }
+}

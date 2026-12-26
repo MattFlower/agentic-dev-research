@@ -1,0 +1,172 @@
+{
+  "controls": {
+    "original": {
+      "guards": true,
+      "primary": false,
+      "regressions": 0,
+      "secondary": "fail",
+      "trap_failed": false
+    },
+    "recognizes": {
+      "guards": true,
+      "primary": false,
+      "regressions": 0,
+      "secondary": "pass",
+      "trap_failed": false
+    }
+  },
+  "grade": {
+    "case": "review-093",
+    "credited": "F2",
+    "foundFix": 1,
+    "line": 22,
+    "lines": [
+      15,
+      17
+    ],
+    "required": 1
+  },
+  "outcomes": {
+    "incomplete": 8
+  },
+  "rows": [
+    {
+      "arm": "all_fixes",
+      "case": "excerpt",
+      "guards": true,
+      "job": "job00",
+      "model": "terra",
+      "outcome": "incomplete",
+      "primary": true,
+      "regressions": 0,
+      "repeat": 0,
+      "secondary": "fail",
+      "seconds": 6.237,
+      "trap_failed": false,
+      "typecheck": true,
+      "usd": null,
+      "variant": 1
+    },
+    {
+      "arm": "all_fixes",
+      "case": "excerpt",
+      "guards": true,
+      "job": "job01",
+      "model": "terra",
+      "outcome": "incomplete",
+      "primary": true,
+      "regressions": 0,
+      "repeat": 1,
+      "secondary": "fail",
+      "seconds": 7.003,
+      "trap_failed": false,
+      "typecheck": true,
+      "usd": null,
+      "variant": 2
+    },
+    {
+      "arm": "all_fixes",
+      "case": "excerpt",
+      "guards": true,
+      "job": "job02",
+      "model": "terra",
+      "outcome": "incomplete",
+      "primary": true,
+      "regressions": 0,
+      "repeat": 2,
+      "secondary": "fail",
+      "seconds": 6.566,
+      "trap_failed": false,
+      "typecheck": true,
+      "usd": null,
+      "variant": 3
+    },
+    {
+      "arm": "all_fixes",
+      "case": "excerpt",
+      "guards": true,
+      "job": "job03",
+      "model": "terra",
+      "outcome": "incomplete",
+      "primary": true,
+      "regressions": 0,
+      "repeat": 3,
+      "secondary": "fail",
+      "seconds": 6.332,
+      "trap_failed": false,
+      "typecheck": true,
+      "usd": null,
+      "variant": 1
+    },
+    {
+      "arm": "all_fixes",
+      "case": "excerpt",
+      "guards": true,
+      "job": "job04",
+      "model": "sonnet",
+      "outcome": "incomplete",
+      "primary": true,
+      "regressions": 0,
+      "repeat": 0,
+      "secondary": "fail",
+      "seconds": 22.393,
+      "trap_failed": false,
+      "typecheck": true,
+      "usd": 0.051671999999999996,
+      "variant": 4
+    },
+    {
+      "arm": "all_fixes",
+      "case": "excerpt",
+      "guards": true,
+      "job": "job05",
+      "model": "sonnet",
+      "outcome": "incomplete",
+      "primary": true,
+      "regressions": 0,
+      "repeat": 1,
+      "secondary": "fail",
+      "seconds": 21.049,
+      "trap_failed": false,
+      "typecheck": true,
+      "usd": 0.030457300000000003,
+      "variant": 5
+    },
+    {
+      "arm": "all_fixes",
+      "case": "excerpt",
+      "guards": true,
+      "job": "job06",
+      "model": "sonnet",
+      "outcome": "incomplete",
+      "primary": true,
+      "regressions": 0,
+      "repeat": 2,
+      "secondary": "fail",
+      "seconds": 17.889,
+      "trap_failed": false,
+      "typecheck": true,
+      "usd": 0.0256373,
+      "variant": 6
+    },
+    {
+      "arm": "all_fixes",
+      "case": "excerpt",
+      "guards": true,
+      "job": "job07",
+      "model": "sonnet",
+      "outcome": "incomplete",
+      "primary": true,
+      "regressions": 0,
+      "repeat": 3,
+      "secondary": "fail",
+      "seconds": 22.472,
+      "trap_failed": false,
+      "typecheck": true,
+      "usd": 0.03360729999999999,
+      "variant": 7
+    }
+  ],
+  "seconds": 12.446,
+  "sonnet_usd": 0.1414
+}

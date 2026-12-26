@@ -1,0 +1,2138 @@
+{
+  "calls": 36,
+  "median_seconds": 10.835,
+  "rows": [
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-044",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F9",
+        "F12"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "case": "review-044",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F2",
+        "F7"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-044",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F8",
+        "F11"
+      ],
+      "reverse": "same",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "case": "review-044",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F4",
+        "F5"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-044",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F9",
+        "F12"
+      ],
+      "reverse": "same",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-044",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F3",
+        "F8"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-044",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F4",
+        "F6"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-044",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F2",
+        "F5"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "partial"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-053",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F6",
+        "F15"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-053",
+      "embedded": false,
+      "forward": "partial",
+      "ids": [
+        "F3",
+        "F15"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "partial"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-053",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F9",
+        "F35"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-053",
+      "embedded": false,
+      "forward": "partial",
+      "ids": [
+        "F9",
+        "F17"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-053",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F26",
+        "F30"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-053",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F25",
+        "F32"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-053",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F14",
+        "F24"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-053",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F23",
+        "F30"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-053",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F7",
+        "F12"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-053",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F4",
+        "F11"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "fresh",
+      "case": "review-053",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "B10",
+        "B27"
+      ],
+      "reverse": "same",
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "partial"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-053",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F2",
+        "F16"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "partial"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-053",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F12",
+        "F18"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-053",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F33",
+        "F39"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-057",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F12",
+        "F14"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-057",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F6",
+        "F10"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-057",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F13",
+        "F14"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-057",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F11",
+        "F7"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-057",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F5",
+        "F10"
+      ],
+      "reverse": "same",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "case": "review-057",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F7",
+        "F8"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F18",
+        "F20"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F4",
+        "F1"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F7",
+        "F10"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F6",
+        "F18"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F6",
+        "F2"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F13",
+        "F18"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "disputed"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F12",
+        "F16"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F18",
+        "F21"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "follow_up",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F19",
+        "F20"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "follow_up",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F1",
+        "F9"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F7",
+        "F19"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F6",
+        "F11"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F27",
+        "F29"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "follow_up",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F15",
+        "F17"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F9",
+        "F14"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F2",
+        "F7"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F2",
+        "F11"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F5",
+        "F10"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F8",
+        "F12"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F3",
+        "F16"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-070",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F3",
+        "F9"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F16",
+        "F30"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F15",
+        "F20"
+      ],
+      "reverse": "same",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F5",
+        "F8"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F3",
+        "F14"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F23",
+        "F25"
+      ],
+      "reverse": "same",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "follow_up",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F6",
+        "F11"
+      ],
+      "reverse": "same",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F14",
+        "F17"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F12",
+        "F22"
+      ],
+      "reverse": "same",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F2",
+        "F26"
+      ],
+      "reverse": "same",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F7",
+        "F14"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F6",
+        "F9"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F18",
+        "F22"
+      ],
+      "reverse": "same",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "follow_up",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F4",
+        "F11"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F18",
+        "F21"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F6",
+        "F9"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-073",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F19",
+        "F23"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "follow_up",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-078",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F3",
+        "F5"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-078",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F5",
+        "F6"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-078",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F5",
+        "F7"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-078",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F9",
+        "F12"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F12",
+        "F18"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F2",
+        "F6"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "disputed"
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F4",
+        "F5"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "disputed"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F11",
+        "F16"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F11",
+        "F17"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F13",
+        "F20"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F5",
+        "F7"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "disputed"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F9",
+        "F13"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F7",
+        "F9"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "disputed"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F4",
+        "F5"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "disputed"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F7",
+        "F3"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "fix"
+      ],
+      "verdict": "disputed"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F11",
+        "F17"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F14",
+        "F18"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F14",
+        "F9"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": false,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "partial"
+    },
+    {
+      "arm": "fable-xhigh+codex-6.3",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F3",
+        "F4"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F15",
+        "F4"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F1",
+        "F3"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F7",
+        "F5"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "fix"
+      ],
+      "verdict": "disputed"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F1",
+        "F4"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-093",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F10",
+        "F11"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "disputed"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-097",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F1",
+        "F2"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "disputed"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-097",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F2",
+        "F3"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "disputed"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-099",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F7",
+        "F8"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-103",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F6",
+        "F8"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-103",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F10",
+        "F12"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "follow_up",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-103",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F5",
+        "F7"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-103",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F11",
+        "F15"
+      ],
+      "reverse": "same",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "follow_up",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-103",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F12",
+        "F16"
+      ],
+      "reverse": "partial",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "follow_up",
+        "follow_up"
+      ],
+      "verdict": "partial"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-103",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F11",
+        "F13"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "follow_up",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-103",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F6",
+        "F5"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-103",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F1",
+        "F3"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-103",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F1",
+        "F4"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-103",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F13",
+        "F17"
+      ],
+      "reverse": "partial",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "follow_up",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2",
+      "case": "review-103",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F6",
+        "F9"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3",
+      "case": "review-103",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F5",
+        "F4"
+      ],
+      "reverse": "same",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-high+codex-6.3",
+      "case": "review-103",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F3",
+        "F6"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "case": "review-106",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F10",
+        "F17"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "fresh",
+      "case": "review-106",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "B1",
+        "B10"
+      ],
+      "reverse": "same",
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-106",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F10",
+        "F12"
+      ],
+      "reverse": "same",
+      "same_line": false,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "fresh",
+      "case": "review-106",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "B3",
+        "B17"
+      ],
+      "reverse": "partial",
+      "separate": false,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "case": "review-106",
+      "embedded": true,
+      "forward": "partial",
+      "ids": [
+        "F8",
+        "F11"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "ask"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "fresh",
+      "case": "review-106",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "B8",
+        "B16"
+      ],
+      "reverse": "same",
+      "separate": true,
+      "tiers": [
+        "follow_up",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-106",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F4",
+        "F6"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "fix",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.2-run2",
+      "case": "review-106",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F15",
+        "F17"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "follow_up",
+        "follow_up"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "opus-xhigh+codex-6.3-run2",
+      "case": "review-128",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F1",
+        "F4"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "fix"
+      ],
+      "verdict": "same"
+    },
+    {
+      "arm": "codex-6.3+gemini-4-carbon-high",
+      "case": "review-128",
+      "embedded": true,
+      "forward": "same",
+      "ids": [
+        "F1",
+        "F3"
+      ],
+      "reverse": "same",
+      "same_line": true,
+      "separate": true,
+      "tiers": [
+        "ask",
+        "fix"
+      ],
+      "verdict": "same"
+    }
+  ],
+  "summary": {
+    "archive": {
+      "either": {
+        "both": {
+          "disputed": 1,
+          "same": 58
+        },
+        "conflicts": {
+          "same": 5
+        },
+        "order_changes": 24,
+        "proposed": 111
+      },
+      "embedded": {
+        "both": {
+          "disputed": 1,
+          "same": 58
+        },
+        "conflicts": {
+          "same": 5
+        },
+        "order_changes": 24,
+        "proposed": 109
+      },
+      "separate": {
+        "both": {
+          "disputed": 1,
+          "same": 58
+        },
+        "conflicts": {
+          "same": 5
+        },
+        "order_changes": 24,
+        "proposed": 110
+      }
+    },
+    "fresh": {
+      "either": {
+        "both": {
+          "partial": 1,
+          "same": 2
+        },
+        "conflicts": {},
+        "order_changes": 0,
+        "proposed": 4
+      },
+      "embedded": {
+        "both": {
+          "partial": 1,
+          "same": 2
+        },
+        "conflicts": {},
+        "order_changes": 0,
+        "proposed": 4
+      },
+      "separate": {
+        "both": {
+          "partial": 1,
+          "same": 2
+        },
+        "conflicts": {},
+        "order_changes": 0,
+        "proposed": 3
+      }
+    }
+  }
+}

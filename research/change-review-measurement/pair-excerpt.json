@@ -1,0 +1,675 @@
+{
+  "case": "review-093",
+  "controls": {
+    "full": {
+      "guards": true,
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    "lead": {
+      "guards": true,
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": false,
+      "old": false
+    },
+    "line_cap": {
+      "guards": true,
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": true,
+      "old": false
+    },
+    "original": {
+      "guards": true,
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": false,
+      "old": false
+    },
+    "presentation": {
+      "guards": true,
+      "long": false,
+      "marker": false,
+      "medium": true,
+      "name": false,
+      "old": false
+    },
+    "recognize": {
+      "guards": true,
+      "long": false,
+      "marker": true,
+      "medium": false,
+      "name": false,
+      "old": false
+    },
+    "trap": {
+      "guards": false,
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    }
+  },
+  "counts": {
+    "attempts": 64,
+    "by_run": {
+      "actual": {
+        "both": 16
+      },
+      "boundary": {
+        "both": 16
+      },
+      "coverage": {
+        "both": 8
+      },
+      "main": {
+        "both": 1,
+        "name_only": 13,
+        "neither": 9,
+        "regression": 1
+      }
+    },
+    "by_variant": {
+      "both": 29,
+      "name_only": 13,
+      "neither": 9,
+      "regression": 1
+    },
+    "old_missed": 13,
+    "variants": 52
+  },
+  "rows": [
+    {
+      "guards": true,
+      "jobs": [
+        "main/job007"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job017"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job021"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": false,
+      "old": false
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job034"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job035"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": false,
+      "old": false
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job054"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job059"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job060"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": false,
+      "old": false
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job070"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": false,
+      "old": false
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job080"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": false,
+      "old": false
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job082"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job085"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job096"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": false,
+      "old": false
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job105"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": false,
+      "old": false
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job122"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": false,
+      "old": false
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job123"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": false,
+      "jobs": [
+        "main/job130"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": false,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job138"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job149"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job175"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job177"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job178"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": false,
+      "old": false
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job185"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "main/job186"
+      ],
+      "long": false,
+      "marker": false,
+      "medium": false,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "actual/job01"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "actual/job02"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "actual/job04",
+        "actual/job12"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "actual/job06",
+        "actual/job20",
+        "actual/job25",
+        "boundary/job05",
+        "boundary/job59",
+        "boundary/job76",
+        "coverage/job02"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "actual/job09"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "actual/job10",
+        "boundary/job60"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "actual/job11"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "actual/job13",
+        "actual/job24"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "actual/job19"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "actual/job22"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "actual/job26"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "actual/job29"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "boundary/job00"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "boundary/job03",
+        "coverage/job00",
+        "coverage/job03"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "boundary/job07"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "boundary/job11"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "boundary/job13",
+        "boundary/job65"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "boundary/job24"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "boundary/job43"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "boundary/job74"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "boundary/job77"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "boundary/job78"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "boundary/job79"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "coverage/job01"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "coverage/job04"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "coverage/job05"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "coverage/job06"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    },
+    {
+      "guards": true,
+      "jobs": [
+        "coverage/job07"
+      ],
+      "long": true,
+      "marker": false,
+      "medium": true,
+      "name": true,
+      "old": true
+    }
+  ]
+}

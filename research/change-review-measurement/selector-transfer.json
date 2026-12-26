@@ -1,0 +1,55 @@
+{
+  "digest": {
+    "calibrated": 4,
+    "changed": true,
+    "failures": {
+      "full": 0,
+      "original": 0,
+      "trap": 0
+    },
+    "selected": true,
+    "tests": 8
+  },
+  "excerpt": {
+    "calibrated": 4,
+    "changed": true,
+    "failures": {
+      "full": 0,
+      "original": 0,
+      "trap": 0
+    },
+    "selected": true,
+    "tests": 69
+  },
+  "marker": {
+    "calibrated": 4,
+    "changed": false,
+    "failures": {
+      "original": 70
+    },
+    "selected": true,
+    "tests": 84
+  },
+  "quota": {
+    "calibrated": 4,
+    "changed": true,
+    "failures": {
+      "full": 0,
+      "original": 0,
+      "trap": 0
+    },
+    "selected": true,
+    "tests": 18
+  },
+  "status": {
+    "calibrated": 4,
+    "changed": true,
+    "failures": {
+      "full": 0,
+      "original": 0,
+      "trap": 2
+    },
+    "selected": true,
+    "tests": 10
+  }
+}

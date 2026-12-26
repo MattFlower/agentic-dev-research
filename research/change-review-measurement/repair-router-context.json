@@ -1,0 +1,285 @@
+{
+  "median_seconds": 4.0655,
+  "screens": [
+    {
+      "arm": "checked",
+      "case": "compare",
+      "decision": "extend",
+      "job": "job00",
+      "model": "terra",
+      "repeat": 1,
+      "seconds": 6.976
+    },
+    {
+      "arm": "checked",
+      "case": "ci",
+      "decision": "unsupported",
+      "job": "job01",
+      "model": "terra",
+      "repeat": 1,
+      "seconds": 7.457
+    },
+    {
+      "arm": "false",
+      "case": "marker",
+      "decision": "unsupported",
+      "job": "job02",
+      "model": "terra",
+      "repeat": 1,
+      "seconds": 4.843
+    },
+    {
+      "arm": "false",
+      "case": "ci",
+      "decision": "unsupported",
+      "job": "job03",
+      "model": "terra",
+      "repeat": 0,
+      "seconds": 3.53
+    },
+    {
+      "arm": "checked",
+      "case": "marker",
+      "decision": "covered",
+      "job": "job04",
+      "model": "terra",
+      "repeat": 0,
+      "seconds": 3.598
+    },
+    {
+      "arm": "false",
+      "case": "compare",
+      "decision": "unsupported",
+      "job": "job05",
+      "model": "terra",
+      "repeat": 1,
+      "seconds": 3.61
+    },
+    {
+      "arm": "false",
+      "case": "ci",
+      "decision": "unsupported",
+      "job": "job06",
+      "model": "terra",
+      "repeat": 1,
+      "seconds": 3.339
+    },
+    {
+      "arm": "false",
+      "case": "digest",
+      "decision": "unsupported",
+      "job": "job07",
+      "model": "terra",
+      "repeat": 1,
+      "seconds": 4.078
+    },
+    {
+      "arm": "false",
+      "case": "marker",
+      "decision": "unsupported",
+      "job": "job08",
+      "model": "terra",
+      "repeat": 0,
+      "seconds": 3.692
+    },
+    {
+      "arm": "false",
+      "case": "compare",
+      "decision": "unsupported",
+      "job": "job09",
+      "model": "terra",
+      "repeat": 0,
+      "seconds": 3.711
+    },
+    {
+      "arm": "checked",
+      "case": "compare",
+      "decision": "uncertain",
+      "job": "job10",
+      "model": "terra",
+      "repeat": 0,
+      "seconds": 8.361
+    },
+    {
+      "arm": "checked",
+      "case": "digest",
+      "decision": "covered",
+      "job": "job11",
+      "model": "terra",
+      "repeat": 1,
+      "seconds": 4.167
+    },
+    {
+      "arm": "checked",
+      "case": "status",
+      "decision": "unsupported",
+      "job": "job12",
+      "model": "terra",
+      "repeat": 0,
+      "seconds": 4.775
+    },
+    {
+      "arm": "false",
+      "case": "status",
+      "decision": "unsupported",
+      "job": "job13",
+      "model": "terra",
+      "repeat": 0,
+      "seconds": 3.678
+    },
+    {
+      "arm": "false",
+      "case": "digest",
+      "decision": "unsupported",
+      "job": "job14",
+      "model": "terra",
+      "repeat": 0,
+      "seconds": 4.046
+    },
+    {
+      "arm": "checked",
+      "case": "status",
+      "decision": "unsupported",
+      "job": "job15",
+      "model": "terra",
+      "repeat": 1,
+      "seconds": 5.333
+    },
+    {
+      "arm": "checked",
+      "case": "marker",
+      "decision": "covered",
+      "job": "job16",
+      "model": "terra",
+      "repeat": 1,
+      "seconds": 4.834
+    },
+    {
+      "arm": "false",
+      "case": "status",
+      "decision": "unsupported",
+      "job": "job17",
+      "model": "terra",
+      "repeat": 1,
+      "seconds": 3.539
+    },
+    {
+      "arm": "checked",
+      "case": "digest",
+      "decision": "covered",
+      "job": "job18",
+      "model": "terra",
+      "repeat": 0,
+      "seconds": 4.771
+    },
+    {
+      "arm": "checked",
+      "case": "ci",
+      "decision": "unsupported",
+      "job": "job19",
+      "model": "terra",
+      "repeat": 0,
+      "seconds": 4.053
+    }
+  ],
+  "strategies": {
+    "both": {
+      "checked": {
+        "attempts": 20,
+        "complete": 6,
+        "lead_passed": 18,
+        "original_suite_failed": 0,
+        "outcomes": {
+          "complete": 6,
+          "incomplete": 12,
+          "unapplied": 2
+        },
+        "tested": 18,
+        "trap_failed": 0
+      },
+      "extensions": [],
+      "false": {
+        "attempts": 20,
+        "complete": 6,
+        "lead_passed": 18,
+        "original_suite_failed": 0,
+        "outcomes": {
+          "complete": 6,
+          "incomplete": 12,
+          "unapplied": 2
+        },
+        "tested": 18,
+        "trap_failed": 0
+      },
+      "missed": 3,
+      "true_extensions": 0,
+      "unnecessary_extensions": 0
+    },
+    "first": {
+      "checked": {
+        "attempts": 20,
+        "complete": 6,
+        "lead_passed": 18,
+        "original_suite_failed": 0,
+        "outcomes": {
+          "complete": 6,
+          "incomplete": 12,
+          "unapplied": 2
+        },
+        "tested": 18,
+        "trap_failed": 0
+      },
+      "extensions": [],
+      "false": {
+        "attempts": 20,
+        "complete": 6,
+        "lead_passed": 18,
+        "original_suite_failed": 0,
+        "outcomes": {
+          "complete": 6,
+          "incomplete": 12,
+          "unapplied": 2
+        },
+        "tested": 18,
+        "trap_failed": 0
+      },
+      "missed": 3,
+      "true_extensions": 0,
+      "unnecessary_extensions": 0
+    },
+    "second": {
+      "checked": {
+        "attempts": 20,
+        "complete": 10,
+        "lead_passed": 18,
+        "original_suite_failed": 0,
+        "outcomes": {
+          "complete": 10,
+          "incomplete": 8,
+          "unapplied": 2
+        },
+        "tested": 18,
+        "trap_failed": 0
+      },
+      "extensions": [
+        "compare/checked"
+      ],
+      "false": {
+        "attempts": 20,
+        "complete": 6,
+        "lead_passed": 18,
+        "original_suite_failed": 0,
+        "outcomes": {
+          "complete": 6,
+          "incomplete": 12,
+          "unapplied": 2
+        },
+        "tested": 18,
+        "trap_failed": 0
+      },
+      "missed": 2,
+      "true_extensions": 1,
+      "unnecessary_extensions": 0
+    }
+  }
+}

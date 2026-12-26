@@ -100,6 +100,12 @@ new item.
 corroboration; Claude for the focused pass; Codex as the checker; Gemini 4 beside Claude; Fable as
 reviewer or checker; Sonnet or Haiku for the reading question; Codex on GPT-6.3 Astra.
 
+**Selected for a shadow trial.** Asking the main checker to compare every delivery route
+recovered two required defects but moved two others out of Fix. The
+[targeted second opinion](../change-review-measurement/second-opinion-models.md) uses Terra
+medium only for focused Follow-ups in added files. Both recoveries came from one PR.
+The trial will measure possible moves to Ask first without changing the review people see.
+
 **Open there:** how much fixing a review's findings grows a change; judgement calls with no written
 intent that still reach Fix; pairing and matching past follow-up decisions, not measured.
 

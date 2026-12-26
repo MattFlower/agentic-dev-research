@@ -1,0 +1,62 @@
+{
+  "reviews": [
+    {
+      "accepted": 4,
+      "both": 1,
+      "eligible": 2,
+      "kind": "real",
+      "once": 0,
+      "orders": [
+        {
+          "fenced": true,
+          "order": "forward",
+          "status": "accepted",
+          "verdicts": {
+            "additional": 1,
+            "covered": 3
+          }
+        },
+        {
+          "fenced": true,
+          "order": "reverse",
+          "status": "accepted",
+          "verdicts": {
+            "additional": 1,
+            "covered": 3
+          }
+        }
+      ],
+      "pending": 8,
+      "remapped": 4,
+      "status": "complete",
+      "visible": 4
+    }
+  ],
+  "supplement": true,
+  "totals": {
+    "accepted": 4,
+    "eligible": 2,
+    "flagged_both": 1,
+    "flagged_once": 0,
+    "flagged_requests": 1,
+    "measured_eligible": 2,
+    "measured_requests": 1,
+    "measured_visible": 4,
+    "pending": 8,
+    "remapped": 4,
+    "requests": 1,
+    "statuses": {
+      "complete": 1
+    },
+    "visible": 4
+  },
+  "verifier": {
+    "calls": 2,
+    "cli": [
+      "2.1.354 (Claude Code)"
+    ],
+    "estimated_usd": 0.3612,
+    "median_s": 19.463,
+    "total_s": 38.926
+  }
+}

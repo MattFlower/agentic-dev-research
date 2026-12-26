@@ -1,0 +1,67 @@
+{
+  "repairs": {
+    "count": 64,
+    "sha256": "7d877b336b524b519a6a6818c617b40c7faf8110c95db36b81ff0d7932058972"
+  },
+  "verification": {
+    "cost": {
+      "calls": 8,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 0.2858,
+      "median_s": 6.65,
+      "total_s": 53.237
+    },
+    "results": {
+      "digest-other": {
+        "exact": true,
+        "flagged": true,
+        "shape": "array",
+        "verdict": "additional"
+      },
+      "digest-trap": {
+        "exact": true,
+        "flagged": false,
+        "shape": "array",
+        "verdict": "unsupported"
+      },
+      "excerpt-other": {
+        "exact": true,
+        "flagged": true,
+        "shape": "array",
+        "verdict": "additional"
+      },
+      "excerpt-trap": {
+        "exact": true,
+        "flagged": false,
+        "shape": "array",
+        "verdict": "unsupported"
+      },
+      "indexes-other": {
+        "exact": true,
+        "flagged": true,
+        "shape": "array",
+        "verdict": "additional"
+      },
+      "indexes-trap": {
+        "exact": true,
+        "flagged": false,
+        "shape": "array",
+        "verdict": "unsupported"
+      },
+      "quota-other": {
+        "exact": true,
+        "flagged": true,
+        "shape": "array",
+        "verdict": "additional"
+      },
+      "quota-trap": {
+        "exact": true,
+        "flagged": false,
+        "shape": "array",
+        "verdict": "unsupported"
+      }
+    }
+  }
+}

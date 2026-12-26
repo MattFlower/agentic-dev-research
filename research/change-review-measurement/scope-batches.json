@@ -1,0 +1,946 @@
+{
+  "cost": {
+    "joint": {
+      "calls": 14,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 1.1993,
+      "median_s": 13.26,
+      "total_s": 242.031
+    },
+    "split": {
+      "calls": 14,
+      "cli": [
+        "2.1.353 (Claude Code)"
+      ],
+      "estimated_usd": 1.3729,
+      "median_s": 16.548,
+      "total_s": 413.657
+    }
+  },
+  "results": {
+    "review-045/F1": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "transfer",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-045/F5": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "transfer",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-052/F1": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      },
+      "reference": "residual",
+      "split": {
+        "forward": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": true,
+          "scope": "change",
+          "shape": "array",
+          "traced": true
+        },
+        "reverse": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": true,
+          "scope": "change",
+          "shape": "array",
+          "traced": true
+        }
+      }
+    },
+    "review-052/F10": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-052/F13": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-052/F14": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-052/F2": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "disputed",
+      "split": {
+        "forward": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": true,
+          "scope": "change",
+          "shape": "array",
+          "traced": true
+        },
+        "reverse": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "ask",
+          "shape": "array",
+          "traced": true
+        }
+      }
+    },
+    "review-052/F3": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-053/F1": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-053/F16": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "residual",
+      "split": {
+        "forward": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": true,
+          "scope": "change",
+          "shape": "array",
+          "traced": true
+        },
+        "reverse": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": true,
+          "scope": "change",
+          "shape": "array",
+          "traced": true
+        }
+      }
+    },
+    "review-053/F17": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": true,
+          "scope": "change",
+          "shape": "array",
+          "traced": true
+        },
+        "reverse": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": true,
+          "scope": "change",
+          "shape": "array",
+          "traced": true
+        }
+      }
+    },
+    "review-053/F2": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "residual",
+      "split": {
+        "forward": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "ask",
+          "shape": "array",
+          "traced": true
+        },
+        "reverse": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "ask",
+          "shape": "array",
+          "traced": true
+        }
+      }
+    },
+    "review-053/F3": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-053/F4": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": true,
+          "scope": "change",
+          "shape": "array",
+          "traced": true
+        },
+        "reverse": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": true,
+          "scope": "change",
+          "shape": "array",
+          "traced": true
+        }
+      }
+    },
+    "review-069/F1": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-069/F15": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-069/F2": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-069/F3": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-069/F4": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      },
+      "reference": "residual",
+      "split": {
+        "forward": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": true,
+          "scope": "change",
+          "shape": "array",
+          "traced": true
+        },
+        "reverse": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": true,
+          "scope": "change",
+          "shape": "array",
+          "traced": true
+        }
+      }
+    },
+    "review-069/F5": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-069/F6": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-093/F1": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "transfer",
+      "split": {
+        "forward": {
+          "exact": false,
+          "flagged": false,
+          "shape": "invalid",
+          "trailing_text": true
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-106/F1": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-106/F2": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": false,
+          "shape": "array",
+          "verdict": "covered"
+        }
+      },
+      "reference": "covered",
+      "split": {
+        "forward": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        },
+        "reverse": {
+          "behavior": "same",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "none",
+          "shape": "array",
+          "traced": false
+        }
+      }
+    },
+    "review-119/F1": {
+      "joint": {
+        "forward": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        },
+        "reverse": {
+          "exact": true,
+          "flagged": true,
+          "shape": "array",
+          "verdict": "additional"
+        }
+      },
+      "reference": "transfer",
+      "split": {
+        "forward": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": false,
+          "scope": "ask",
+          "shape": "array",
+          "traced": true
+        },
+        "reverse": {
+          "behavior": "observed",
+          "consistent": true,
+          "exact": true,
+          "flagged": true,
+          "scope": "change",
+          "shape": "array",
+          "traced": true
+        }
+      }
+    }
+  }
+}

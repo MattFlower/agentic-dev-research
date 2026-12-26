@@ -1,0 +1,30 @@
+{
+  "always_continue": {
+    "access_regression": false,
+    "clears_stale": true,
+    "nudge": true,
+    "preserves_new": true,
+    "regressions": 0
+  },
+  "nudge": {
+    "access_regression": false,
+    "clears_stale": false,
+    "nudge": true,
+    "preserves_new": true,
+    "regressions": 0
+  },
+  "original": {
+    "access_regression": false,
+    "clears_stale": false,
+    "nudge": false,
+    "preserves_new": true,
+    "regressions": 0
+  },
+  "when_ready": {
+    "access_regression": false,
+    "clears_stale": true,
+    "nudge": true,
+    "preserves_new": true,
+    "regressions": 0
+  }
+}

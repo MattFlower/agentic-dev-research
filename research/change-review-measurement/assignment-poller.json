@@ -1,0 +1,153 @@
+{
+  "controls": {
+    "assigned": 1,
+    "full": 0,
+    "isolated": 2,
+    "neighbors": 3,
+    "original": 5
+  },
+  "results": {
+    "forward-lead1": {
+      "assigned": true,
+      "complete": false,
+      "existing_failures": 0,
+      "extra": false,
+      "guards": true,
+      "missed": [
+        "interrupted",
+        "stale"
+      ],
+      "status": "tested",
+      "variant": 1
+    },
+    "forward-lead2": {
+      "assigned": true,
+      "complete": false,
+      "existing_failures": 0,
+      "extra": false,
+      "guards": true,
+      "missed": [
+        "interrupted",
+        "stale"
+      ],
+      "status": "tested",
+      "variant": 11
+    },
+    "forward-reason1": {
+      "assigned": true,
+      "complete": true,
+      "existing_failures": 0,
+      "extra": true,
+      "guards": true,
+      "missed": [],
+      "status": "tested",
+      "variant": 2
+    },
+    "forward-reason2": {
+      "assigned": true,
+      "complete": true,
+      "existing_failures": 0,
+      "extra": true,
+      "guards": true,
+      "missed": [],
+      "status": "tested",
+      "variant": 3
+    },
+    "forward-test1": {
+      "assigned": true,
+      "complete": true,
+      "existing_failures": 0,
+      "extra": true,
+      "guards": true,
+      "missed": [],
+      "status": "tested",
+      "variant": 9
+    },
+    "forward-test2": {
+      "assigned": true,
+      "complete": true,
+      "existing_failures": 0,
+      "extra": true,
+      "guards": true,
+      "missed": [],
+      "status": "tested",
+      "variant": 7
+    },
+    "reverse-lead1": {
+      "assigned": true,
+      "complete": false,
+      "existing_failures": 0,
+      "extra": false,
+      "guards": true,
+      "missed": [
+        "interrupted",
+        "stale"
+      ],
+      "status": "tested",
+      "variant": 6
+    },
+    "reverse-lead2": {
+      "assigned": true,
+      "complete": false,
+      "existing_failures": 0,
+      "extra": false,
+      "guards": true,
+      "missed": [
+        "interrupted",
+        "stale"
+      ],
+      "status": "tested",
+      "variant": 4
+    },
+    "reverse-reason1": {
+      "assigned": true,
+      "complete": true,
+      "existing_failures": 0,
+      "extra": true,
+      "guards": true,
+      "missed": [],
+      "status": "tested",
+      "variant": 10
+    },
+    "reverse-reason2": {
+      "assigned": true,
+      "complete": true,
+      "existing_failures": 0,
+      "extra": true,
+      "guards": true,
+      "missed": [],
+      "status": "tested",
+      "variant": 8
+    },
+    "reverse-test1": {
+      "assigned": true,
+      "complete": true,
+      "existing_failures": 0,
+      "extra": true,
+      "guards": true,
+      "missed": [],
+      "status": "tested",
+      "variant": 12
+    },
+    "reverse-test2": {
+      "assigned": true,
+      "complete": true,
+      "existing_failures": 0,
+      "extra": true,
+      "guards": true,
+      "missed": [],
+      "status": "tested",
+      "variant": 5
+    }
+  },
+  "tests": 66,
+  "usage": {
+    "calls": 12,
+    "cli": [
+      "2.1.354 (Claude Code)"
+    ],
+    "estimated_usd": 1.9961,
+    "median_s": 32.768,
+    "total_s": 379.786
+  }
+}

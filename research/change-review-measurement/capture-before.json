@@ -1,0 +1,25 @@
+{
+  "augmented": false,
+  "originally_missing_files": 1,
+  "saved_replies": 14,
+  "totals": {
+    "accepted": 30,
+    "eligible": 10,
+    "flagged_both": 0,
+    "flagged_once": 0,
+    "flagged_requests": 0,
+    "measured_eligible": 8,
+    "measured_requests": 14,
+    "measured_visible": 14,
+    "pending": 53,
+    "remapped": 9,
+    "requests": 15,
+    "statuses": {
+      "complete": 7,
+      "empty": 7,
+      "missing_source": 1
+    },
+    "visible": 18
+  },
+  "unchanged_inputs": 62
+}
