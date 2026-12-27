@@ -20,6 +20,22 @@ in tempest3; `AI_DOCS/change-review.md` there describes it.
 Start with the [research guide and next experiments](research-guide.md)
 for the decisions, strongest results and limits of each study.
 
+## Results on 2026-12-26
+
+**A new review pass found nothing that an ordinary review had missed.**
+The [coverage pass](coverage-results.md) lists what a request governs and
+tests each part. It did well on the 13 defects it was written for. On 37
+defects from ten new requests it added none, while the ordinary review
+raised 32 and showed 29. Sorting by agreement between reviewers did not
+help either.
+
+**Two identical runs shared 55% of the bugs they showed.** The
+[repeatability study](repeat-results.md) also had two judges read the
+code for all 154 bugs those runs raised. They confirmed 82 as real and in
+scope. One run showed 50 of them and the other 38, and most of the rest
+were raised and then hidden. The judges could not agree on half of the
+hidden bugs, so showing all of them is not supported yet.
+
 ## Results on 2026-12-25
 
 **An existing test can help the editor repair a regression, but a

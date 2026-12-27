@@ -123,3 +123,10 @@ report had been read.
   passed all 13 checks with identical values.
 - **Readers.** Opus 5.5 and Sonnet 5.5, both at high effort, with the
   prompt in `tools/unaided_trial.py`.
+
+## Correction, 2026-12-26
+
+The amendment "No agent logs" is wrong. Change Review does save its
+reviewers' sessions. We searched all 197 from the 26 reviews after the
+results were published. No review opened a later version or a recorded
+answer, so none is excluded.

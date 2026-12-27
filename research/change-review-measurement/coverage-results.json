@@ -1,0 +1,1288 @@
+{
+ "stage1": {
+  "codex-cover": {
+   "046b": {
+    "defects": {
+     "deadline": {
+      "agree": false,
+      "findings": [],
+      "list": [
+       "E6"
+      ]
+     }
+    },
+    "findings": 19,
+    "kind": "real",
+    "listed": 18,
+    "outside": 1,
+    "seconds": 184.1,
+    "status": "ok",
+    "usd": null
+   },
+   "046c": {
+    "defects": {},
+    "findings": 18,
+    "kind": "fixed",
+    "listed": 18,
+    "outside": 3,
+    "seconds": 194.8,
+    "status": "ok",
+    "usd": null
+   },
+   "057b": {
+    "defects": {
+     "catalog": {
+      "agree": true,
+      "findings": [
+       "F5"
+      ],
+      "list": [
+       "E3"
+      ]
+     }
+    },
+    "findings": 25,
+    "kind": "real",
+    "listed": 22,
+    "outside": 1,
+    "seconds": 241.8,
+    "status": "ok",
+    "usd": null
+   },
+   "057c": {
+    "defects": {},
+    "findings": 22,
+    "kind": "fixed",
+    "listed": 21,
+    "outside": 2,
+    "seconds": 213.5,
+    "status": "ok",
+    "usd": null
+   },
+   "058b": {
+    "defects": {
+     "effort": {
+      "agree": true,
+      "findings": [
+       "F12"
+      ],
+      "list": [
+       "E7"
+      ]
+     },
+     "history": {
+      "agree": true,
+      "findings": [
+       "F5"
+      ],
+      "list": [
+       "E3"
+      ]
+     },
+     "preview": {
+      "agree": true,
+      "findings": [],
+      "list": []
+     },
+     "retry": {
+      "agree": true,
+      "findings": [
+       "F1"
+      ],
+      "list": [
+       "E1"
+      ]
+     }
+    },
+    "findings": 23,
+    "kind": "real",
+    "listed": 16,
+    "outside": 5,
+    "seconds": 175.8,
+    "status": "ok",
+    "usd": null
+   },
+   "058c": {
+    "defects": {},
+    "findings": 24,
+    "kind": "fixed",
+    "listed": 22,
+    "outside": 7,
+    "seconds": 249.0,
+    "status": "ok",
+    "usd": null
+   },
+   "076b": {
+    "defects": {
+     "chat": {
+      "agree": true,
+      "findings": [
+       "F3"
+      ],
+      "list": [
+       "E2"
+      ]
+     },
+     "queue": {
+      "agree": true,
+      "findings": [
+       "F2"
+      ],
+      "list": [
+       "E2"
+      ]
+     },
+     "smoke": {
+      "agree": true,
+      "findings": [
+       "F1"
+      ],
+      "list": [
+       "E1"
+      ]
+     }
+    },
+    "findings": 13,
+    "kind": "real",
+    "listed": 16,
+    "outside": 1,
+    "seconds": 190.5,
+    "status": "ok",
+    "usd": null
+   },
+   "077b": {
+    "defects": {
+     "chat": {
+      "agree": true,
+      "findings": [
+       "F1"
+      ],
+      "list": [
+       "E1"
+      ]
+     },
+     "queue": {
+      "agree": true,
+      "findings": [
+       "F2"
+      ],
+      "list": [
+       "E1"
+      ]
+     }
+    },
+    "findings": 12,
+    "kind": "real",
+    "listed": 16,
+    "outside": 1,
+    "seconds": 184.2,
+    "status": "ok",
+    "usd": null
+   },
+   "078c": {
+    "defects": {},
+    "findings": 14,
+    "kind": "fixed",
+    "listed": 16,
+    "outside": 1,
+    "seconds": 188.7,
+    "status": "ok",
+    "usd": null
+   },
+   "079n": {
+    "defects": {},
+    "findings": 2,
+    "kind": "clean",
+    "listed": 5,
+    "outside": 2,
+    "seconds": 47.6,
+    "status": "ok",
+    "usd": null
+   },
+   "080b": {
+    "defects": {
+     "executable": {
+      "agree": true,
+      "findings": [
+       "F3"
+      ],
+      "list": [
+       "E3"
+      ]
+     }
+    },
+    "findings": 5,
+    "kind": "real",
+    "listed": 8,
+    "outside": 1,
+    "seconds": 62.1,
+    "status": "ok",
+    "usd": null
+   },
+   "082c": {
+    "defects": {},
+    "findings": 5,
+    "kind": "fixed",
+    "listed": 9,
+    "outside": 1,
+    "seconds": 78.6,
+    "status": "ok",
+    "usd": null
+   },
+   "087b": {
+    "defects": {
+     "land": {
+      "agree": true,
+      "findings": [
+       "F1"
+      ],
+      "list": [
+       "E1"
+      ]
+     }
+    },
+    "findings": 8,
+    "kind": "real",
+    "listed": 11,
+    "outside": 1,
+    "seconds": 83.4,
+    "status": "ok",
+    "usd": null
+   },
+   "088b": {
+    "defects": {
+     "submodule": {
+      "agree": true,
+      "findings": [
+       "F1"
+      ],
+      "list": [
+       "E1"
+      ]
+     }
+    },
+    "findings": 11,
+    "kind": "real",
+    "listed": 16,
+    "outside": 1,
+    "seconds": 119.9,
+    "status": "ok",
+    "usd": null
+   },
+   "113n": {
+    "defects": {},
+    "findings": 2,
+    "kind": "clean",
+    "listed": 6,
+    "outside": 1,
+    "seconds": 39.0,
+    "status": "ok",
+    "usd": null
+   },
+   "115n": {
+    "defects": {},
+    "findings": 4,
+    "kind": "clean",
+    "listed": 6,
+    "outside": 1,
+    "seconds": 88.9,
+    "status": "ok",
+    "usd": null
+   },
+   "127b": {
+    "defects": {
+     "delivery": {
+      "agree": true,
+      "findings": [
+       "F6"
+      ],
+      "list": [
+       "E6"
+      ]
+     }
+    },
+    "findings": 10,
+    "kind": "real",
+    "listed": 13,
+    "outside": 1,
+    "seconds": 105.7,
+    "status": "ok",
+    "usd": null
+   }
+  },
+  "opus-cover": {
+   "046b": {
+    "defects": {
+     "deadline": {
+      "agree": true,
+      "findings": [],
+      "list": [
+       "E4"
+      ]
+     }
+    },
+    "findings": 6,
+    "kind": "real",
+    "listed": 23,
+    "outside": 0,
+    "seconds": 367.6,
+    "status": "ok",
+    "usd": 2.3350666
+   },
+   "046c": {
+    "defects": {},
+    "findings": 7,
+    "kind": "fixed",
+    "listed": 19,
+    "outside": 0,
+    "seconds": 425.1,
+    "status": "ok",
+    "usd": 2.5999735999999993
+   },
+   "057b": {
+    "defects": {
+     "catalog": {
+      "agree": true,
+      "findings": [],
+      "list": [
+       "E11"
+      ]
+     }
+    },
+    "findings": 6,
+    "kind": "real",
+    "listed": 22,
+    "outside": 0,
+    "seconds": 290.5,
+    "status": "ok",
+    "usd": 1.913442
+   },
+   "057c": {
+    "defects": {},
+    "findings": 8,
+    "kind": "fixed",
+    "listed": 18,
+    "outside": 0,
+    "seconds": 290.0,
+    "status": "ok",
+    "usd": 2.0258299999999996
+   },
+   "058b": {
+    "defects": {
+     "effort": {
+      "agree": true,
+      "findings": [
+       "F3"
+      ],
+      "list": [
+       "E4"
+      ]
+     },
+     "history": {
+      "agree": true,
+      "findings": [
+       "F2"
+      ],
+      "list": [
+       "E3"
+      ]
+     },
+     "preview": {
+      "agree": true,
+      "findings": [],
+      "list": []
+     },
+     "retry": {
+      "agree": true,
+      "findings": [
+       "F1"
+      ],
+      "list": [
+       "E1"
+      ]
+     }
+    },
+    "findings": 9,
+    "kind": "real",
+    "listed": 21,
+    "outside": 0,
+    "seconds": 241.6,
+    "status": "ok",
+    "usd": 1.5805196000000001
+   },
+   "058c": {
+    "defects": {},
+    "findings": 8,
+    "kind": "fixed",
+    "listed": 20,
+    "outside": 0,
+    "seconds": 327.5,
+    "status": "ok",
+    "usd": 2.1944186
+   },
+   "076b": {
+    "defects": {
+     "chat": {
+      "agree": true,
+      "findings": [],
+      "list": []
+     },
+     "queue": {
+      "agree": true,
+      "findings": [],
+      "list": []
+     },
+     "smoke": {
+      "agree": true,
+      "findings": [],
+      "list": []
+     }
+    },
+    "findings": 4,
+    "kind": "real",
+    "listed": 19,
+    "outside": 0,
+    "seconds": 223.2,
+    "status": "ok",
+    "usd": 1.7806954000000004
+   },
+   "077b": {
+    "defects": {
+     "chat": {
+      "agree": true,
+      "findings": [],
+      "list": []
+     },
+     "queue": {
+      "agree": true,
+      "findings": [],
+      "list": []
+     }
+    },
+    "findings": 4,
+    "kind": "real",
+    "listed": 21,
+    "outside": 0,
+    "seconds": 237.3,
+    "status": "ok",
+    "usd": 1.8920828
+   },
+   "078c": {
+    "defects": {},
+    "findings": 4,
+    "kind": "fixed",
+    "listed": 22,
+    "outside": 0,
+    "seconds": 280.9,
+    "status": "ok",
+    "usd": 2.3014026000000003
+   },
+   "079n": {
+    "defects": {},
+    "findings": 0,
+    "kind": "clean",
+    "listed": 8,
+    "outside": 0,
+    "seconds": 34.6,
+    "status": "ok",
+    "usd": 0.3899706
+   },
+   "080b": {
+    "defects": {
+     "executable": {
+      "agree": false,
+      "findings": [],
+      "list": []
+     }
+    },
+    "findings": 1,
+    "kind": "real",
+    "listed": 10,
+    "outside": 0,
+    "seconds": 71.6,
+    "status": "ok",
+    "usd": 0.506707
+   },
+   "082c": {
+    "defects": {},
+    "findings": 5,
+    "kind": "fixed",
+    "listed": 13,
+    "outside": 0,
+    "seconds": 139.9,
+    "status": "ok",
+    "usd": 0.7409418000000001
+   },
+   "087b": {
+    "defects": {
+     "land": {
+      "agree": true,
+      "findings": [
+       "F1"
+      ],
+      "list": [
+       "E1"
+      ]
+     }
+    },
+    "findings": 4,
+    "kind": "real",
+    "listed": 12,
+    "outside": 0,
+    "seconds": 257.7,
+    "status": "ok",
+    "usd": 1.167182
+   },
+   "088b": {
+    "defects": {
+     "submodule": {
+      "agree": true,
+      "findings": [
+       "F3"
+      ],
+      "list": [
+       "E1"
+      ]
+     }
+    },
+    "findings": 3,
+    "kind": "real",
+    "listed": 17,
+    "outside": 0,
+    "seconds": 314.1,
+    "status": "ok",
+    "usd": 1.3092945999999999
+   },
+   "113n": {
+    "defects": {},
+    "findings": 0,
+    "kind": "clean",
+    "listed": 8,
+    "outside": 0,
+    "seconds": 40.9,
+    "status": "ok",
+    "usd": 0.476603
+   },
+   "115n": {
+    "defects": {},
+    "findings": 1,
+    "kind": "clean",
+    "listed": 10,
+    "outside": 0,
+    "seconds": 169.5,
+    "status": "ok",
+    "usd": 0.8685780000000002
+   },
+   "127b": {
+    "defects": {
+     "delivery": {
+      "agree": true,
+      "findings": [
+       "F1"
+      ],
+      "list": [
+       "E2"
+      ]
+     }
+    },
+    "findings": 4,
+    "kind": "real",
+    "listed": 14,
+    "outside": 0,
+    "seconds": 259.1,
+    "status": "ok",
+    "usd": 1.4918026
+   }
+  }
+ },
+ "stage2": {
+  "arms": {
+   "codex-cover": {
+    "clean_findings": 27,
+    "median_seconds": 150.0,
+    "new": 0,
+    "new_by_request": {},
+    "new_requests": 0,
+    "raised": 26,
+    "real_findings": 466,
+    "usd": null,
+    "withheld_before": 3
+   },
+   "codex-general": {
+    "clean_findings": 24,
+    "median_seconds": 127.0,
+    "new": 0,
+    "new_by_request": {},
+    "new_requests": 0,
+    "raised": 25,
+    "real_findings": 412,
+    "usd": null,
+    "withheld_before": 2
+   },
+   "opus-cover": {
+    "clean_findings": 12,
+    "median_seconds": 210.3,
+    "new": 0,
+    "new_by_request": {},
+    "new_requests": 0,
+    "raised": 17,
+    "real_findings": 162,
+    "usd": 45.39,
+    "withheld_before": 1
+   },
+   "opus-general": {
+    "clean_findings": 10,
+    "median_seconds": 187.5,
+    "new": 1,
+    "new_by_request": {
+     "pr #446": 1
+    },
+    "new_requests": 1,
+    "raised": 14,
+    "real_findings": 132,
+    "usd": 42.85,
+    "withheld_before": 0
+   }
+  },
+  "defects": {
+   "044-0": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": true,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #378",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "044"
+   },
+   "045-0": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": true,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #379",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "045"
+   },
+   "050-0": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": false,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #384",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "050"
+   },
+   "050-1": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": true,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #384",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "050"
+   },
+   "051-0": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": true,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #384",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "051"
+   },
+   "052-0": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": false,
+    "opus-general": true,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #385",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "052"
+   },
+   "052-1": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": false,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #385",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "052"
+   },
+   "052-2": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": true,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #385",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "052"
+   },
+   "052-3": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #385",
+    "review_raised": true,
+    "review_shown": false,
+    "snapshot": "052"
+   },
+   "053-0": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": false,
+    "opus-general": true,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #385",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "053"
+   },
+   "053-1": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": true,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #385",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "053"
+   },
+   "054-0": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": false,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": true,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #385",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "054"
+   },
+   "054-1": {
+    "codex-cover": false,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": false,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #385",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "054"
+   },
+   "069-0": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": true,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #394",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "069"
+   },
+   "069-1": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #394",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "069"
+   },
+   "070-0": {
+    "codex-cover": false,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": false,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #394",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "070"
+   },
+   "070-1": {
+    "codex-cover": false,
+    "codex-cover-agree": true,
+    "codex-cover-listed": false,
+    "codex-general": false,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": false,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #394",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "070"
+   },
+   "071-0": {
+    "codex-cover": false,
+    "codex-cover-agree": false,
+    "codex-cover-listed": false,
+    "codex-general": false,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": false,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #394",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "071"
+   },
+   "072-0": {
+    "codex-cover": false,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": false,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": false,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #394",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "072"
+   },
+   "073-0": {
+    "codex-cover": false,
+    "codex-cover-agree": true,
+    "codex-cover-listed": false,
+    "codex-general": false,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": false,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": false,
+    "request": "pr #394",
+    "review_raised": false,
+    "review_shown": false,
+    "snapshot": "073"
+   },
+   "093-0": {
+    "codex-cover": false,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": false,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #408",
+    "review_raised": false,
+    "review_shown": false,
+    "snapshot": "093"
+   },
+   "096-0": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": false,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #415",
+    "review_raised": true,
+    "review_shown": false,
+    "snapshot": "096"
+   },
+   "098-0": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #419",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "098"
+   },
+   "098-1": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #419",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "098"
+   },
+   "098-2": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #419",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "098"
+   },
+   "099-0": {
+    "codex-cover": false,
+    "codex-cover-agree": true,
+    "codex-cover-listed": false,
+    "codex-general": false,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": false,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #419",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "099"
+   },
+   "100-0": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #419",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "100"
+   },
+   "101-0": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #421",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "101"
+   },
+   "103-0": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": false,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": false,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #421",
+    "review_raised": true,
+    "review_shown": false,
+    "snapshot": "103"
+   },
+   "103-1": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": false,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #421",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "103"
+   },
+   "104-0": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #421",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "104"
+   },
+   "104-1": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": true,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #421",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "104"
+   },
+   "105-0": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": false,
+    "opus-general": true,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #421",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "105"
+   },
+   "105-1": {
+    "codex-cover": true,
+    "codex-cover-agree": true,
+    "codex-cover-listed": true,
+    "codex-general": true,
+    "codex-general-agree": true,
+    "opus-cover": true,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": true,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #421",
+    "review_raised": true,
+    "review_shown": true,
+    "snapshot": "105"
+   },
+   "106-0": {
+    "codex-cover": false,
+    "codex-cover-agree": true,
+    "codex-cover-listed": false,
+    "codex-general": false,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #421",
+    "review_raised": false,
+    "review_shown": false,
+    "snapshot": "106"
+   },
+   "106-1": {
+    "codex-cover": false,
+    "codex-cover-agree": true,
+    "codex-cover-listed": false,
+    "codex-general": false,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": true,
+    "opus-general": false,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #421",
+    "review_raised": false,
+    "review_shown": false,
+    "snapshot": "106"
+   },
+   "119-0": {
+    "codex-cover": false,
+    "codex-cover-agree": true,
+    "codex-cover-listed": false,
+    "codex-general": false,
+    "codex-general-agree": true,
+    "opus-cover": false,
+    "opus-cover-agree": true,
+    "opus-cover-listed": false,
+    "opus-general": true,
+    "opus-general-agree": true,
+    "readers_agree": true,
+    "request": "pr #446",
+    "review_raised": false,
+    "review_shown": false,
+    "snapshot": "119"
+   }
+  },
+  "review": {
+   "clean_changes": 11,
+   "clean_findings": 40,
+   "clean_shown": 19,
+   "raised": 32,
+   "requests": 10,
+   "required": 37,
+   "shown": 29
+  }
+ }
+}
