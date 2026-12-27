@@ -1,0 +1,445 @@
+{
+ "judged": {
+  "agree_cause": 118,
+  "agree_real": 97,
+  "agreed_in_scope": {
+   "all": 82,
+   "raised by both": 56,
+   "run 1 never raised": 9,
+   "run 1 not shown": 23,
+   "run 1 shown": 50,
+   "run 2 never raised": 17,
+   "run 2 not shown": 27,
+   "run 2 shown": 38,
+   "shown by both": 31,
+   "shown by either": 57
+  },
+  "bugs": 154,
+  "by_change": {
+   "046b": {
+    "hidden": {
+     "in scope": 3,
+     "not a bug": 2,
+     "unsettled": 3
+    },
+    "shown": {
+     "in scope": 8,
+     "unsettled": 6
+    }
+   },
+   "057b": {
+    "hidden": {
+     "in scope": 1,
+     "unsettled": 5
+    },
+    "shown": {
+     "in scope": 17,
+     "unsettled": 6
+    }
+   },
+   "058b": {
+    "hidden": {
+     "in scope": 5,
+     "not a bug": 2,
+     "unsettled": 2
+    },
+    "shown": {
+     "in scope": 15,
+     "unsettled": 3
+    }
+   },
+   "076b": {
+    "hidden": {
+     "in scope": 3,
+     "unsettled": 3
+    },
+    "shown": {
+     "in scope": 4,
+     "unsettled": 3
+    }
+   },
+   "077b": {
+    "hidden": {
+     "in scope": 4,
+     "unsettled": 4
+    },
+    "shown": {
+     "in scope": 6,
+     "unsettled": 6
+    }
+   },
+   "080b": {
+    "hidden": {
+     "in scope": 1,
+     "unsettled": 1
+    },
+    "shown": {
+     "unsettled": 1
+    }
+   },
+   "087b": {
+    "hidden": {
+     "in scope": 3,
+     "not a bug": 3,
+     "unsettled": 9
+    },
+    "shown": {
+     "in scope": 1
+    }
+   },
+   "088b": {
+    "hidden": {
+     "in scope": 2,
+     "not a bug": 1,
+     "unsettled": 7
+    },
+    "shown": {
+     "in scope": 3
+    }
+   },
+   "127b": {
+    "hidden": {
+     "in scope": 3,
+     "not a bug": 1,
+     "unsettled": 2
+    },
+    "shown": {
+     "in scope": 3,
+     "not a bug": 1,
+     "unsettled": 1
+    }
+   }
+  },
+  "each_judge": {
+   "codex": {
+    "hidden": {
+     "no/before": 3,
+     "no/change": 7,
+     "no/unsure": 1,
+     "yes/asked": 16,
+     "yes/before": 1,
+     "yes/change": 42
+    },
+    "shown": {
+     "no/unsure": 1,
+     "yes/asked": 8,
+     "yes/before": 1,
+     "yes/change": 74
+    }
+   },
+   "opus": {
+    "hidden": {
+     "no/before": 14,
+     "no/change": 22,
+     "unsure/asked": 1,
+     "unsure/before": 2,
+     "yes/asked": 3,
+     "yes/before": 4,
+     "yes/change": 24
+    },
+    "shown": {
+     "no/before": 6,
+     "no/change": 19,
+     "unsure/before": 1,
+     "yes/asked": 5,
+     "yes/before": 1,
+     "yes/change": 52
+    }
+   }
+  },
+  "verdicts": {
+   "hidden": {
+    "in scope": 25,
+    "not a bug": 9,
+    "unsettled": 36
+   },
+   "hidden as follow_up": {
+    "in scope": 1,
+    "unsettled": 6
+   },
+   "hidden as follow_up/minor": {
+    "unsettled": 2
+   },
+   "hidden as follow_up/pre_existing": {
+    "unsettled": 2
+   },
+   "hidden as minor": {
+    "in scope": 23,
+    "not a bug": 7,
+    "unsettled": 20
+   },
+   "hidden as minor/nit": {
+    "unsettled": 1
+   },
+   "hidden as pre_existing": {
+    "in scope": 1,
+    "not a bug": 2,
+    "unsettled": 5
+   },
+   "shown once": {
+    "in scope": 26,
+    "unsettled": 12
+   },
+   "shown twice": {
+    "in scope": 31,
+    "not a bug": 1,
+    "unsettled": 14
+   }
+  }
+ },
+ "repeatability": {
+  "matching": {
+   "both": {
+    "judged": {
+     "at_least": 234,
+     "other_run_never_raised_it": 42,
+     "other_run_raised_it": 33,
+     "raised": [
+      294,
+      289
+     ],
+     "raised_by_both": 244,
+     "raised_by_either": 339,
+     "repeat": 0.667,
+     "shown": [
+      183,
+      192
+     ],
+     "shown_by_both": 150,
+     "shown_by_either": 225
+    },
+    "judged, introduced": {
+     "at_least": 117,
+     "other_run_never_raised_it": 18,
+     "other_run_raised_it": 14,
+     "raised": [
+      106,
+      110
+     ],
+     "raised_by_both": 99,
+     "raised_by_either": 117,
+     "repeat": 0.719,
+     "shown": [
+      97,
+      99
+     ],
+     "shown_by_both": 82,
+     "shown_by_either": 114
+    },
+    "shipped": {
+     "at_least": 91,
+     "other_run_never_raised_it": 24,
+     "other_run_raised_it": 14,
+     "raised": [
+      125,
+      120
+     ],
+     "raised_by_both": 91,
+     "raised_by_either": 154,
+     "repeat": 0.548,
+     "shown": [
+      71,
+      59
+     ],
+     "shown_by_both": 46,
+     "shown_by_either": 84
+    }
+   },
+   "claude-opus-5-5": {
+    "judged": {
+     "at_least": 231,
+     "other_run_never_raised_it": 39,
+     "other_run_raised_it": 33,
+     "raised": [
+      293,
+      289
+     ],
+     "raised_by_both": 245,
+     "raised_by_either": 337,
+     "repeat": 0.677,
+     "shown": [
+      182,
+      192
+     ],
+     "shown_by_both": 151,
+     "shown_by_either": 223
+    },
+    "judged, introduced": {
+     "at_least": 116,
+     "other_run_never_raised_it": 16,
+     "other_run_raised_it": 14,
+     "raised": [
+      106,
+      110
+     ],
+     "raised_by_both": 100,
+     "raised_by_either": 116,
+     "repeat": 0.735,
+     "shown": [
+      97,
+      99
+     ],
+     "shown_by_both": 83,
+     "shown_by_either": 113
+    },
+    "shipped": {
+     "at_least": 91,
+     "other_run_never_raised_it": 24,
+     "other_run_raised_it": 14,
+     "raised": [
+      125,
+      120
+     ],
+     "raised_by_both": 91,
+     "raised_by_either": 154,
+     "repeat": 0.548,
+     "shown": [
+      71,
+      59
+     ],
+     "shown_by_both": 46,
+     "shown_by_either": 84
+    }
+   },
+   "claude-sonnet-5-5": {
+    "judged": {
+     "at_least": 229,
+     "other_run_never_raised_it": 38,
+     "other_run_raised_it": 32,
+     "raised": [
+      291,
+      287
+     ],
+     "raised_by_both": 244,
+     "raised_by_either": 334,
+     "repeat": 0.683,
+     "shown": [
+      181,
+      191
+     ],
+     "shown_by_both": 151,
+     "shown_by_either": 221
+    },
+    "judged, introduced": {
+     "at_least": 115,
+     "other_run_never_raised_it": 16,
+     "other_run_raised_it": 13,
+     "raised": [
+      105,
+      109
+     ],
+     "raised_by_both": 99,
+     "raised_by_either": 115,
+     "repeat": 0.741,
+     "shown": [
+      96,
+      99
+     ],
+     "shown_by_both": 83,
+     "shown_by_either": 112
+    },
+    "shipped": {
+     "at_least": 89,
+     "other_run_never_raised_it": 22,
+     "other_run_raised_it": 14,
+     "raised": [
+      125,
+      120
+     ],
+     "raised_by_both": 92,
+     "raised_by_either": 153,
+     "repeat": 0.566,
+     "shown": [
+      71,
+      59
+     ],
+     "shown_by_both": 47,
+     "shown_by_either": 83
+    }
+   },
+   "either": {
+    "judged": {
+     "at_least": 226,
+     "other_run_never_raised_it": 36,
+     "other_run_raised_it": 32,
+     "raised": [
+      290,
+      286
+     ],
+     "raised_by_both": 244,
+     "raised_by_either": 332,
+     "repeat": 0.689,
+     "shown": [
+      180,
+      190
+     ],
+     "shown_by_both": 151,
+     "shown_by_either": 219
+    },
+    "judged, introduced": {
+     "at_least": 113,
+     "other_run_never_raised_it": 15,
+     "other_run_raised_it": 13,
+     "raised": [
+      105,
+      108
+     ],
+     "raised_by_both": 99,
+     "raised_by_either": 114,
+     "repeat": 0.748,
+     "shown": [
+      96,
+      98
+     ],
+     "shown_by_both": 83,
+     "shown_by_either": 111
+    },
+    "shipped": {
+     "at_least": 89,
+     "other_run_never_raised_it": 22,
+     "other_run_raised_it": 14,
+     "raised": [
+      125,
+      120
+     ],
+     "raised_by_both": 92,
+     "raised_by_either": 153,
+     "repeat": 0.566,
+     "shown": [
+      71,
+      59
+     ],
+     "shown_by_both": 47,
+     "shown_by_either": 83
+    }
+   }
+  },
+  "scope": {
+   "ask": {
+    "debatable": 124,
+    "introduced": 48,
+    "not a bug": 31,
+    "out of scope": 16
+   },
+   "fix": {
+    "debatable": 35,
+    "introduced": 157,
+    "not a bug": 7,
+    "out of scope": 10
+   },
+   "follow_up": {
+    "debatable": 41,
+    "introduced": 5,
+    "not a bug": 5,
+    "out of scope": 13
+   },
+   "withheld": {
+    "debatable": 3,
+    "introduced": 2,
+    "not a bug": 1,
+    "out of scope": 1,
+    "unjudged": 201
+   }
+  }
+ }
+}

@@ -130,28 +130,22 @@ requires, and have not reproduced it.
 - **It can be narrower too.** For the deadline defect both runs
   described the same missing question at a different stage. The readers
   accepted it. The runnable check credited neither run.
-- **Isolation is only partly verified.** Reviewers ran without saved
-  sessions, so we cannot search their reads. The told-what-to-test
-  reviewers made no reads outside their folder.
+- **Isolation was checked afterwards.** An earlier version of this page
+  said the reviewers left no sessions to search. That was wrong. The 26
+  reviews left 197 sessions. None opened a later version of the code or a
+  recorded answer. A few commands listed or ran tools outside the review
+  folder. Codex also searched the owner's saved memories 11 times, and
+  that file holds nothing about these changes.
 - **Two fixes are ours.** The submodule and delivery defects were not
   corrected in their own pull requests, so we wrote small fixes to
   calibrate their checks. Limitless has since fixed the submodule one.
 
-## What to try next
+## What came next
 
-1. **Have a model write the questions.** From the request and the
-   change, list the behaviors the request governs, including scripts and
-   other entry points outside the diff. Then ask a fresh reviewer about
-   each one. Score how many of these 13 behaviors the list contains
-   before spending anything on answers. An answer cost about $0.52 and
-   took 36 seconds at the median.
-2. **Check a minor finding when both reviewers report it.** That would
-   have been 16 more checks over 17 reviews, and would have caught the
-   delivery defect in one run of two. Measure how many false alarms it
-   adds before changing the default.
-
-Keep the live review unchanged until one of these repeats on other
-requests.
+This page first suggested having a model write the questions, and
+checking a minor finding when both reviewers report it. The first was
+tested the next day and [did not help](coverage-results.md). The second is
+part of the [repeatability study](repeat-results.md).
 
 ## Reproduction
 

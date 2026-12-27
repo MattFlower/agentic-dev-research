@@ -1,0 +1,1061 @@
+{
+ "confirm": {
+  "agreed": 77,
+  "agreed_targets": 15,
+  "by_group": {
+   "agreed group first": {
+    "pr #378": {
+     "earlier": 1
+    },
+    "pr #379": {
+     "same": 1
+    },
+    "pr #384": {
+     "earlier": 1,
+     "same": 2
+    },
+    "pr #385": {
+     "earlier": 4,
+     "later": 1,
+     "same": 2
+    },
+    "pr #394": {
+     "later": 1,
+     "same": 5
+    },
+    "pr #419": {
+     "later": 2,
+     "same": 3
+    },
+    "pr #421": {
+     "earlier": 1,
+     "later": 1,
+     "same": 4
+    }
+   },
+   "agreement before harm": {
+    "pr #378": {
+     "earlier": 1
+    },
+    "pr #379": {
+     "same": 1
+    },
+    "pr #384": {
+     "same": 3
+    },
+    "pr #385": {
+     "earlier": 1,
+     "same": 6
+    },
+    "pr #394": {
+     "later": 1,
+     "same": 5
+    },
+    "pr #419": {
+     "later": 2,
+     "same": 3
+    },
+    "pr #421": {
+     "later": 1,
+     "same": 5
+    }
+   }
+  },
+  "policies": {
+   "agreed group first": {
+    "first_10": 22,
+    "first_3": 9,
+    "first_5": 15,
+    "median": 5
+   },
+   "agreement before harm": {
+    "first_10": 17,
+    "first_3": 8,
+    "first_5": 10,
+    "median": 8
+   },
+   "current": {
+    "first_10": 17,
+    "first_3": 8,
+    "first_5": 10,
+    "median": 8
+   }
+  },
+  "reproduced": 23,
+  "reviews": 23,
+  "shown": 472,
+  "shuffled": {
+   "first_10": 14.8,
+   "first_3": 4.9,
+   "first_5": 8.1
+  },
+  "targets": 29
+ },
+ "first": {
+  "agreed": 25,
+  "agreed_targets": 7,
+  "by_group": {
+   "agreed group first": {
+    "review-046": {
+     "earlier": 1,
+     "same": 1
+    },
+    "review-057": {
+     "later": 1
+    },
+    "review-058": {
+     "earlier": 5,
+     "same": 2
+    },
+    "review-077": {
+     "later": 2,
+     "same": 2
+    },
+    "review-080": {
+     "same": 2
+    }
+   },
+   "agreement before harm": {
+    "review-046": {
+     "earlier": 1,
+     "same": 1
+    },
+    "review-057": {
+     "same": 1
+    },
+    "review-058": {
+     "earlier": 3,
+     "same": 4
+    },
+    "review-077": {
+     "later": 2,
+     "same": 2
+    },
+    "review-080": {
+     "same": 2
+    }
+   }
+  },
+  "policies": {
+   "agreed group first": {
+    "first_10": 14,
+    "first_3": 8,
+    "first_5": 12,
+    "median": 3.5
+   },
+   "agreement before harm": {
+    "first_10": 11,
+    "first_3": 5,
+    "first_5": 7,
+    "median": 7.0
+   },
+   "current": {
+    "first_10": 10,
+    "first_3": 6,
+    "first_5": 7,
+    "median": 7.5
+   }
+  },
+  "reproduced": 18,
+  "reviews": 18,
+  "shown": 160,
+  "shuffled": {
+   "first_10": 12.4,
+   "first_3": 5.2,
+   "first_5": 7.3
+  },
+  "targets": 16
+ },
+ "older": {
+  "opus-high+codex-6.3": {
+   "all": {
+    "agreed": 28,
+    "agreed_targets": 8,
+    "by_group": {
+     "agreed group first": {
+      "review-044": {
+       "same": 2
+      },
+      "review-050": {
+       "same": 2
+      },
+      "review-053": {
+       "same": 3
+      },
+      "review-057": {
+       "later": 1,
+       "same": 1
+      },
+      "review-070": {
+       "same": 4
+      },
+      "review-073": {
+       "later": 3
+      },
+      "review-099": {
+       "same": 1
+      },
+      "review-103": {
+       "earlier": 1,
+       "later": 2
+      },
+      "review-106": {
+       "same": 1
+      }
+     },
+     "agreement before harm": {
+      "review-044": {
+       "same": 2
+      },
+      "review-050": {
+       "same": 2
+      },
+      "review-053": {
+       "same": 3
+      },
+      "review-057": {
+       "same": 2
+      },
+      "review-070": {
+       "same": 4
+      },
+      "review-073": {
+       "later": 1,
+       "same": 2
+      },
+      "review-099": {
+       "same": 1
+      },
+      "review-103": {
+       "later": 2,
+       "same": 1
+      },
+      "review-106": {
+       "same": 1
+      }
+     }
+    },
+    "findings": {
+     "judged": 195,
+     "unjudged": 2
+    },
+    "policies": {
+     "agreed group first": {
+      "first_10": 16,
+      "first_3": 6,
+      "first_5": 9,
+      "median": 7
+     },
+     "agreement before harm": {
+      "first_10": 16,
+      "first_3": 6,
+      "first_5": 9,
+      "median": 7
+     },
+     "current": {
+      "first_10": 16,
+      "first_3": 6,
+      "first_5": 9,
+      "median": 6
+     }
+    },
+    "reproduced": 17,
+    "reviews": 17,
+    "shown": 197,
+    "shuffled": {
+     "first_10": 12.0,
+     "first_3": 4.5,
+     "first_5": 7.0
+    },
+    "targets": 21
+   },
+   "not_on_the_known_list": {
+    "agreed": 28,
+    "agreed_targets": 4,
+    "by_group": {
+     "agreed group first": {
+      "review-044": {
+       "same": 1
+      },
+      "review-053": {
+       "same": 1
+      },
+      "review-057": {
+       "same": 1
+      },
+      "review-070": {
+       "same": 2
+      },
+      "review-073": {
+       "later": 2
+      },
+      "review-103": {
+       "earlier": 1,
+       "later": 1
+      }
+     },
+     "agreement before harm": {
+      "review-044": {
+       "same": 1
+      },
+      "review-053": {
+       "same": 1
+      },
+      "review-057": {
+       "same": 1
+      },
+      "review-070": {
+       "same": 2
+      },
+      "review-073": {
+       "same": 2
+      },
+      "review-103": {
+       "later": 1,
+       "same": 1
+      }
+     }
+    },
+    "findings": {
+     "judged": 195,
+     "unjudged": 2
+    },
+    "policies": {
+     "agreed group first": {
+      "first_10": 9,
+      "first_3": 3,
+      "first_5": 4,
+      "median": 7
+     },
+     "agreement before harm": {
+      "first_10": 9,
+      "first_3": 3,
+      "first_5": 4,
+      "median": 6
+     },
+     "current": {
+      "first_10": 9,
+      "first_3": 3,
+      "first_5": 4,
+      "median": 6
+     }
+    },
+    "reproduced": 17,
+    "reviews": 17,
+    "shown": 197,
+    "shuffled": {
+     "first_10": 4.7,
+     "first_3": 1.4,
+     "first_5": 2.3
+    },
+    "targets": 9
+   }
+  },
+  "opus-xhigh+codex-6.2": {
+   "all": {
+    "agreed": 38,
+    "agreed_targets": 8,
+    "by_group": {
+     "agreed group first": {
+      "review-044": {
+       "same": 1
+      },
+      "review-050": {
+       "same": 2
+      },
+      "review-053": {
+       "earlier": 1,
+       "later": 1,
+       "same": 1
+      },
+      "review-057": {
+       "later": 1,
+       "same": 1
+      },
+      "review-070": {
+       "same": 4
+      },
+      "review-073": {
+       "later": 2,
+       "same": 2
+      },
+      "review-080": {
+       "same": 1
+      },
+      "review-093": {
+       "earlier": 1
+      },
+      "review-099": {
+       "same": 1
+      },
+      "review-103": {
+       "same": 1
+      }
+     },
+     "agreement before harm": {
+      "review-044": {
+       "same": 1
+      },
+      "review-050": {
+       "same": 2
+      },
+      "review-053": {
+       "same": 3
+      },
+      "review-057": {
+       "same": 2
+      },
+      "review-070": {
+       "same": 4
+      },
+      "review-073": {
+       "later": 1,
+       "same": 3
+      },
+      "review-080": {
+       "same": 1
+      },
+      "review-093": {
+       "earlier": 1
+      },
+      "review-099": {
+       "same": 1
+      },
+      "review-103": {
+       "same": 1
+      }
+     }
+    },
+    "findings": {
+     "judged": 252
+    },
+    "policies": {
+     "agreed group first": {
+      "first_10": 12,
+      "first_3": 6,
+      "first_5": 10,
+      "median": 6.0
+     },
+     "agreement before harm": {
+      "first_10": 12,
+      "first_3": 6,
+      "first_5": 9,
+      "median": 8.5
+     },
+     "current": {
+      "first_10": 12,
+      "first_3": 6,
+      "first_5": 9,
+      "median": 8.5
+     }
+    },
+    "reproduced": 17,
+    "reviews": 17,
+    "shown": 252,
+    "shuffled": {
+     "first_10": 9.4,
+     "first_3": 3.9,
+     "first_5": 5.9
+    },
+    "targets": 20
+   },
+   "not_on_the_known_list": {
+    "agreed": 38,
+    "agreed_targets": 5,
+    "by_group": {
+     "agreed group first": {
+      "review-057": {
+       "same": 1
+      },
+      "review-070": {
+       "same": 2
+      },
+      "review-073": {
+       "later": 1,
+       "same": 2
+      },
+      "review-093": {
+       "earlier": 1
+      }
+     },
+     "agreement before harm": {
+      "review-057": {
+       "same": 1
+      },
+      "review-070": {
+       "same": 2
+      },
+      "review-073": {
+       "same": 3
+      },
+      "review-093": {
+       "earlier": 1
+      }
+     }
+    },
+    "findings": {
+     "judged": 252
+    },
+    "policies": {
+     "agreed group first": {
+      "first_10": 5,
+      "first_3": 2,
+      "first_5": 5,
+      "median": 4
+     },
+     "agreement before harm": {
+      "first_10": 5,
+      "first_3": 2,
+      "first_5": 4,
+      "median": 4
+     },
+     "current": {
+      "first_10": 5,
+      "first_3": 2,
+      "first_5": 4,
+      "median": 4
+     }
+    },
+    "reproduced": 17,
+    "reviews": 17,
+    "shown": 252,
+    "shuffled": {
+     "first_10": 2.6,
+     "first_3": 0.8,
+     "first_5": 1.3
+    },
+    "targets": 7
+   }
+  },
+  "opus-xhigh+codex-6.2-run2": {
+   "all": {
+    "agreed": 40,
+    "agreed_targets": 9,
+    "by_group": {
+     "agreed group first": {
+      "review-044": {
+       "same": 2
+      },
+      "review-053": {
+       "earlier": 2,
+       "later": 1,
+       "same": 5
+      },
+      "review-057": {
+       "later": 1,
+       "same": 1
+      },
+      "review-070": {
+       "same": 1
+      },
+      "review-073": {
+       "later": 3
+      },
+      "review-080": {
+       "same": 1
+      },
+      "review-099": {
+       "same": 1
+      },
+      "review-103": {
+       "later": 1
+      }
+     },
+     "agreement before harm": {
+      "review-044": {
+       "same": 2
+      },
+      "review-053": {
+       "same": 8
+      },
+      "review-057": {
+       "same": 2
+      },
+      "review-070": {
+       "same": 1
+      },
+      "review-073": {
+       "same": 3
+      },
+      "review-080": {
+       "same": 1
+      },
+      "review-099": {
+       "same": 1
+      },
+      "review-103": {
+       "same": 1
+      }
+     }
+    },
+    "findings": {
+     "judged": 240
+    },
+    "policies": {
+     "agreed group first": {
+      "first_10": 14,
+      "first_3": 4,
+      "first_5": 8,
+      "median": 7
+     },
+     "agreement before harm": {
+      "first_10": 13,
+      "first_3": 4,
+      "first_5": 8,
+      "median": 6
+     },
+     "current": {
+      "first_10": 13,
+      "first_3": 4,
+      "first_5": 8,
+      "median": 6
+     }
+    },
+    "reproduced": 17,
+    "reviews": 17,
+    "shown": 240,
+    "shuffled": {
+     "first_10": 8.1,
+     "first_3": 3.1,
+     "first_5": 4.5
+    },
+    "targets": 19
+   },
+   "not_on_the_known_list": {
+    "agreed": 40,
+    "agreed_targets": 6,
+    "by_group": {
+     "agreed group first": {
+      "review-044": {
+       "same": 1
+      },
+      "review-053": {
+       "earlier": 1,
+       "same": 4
+      },
+      "review-057": {
+       "same": 1
+      },
+      "review-073": {
+       "later": 2
+      }
+     },
+     "agreement before harm": {
+      "review-044": {
+       "same": 1
+      },
+      "review-053": {
+       "same": 5
+      },
+      "review-057": {
+       "same": 1
+      },
+      "review-073": {
+       "same": 2
+      }
+     }
+    },
+    "findings": {
+     "judged": 240
+    },
+    "policies": {
+     "agreed group first": {
+      "first_10": 7,
+      "first_3": 2,
+      "first_5": 4,
+      "median": 7
+     },
+     "agreement before harm": {
+      "first_10": 6,
+      "first_3": 2,
+      "first_5": 4,
+      "median": 6
+     },
+     "current": {
+      "first_10": 6,
+      "first_3": 2,
+      "first_5": 4,
+      "median": 6
+     }
+    },
+    "reproduced": 17,
+    "reviews": 17,
+    "shown": 240,
+    "shuffled": {
+     "first_10": 3.3,
+     "first_3": 1.0,
+     "first_5": 1.6
+    },
+    "targets": 9
+   }
+  },
+  "opus-xhigh+codex-6.3": {
+   "all": {
+    "agreed": 40,
+    "agreed_targets": 11,
+    "by_group": {
+     "agreed group first": {
+      "review-044": {
+       "same": 1
+      },
+      "review-050": {
+       "same": 2
+      },
+      "review-053": {
+       "earlier": 1,
+       "later": 1,
+       "same": 2
+      },
+      "review-057": {
+       "earlier": 1,
+       "later": 1,
+       "same": 1
+      },
+      "review-070": {
+       "same": 3
+      },
+      "review-073": {
+       "later": 2,
+       "same": 2
+      },
+      "review-093": {
+       "same": 1
+      },
+      "review-099": {
+       "later": 1
+      },
+      "review-106": {
+       "same": 1
+      }
+     },
+     "agreement before harm": {
+      "review-044": {
+       "same": 1
+      },
+      "review-050": {
+       "same": 2
+      },
+      "review-053": {
+       "same": 4
+      },
+      "review-057": {
+       "later": 1,
+       "same": 2
+      },
+      "review-070": {
+       "same": 3
+      },
+      "review-073": {
+       "later": 1,
+       "same": 3
+      },
+      "review-093": {
+       "same": 1
+      },
+      "review-099": {
+       "later": 1
+      },
+      "review-106": {
+       "same": 1
+      }
+     }
+    },
+    "findings": {
+     "judged": 195,
+     "unjudged": 3
+    },
+    "policies": {
+     "agreed group first": {
+      "first_10": 14,
+      "first_3": 6,
+      "first_5": 11,
+      "median": 4.5
+     },
+     "agreement before harm": {
+      "first_10": 12,
+      "first_3": 6,
+      "first_5": 10,
+      "median": 6.5
+     },
+     "current": {
+      "first_10": 12,
+      "first_3": 6,
+      "first_5": 10,
+      "median": 6.0
+     }
+    },
+    "reproduced": 17,
+    "reviews": 17,
+    "shown": 198,
+    "shuffled": {
+     "first_10": 10.4,
+     "first_3": 4.1,
+     "first_5": 6.3
+    },
+    "targets": 20
+   },
+   "not_on_the_known_list": {
+    "agreed": 40,
+    "agreed_targets": 7,
+    "by_group": {
+     "agreed group first": {
+      "review-053": {
+       "same": 1
+      },
+      "review-057": {
+       "earlier": 1,
+       "later": 1,
+       "same": 1
+      },
+      "review-070": {
+       "same": 2
+      },
+      "review-073": {
+       "later": 1,
+       "same": 2
+      },
+      "review-093": {
+       "same": 1
+      }
+     },
+     "agreement before harm": {
+      "review-053": {
+       "same": 1
+      },
+      "review-057": {
+       "later": 1,
+       "same": 2
+      },
+      "review-070": {
+       "same": 2
+      },
+      "review-073": {
+       "same": 3
+      },
+      "review-093": {
+       "same": 1
+      }
+     }
+    },
+    "findings": {
+     "judged": 195,
+     "unjudged": 3
+    },
+    "policies": {
+     "agreed group first": {
+      "first_10": 8,
+      "first_3": 2,
+      "first_5": 7,
+      "median": 4.0
+     },
+     "agreement before harm": {
+      "first_10": 7,
+      "first_3": 2,
+      "first_5": 6,
+      "median": 4.5
+     },
+     "current": {
+      "first_10": 7,
+      "first_3": 2,
+      "first_5": 6,
+      "median": 4.5
+     }
+    },
+    "reproduced": 17,
+    "reviews": 17,
+    "shown": 198,
+    "shuffled": {
+     "first_10": 4.3,
+     "first_3": 1.3,
+     "first_5": 2.2
+    },
+    "targets": 10
+   }
+  },
+  "opus-xhigh+codex-6.3-run2": {
+   "all": {
+    "agreed": 45,
+    "agreed_targets": 8,
+    "by_group": {
+     "agreed group first": {
+      "review-044": {
+       "same": 2
+      },
+      "review-050": {
+       "same": 1
+      },
+      "review-053": {
+       "earlier": 2,
+       "later": 4,
+       "same": 3
+      },
+      "review-057": {
+       "later": 1,
+       "same": 1
+      },
+      "review-070": {
+       "later": 1,
+       "same": 1
+      },
+      "review-073": {
+       "later": 2
+      },
+      "review-080": {
+       "same": 1
+      },
+      "review-099": {
+       "same": 1
+      },
+      "review-103": {
+       "later": 1
+      }
+     },
+     "agreement before harm": {
+      "review-044": {
+       "same": 2
+      },
+      "review-050": {
+       "same": 1
+      },
+      "review-053": {
+       "earlier": 1,
+       "later": 1,
+       "same": 7
+      },
+      "review-057": {
+       "later": 1,
+       "same": 1
+      },
+      "review-070": {
+       "same": 2
+      },
+      "review-073": {
+       "same": 2
+      },
+      "review-080": {
+       "same": 1
+      },
+      "review-099": {
+       "same": 1
+      },
+      "review-103": {
+       "later": 1
+      }
+     }
+    },
+    "findings": {
+     "judged": 186,
+     "unjudged": 1
+    },
+    "policies": {
+     "agreed group first": {
+      "first_10": 15,
+      "first_3": 8,
+      "first_5": 9,
+      "median": 8
+     },
+     "agreement before harm": {
+      "first_10": 14,
+      "first_3": 8,
+      "first_5": 8,
+      "median": 6
+     },
+     "current": {
+      "first_10": 14,
+      "first_3": 8,
+      "first_5": 8,
+      "median": 6
+     }
+    },
+    "reproduced": 17,
+    "reviews": 17,
+    "shown": 187,
+    "shuffled": {
+     "first_10": 11.2,
+     "first_3": 4.5,
+     "first_5": 6.6
+    },
+    "targets": 21
+   },
+   "not_on_the_known_list": {
+    "agreed": 45,
+    "agreed_targets": 5,
+    "by_group": {
+     "agreed group first": {
+      "review-044": {
+       "same": 1
+      },
+      "review-053": {
+       "earlier": 1,
+       "later": 3,
+       "same": 2
+      },
+      "review-057": {
+       "later": 1,
+       "same": 1
+      },
+      "review-070": {
+       "later": 1
+      },
+      "review-073": {
+       "later": 2
+      }
+     },
+     "agreement before harm": {
+      "review-044": {
+       "same": 1
+      },
+      "review-053": {
+       "earlier": 1,
+       "later": 1,
+       "same": 4
+      },
+      "review-057": {
+       "later": 1,
+       "same": 1
+      },
+      "review-070": {
+       "same": 1
+      },
+      "review-073": {
+       "same": 2
+      }
+     }
+    },
+    "findings": {
+     "judged": 186,
+     "unjudged": 1
+    },
+    "policies": {
+     "agreed group first": {
+      "first_10": 9,
+      "first_3": 4,
+      "first_5": 4,
+      "median": 8.5
+     },
+     "agreement before harm": {
+      "first_10": 9,
+      "first_3": 4,
+      "first_5": 4,
+      "median": 6.0
+     },
+     "current": {
+      "first_10": 9,
+      "first_3": 4,
+      "first_5": 4,
+      "median": 6.0
+     }
+    },
+    "reproduced": 17,
+    "reviews": 17,
+    "shown": 187,
+    "shuffled": {
+     "first_10": 5.3,
+     "first_3": 1.6,
+     "first_5": 2.6
+    },
+    "targets": 12
+   }
+  }
+ }
+}
