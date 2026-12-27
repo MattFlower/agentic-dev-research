@@ -20,6 +20,16 @@ in tempest3; `AI_DOCS/change-review.md` there describes it.
 Start with the [research guide and next experiments](research-guide.md)
 for the decisions, strongest results and limits of each study.
 
+## Results on 2026-12-27
+
+**Reviewers get the facts right. What counts as wrong is the open
+question.** An agent [ran the code](settle-results.md) for 154 claims
+from two reviews of nine changes and got a result for 150. Two judges
+agreed that 146 of those behave as claimed. They still disagreed on
+whether 40 are bugs, and four questions about the owner's rules cover 25
+of them. Showing every reproduced finding narrowly missed its bar, so
+nothing changes in Tempest yet.
+
 ## Results on 2026-12-26
 
 **A new review pass found nothing that an ordinary review had missed.**

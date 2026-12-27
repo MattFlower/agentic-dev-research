@@ -95,11 +95,12 @@ Change Review's own check cannot settle these. It
 
 Settle the question by running the code. For each claim, have an agent
 write a reproduction and run it on the code before and after the change.
-A reproduction that fails only after the change answers both questions:
-it is a bug, and this change caused it. The
-[counterexample study](discovery-results.md) has the machinery. The 36
-unsettled hidden bugs, the 26 unsettled shown ones and the 82 agreed ones
-are the test set.
+That shows what happens and whether the change caused it.
+
+**Correction, 2026-12-27.** This page first said that a reproduction that
+fails only after the change also proves a bug. It does not, because an
+intended change behaves the same way. The [next study](settle-results.md)
+ran all 154 claims and judged the expected result separately.
 
 ## Reproduction
 
