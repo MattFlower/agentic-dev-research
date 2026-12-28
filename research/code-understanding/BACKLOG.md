@@ -3917,6 +3917,9 @@ no `RESEARCH.md`. No new numbered row. Notes:
 - Notes only. `review` and `share` grade what a session proved with no LLM, and write a
   privacy-minimized evidence packet. Review quality. Routed to the automated-code-review
   research. No backlog change.
+- Trial merges of #76, #78, #81, #83, #85, #87, and #89 into this branch were clean,
+  including all seven on one throwaway. The throwaway was deleted. Nothing from those
+  branches is in this one.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-11-25 sweep)
