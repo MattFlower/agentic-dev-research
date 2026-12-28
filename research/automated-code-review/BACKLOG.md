@@ -1934,6 +1934,118 @@ are not edited here.
   splits, 95% validation-recall policy). Caveat: "actioned" is not a real major or
   blocker defect under our rubric. C23's body is not edited here.
 
+*2026-12-28 sweep.* Sits at the end of section C. Rechecked origin/main and open
+pull requests on 2026-12-28. Open
+[PR #75](https://github.com/MattFlower/agentic-dev-research/pull/75) uses C47 and
+C48. Open [PR #77](https://github.com/MattFlower/agentic-dev-research/pull/77)
+uses C49 and C50. Open
+[PR #82](https://github.com/MattFlower/agentic-dev-research/pull/82) uses C51.
+Open [PR #86](https://github.com/MattFlower/agentic-dev-research/pull/86) uses
+C52. Open [PR #88](https://github.com/MattFlower/agentic-dev-research/pull/88)
+uses C53 and C54. Open
+[PR #80](https://github.com/MattFlower/agentic-dev-research/pull/80) and open
+[PR #84](https://github.com/MattFlower/agentic-dev-research/pull/84) add notes
+on item 6 and report notes. Those items and notes are not edited here. The
+highest section-C item on main is 46, and open PRs hold C47–C54, so this is 55.
+
+55. **Gate posted findings on a concrete-evidence checklist rather than on the
+    model's self-reported confidence** — `proposed`, cost S.
+    **Also relevant to limitless.**
+    Ranks mid in section C. Cost is S: a filter on findings the reviewer already
+    produced, testable on the v1 eval. It stays behind the harness (item 1), C1,
+    C2, and C47 (matched comment counts; open
+    [PR #75](https://github.com/MattFlower/agentic-dev-research/pull/75)): a
+    filter that simply posts fewer comments can look more precise. Behind C45
+    and C48 (C48 is on open PR #75): those sit closer to the review pipeline we
+    run, and C48 already asks the finder to read before claiming. Ahead of C46:
+    that item asks each finding for a path, and the evidence is one project's
+    anecdote. This compares a filter that requires concrete evidence against a
+    confidence threshold, in a controlled study. Ahead of C40 and C50, which
+    have no numbers. The security-only, Python-only, open-weight scope keeps it
+    out of the eval-integrity band.
+    - **Idea:** After the reviewer emits findings, keep a posted finding only if
+      a concrete-evidence checklist is satisfied: trigger path, reachable input,
+      and affected code named and read. Do not gate posting on the model's
+      self-reported confidence score. The schema may still carry `confidence`
+      0–1 ([design-v1.md](design-v1.md) §6); this item is about which findings
+      survive the filter.
+    - **Source:** Michele Lizzit, Marino Miculan, Vincenzo Riccio, "Prompting
+      Strategies and Confidence Filtering in Agentic LLM Vulnerability
+      Detection: An Empirical Study"
+      [arXiv 2612.35982](https://arxiv.org/abs/2612.35982)
+      ([HTML](https://arxiv.org/html/2612.35982); submitted 2026-12-21).
+      Fixed agentic scanner (SinkHound). Two open-weight models, Qwen3.6-27B
+      and Gemma4-31B. 11 real Python repositories with 67 confirmed RCE CVEs
+      from EyeballVul, replicated on VulnGym (41 human-audited vulnerable
+      sinks and 121 same-repository lookalikes). The checklist scores five
+      exploit preconditions (untrusted remote source, dangerous sink,
+      reachability from a network-facing entry point, gap-free source-to-sink
+      flow, no adequate sanitization) as yes/no, score 0–5. Self-reported
+      confidence is low / medium / high. Discrimination: checklist ROC-AUC
+      0.68–0.70 against self-report 0.47–0.54 in every setting. Models-averaged
+      advantage +0.17 on EyeballVul (p=0.012) and +0.20 on VulnGym (p=0.008).
+      The paper defines precision and recall and reports F1; it does not
+      publish precision or recall as separate figures. F1 at the two operating
+      points they use (high self-report; checklist score = 5), neutral prompt:
+      EyeballVul checklist 22.3% (Qwen) and 27.1% (Gemma), against self-report
+      18.6% and 22.7%; VulnGym checklist 11.2% and 41.5%, against self-report
+      35.4% and 37.8%. Fully non-neutral prompting raised EyeballVul F1 by 1.9
+      to 3.1 percentage points. Token consumption per hotspot rose 1.9–2.6
+      times in three of the four model–benchmark settings. Opened 2026-12-28.
+      [report.md](report.md) §2.2 and §2.5.
+    - **Why:** [design-v1.md](design-v1.md) §6 carries a numeric `confidence`
+      0–1 field, and item 4 / the Uber uReview notes
+      ([report.md](report.md) §2.3) rely on confidence thresholds. This is the
+      first controlled comparison we have of confidence filtering against an
+      evidence checklist. Related to item 4 (must-fix only if witnessed or
+      corroborated), C46 (reachability path per finding), and C48
+      (read-before-you-claim; open PR #75). What is genuinely different: this
+      is a filter-stage comparison, not a prompt sentence. C48 changes what
+      the finder is told to write. C46 adds fields to the finding. Item 4
+      decides the must-fix tier after a finding exists. This item asks which
+      posted findings survive a checklist versus a confidence cut. Supporting
+      evidence, not a new item: TriGuard
+      ([arXiv 2612.40696](https://arxiv.org/abs/2612.40696);
+      [report.md](report.md) §2.5) confirms a SAST warning by checking three
+      structured edges. That is a different task (static-analysis warnings,
+      not LLM review findings).
+    - **Test:** On the v1 eval (item 1), compare (a) a confidence-threshold
+      filter, (b) an evidence-checklist filter (trigger path, reachable input,
+      affected code named and read), and (c) no filter, at matched comment
+      counts per C47. Report precision, recall on blockers, and cost. Do not
+      contaminate escapes-heldout.
+    - **Caveats:** ⚠️ Security / RCE only, open-weight models only, Python
+      only. Software code-review generalisation is untested. The paper's
+      "outperformed" claim is ROC-AUC discrimination. At the two operating
+      points it reports, checklist F1 is not uniformly higher than
+      self-report F1 (VulnGym, Qwen, neutral prompt: checklist 11.2% against
+      self-report 35.4%). On EyeballVul the known CVEs are not exhaustive, so
+      precision is a lower bound. The checklist is scored by the same model
+      that wrote the report. EyeballVul CVE matching used an LLM judge (90.5%
+      agreement with an expert on 63 reports, Cohen's κ=0.80).
+    - **Cost:** S.
+
+- **C48 / Loud Alarms evidence note (2026-12-28).** Not a new item. Same
+  paper as C55 ([arXiv 2612.35982](https://arxiv.org/abs/2612.35982);
+  [report.md](report.md) §2.2 and §2.5). Expert persona, assumption
+  injection, and needle framing gave modest, model-dependent F1 gains at
+  higher cost. Assumption injection was the most promising component
+  (EyeballVul main effect +2.6 points averaged across models under
+  self-report filtering, +1.2 under checklist filtering). Expert persona
+  was inconclusive, with main effects of opposite signs across models.
+  Fully non-neutral prompting increased tokens per hotspot by 1.9–2.6 times
+  in three of four settings. Coral C48 (open
+  [PR #75](https://github.com/MattFlower/agentic-dev-research/pull/75)) and
+  Loud Alarms ([arXiv 2612.31867](https://arxiv.org/abs/2612.31867);
+  recorded in open
+  [PR #82](https://github.com/MattFlower/agentic-dev-research/pull/82)'s
+  report) already treat personas and framing as weak levers. This study
+  agrees: personas and framing gave only modest, model-dependent gains at
+  higher cost here too. Those items and notes live on the open PRs and are
+  not edited here. C45's skeptical persona is a different use (approval
+  leniency on a second seat); this note is about finding-generation
+  framing. C45's body is not edited here.
+
 ---
 
 ## Shipped

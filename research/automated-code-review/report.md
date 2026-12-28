@@ -41,6 +41,8 @@ findings (§2.4). Opened 2026-12-11.*
 
 *Sweep 2026-12-16: verifier independence (Google Cloud "Designing Better Loops", C45; §2.2), reachability and fix proportionality (Evil Martians, C46; §2.3), actionability prediction (arXiv 2612.24188, C23; §2.3), Semgrep Preflight later-history replay (§2.5). Opened 2026-12-16.*
 
+*Sweep 2026-12-28: evidence-checklist filter vs self-reported confidence (arXiv 2612.35982, C55; §2.2, §2.5), TriGuard SAST warning confirmation (§2.5), cost audit of consensus and review (§2.2), verifier flags vs calculated values (§2.3). Opened 2026-12-28.*
+
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
 
 *Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
@@ -51,7 +53,7 @@ findings (§2.4). Opened 2026-12-11.*
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16), and arXiv 2612.35982, TriGuard (arXiv 2612.40696), the cost-audit paper (arXiv 2612.40969), and "From Flags to Fixes" (arXiv 2612.40515) (opened 2026-12-28); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -529,6 +531,78 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   open [PR #63](https://github.com/MattFlower/agentic-dev-research/pull/63); that item is not
   edited here. No new backlog item.
 
+- *2026-12-28 sweep.* **Prompting Strategies and Confidence Filtering in Agentic
+  LLM Vulnerability Detection**, *An Empirical Study*
+  [arXiv 2612.35982](https://arxiv.org/abs/2612.35982)
+  ([HTML](https://arxiv.org/html/2612.35982); Michele Lizzit, Marino Miculan,
+  Vincenzo Riccio; University of Udine; submitted 2026-12-21) **[arXiv]**:
+  fixed agentic scanner (SinkHound). Two open-weight models, Qwen3.6-27B and
+  Gemma4-31B, three seeds, temperature 0.2. 11 real Python repositories with
+  67 confirmed RCE CVEs from EyeballVul (531 hotspots); replication on VulnGym
+  (41 human-audited vulnerable sinks and 121 same-repository lookalikes).
+  Two downstream filters on the same reports: self-reported confidence
+  (low / medium / high) and a five-item exploit-evidence checklist (score
+  0–5). Checklist ROC-AUC 0.68–0.70 against self-report 0.47–0.54 in every
+  setting. Models-averaged advantage +0.17 on EyeballVul (p=0.012) and +0.20
+  on VulnGym (p=0.008). The difference is significant in three of four
+  model-specific comparisons; Qwen on EyeballVul is the exception (p=0.105).
+  The paper defines precision and recall and reports F1. It does not publish
+  precision or recall as separate figures. F1 at high self-report vs
+  checklist score = 5, neutral prompt: EyeballVul Qwen 18.6% vs 22.3%, Gemma
+  22.7% vs 27.1%; VulnGym Qwen 35.4% vs 11.2%, Gemma 37.8% vs 41.5%. Fully
+  non-neutral prompting raised EyeballVul F1 by 1.9 to 3.1 percentage points
+  (largest: Gemma self-report, 22.7% to 25.8%). Token cost per hotspot,
+  neutral vs fully non-neutral: EyeballVul Qwen 60 vs 55 kTok, Gemma 169 vs
+  320; VulnGym Qwen 41 vs 93, Gemma 166 vs 430. Tokens rose 1.9–2.6 times in
+  three of four settings. Navigation tool calls rose 1.5–2.6 times in those
+  same three settings. Backlog **C55**. The paper's "outperformed" claim is
+  the ROC-AUC comparison. At the two operating points, checklist F1 is not
+  uniformly higher than self-report F1. ⚠️ Security / RCE only, open-weight
+  models only, Python only. Software code-review generalisation is untested.
+  On EyeballVul the known CVEs are not exhaustive, so precision is a lower
+  bound. The checklist is scored by the same model that wrote the report.
+  EyeballVul matching used an LLM judge (96.7% agreement with a fixed judge;
+  90.5% agreement with an expert on 63 reports, Cohen's κ=0.80). **Also
+  relevant to limitless.** Full security write-up is in §2.5.
+
+- *2026-12-28 sweep.* **A Cost Audit of Model Calls, Consensus and Review in
+  an Open-Source Agent System**
+  [arXiv 2612.40969](https://arxiv.org/abs/2612.40969)
+  ([HTML](https://arxiv.org/html/2612.40969); Aaron Shen, Alfred Shen;
+  submitted 2026-12-22) **[arXiv]**: 960 MMLU-Pro questions, multiple choice,
+  no tools. One open-source agent system at revision b097eae. A consensus of
+  three agents, or a review of one agent by another, cost 3.5 to 4.5 times a
+  direct Claude call. The 95% intervals of their differences from a single
+  Claude call (87.1% correct on average over six runs) include zero and
+  exclude a gain of more than 1.9 points. A Claude reviewer lifted a Kimi
+  agent from 80.0% to 87.7%, and reached 87.3% without the Kimi reply. After
+  a member failed, the consensus pattern reported success even if the two
+  remaining members disagreed. Caution for multi-agent and cross-model review
+  items (C2, and C54 in open
+  [PR #88](https://github.com/MattFlower/agentic-dev-research/pull/88)):
+  extra review calls can cost several times a direct call with no detectable
+  gain, and a group can report success after a silent failure. Those items
+  are not edited here. ⚠️ Multiple-choice QA, not code. One system, one
+  revision, each group run once. Report note only, no new backlog item.
+
+- *2026-12-28 sweep.* **Persona and framing, further evidence.** Same paper
+  as C55 ([arXiv 2612.35982](https://arxiv.org/abs/2612.35982)). Expert
+  persona, assumption injection, and needle framing gave modest,
+  model-dependent F1 gains at higher cost. Assumption injection was the most
+  promising component. Expert persona was inconclusive, with main effects of
+  opposite signs across models. Coral C48 (open
+  [PR #75](https://github.com/MattFlower/agentic-dev-research/pull/75);
+  §2.2 on that PR) found that personas did not find more defects and did
+  raise false alarms. Loud Alarms
+  ([arXiv 2612.31867](https://arxiv.org/abs/2612.31867); recorded in open
+  [PR #82](https://github.com/MattFlower/agentic-dev-research/pull/82)'s
+  report, §2.4) found that an expert persona gave no statistically
+  detectable improvement on function-level vulnerability detection. This
+  study agrees: personas and framing gave only modest, model-dependent gains
+  at higher cost here too. Those notes live on the open PRs and are not
+  edited here. C45's skeptical persona is approval leniency on a second
+  seat, a different use. Report note only, no new backlog item.
+
 ### 2.3 Severity, caps and what developers act on
 
 - **Anthropic Code Review** [blog](https://claude.com/blog/code-review), [docs](https://code.claude.com/docs/en/code-review):
@@ -776,6 +850,21 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   before/after; this is a preregistered negative on that use. ⚠️ One company, network-config
   rules not app code, n=81 with 9 positives. Moderate for the negative result, thin for
   generality. **Also relevant to limitless** (its factory review stage gates merges).
+
+- *2026-12-28 sweep.* **From Flags to Fixes: What Should Verifiers Tell LLM
+  Writing Agents?**
+  [arXiv 2612.40515](https://arxiv.org/abs/2612.40515)
+  ([HTML](https://arxiv.org/html/2612.40515); Xing Zhang, Guanghui Wang,
+  Yanwei Cui, Ziyuan Li, Wei Qiu, Bing Zhu, Peiyang He; submitted 2026-12-24)
+  **[arXiv]**: twelve emissions reports, 35 numerical errors, Qwen writing
+  agent, draft and sources held fixed. Identifying the faulty entries and
+  giving repair advice fixed 0/35. Supplying calculated values alone fixed
+  33/35. Supplying both values and diagnoses fixed 35/35. Note for how review
+  findings are handed to a fixing agent: a flag plus repair advice, without
+  the value the check computed, did not repair the numerical errors in this
+  study. Relevant to limitless's review→fix loop. ⚠️ Report writing, not
+  code. Report note only, no new backlog item. **Also relevant to
+  limitless.**
 
 ### 2.4 Benchmarks and eval method
 
@@ -1301,6 +1390,17 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   value measurement: report a floor, a ceiling, and what was not measured. ⚠️ Single
   practitioner. Nothing reproduced. Report-only, no backlog item.
 
+- *2026-12-28 sweep.* **Persona and framing, next to Loud Alarms.** Loud
+  Alarms, Missed Bugs ([arXiv 2612.31867](https://arxiv.org/abs/2612.31867))
+  is recorded in open
+  [PR #82](https://github.com/MattFlower/agentic-dev-research/pull/82)'s
+  report, in this subsection; that note is not edited here. The 2026-12-28
+  paper on prompting and confidence filtering
+  ([arXiv 2612.35982](https://arxiv.org/abs/2612.35982); C55; §2.2, §2.5)
+  found that expert persona, assumption injection, and needle framing gave
+  only modest, model-dependent F1 gains at higher cost. Same direction as
+  Loud Alarms on this point. Report note only, no new backlog item.
+
 ### 2.5 Execution, security and spec (sources behind Matt's options A, D, E)
 
 - *2026-11-16 sweep.* **PrivacyPR**, *A Dataset of Real-World Privacy Fixes for Benchmarking
@@ -1563,6 +1663,34 @@ scaling agent systems [2512.08296](https://arxiv.org/abs/2512.08296).
   product. The later-history check is the same idea as Cloudflare's `later.py` (C39,
   open [PR #63](https://github.com/MattFlower/agentic-dev-research/pull/63)); that item
   is not edited here. Report note only, no backlog item.
+
+- *2026-12-28 sweep.* **Prompting and confidence filtering**, same paper as
+  C55 in §2.2
+  ([arXiv 2612.35982](https://arxiv.org/abs/2612.35982); submitted
+  2026-12-21) **[arXiv]**: repository-level RCE detection on 11 Python
+  repositories, two open-weight models. Filtering reports with a checklist
+  of concrete exploit evidence discriminated correct from incorrect reports
+  better than self-reported confidence in every setting (ROC-AUC 0.68–0.70
+  against 0.47–0.54). Non-neutral prompts (expert persona, assumption
+  injection, needle framing) gave modest, model-dependent F1 gains at higher
+  cost; assumption injection was the most promising component. Backlog
+  **C55**. ⚠️ Security / RCE only, open-weight models only, Python only.
+  Software code-review generalisation is untested. **Also relevant to
+  limitless.**
+
+- *2026-12-28 sweep.* **TriGuard**, *Triangulating SAST False Positives and
+  Rule Defects through Semantic Consistency Checking*
+  [arXiv 2612.40696](https://arxiv.org/abs/2612.40696)
+  ([HTML](https://arxiv.org/html/2612.40696); Kaixuan Li, Yixiang Chen;
+  submitted 2026-12-24) **[arXiv]**: confirms a SAST warning by checking
+  three edges (intent–mechanism, mechanism–observation, intent–observation).
+  On the OWASP Benchmark (2,740 Java test cases, 11 vulnerability types),
+  TriGuard lifted CodeQL precision from 72.71% to 100% at 98.80% recall, and
+  F1 from 84.20% to 99.40%. On 11 C/C++ projects it cut 1,211 Infer warnings
+  to 92 and 259 Cppcheck warnings to 50. Supporting evidence for C55's
+  structured-evidence filter. ⚠️ OWASP Benchmark is synthetic. This verifies
+  static-analysis warnings, not LLM review findings. Report note only, no
+  new backlog item.
 
 ### 2.6 Runtime facts for a Claude Code + Codex skill [doc]
 
