@@ -1,0 +1,360 @@
+{
+ "claims": {
+  "again_codex": {
+   "claims": 40,
+   "pairs": {
+    "no result / no result": 2,
+    "no result / reproduced": 2,
+    "not happening / no result": 2,
+    "not happening / older": 1,
+    "not happening / reproduced": 1,
+    "older / no result": 2,
+    "older / older": 5,
+    "older / reproduced": 1,
+    "reproduced / no result": 4,
+    "reproduced / older": 3,
+    "reproduced / reproduced": 17
+   },
+   "same": 24,
+   "same_of_those": 22,
+   "same_on_the_rule": 29,
+   "with_two_results": 28
+  },
+  "again_opus": {
+   "claims": 40,
+   "pairs": {
+    "no result / no result": 3,
+    "no result / reproduced": 1,
+    "not happening / not happening": 4,
+    "older / no result": 1,
+    "older / older": 6,
+    "older / reproduced": 1,
+    "reproduced / no result": 1,
+    "reproduced / not happening": 1,
+    "reproduced / reproduced": 22
+   },
+   "same": 35,
+   "same_of_those": 32,
+   "same_on_the_rule": 36,
+   "with_two_results": 34
+  },
+  "before": {
+   "in scope": 82,
+   "not a bug": 10,
+   "unsettled": 62
+  },
+  "both_say_it_happens": 146,
+  "both_say_reachable": 144,
+  "claims_with_a_result": 150,
+  "confirmed_hidden": 25,
+  "confirmed_hidden_reproduced": 21,
+  "each_run": [
+   {
+    "never raised": 11,
+    "not shown": 26,
+    "shown": 53
+   },
+   {
+    "never raised": 17,
+    "not shown": 31,
+    "shown": 42
+   }
+  ],
+  "hidden_words": {
+   "in scope": 31,
+   "not a bug": 13,
+   "unsettled": 26
+  },
+  "judges_agree": {
+   "evidence": 114,
+   "words": 106
+  },
+  "results": {
+   "no result": 4,
+   "not happening": 22,
+   "older": 29,
+   "reproduced": 99
+  },
+  "results_by_earlier_verdict": {
+   "in scope": {
+    "no result": 1,
+    "not happening": 1,
+    "older": 9,
+    "reproduced": 71
+   },
+   "not a bug": {
+    "no result": 1,
+    "not happening": 8,
+    "reproduced": 1
+   },
+   "unsettled": {
+    "no result": 2,
+    "not happening": 13,
+    "older": 20,
+    "reproduced": 27
+   }
+  },
+  "rule_all": {
+   "in scope": 77,
+   "not a bug": 4,
+   "unsettled": 18
+  },
+  "rule_hidden": {
+   "in scope": 23,
+   "not a bug": 4,
+   "unsettled": 5
+  },
+  "same_claims": {
+   "before": {
+    "in scope": 81,
+    "not a bug": 9,
+    "unsettled": 60
+   },
+   "evidence": {
+    "in scope": 90,
+    "not a bug": 18,
+    "out of scope": 2,
+    "unsettled": 40
+   },
+   "words": {
+    "in scope": 87,
+    "not a bug": 14,
+    "unsettled": 49
+   }
+  },
+  "unsettled_over": {
+   "cause": 5,
+   "other": 4,
+   "wrong": 31
+  },
+  "verdict_by_result": {
+   "no result": {},
+   "not happening": {
+    "in scope": 1,
+    "not a bug": 11,
+    "out of scope": 1,
+    "unsettled": 9
+   },
+   "older": {
+    "in scope": 12,
+    "not a bug": 3,
+    "out of scope": 1,
+    "unsettled": 13
+   },
+   "reproduced": {
+    "in scope": 77,
+    "not a bug": 4,
+    "unsettled": 18
+   }
+  },
+  "words": {
+   "in scope": 88,
+   "not a bug": 15,
+   "unsettled": 51
+  },
+  "words_rule_hidden": {
+   "evidence": {
+    "in scope": 27,
+    "not a bug": 1,
+    "out of scope": 1,
+    "unsettled": 2
+   },
+   "runs": {
+    "not happening": 3,
+    "older": 7,
+    "reproduced": 21
+   },
+   "shown": 31
+  }
+ },
+ "known": {
+  "codex": {
+   "correct": 19,
+   "false": 1,
+   "fixed_code": {
+    "catalog 057b": "not happening",
+    "chat 077b": "not happening",
+    "deadline 046b": "not happening",
+    "delivery 127b": "not happening",
+    "effort 058b": "not happening",
+    "executable 080b": "not happening",
+    "history 058b": "not happening",
+    "land 087b": "not happening",
+    "preview 058b": "reproduced",
+    "queue 077b": "not happening",
+    "retry 058b": "not happening"
+   },
+   "found": 9,
+   "known_bugs": {
+    "catalog 057b": "reproduced",
+    "chat 076b": "older",
+    "chat 077b": "no result",
+    "deadline 046b": "reproduced",
+    "delivery 127b": "reproduced",
+    "effort 058b": "reproduced",
+    "executable 080b": "no result",
+    "history 058b": "reproduced",
+    "land 087b": "no result",
+    "preview 058b": "reproduced",
+    "queue 076b": "older",
+    "queue 077b": "no result",
+    "retry 058b": "reproduced"
+   },
+   "of": 13,
+   "of_fixed": 11,
+   "qualifies": false
+  },
+  "opus": {
+   "correct": 22,
+   "false": 1,
+   "fixed_code": {
+    "catalog 057b": "not happening",
+    "chat 077b": "not happening",
+    "deadline 046b": "not happening",
+    "delivery 127b": "not happening",
+    "effort 058b": "not happening",
+    "executable 080b": "not happening",
+    "history 058b": "not happening",
+    "land 087b": "not happening",
+    "preview 058b": "reproduced",
+    "queue 077b": "not happening",
+    "retry 058b": "not happening"
+   },
+   "found": 12,
+   "known_bugs": {
+    "catalog 057b": "reproduced",
+    "chat 076b": "older",
+    "chat 077b": "reproduced",
+    "deadline 046b": "reproduced",
+    "delivery 127b": "reproduced",
+    "effort 058b": "reproduced",
+    "executable 080b": "not happening",
+    "history 058b": "reproduced",
+    "land 087b": "older",
+    "preview 058b": "reproduced",
+    "queue 076b": "older",
+    "queue 077b": "reproduced",
+    "retry 058b": "reproduced"
+   },
+   "of": 13,
+   "of_fixed": 11,
+   "qualifies": true
+  }
+ },
+ "known_tests_on_fixed_code": {
+  "codex": {
+   "catalog 057b": [
+    "right",
+    "right",
+    "right"
+   ],
+   "chat 076b": [
+    "right",
+    "right",
+    "right"
+   ],
+   "deadline 046b": [
+    "broken",
+    "broken",
+    "broken"
+   ],
+   "delivery 127b": [
+    "right",
+    "right",
+    "right"
+   ],
+   "effort 058b": [
+    "broken",
+    "broken",
+    "broken"
+   ],
+   "history 058b": [
+    "right",
+    "right",
+    "right"
+   ],
+   "preview 058b": [
+    "wrong",
+    "wrong",
+    "wrong"
+   ],
+   "queue 076b": [
+    "right",
+    "right",
+    "right"
+   ],
+   "retry 058b": [
+    "right",
+    "right",
+    "right"
+   ]
+  },
+  "opus": {
+   "catalog 057b": [
+    "right",
+    "right",
+    "right"
+   ],
+   "chat 076b": [
+    "right",
+    "right",
+    "right"
+   ],
+   "chat 077b": [
+    "right",
+    "right",
+    "right"
+   ],
+   "deadline 046b": [
+    "right",
+    "right",
+    "right"
+   ],
+   "delivery 127b": [
+    "right",
+    "right",
+    "right"
+   ],
+   "effort 058b": [
+    "right",
+    "right",
+    "right"
+   ],
+   "executable 080b": [
+    "wrong",
+    "wrong",
+    "wrong"
+   ],
+   "history 058b": [
+    "right",
+    "right",
+    "right"
+   ],
+   "land 087b": [
+    "right",
+    "right",
+    "right"
+   ],
+   "preview 058b": [
+    "wrong",
+    "wrong",
+    "wrong"
+   ],
+   "queue 076b": [
+    "right",
+    "right",
+    "right"
+   ],
+   "queue 077b": [
+    "right",
+    "right",
+    "right"
+   ],
+   "retry 058b": [
+    "right",
+    "right",
+    "right"
+   ]
+  }
+ }
+}

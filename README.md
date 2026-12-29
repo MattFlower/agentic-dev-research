@@ -43,6 +43,9 @@ ships as a Claude Code plugin, and this research is kept out of both.
   A [pass that starts from the request](research/change-review-measurement/coverage-results.md)
   added nothing on ten new requests. Two identical runs
   [shared 55% of the bugs they showed](research/change-review-measurement/repeat-results.md).
+  [Running the code](research/change-review-measurement/settle-results.md)
+  showed that reviewers get the facts right and that the open question is
+  what counts as wrong.
   **Check it before a code-review
   sweep: it lists what is already built and what was tried and dropped.**
 - [Local models for Change Review](research/change-review-measurement/local-inference/report.md)
