@@ -1,5 +1,7 @@
 # Code review skill — backlog
 
+*Sweep 2026-12-25: Quince Bench cross-file root-cause eval scorer and filter-loss accounting (C53; §2.4), CrossReview blind unanimous two-family verification (C54; §2.2), plus C2 evidence notes from both. Opened 2026-12-25.*
+
 *Draft 1, 2026-10-31.*
 
 **How this is ranked.** By expected gain per unit of effort, where gain is judged blocking recall on real
@@ -1109,6 +1111,25 @@ is unchanged.
      configuration is evaluated for precision and recall against its latency and cost. No
      numbers given. Vendor self-report. **Also relevant to limitless.**
 
+   - **Evidence note (2026-12-25 sweep), not a new item.** Quince Bench
+     ([2026-12-21 baseline](https://github.com/lox/quince-bench/blob/main/results/2026-12-21/README.md);
+     [report.md](report.md) §2.4; C53). Conditional second-family escalation: GPT-6.2
+     Sol (medium) alone vs. DeepSeek V4.1 Flash (high) triggered only when Sol flagged
+     ≥2 high/critical diff issues (43/136 PRs). Actionable recall rose +4.2 to +4.6 pts
+     (292→315/502 Fable, 290→311/502 Neon; 95% paired repo-bootstrap CI +2.2 to +7.0
+     pts) for +156 comments (807→963), but only +1 high-severity bug (35→36/40).
+     ⚠️ Maintained by Quince's author; LLM judges only, no human adjudication.
+     **Also relevant to limitless.**
+
+   - **Evidence note (2026-12-25 sweep), not a new item.** CrossReview (C54;
+     [repo](https://github.com/dennisimoo/cross-review);
+     [report.md](report.md) §2.2) unions Codex, Claude Code, and a cross-file
+     specialist, then keeps a finding only if fresh identity-blind `gpt-6.3-astra`
+     and `claude-opus-5-5` verifiers both confirm it. On Validation Bench v0.1
+     (local k=1, 167/168): 78.32% P0/P1 recall, 91.76% judged precision, 0.55%
+     outright FP. Cross-family union, then unanimous verify; not a vote of the
+     generators. ⚠️ Self-reported. **Also relevant to limitless.**
+
 - **Note 2026-11-19, item 3 (re-review only the fix diff):**
   [arXiv 2611.23275](https://arxiv.org/abs/2611.23275), *AI Code Review Requires Revision-Aware
   Evidence of Concern Resolution* (Reval). A policy that stopped checking a concern after first
@@ -1933,6 +1954,121 @@ are not edited here.
   95.2% of actioned comments while filtering 22.3% of non-actioned ones (random OSS
   splits, 95% validation-recall policy). Caveat: "actioned" is not a real major or
   blocker defect under our rubric. C23's body is not edited here.
+
+*2026-12-25 sweep.* Sits at the end of section C. Rechecked origin/main and open
+pull requests on 2026-12-25. Open
+[PR #75](https://github.com/MattFlower/agentic-dev-research/pull/75) uses C47 and
+C48. Open [PR #77](https://github.com/MattFlower/agentic-dev-research/pull/77)
+uses C49 and C50. Open
+[PR #82](https://github.com/MattFlower/agentic-dev-research/pull/82) uses C51.
+Open [PR #86](https://github.com/MattFlower/agentic-dev-research/pull/86) uses
+C52. Open [PR #80](https://github.com/MattFlower/agentic-dev-research/pull/80)
+and open [PR #84](https://github.com/MattFlower/agentic-dev-research/pull/84)
+add notes on item 6 and report notes. Those items and notes are not edited here.
+The highest section-C item on main is 46, and open PRs hold C47–C52, so these
+are 53 and 54.
+
+53. **Cross-file root-cause eval scoring, pre/post-filter loss accounting, and
+    separate diagnosis vs. actionable-fix grading (Quince Bench)** — `proposed`,
+    cost S–M. **Also relevant to limitless.**
+    Ranks high in section C among eval-method items, with C19 (per-stage
+    retention ledger), C34, and C41. Behind item 1. Ahead of C32: C32's lift is
+    over a straw-man matcher; this is a scoring change with a measured audit of
+    ReviewBench's frozen PRs. Related to C52 (Validation Bench slice, open
+    [PR #86](https://github.com/MattFlower/agentic-dev-research/pull/86)). Cost
+    S–M: scorer fields and a replay of stored runs.
+    - **Idea:** Score each root cause once anywhere in the PR, and count
+      repeated call-site comments as duplicates. Track `candidates` vs.
+      `published_with_capture` / `lost` so a filter or cap drop is not a
+      reviewer miss. Grade detection (cause + consequence) separately from
+      actionable advice (trigger + safe remedy). Report `[min, max]` precision
+      bounds while unmatched claims remain unaudited.
+    - **Source:** Lachlan Donald (`@lox`, Buildkite CTO), `lox/quince-bench`
+      ([repo](https://github.com/lox/quince-bench),
+      [methodology](https://github.com/lox/quince-bench/blob/main/docs/methodology.md),
+      [2026-12-21 baseline](https://github.com/lox/quince-bench/blob/main/results/2026-12-21/README.md),
+      [X thread](https://x.com/lox/status/2136372317865521581), Dec 21–25, 2026).
+      Opened 2026-12-25. [report.md](report.md) §2.4.
+    - **Why:** Fixes three eval blind spots on ReviewBench's frozen PRs.
+      ReviewBench compares findings within each file; in 194 audited ReviewBench
+      PRs, 49 of 92 proposed multi-report causes span files (e.g., diagnosing a
+      shared save function vs. flagging a caller button). Pre-filter vs.
+      post-filter loss accounting distinguishes reviewer misses from filter/cap
+      drops. On Quince's Dec 21 baseline (136 completed of 137 PRs, 502 bugs
+      across 123 repos), filtering/capping cut actionable fixes from 325→315
+      (Claude Fable 5.2 judge) and 321→311 (Gemini 4 Neon judge); of 1,166
+      diff-anchored comments, overlap removed 182 and the 20-comment cap
+      removed 21. Diagnosis vs. actionable-fix + blocking audit separation +
+      precision bounds: in a separate GPT-6.3 Astra audit of 188 high/critical
+      claims (166 comments, 67 failed checks), 167/188 (88.8%) were distinct
+      correct diagnoses, 113/188 (60.1%) warranted blocking, and 55/67 (82.1%)
+      failed checks had at least one warranted blocker — yet only 25/40 known
+      high-severity bugs got actionable *blocking* comments (11 more were
+      warnings).
+    - **Test:** Add cross-file root-cause IDs, pre/post-filter `lost` tracking,
+      and separate `detected` vs. `actionable` grades to our eval scorer
+      (item 1), then replay stored runs to measure how much apparent miss rate
+      is filter loss or cross-file mismatch. Do not contaminate
+      escapes-heldout.
+    - **Caveats:** ⚠️ Maintained by Quince's author; LLM judges only (Claude
+      Fable 5.2, Gemini 4 Neon, GPT-6.3 Astra), no human adjudication; 914
+      advisory claims unaudited so overall precision is unknown; zero clean
+      PRs (false-alarm rate on clean PRs unknown); public ReviewBench PRs may
+      be in model training data. **Also relevant to limitless.**
+
+54. **Blind unanimous cross-family verification filter over a unioned candidate
+    pool (CrossReview)** — `proposed`, cost S–M. **Also relevant to limitless.**
+    Ranks mid in section C. Behind C2 (measured cross-vendor union) and the
+    harness (item 1). Sits with C45 (verifier independence) and C27 (tiering,
+    needed to bring cost down). Ahead of C40 (no numbers). Does not reopen the
+    majority-vote rejection: generators are unioned; unanimity is only on a
+    fresh identity-blind verify pass. Cost S–M to test; production cost is the
+    caveat.
+    - **Idea:** Union parallel generation across families, strip model identity
+      from the candidate pool, and keep a finding only when fresh verifiers
+      from both families independently confirm `real && on_diff && P0..P2`.
+      Then non-destructive index dedup.
+    - **Source:** Dennis Khylkouski (`@dennis_khy`, PeakSec co-founder),
+      `dennisimoo/cross-review`
+      ([repo](https://github.com/dennisimoo/cross-review),
+      [X thread](https://x.com/dennis_khy/status/2136144451248730488),
+      Dec 24, 2026). Opened 2026-12-25. [report.md](report.md) §2.2.
+    - **Why:** Wraps stock Claude Code (`claude-opus-5-5` xhigh) and stock
+      Codex (`gpt-6.3-astra` xhigh) plus a cross-file specialist
+      (`claude-opus-5-5` high) with a fast deterministic `rg`/`git grep`
+      external-caller + sibling-file brief (~4s median, $0), then strips model
+      identity from all 2,649 raw candidates (970 Codex + 1,436 Claude + 243
+      specialist) and sends them to fresh `gpt-6.3-astra` (high) and
+      `claude-opus-5-5` (high) verifiers. Only findings independently confirmed
+      `real && on_diff && P0..P2` by both families survive (910/2,649 = 34.4%),
+      followed by non-destructive index dedup. Reported numbers on Validation
+      Bench v0.1 (167/168 PRs, local `k=1`, web search disabled, pre-cutoff
+      models only): 78.32% P0/P1 recall (177/226; 77.97% 168/168 worst-case
+      floor after 1 Azure content-filter block on `ClickHouse#123062`), 91.76%
+      judged precision (835/910), 58.02% strict precision (528/910, no LLM
+      judge), 84.51% F1 (84.31% floor), and 5 outright false positives out of
+      910 comments (0.55% FP rate; 162/167 PRs with zero outright FPs).
+      Compare official Greptile v6 Apex (83.26% recall, 81.47% judged
+      precision, 47.53% strict precision, 82.35% F1, $10 list) and
+      single-model baselines (Codex Astra 6.3 xhigh 69.60% R / 86.06% P /
+      76.96% F1 / $2.68; Claude Code Opus 5.5 xhigh 72.54% R / 53.66% P /
+      61.69% F1 / $2.94). Nuance vs. the "union, don't vote" rule (§2.2 /
+      item 2): CrossReview still unions parallel generation across families,
+      then applies unanimous cross-family agreement only during a fresh,
+      identity-blind verification pass — trading ~5 pts of P0/P1 recall vs.
+      Greptile Apex for +10.3 pts judged precision and 0.55% outright FP rate.
+    - **Test:** On our eval harness (item 1) and Validation Bench slice (C52,
+      open [PR #86](https://github.com/MattFlower/agentic-dev-research/pull/86)),
+      compare single-family vs. blind unanimous two-family verification on the
+      same unioned candidate pool, and test cheaper hunter + frontier verifier
+      tiering (per C27) to bring the $9.81 median / $13.48 mean cost down
+      toward $1–2/PR. Do not contaminate escapes-heldout.
+    - **Caveats:** ⚠️ Self-reported local `k=1` run (not Greptile's firewalled
+      `k=3` Harbor Docker run); expensive ($9.81 median / $13.48 mean API cost
+      per PR); inherits Validation Bench's zero-clean-PRs limitation; ~34 pts
+      of judged precision comes from LLM-judging-LLM (Opus 5.5 + GPT-6.2 Sol,
+      same two families as the verifiers — potential judge-verifier family
+      correlation). **Also relevant to limitless.**
 
 ---
 
