@@ -3207,6 +3207,9 @@ The draft header is unchanged. There is no `RESEARCH.md`. No new numbered row. N
 - Notes only. RepoSense
   ([post](https://dev.to/ankit_kumar810/reposense-understand-any-codebase-without-spending-days-exploring-it-4dm0),
   2026-12-29). Tree-sitter indexing and AI Q&A. Weak, generic. No item line.
+- Trial merges of #76, #78, #81, #83, #85, #87, #89, and #94 into this branch were
+  clean, including all eight on one throwaway. The throwaway was deleted. Nothing
+  from those branches is in this one.
 - Rank: unchanged. No new row.
 
 ## Changes in draft 3 (2026-11-02)
