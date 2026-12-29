@@ -286,6 +286,12 @@ factory's deliver/review stages.
   understanding is of the current version. The "since you looked" sticker is #17. The verifier is
   #11. Ask-on-a-selection is #6. The rank stays with the measured quiz results above. See "Changes
   (2026-11-30 sweep)".
+- **Codetrail, checks that come back (2026-12-22).** The same repo as #17.
+  [codetrail](https://github.com/mohamed-abdelsattar92/codetrail). Checks are "Open questions
+  on each page, graded against a rubric grounded in the code." When a page the reader learned
+  is rewritten, "only the new or changed checks need answering again." Diff Broker, already
+  on this item, asks again only about what changed. Evidence: `vendor`, weak-to-moderate. No
+  measurement. See "Changes (2026-12-22 sweep)".
 - **Code Unpacked, quiz (2026-12-10).** sandoche,
   [agentic-code-unpacked](https://github.com/sandoche/agentic-code-unpacked). GitHub API at
   2026-12-10T13:35:53Z: 2 stars, 0 forks, MIT, created 2026-11-10T15:26:58Z, homepage
@@ -624,6 +630,12 @@ reading Matt Pocock's `teach`.*
   code changes and prompts you to update." "Select code, hit CMD+H. Intraview captures the file
   path, line numbers, and code snippet. Export for your agent."
   [site](https://www.intraview.ai/). Evidence: `vendor`. Corroboration of this item. Not a new row.
+- **Codetrail, guided paths that go stale (2026-12-22).** The same repo as #17. Concept pages
+  tied to the real code, guided paths, and checks on understanding. Page states: Unread, Read,
+  Learned, Stale. Intraview, already on this item, detects drift when the underlying code
+  changes and prompts an update. Codetrail's extra is the diff of a learned page since it was
+  learned. The re-asked checks are #1. The page diff is #17. Evidence: `vendor`,
+  weak-to-moderate. No measurement. See "Changes (2026-12-22 sweep)".
 - **CodeTours (2026-11-30).** Paste a Git URL or a pull request and follow a tour in the browser.
   The page says it "produces 8–15 steps covering architecture, entry points, build, run, and
   extension points" and that "A guided walkthrough runs in the browser." "Three panels: step list,
@@ -1228,6 +1240,16 @@ reading Matt Pocock's `teach`.*
   graph, not a copy of it... generate the map from" real imports. Compute the edges from
   the code. The model only labels them. Low evidence. The same note is on #11. See "Changes
   (2026-12-09 sweep)".
+- **Coevon, what else uses it (2026-12-22).**
+  [coevon](https://github.com/rockpunkgod/coevon), Apache-2.0. GitHub API on 2026-12-22: 7
+  stars, created 2026-11-26. Release
+  [v1.2.0](https://github.com/rockpunkgod/coevon/releases/tag/v1.2.0), published
+  2026-12-22T07:28:12Z. The README: `coevon report` "says what changed, what else uses it,
+  whether it stayed inside the allowed files, whether your test passed, and what to try by
+  hand." `coevon blast <ID>` checks nearby dependencies. The facts come from static analysis,
+  not from a model. The release notes say the report uses no AI model. This item stays the
+  one-hop graph. The report attached when the agent finishes is #21. Evidence: `vendor`,
+  weak. See "Changes (2026-12-22 sweep)".
 
 ### 21. Behavior before/after per entry point — `proposed`, cost M (S–M for a v1), target HR
 - **Idea:** List every entry point the change touches, beside the file hunks. A surface is an HTTP
@@ -1242,6 +1264,20 @@ reading Matt Pocock's `teach`.*
   (new, changed, unchanged, not covered) "comes from the diff", "never from the model."
   The entry points the pull request should have touched and didn't are #7. Evidence:
   `vendor`. No user numbers on the pages read. See "Changes (2026-12-16 sweep)".
+- **Coevon report, when the agent finishes (2026-12-22).** The same release as #7.
+  `coevon report` describes a change in plain words, with no AI model: what changed, what
+  else uses it, whether it stayed inside the allowed files, whether the test passed, and
+  what to try by hand. Claude Code and Codex can end each task with that report. A cheap
+  input beside this item's before-and-after steps. It is not itself a step list per entry
+  point. The callers half is #7. Evidence: `vendor`, weak. See "Changes (2026-12-22 sweep)".
+- **Swift Task Forest, runtime structure (2026-12-22).** Apple, Xcode 27.3 release notes
+  ([notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes)):
+  `xctrace show` can print the Swift Tasks Task Forest, or the SwiftUI Cause & Effect Graph,
+  as a Mermaid diagram or as JSON. [@ivatokar](https://x.com/ivatokar/status/2135254759460246002),
+  2026-12-22: 28 likes, 29 bookmarks (fxtwitter 2026-12-22). A recorded task forest shows the
+  hierarchy that emerged at run time. A before-and-after diagram of that structure, next to a
+  change, is behavior evidence. Narrow: Swift concurrency. Evidence: `practitioner` plus the
+  release notes. See "Changes (2026-12-22 sweep)".
 - **tldraw, old beside new (2026-12-16).** The same post as #11. Steve Ruiz, 30 Mar 2026,
   [Text is not enough](https://tldraw.dev/blog/text-is-not-enough): a Cursor agent showed a
   change "with the old approach on the left, the new approach on the right, and
@@ -1328,6 +1364,11 @@ reading Matt Pocock's `teach`.*
   **Test, not run. Our own idea.** On one real multi-file pull request, produce the same
   walkthrough top-down and inside-out, and time a reader answering the same three
   `path:line` questions. The five-minute path is #19. See "Changes (2026-12-16 sweep)".
+- **Coevon trace, lines behind a problem (2026-12-22).** The same release as #7.
+  `coevon trace` goes from an error, a URL, or a stack to the lines behind it. The README
+  also says `coevon entry` lists what to read next, and `coevon slice` reads a line range.
+  A lines-to-read hint. The blast radius is #7. Evidence: `vendor`, weak. See "Changes
+  (2026-12-22 sweep)".
 - **Sources:** [perspica](https://github.com/sshah03/perspica) (MIT, Rust, beta). GitHub API on 2026-11-05:
   `stargazers_count` 41. The crates.io keyword `semantic-diff` lists the crate. Worked examples on the
   [homepage](https://sshah03.github.io/perspica/). pmndrs/react-three-fiber#4008 is "152 of 545".
@@ -2454,6 +2495,17 @@ numbered item. Notes:
   rebase that changes nothing stays quiet, and your agent can explain the change in plain words."
   The re-quiz, only about what changed, and whether the score is of the current version, are #1.
   Evidence: `vendor`. See "Changes (2026-11-30 sweep)".
+- **Codetrail, diff since you learned it (2026-12-22).**
+  [codetrail](https://github.com/mohamed-abdelsattar92/codetrail), Apache-2.0. GitHub API on
+  2026-12-22: 8 stars, created 2026-10-04, last push 2026-11-16. README: "When a page you
+  learned is rewritten, it shows a diff of what changed since you learned it, and only the
+  new or changed checks need answering again." "Since you last caught up" lists unread
+  digests, then pages that went stale. Author post, 2026-12-22
+  ([X](https://x.com/moabdelsattar92/status/2135314413460865456)): 0 likes (fxtwitter
+  2026-12-22). The team page lists repositories with new merges and digest highlights. The
+  re-asked checks are #1. Guided paths are #3. This item stays the interdiff of hunks and
+  notes since the last page. Evidence: `vendor`, weak-to-moderate. No measurement. See
+  "Changes (2026-12-22 sweep)".
 - **Code Visualizer, changed since approval (2026-12-10).** The same post as #21. Approve on
   a highlight, a method, or a file records it as reviewed. The approval keeps a fingerprint
   of the code. A later commit that changes an approved method marks it "Changed Since
@@ -3126,6 +3178,66 @@ is no `RESEARCH.md`. The draft header is unchanged. Notes:
 - Hand-off: Corgi's security page (trust boundaries, where sensitive data goes, who may do what)
   and resilience page (fault trees, timing axis, sandboxed probes). Review quality. Out of scope
   here.
+- Rank: unchanged. No new row.
+
+## Changes (2026-12-22 sweep)
+
+This section sits after the 2026-12-07 changelog and before the 2026-12-16 changelog. Open
+pull request [#76](https://github.com/MattFlower/agentic-dev-research/pull/76) inserts its
+2026-12-17 changelog after the 2026-12-16 section, adds #22 between #19 and #15, and appends
+on #1 (after Productive Friction), #11, #15, #16, #17 (after Code Visualizer), #19, and #21
+(after Codex Capture). Open pull request
+[#78](https://github.com/MattFlower/agentic-dev-research/pull/78) appends its 2026-12-18
+changelog at the end of the file, and inserts on #1 before Why it helps, on #5, #6, #8
+(before #9), #11, #15, #17 (after the Theseus digest), #19, and #21 (after the Idea bullet).
+Open pull request [#81](https://github.com/MattFlower/agentic-dev-research/pull/81) inserts
+its 2026-12-21 changelog before the 2026-12-14 section, and inserts on #1 after Code
+Bearings, on #2, #3 (after drawio-skill), #5, #18, and #21 (after Code Visualizer). This
+sweep does not edit those anchors. Source lines sit on #1 after Diff Broker, on #3 after
+Intraview, on #7 after the drawn-map bullet, on #8 after the inside-out bullet, on #17 after
+Diff Broker, and on #21 after grsp. Open pull requests
+[#75](https://github.com/MattFlower/agentic-dev-research/pull/75),
+[#77](https://github.com/MattFlower/agentic-dev-research/pull/77),
+[#80](https://github.com/MattFlower/agentic-dev-research/pull/80), and
+[#82](https://github.com/MattFlower/agentic-dev-research/pull/82) edit
+`research/automated-code-review/` only. The draft header is unchanged. There is no
+`RESEARCH.md`. No new numbered row, so this does not collide with #22. Notes:
+[`notes/sweep-2026-12-22.md`](notes/sweep-2026-12-22.md).
+
+- #17 Since you last looked. Codetrail
+  ([repo](https://github.com/mohamed-abdelsattar92/codetrail)), Apache-2.0. GitHub API on
+  2026-12-22: 8 stars. README: when a learned page is rewritten, it shows a diff of what
+  changed since you learned it, and only the new or changed checks need answering again.
+  Author post, 0 likes
+  ([X](https://x.com/moabdelsattar92/status/2135314413460865456)). Evidence: `vendor`,
+  weak-to-moderate. No measurement. The item stays the interdiff of hunks and notes.
+- #3 `teach-code`. The same repo. Guided paths and stale learned pages. Intraview's
+  stale-tour check is already on this item.
+- #1 Quiz. The same repo. Only new or changed checks come back. Diff Broker already asks
+  again only about what changed.
+- #7 Blast radius, and #21 before and after. Coevon v1.2.0, published 2026-12-22T07:28:12Z
+  ([release](https://github.com/rockpunkgod/coevon/releases/tag/v1.2.0)). `coevon report`
+  names what changed and what else uses it, with no AI model. `blast` shows nearby
+  dependencies. Evidence: `vendor`, weak.
+- #8, brief. `coevon trace` opens the lines behind an error, a URL, or a stack.
+- #21, brief. Xcode 27.3 can export the Swift Tasks Task Forest as Mermaid or JSON
+  ([notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes)).
+  [@ivatokar](https://x.com/ivatokar/status/2135254759460246002): 28 likes, 29 bookmarks.
+  A before-and-after runtime diagram next to a change. Narrow: Swift concurrency.
+- Notes only. Oh-my-mermaid, MaDI-Lens, two weak practitioner posts, and the Ask HN thread
+  on keeping chats beside code. See the note.
+- Checked, not added. RAVEN is C51 on open pull request #82. bunnie Huang's essay is about
+  review burden. Archify is already on #7 and #11. SpannerCG is a code graph for agents.
+- Trial merges of `origin/main`,
+  [#76](https://github.com/MattFlower/agentic-dev-research/pull/76)
+  (`origin/cursor/code-understanding-sweep-2026-12-17-c403`),
+  [#78](https://github.com/MattFlower/agentic-dev-research/pull/78)
+  (`origin/cursor/code-understanding-sweep-2026-12-18-4653`), and
+  [#81](https://github.com/MattFlower/agentic-dev-research/pull/81)
+  (`origin/cursor/code-understanding-sweep-2026-12-21-51cd`) into this branch were
+  clean. Each of #76, #78, and #81 used `git merge --no-commit --no-ff`, then
+  `git merge --abort`. A throwaway merge of this branch into `origin/main` was
+  clean. The throwaway was deleted. Nothing from those branches is in this one.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-12-16 sweep)
