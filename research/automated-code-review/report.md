@@ -41,6 +41,8 @@ findings (§2.4). Opened 2026-12-11.*
 
 *Sweep 2026-12-16: verifier independence (Google Cloud "Designing Better Loops", C45; §2.2), reachability and fix proportionality (Evil Martians, C46; §2.3), actionability prediction (arXiv 2612.24188, C23; §2.3), Semgrep Preflight later-history replay (§2.5). Opened 2026-12-16.*
 
+*Sweep 2026-12-22: RAVEN repository navigation map (arXiv 2612.34761, C51; §2.1), CodeRabbit Claude 5.6 effort (C30; §2.4), Loud Alarms verdict-level scoring (arXiv 2612.31867; §2.4, C47 caution). Opened 2026-12-22.*
+
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
 
 *Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
@@ -51,7 +53,7 @@ findings (§2.4). Opened 2026-12-11.*
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16), and RAVEN (arXiv 2612.34761), the CodeRabbit Claude Opus 5.6 and Sonnet 5.6 review post, and Loud Alarms (arXiv 2612.31867) (opened 2026-12-22); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -296,6 +298,38 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   budget metric assumes heavy work catches the bug; no CI minutes measured; single author (BSc);
   code not public (request-only); about half of unmatched findings judged real by AI judges
   (n=36; same family as the reviewer; no human check).
+
+- *2026-12-22 sweep.* **RAVEN**, *Repository-Aware Code Review via Context Navigation and
+  Reusable Review Knowledge* [arXiv 2612.34761](https://arxiv.org/abs/2612.34761)
+  ([HTML](https://arxiv.org/html/2612.34761); Li, Wang, Thongtanunam, Wang, Zou, Qi,
+  Liang, Chen; Tianjin University, Melbourne, Huawei; submitted 2026-12-21) **[arXiv]**:
+  before the reviewer explores, build a compact navigation map of entities related to
+  the change (name, type, file path, callers/callees/containing entities), retrieved by
+  hybrid semantic + structural graph propagation, and refined by a sufficiency check
+  that stops when the stated information needs are located. The reviewer then opens
+  code on demand. The paper also distills earlier reviews into reusable review
+  knowledge (case units, rule units, review procedures). That knowledge half is
+  adjacent to C6, C21, C42, and the Kleene extracted-rules note in §2.3, not a new
+  rules proposal. AACR-Bench, temporally split: 144 historical PRs for knowledge, 56
+  held-out PRs with 449 positive and 197 negative examples. Metric is AACR-Bench
+  comment matching (line and semantic), judged in part by DeepSeek-V4-Flash. Agreement
+  with reference review comments, not known-defect recall. Table 4, positive partition,
+  semantic F1: RAVEN GPT-5.6-Terra 16.77% vs OpenCodeReview GPT-5.6-Terra 11.10%;
+  RAVEN Claude-Sonnet-5 28.09% vs OpenCodeReview Claude-Sonnet-5 18.95%. The
+  DeepSeek-V4-Flash RAVEN row is absent from Table 4 and from the negative-partition
+  table, while the abstract claims an average across three LLMs. Ablation on
+  DeepSeek-V4-Flash (Table 7): full RAVEN semantic F1 22.16%, recall 17.37%, 255
+  generated comments. Without navigation: semantic F1 13.31% (relative −39.9%),
+  recall 8.02%, 92 comments, precision higher (39.13% vs 30.59%). Exploration tool
+  calls fell from 67.93 to 48.69 with navigation. Without review knowledge was the
+  largest drop (semantic F1 −53.3% relative) but that variant generated only 53
+  comments. Adding a secondary verification pass lowered semantic F1 by 8.8% relative
+  while raising line-level F1 by 2.9%. Human evaluation IH-score (GPT-5.6-Terra):
+  RAVEN 56.14% vs OpenCodeReview 39.76%, AACR 38.00%, Codex Review 43.08%. Out-of-diff
+  and cross-file bugs are the hard cases in this section. Recall rose while precision
+  fell, so score at matched comment counts. Backlog **C51**. ⚠️ Comment-generation
+  benchmark, 56 PRs, missing DeepSeek comparison row, ablations change comment volume.
+  **Also relevant to limitless** if limitless review explores repository context.
 
 ### 2.2 Find wide, filter separately; union, don't vote
 
@@ -1277,6 +1311,41 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   gains. Context for **C30** (effort) and for the rejection of majority vote
   ([BACKLOG.md](BACKLOG.md) Rejected). This predicts a performance payoff, so the evidence
   for defect review is indirect. Report note only, no backlog item.
+
+- *2026-12-22 sweep.* **CodeRabbit**, *Claude Opus 5.6 and Sonnet 5.6 for code review:
+  Low effort is the new xHigh*
+  [post](https://www.coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review)
+  (Juan Pablo Flores and Gowtham Kishore Vijay; Dec 21, 2026) **[VB]**: vendor harness.
+  New evaluation set that the post says is not comparable with its earlier posts. The
+  post does not state the number of PRs. On Claude 5.6, recall barely moves with
+  effort: Opus 5.6 between 73.0% and 75.5% from Low to xHigh, Sonnet 5.6 between
+  70.3% and 71.6%, a 1.3 point Low-to-xHigh gap for each. On 5.5, effort mattered:
+  Opus 5.5 went from 39.2% at Low to 64.5% at xHigh. At High, Opus 5.6 posted 20.3
+  comments per PR at 38.5% precision, against 12.3 and 54.7% for Opus 5.5. Before
+  verification, Opus 5.6 at High produced 31.5 comments per PR at 28.8% precision;
+  verification cut that to 20.3 posted comments at 38.5% precision, and recall fell
+  from 82.6% to 75.5%. Evidence note on **C30**: rerun the effort arms if the
+  reviewer model changes to 5.6. Caution next to filtering: verification raised
+  precision and cut posted volume, and it also dropped recall. The rejected
+  reproduce-or-drop filter is not reopened. **Also relevant to limitless**.
+- *2026-12-22 sweep.* **Loud Alarms, Missed Bugs**, *How Expert Personas and Prompt
+  Framing Skew LLM Vulnerability Detection*
+  [arXiv 2612.31867](https://arxiv.org/abs/2612.31867)
+  ([HTML](https://arxiv.org/html/2612.31867); Lu, Xiong, Karanjai, Yu, Homoliak, Xu,
+  Zhang, Huang; submitted 2026-12-19) **[arXiv]**: 540 C/C++ functions, nine authored
+  prompts, eleven prompts from deployed tools. Verdict-level scoring can reward
+  alerts that miss the labeled defect: cppcheck flagged 69.9% of vulnerable functions
+  and identified the labeled defect in none. Across nine prompts, three 7–8B
+  reviewers flagged 31.7–76.1% of vulnerable functions, but among flagged cases
+  identified the correct CWE family in only 19.3–22.8%. An expert persona gave no
+  statistically detectable improvement. Prompt choice moved alerts from 3.3 to 10.2
+  per thousand lines. This supports comparing arms at matched alert volume and
+  scoring whether the labeled defect was identified, which is C47's point. C47 is
+  only in open [PR #75](https://github.com/MattFlower/agentic-dev-research/pull/75);
+  that item is not edited here, so this caution lives in the report. Scope is
+  function-level vulnerability detection, mostly small models, not PR review. It was
+  submitted before the 2026-12-21 sweep and was not recorded then. Report note only,
+  no new backlog item.
 
 - *2026-12-07 sweep.* **ReviewBench-M** [arXiv 2612.07307](https://arxiv.org/abs/2612.07307)
   ([repo](https://github.com/PeiYangLiu/ReviewBench-M)) **[arXiv]**: 100 code-review
