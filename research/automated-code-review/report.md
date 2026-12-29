@@ -41,6 +41,8 @@ findings (§2.4). Opened 2026-12-11.*
 
 *Sweep 2026-12-16: verifier independence (Google Cloud "Designing Better Loops", C45; §2.2), reachability and fix proportionality (Evil Martians, C46; §2.3), actionability prediction (arXiv 2612.24188, C23; §2.3), Semgrep Preflight later-history replay (§2.5). Opened 2026-12-16.*
 
+*Sweep 2026-12-29: old-vs-new scenario pass (FlashCodeReview, arXiv 2612.45092, C56; §2.2), completion-claim check (arXiv 2612.44815; §2.7, item 6), agent-PR refactoring cues (arXiv 2612.42292; §2.4), cross-model review practice (Mutchler; §2.2, C2). Opened 2026-12-29.*
+
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
 
 *Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
@@ -51,7 +53,7 @@ findings (§2.4). Opened 2026-12-11.*
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16), and FlashCodeReview (arXiv 2612.45092), the completion-claim paper (arXiv 2612.44815), the agent-PR refactoring paper (arXiv 2612.42292), and Chris Mutchler's cross-model review post (opened 2026-12-29); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -528,6 +530,45 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   that looks less relevant is not free to drop. Also C40, the find-something-else passes, in
   open [PR #63](https://github.com/MattFlower/agentic-dev-research/pull/63); that item is not
   edited here. No new backlog item.
+
+- *2026-12-29 sweep.* **FlashCodeReview**, *Efficient Agentic Code Review with
+  Breadth-First Reasoning* [arXiv 2612.45092](https://arxiv.org/abs/2612.45092)
+  ([HTML](https://arxiv.org/html/2612.45092v1); Xuning He, Zibin Feng, Qingyuan
+  Shi, Anping Su, Binghuan Wang, Yu Wu, Xue Jiang, Yihong Dong; submitted
+  2026-12-28) **[arXiv]**: groups functionally related changes, assembles each
+  group's changes plus relevant dependencies into one shared context before
+  reasoning, then runs a General Agent (implementation errors) and a Scenario
+  Agent (old vs new code under the same concrete scenario) in parallel.
+  Follow-up retrieval only when evidence is insufficient. A PR-level pass
+  verifies findings against code and merges comments with the same root cause.
+  Main experiments: DeepSeek-V4.1-Flash, thinking off, reviewer = judge.
+  Adding the Scenario Agent raised recall on AACR-Bench v2, SWE-PRBench, and
+  LegoReview-Bench. SWE-PRBench ablation: recall 54.7→62.2, precision
+  56.5→52.8, F1 46.8→48.2, tokens 46.3k→75.2k/PR. On AACR-Bench v2 the
+  no-scenario variant had higher F1 (33.02 vs 31.03). Versus OpenCodeReview,
+  the full system used 94.7–95.4% fewer tokens per PR and was 3.0–7.3× faster,
+  with equal-or-higher F1. On SWE-PRBench, 75.2k tokens vs Claude Code review
+  plugin 2,428.4k, at F1 48.2 vs 47.9. Across five models on AACR-Bench v2,
+  59.6–95.4% fewer tokens than OpenCodeReview. Backlog **C56**. Cost figures
+  are an evidence note on item 7 and on the OpenCodeReview related prior under
+  item 13, not a reopen of item 7. ⚠️ Single preprint, one day old.
+  Comment-match F1, not known-defect recall. Same model reviews and judges.
+  Reported F1 is not the harmonic mean of reported P/R (e.g. SWE-PRBench
+  52.8/62.2 vs F1 48.2), so probably per-PR averaging. Cross-model table
+  (AACR-Bench v2): gains shrink on frontier models (Claude Sonnet 5.5: w/ SA
+  F1 31.7 vs OpenCodeReview 30.0; no-SA variant 29.6 and lower recall).
+  **Also relevant to limitless.**
+
+- *2026-12-29 sweep.* **Chris Mutchler**, *Who Reviews the AI? Cross-Model
+  Code Review in Practice*
+  ([post](https://www.virtualelephant.com/articles/cross-model-code-review-ai-agents),
+  28 Dec 2026) **[X]** ⚠️: Claude implements, Codex reviews. 1,853 reviewed
+  commits across 47 repos: 56% approved, 29% changes requested, 16%
+  "insufficient evidence" (no findings but a needed check couldn't run).
+  Approval bound to an exact commit SHA. Findings tracked by ID to
+  verified / open / disputed / accepted_risk. Single practitioner,
+  self-reported, no precision/recall measure. Context only for C2 and A10
+  (second-vendor reviewer). No new backlog item.
 
 ### 2.3 Severity, caps and what developers act on
 
@@ -1301,6 +1342,16 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   value measurement: report a floor, a ceiling, and what was not measured. ⚠️ Single
   practitioner. Nothing reproduced. Report-only, no backlog item.
 
+- *2026-12-29 sweep.* **Merged, but Maintained? Refactoring and Code Quality
+  in Agent-Authored Pull Requests**
+  [arXiv 2612.42292](https://arxiv.org/abs/2612.42292)
+  ([HTML](https://arxiv.org/html/2612.42292v1); Razvan Mihai Popescu, Inaesh
+  Joshi, Maliheh Izadi; Delft; submitted 2026-12-25) **[arXiv]** ⚠️:
+  ~5M agent/human PRs. Agent PRs refactor less often but over larger regions;
+  merged agent PRs show more code smells; files touched by agents get more
+  follow-up commits. Suggests refactoring scope, smell changes, and follow-up
+  activity as review cues. Observational. Report note only, no backlog item.
+
 ### 2.5 Execution, security and spec (sources behind Matt's options A, D, E)
 
 - *2026-11-16 sweep.* **PrivacyPR**, *A Dataset of Real-World Privacy Fixes for Benchmarking
@@ -1606,6 +1657,16 @@ scaling agent systems [2512.08296](https://arxiv.org/abs/2512.08296).
   cut original-task resolve. Popular code-review skills do not raise FRR. Not in Matt's 2026-10-31
   docs. Distinct from "gold comes from a procedure" (§1.2): that procedure builds eval gold; this
   measures whether the author agent, reviewing itself, catches a later bug it was not told about.
+
+- *2026-12-29 sweep.* **Understanding and Improving the Reliability of
+  Completion Claims in Agentic Program Repair**
+  [arXiv 2612.44815](https://arxiv.org/abs/2612.44815)
+  ([HTML](https://arxiv.org/html/2612.44815v1); Xikai Yan, Chenxi Lin, Xiaolin
+  Sun, Dong Sun, YanJun Ma, Jiawei He; submitted 2026-12-28) **[arXiv]** ⚠️:
+  an independent behavioral check raised claim precision from 43.5% to 54.3%
+  without losing a supported claim (24 SWE-bench Verified issues, 12
+  agent–model configs). Ties to item 6 / treating agent claims as claims to
+  verify. Report note only, no backlog item.
 
 ## 3. Genuinely new relative to Matt's docs ("candidates for limitless too")
 
