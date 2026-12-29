@@ -640,6 +640,15 @@ reading Matt Pocock's `teach`.*
   existing repo works from one question, not only a diff. The README says a fresh agent made
   `examples/puck-undo.html` from one question. Evidence: `vendor`, unverified. See "Changes
   (2026-12-07 sweep)".
+- **Atlassian Code Chat, three query categories (2026-12-29).** The same paper as #6.
+  Hong Yi Lin, Wachiraphan Charoenwet, Patanamon Thongtanunam, Kla Tantithamthavorn,
+  Yong Sing You, Zhiguo Yu, Minwoo Jeong, and Ming Wu, "Ask Me Anything: Towards
+  Designing an Effective Code Chat Agent with Heterogeneous Information Sources"
+  ([arXiv 2612.26015](https://arxiv.org/abs/2612.26015)), v1, 16 Dec 2026. Thematic
+  analysis of 300 real developer queries: 82–89% fall into code search, code
+  understanding, and tooling/service knowledge. Those three categories are mission
+  types a lesson can open on. Evidence: industry empirical study, preprint, moderate.
+  See "Changes (2026-12-29 sweep)".
 - **drawio-skill, diagrams from code (2026-12-09).** [@Ldataengineer](https://x.com/Ldataengineer/status/2130630650814165096)
   (6 likes when checked) on regenerating repo architecture diagrams from the code on every
   commit. Low evidence. Notes only. The same note is on #7. See "Changes (2026-12-09 sweep)".
@@ -934,6 +943,20 @@ reading Matt Pocock's `teach`.*
   [site](https://diff.broker/). The gem says asking from a PR card "creates a worktree and runs
   your own agent there" ([diffbroker](https://rubygems.org/gems/diffbroker)). Evidence: `vendor`.
   The quiz and the sticker are #1 and #17. See "Changes (2026-11-30 sweep)".
+- **Atlassian Code Chat, route before answering (2026-12-29).** Hong Yi Lin,
+  Wachiraphan Charoenwet, Patanamon Thongtanunam, Kla Tantithamthavorn, Yong Sing
+  You, Zhiguo Yu, Minwoo Jeong, and Ming Wu, "Ask Me Anything: Towards Designing
+  an Effective Code Chat Agent with Heterogeneous Information Sources"
+  ([arXiv 2612.26015](https://arxiv.org/abs/2612.26015)), v1, 16 Dec 2026.
+  In-house Atlassian Code Chat Q&A agent. Thematic analysis of 300 real developer
+  queries: 82–89% fall into code search, code understanding, and tooling/service
+  knowledge. An explicit routing layer that infers needed sources improved
+  source-inference accuracy by up to 49% over implicit tool selection, cutting
+  latency up to 55% and cost up to 70% with higher-quality answers. Seed the
+  answerer with that question-type taxonomy and route to the right source — code
+  vs docs vs tooling — before answering. Ask stays one button. Evidence: industry
+  empirical study, preprint, moderate. The three categories as mission types are
+  #3. See "Changes (2026-12-29 sweep)".
 - **Corgi, ask the map (2026-12-07).** The same post as #18. Ask the map a question about a card, a
   layer, or selected lines. The answer highlights the cards and edges and links evidence by
   `file:line`. Evidence: `practitioner`, unverified. See "Changes (2026-12-07 sweep)".
@@ -950,6 +973,23 @@ reading Matt Pocock's `teach`.*
   rejects a quote that is not in the author's text, then lists the changed non-noise files that no quote
   explains, so the reviewer can ask why those files are in the diff. Run the pass in a fresh session, not
   the session that wrote the diff.
+- **VerveCode, pre-code scope as intent (2026-12-29).** Ted Liou, VerveCode,
+  "Claude 改前端卻動到後端？先回頭看規格怎麼訂的"
+  ([post](https://vervecode.dev/ai/review-ai-code/), 2026-12-27, updated
+  2026-12-28, Chinese). Before coding, ask Claude to draw before/after
+  component and flow diagrams of what will change: "don't change code yet,
+  show me what it touches and before vs after". For larger scope, open an
+  artifact to align on scope. Reviewing the PR is then scanning the
+  changed-file list for directories outside the agreed scope. That scan
+  relies on a modular folder structure. The author only opens code for
+  fixes to live features. The agreed pre-code scope is the intent to diff
+  the file list against. Flag out-of-scope directories. This item still
+  quotes the author verbatim and lists changed files no quote explains.
+  Evidence: single practitioner blog, weak, no engagement numbers.
+  **Test, not run.** On a real agent-made PR, generate a pre-code scope
+  list from the task prompt, then flag files outside it. Check whether
+  flagged files are the ones a human needed to read. The before/after
+  view at plan time is #21. See "Changes (2026-12-29 sweep)".
 - **What human-review already does:** It reads the description and the commit messages, and it writes its
   own `brief` and `summary` (`HR/SKILL.md` "Read the change", "The fields that carry the most weight").
   `concerns` groups files by what the change does, in the model's words. `focus` is three to six stops,
@@ -1041,6 +1081,22 @@ reading Matt Pocock's `teach`.*
 - **Idea:** replace or extend HR's `git grep -w` blast radius with a tree-sitter import/call graph that is 1 hop from
   the changed symbols. Show it as a small diagram of changed and affected nodes, and say "calls" only when the parser
   resolved the call. Fall back to today's text search.
+- **AxiomCode Graph, confidence tier and unknown calls (2026-12-29).**
+  [AxiomCodeAI/axiomcodegraph](https://github.com/AxiomCodeAI/axiomcodegraph).
+  Launch write-up, 2026-12-29
+  ([post](https://dev.to/alexr/axiomcode-graph-a-typed-call-graph-that-shows-agents-what-an-edit-breaks-281i)).
+  Typed call graph resolved from types via Datalog rules. Java, TypeScript,
+  and Python; JavaScript and C# beta. MCP server and Claude Code/Codex
+  plugins. Every edge has a source location and a confidence tier. Calls it
+  can't resolve stay explicitly "unknown" instead of name-guessed. Tells
+  which callers and tests an edit reaches. The post says v0.2.4 and 830
+  stars as of Dec 29, per author post. Show the confidence tier per edge,
+  and list unresolved calls as unknown rather than omitting them. An empty
+  grep is not proof of no callers. Evidence: practitioner/vendor OSS,
+  moderate (stars), no eval. **Test, not run.** On a real accelerate or
+  limitless PR that changes an interface implementation, compare callers
+  found by grep vs AxiomCode vs what this item currently shows. Count
+  misses. Test reach is #8. See "Changes (2026-12-29 sweep)".
 - **Sources:** Understand-Anything `/understand-diff` and its deterministic `computeDiffOverlay` (changed nodes plus
   1-hop affected nodes, no LLM) ([PR #574](https://github.com/Egonex-AI/Understand-Anything/pull/574),
   [repo](https://github.com/Egonex-AI/Understand-Anything/)). X: [@techNmak](https://x.com/techNmak/status/2056477994328396263)
@@ -1246,6 +1302,15 @@ reading Matt Pocock's `teach`.*
   [Text is not enough](https://tldraw.dev/blog/text-is-not-enough): a Cursor agent showed a
   change "with the old approach on the left, the new approach on the right, and
   annotations to highlight the key optimization." Evidence: `vendor`, weak.
+- **VerveCode, before/after at plan time (2026-12-29).** The same post as
+  #18. Ted Liou, VerveCode, 2026-12-27, updated 2026-12-28
+  ([post](https://vervecode.dev/ai/review-ai-code/)). Before coding, ask
+  Claude to draw before/after component and flow diagrams of what will
+  change. Produce the before/after view at plan time, not only after the
+  diff. This item still lists every entry point the change touches, with
+  before/after steps that cite `file:line`. Evidence: single practitioner
+  blog, weak, no engagement numbers. The pre-code scope as intent is #18.
+  See "Changes (2026-12-29 sweep)".
 - **Sources:** Flowmaps pull-request previews, `vendor`, unverified
   ([previews](https://docs.flowmaps.ai/pull-requests/previews.md)). A preview compares each flow the
   pull request touches at the base and at the head. It reports steps added, removed, changed, or moved,
@@ -1317,6 +1382,15 @@ reading Matt Pocock's `teach`.*
   formatting, rename-only lines, and generated or vendored files. Report how many lines are left ("N of M lines
   to read"). Walk changed symbols from entry points down the call graph. Show which changed tests reach which
   changed functions, with the call path.
+- **AxiomCode Graph, tests an edit reaches (2026-12-29).** The same graph as
+  #7. [Repo](https://github.com/AxiomCodeAI/axiomcodegraph). Launch write-up,
+  2026-12-29
+  ([post](https://dev.to/alexr/axiomcode-graph-a-typed-call-graph-that-shows-agents-what-an-edit-breaks-281i)).
+  Tells which callers and tests an edit reaches. This item shows which
+  changed tests reach which changed functions, with the call path. The
+  confidence tier and the unknown calls stay on #7. Evidence:
+  practitioner/vendor OSS, moderate (stars), no eval. The caller-miss test
+  is on #7. See "Changes (2026-12-29 sweep)".
 - **Inside-out reading order (2026-12-16).**
   [@vboykis](https://x.com/vboykis/status/2132853968422498530), 2026-12-15. fxtwitter on
   2026-12-16: 79 likes, 19 bookmarks, 6 reposts, 8 replies. "Humans understand code from the
@@ -3054,6 +3128,86 @@ Notes: [`notes/sweep-2026-12-02.md`](notes/sweep-2026-12-02.md).
   AI-assisted work).
 - Rank: no row moves and no new row. The Explanation Gate strengthens #1, which is already first. #19 stays on
   open PR #35 and #20 on open PR #49; neither is a heading on this branch.
+
+## Changes (2026-12-29 sweep)
+
+This section sits after the 2026-12-02 changelog and before the draft 3 changelog. Open
+pull request [#76](https://github.com/MattFlower/agentic-dev-research/pull/76) inserts its
+2026-12-17 changelog after the 2026-12-16 section, adds #22 between #19 and #15, and appends
+on #1, #11, #15, #16, #17, #19, and #21. Open pull request
+[#78](https://github.com/MattFlower/agentic-dev-research/pull/78) appends its 2026-12-18
+changelog at the end of the file, and inserts on #1, #5, #6, #8, #11, #15, #17, #19, #21,
+and the hand-off list. Open pull request
+[#81](https://github.com/MattFlower/agentic-dev-research/pull/81) inserts its 2026-12-21
+changelog before the 2026-12-14 section, and inserts on #1, #2, #3, #5, #18, and #21. Open
+pull request [#83](https://github.com/MattFlower/agentic-dev-research/pull/83) inserts its
+2026-12-22 changelog after the 2026-12-07 section, and inserts on #1, #3, #7, #8, #17, and
+#21. Open pull request [#85](https://github.com/MattFlower/agentic-dev-research/pull/85)
+inserts its 2026-12-23 changelog after the 2026-12-10 section, and inserts on #1, #3, #5,
+#7, #8, #9, #11, #15, and #18. Open pull request
+[#87](https://github.com/MattFlower/agentic-dev-research/pull/87) inserts its 2026-12-24
+changelog after the 2026-12-11 section, and inserts on #1, #3, #5, #10, #17, and #18. Open
+pull request [#89](https://github.com/MattFlower/agentic-dev-research/pull/89) inserts its
+2026-12-25 changelog after the 2026-12-09 section, and inserts on #3, #6, #11, and #18.
+Open pull request [#94](https://github.com/MattFlower/agentic-dev-research/pull/94) inserts
+its 2026-12-28 changelog after the 2026-12-15 section, and inserts on #2. This sweep does
+not edit those anchors. Source lines sit on #3 (after code-slowmo, before drawio-skill),
+#6 (after Diff Broker, before Corgi), #7 (after the Idea bullet), #8 (after the Idea
+bullet), #18 (after the Idea bullet), and #21 (after the tldraw bullet, before Sources).
+#2 is not edited. The Codacy note is notes only. #22 is not on `main` and is not edited.
+The draft header is unchanged. There is no `RESEARCH.md`. No new numbered row. Notes:
+[`notes/sweep-2026-12-29.md`](notes/sweep-2026-12-29.md).
+
+- #7 Blast radius. AxiomCode Graph
+  ([repo](https://github.com/AxiomCodeAI/axiomcodegraph),
+  [post](https://dev.to/alexr/axiomcode-graph-a-typed-call-graph-that-shows-agents-what-an-edit-breaks-281i),
+  2026-12-29). Typed call graph resolved from types via Datalog rules. Java, TypeScript,
+  and Python; JavaScript and C# beta. MCP server and Claude Code/Codex plugins. Every
+  edge has a source location and a confidence tier. Calls it can't resolve stay
+  explicitly "unknown" instead of name-guessed. Tells which callers and tests an edit
+  reaches. The post says v0.2.4 and 830 stars as of Dec 29, per author post. Show the
+  confidence tier per edge, and list unresolved calls as unknown rather than omitting
+  them. An empty grep is not proof of no callers. Evidence: practitioner/vendor OSS,
+  moderate (stars), no eval. Test, not run: on a real accelerate or limitless PR that
+  changes an interface implementation, compare callers found by grep vs AxiomCode vs
+  what #7 currently shows. Count misses.
+- #8 Test reach. The same graph. Tests an edit actually reaches. The confidence tier
+  and the unknown calls stay on #7.
+- #18 Intent map. Ted Liou, VerveCode, "Claude 改前端卻動到後端？先回頭看規格怎麼訂的"
+  ([post](https://vervecode.dev/ai/review-ai-code/), 2026-12-27, updated 2026-12-28,
+  Chinese). Before coding, ask Claude to draw before/after component and flow diagrams
+  of what will change. For larger scope, open an artifact to align on scope. Reviewing
+  the PR is then scanning the changed-file list for directories outside the agreed
+  scope. That scan relies on a modular folder structure. The author only opens code
+  for fixes to live features. The agreed pre-code scope is the intent to diff the file
+  list against. Flag out-of-scope directories. Evidence: single practitioner blog,
+  weak, no engagement numbers. Test, not run: on a real agent-made PR, generate a
+  pre-code scope list from the task prompt, then flag files outside it. Check whether
+  flagged files are the ones a human needed to read.
+- #21 Before and after. The same post. Produce the before/after view at plan time, not
+  only after the diff.
+- #6 Ask. Hong Yi Lin, Wachiraphan Charoenwet, Patanamon Thongtanunam, Kla
+  Tantithamthavorn, Yong Sing You, Zhiguo Yu, Minwoo Jeong, and Ming Wu, "Ask Me
+  Anything: Towards Designing an Effective Code Chat Agent with Heterogeneous
+  Information Sources" ([arXiv 2612.26015](https://arxiv.org/abs/2612.26015)), v1,
+  16 Dec 2026. In-house Atlassian Code Chat Q&A agent. Thematic analysis of 300 real
+  developer queries: 82–89% fall into code search, code understanding, and
+  tooling/service knowledge. An explicit routing layer that infers needed sources
+  improved source-inference accuracy by up to 49% over implicit tool selection,
+  cutting latency up to 55% and cost up to 70% with higher-quality answers. Seed the
+  answerer with the question-type taxonomy and route to the right source — code vs
+  docs vs tooling — before answering. Evidence: industry empirical study, preprint,
+  moderate.
+- #3 teach-code. The same paper. The three dominant query categories as mission types.
+- Notes only. Codacy, "Can cognitive complexity tell you when your team is losing
+  track of its code?"
+  ([post](https://blog.codacy.com/cognitive-complexity-cognitive-debt), 10 Dec 2026,
+  vendor). Cognitive debt can't be measured directly. Cognitive complexity is a
+  warning proxy only. Background for #2. Vendor, weak. No item line.
+- Notes only. RepoSense
+  ([post](https://dev.to/ankit_kumar810/reposense-understand-any-codebase-without-spending-days-exploring-it-4dm0),
+  2026-12-29). Tree-sitter indexing and AI Q&A. Weak, generic. No item line.
+- Rank: unchanged. No new row.
 
 ## Changes in draft 3 (2026-11-02)
 
