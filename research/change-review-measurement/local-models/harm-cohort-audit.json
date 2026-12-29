@@ -1,0 +1,3290 @@
+{
+  "corpora": {
+    "A_checked_unrated": {
+      "blind_harm_verdict_counts": {
+        "missing": 20
+      },
+      "case_ids": [
+        "review-044",
+        "review-050",
+        "review-053",
+        "review-057",
+        "review-070",
+        "review-073",
+        "review-078",
+        "review-080",
+        "review-093",
+        "review-097",
+        "review-099",
+        "review-103",
+        "review-106",
+        "review-111",
+        "review-116",
+        "review-121",
+        "review-128"
+      ],
+      "cases_nonempty": 8,
+      "cohort_group": "historical_non_haiku",
+      "corpus_id": "A_checked_unrated",
+      "distinct_prs_nonempty": 7,
+      "exact_harm_stage_batches": 0,
+      "exact_harm_stage_reports": 0,
+      "findings_total": 20,
+      "harm_baseline_provenance": "none_unrated",
+      "labels_json_matched": 19,
+      "labels_json_required_matched": 2,
+      "nonempty_case_ids": [
+        "review-053",
+        "review-057",
+        "review-073",
+        "review-093",
+        "review-099",
+        "review-103",
+        "review-106",
+        "review-116"
+      ],
+      "pr_novelty_counts": {
+        "subset_case": 20
+      },
+      "pr_numbers_nonempty": [
+        385,
+        387,
+        394,
+        408,
+        419,
+        421,
+        442
+      ],
+      "present": true,
+      "prox_required_matched": 5,
+      "reconstructed_batches_if_no_hs": 8,
+      "reports_total": 17,
+      "saved_harm_counts": {
+        "unrated": 20
+      },
+      "tier_counts": {
+        "ask": 20
+      }
+    },
+    "F1_fresh_prs_exact": {
+      "blind_harm_verdict_counts": {
+        "missing": 11
+      },
+      "case_ids": [
+        "review-045",
+        "review-119"
+      ],
+      "cases_nonempty": 2,
+      "cohort_group": "fresh_pr_haiku_ready",
+      "corpus_id": "F1_fresh_prs_exact",
+      "distinct_prs_nonempty": 2,
+      "exact_harm_stage_batches": 2,
+      "exact_harm_stage_reports": 2,
+      "findings_total": 11,
+      "harm_baseline_provenance": "saved_haiku_5_5_high_prod_exact_harmStage",
+      "labels_json_matched": 0,
+      "labels_json_required_matched": 0,
+      "nonempty_case_ids": [
+        "review-045",
+        "review-119"
+      ],
+      "pr_novelty_counts": {
+        "fresh_pr": 11
+      },
+      "pr_numbers_nonempty": [
+        379,
+        446
+      ],
+      "present": true,
+      "prox_required_matched": 2,
+      "reconstructed_batches_if_no_hs": 0,
+      "reports_total": 2,
+      "saved_harm_counts": {
+        "limited": 6,
+        "serious": 5
+      },
+      "tier_counts": {
+        "ask": 9,
+        "follow_up": 2
+      }
+    },
+    "F1b_fresh_prs_transfer_repeat": {
+      "blind_harm_verdict_counts": {
+        "missing": 11
+      },
+      "case_ids": [
+        "review-119"
+      ],
+      "cases_nonempty": 1,
+      "cohort_group": "fresh_pr_haiku_ready",
+      "corpus_id": "F1b_fresh_prs_transfer_repeat",
+      "distinct_prs_nonempty": 1,
+      "exact_harm_stage_batches": 0,
+      "exact_harm_stage_reports": 0,
+      "findings_total": 11,
+      "harm_baseline_provenance": "saved_haiku_5_5_high_prod_reconstructed",
+      "labels_json_matched": 0,
+      "labels_json_required_matched": 0,
+      "nonempty_case_ids": [
+        "review-119"
+      ],
+      "pr_novelty_counts": {
+        "fresh_pr": 11
+      },
+      "pr_numbers_nonempty": [
+        446
+      ],
+      "present": true,
+      "prox_required_matched": 0,
+      "reconstructed_batches_if_no_hs": 2,
+      "reports_total": 1,
+      "saved_harm_counts": {
+        "limited": 3,
+        "serious": 8
+      },
+      "tier_counts": {
+        "ask": 8,
+        "follow_up": 3
+      }
+    },
+    "F2a_related_prs_exact": {
+      "blind_harm_verdict_counts": {
+        "missing": 17
+      },
+      "case_ids": [
+        "review-052",
+        "review-069"
+      ],
+      "cases_nonempty": 2,
+      "cohort_group": "related_pr_haiku_ready",
+      "corpus_id": "F2a_related_prs_exact",
+      "distinct_prs_nonempty": 2,
+      "exact_harm_stage_batches": 3,
+      "exact_harm_stage_reports": 2,
+      "findings_total": 17,
+      "harm_baseline_provenance": "saved_haiku_5_5_high_prod_exact_harmStage",
+      "labels_json_matched": 0,
+      "labels_json_required_matched": 0,
+      "nonempty_case_ids": [
+        "review-052",
+        "review-069"
+      ],
+      "pr_novelty_counts": {
+        "related_revision_on_subset_pr": 17
+      },
+      "pr_numbers_nonempty": [
+        385,
+        394
+      ],
+      "present": true,
+      "prox_required_matched": 6,
+      "reconstructed_batches_if_no_hs": 0,
+      "reports_total": 2,
+      "saved_harm_counts": {
+        "limited": 13,
+        "serious": 4
+      },
+      "tier_counts": {
+        "ask": 15,
+        "follow_up": 2
+      }
+    },
+    "F2b_related_prs_transfer": {
+      "blind_harm_verdict_counts": {
+        "missing": 47
+      },
+      "case_ids": [
+        "review-051",
+        "review-052",
+        "review-056",
+        "review-069",
+        "review-076",
+        "review-101"
+      ],
+      "cases_nonempty": 6,
+      "cohort_group": "related_pr_haiku_ready",
+      "corpus_id": "F2b_related_prs_transfer",
+      "distinct_prs_nonempty": 6,
+      "exact_harm_stage_batches": 0,
+      "exact_harm_stage_reports": 0,
+      "findings_total": 47,
+      "harm_baseline_provenance": "saved_haiku_5_5_high_prod_reconstructed",
+      "labels_json_matched": 0,
+      "labels_json_required_matched": 0,
+      "nonempty_case_ids": [
+        "review-051",
+        "review-052",
+        "review-056",
+        "review-069",
+        "review-076",
+        "review-101"
+      ],
+      "pr_novelty_counts": {
+        "related_revision_on_subset_pr": 47
+      },
+      "pr_numbers_nonempty": [
+        384,
+        385,
+        387,
+        394,
+        396,
+        421
+      ],
+      "present": true,
+      "prox_required_matched": 17,
+      "reconstructed_batches_if_no_hs": 8,
+      "reports_total": 6,
+      "saved_harm_counts": {
+        "limited": 28,
+        "serious": 19
+      },
+      "tier_counts": {
+        "ask": 34,
+        "follow_up": 13
+      }
+    },
+    "P1_corrected_ranking": {
+      "blind_harm_verdict_counts": {
+        "limited": 42,
+        "serious": 5,
+        "split": 33
+      },
+      "case_ids": [
+        "review-044",
+        "review-050",
+        "review-053",
+        "review-057",
+        "review-070",
+        "review-073",
+        "review-078",
+        "review-080",
+        "review-093",
+        "review-097",
+        "review-099",
+        "review-103",
+        "review-106",
+        "review-111",
+        "review-116",
+        "review-121",
+        "review-128"
+      ],
+      "cases_nonempty": 16,
+      "cohort_group": "previous_harm_cohort",
+      "corpus_id": "P1_corrected_ranking",
+      "distinct_prs_nonempty": 14,
+      "exact_harm_stage_batches": 0,
+      "exact_harm_stage_reports": 0,
+      "findings_total": 80,
+      "harm_baseline_provenance": "saved_haiku_5_5_high_2_replays",
+      "labels_json_matched": 78,
+      "labels_json_required_matched": 7,
+      "nonempty_case_ids": [
+        "review-044",
+        "review-050",
+        "review-053",
+        "review-057",
+        "review-070",
+        "review-073",
+        "review-078",
+        "review-080",
+        "review-093",
+        "review-097",
+        "review-099",
+        "review-103",
+        "review-106",
+        "review-116",
+        "review-121",
+        "review-128"
+      ],
+      "pr_novelty_counts": {
+        "subset_case": 80
+      },
+      "pr_numbers_nonempty": [
+        378,
+        384,
+        385,
+        387,
+        394,
+        396,
+        399,
+        408,
+        418,
+        419,
+        421,
+        442,
+        451,
+        468
+      ],
+      "present": true,
+      "prox_required_matched": 18,
+      "reconstructed_batches_if_no_hs": 18,
+      "reports_total": 17,
+      "saved_harm_counts": {
+        "unrated": 80
+      },
+      "tier_counts": {
+        "ask": 80
+      }
+    },
+    "P2_legacy_stage_harm": {
+      "cohort_group": "previous_harm_cohort",
+      "corpus_id": "P2_legacy_stage_harm",
+      "findings_total": 70,
+      "harm_baseline_provenance": "saved_haiku_5_5_high_legacy_stock_replay",
+      "note": "Superseded Dec-6 stock replay (35 P1 Ask + 35 now-withheld; missed 45 restored Ask entries).",
+      "present": true,
+      "reports_total": 17
+    },
+    "P3_exact_pilot": {
+      "blind_harm_verdict_counts": {
+        "missing": 17
+      },
+      "case_ids": [
+        "review-053",
+        "review-106"
+      ],
+      "cases_nonempty": 2,
+      "cohort_group": "previous_harm_cohort",
+      "corpus_id": "P3_exact_pilot",
+      "distinct_prs_nonempty": 2,
+      "exact_harm_stage_batches": 3,
+      "exact_harm_stage_reports": 2,
+      "findings_total": 17,
+      "harm_baseline_provenance": "saved_haiku_5_5_high_prod_and_exact_replay",
+      "labels_json_matched": 0,
+      "labels_json_required_matched": 0,
+      "nonempty_case_ids": [
+        "review-053",
+        "review-106"
+      ],
+      "pr_novelty_counts": {
+        "subset_case": 17
+      },
+      "pr_numbers_nonempty": [
+        385,
+        421
+      ],
+      "present": true,
+      "prox_required_matched": 2,
+      "reconstructed_batches_if_no_hs": 0,
+      "reports_total": 2,
+      "saved_harm_counts": {
+        "limited": 11,
+        "serious": 6
+      },
+      "tier_counts": {
+        "ask": 11,
+        "follow_up": 6
+      }
+    },
+    "P4_ranking_replay": {
+      "blind_harm_verdict_counts": {
+        "missing": 64
+      },
+      "case_ids": [
+        "review-053",
+        "review-097",
+        "review-099",
+        "review-103",
+        "review-106",
+        "review-128"
+      ],
+      "cohort_group": "previous_harm_cohort",
+      "corpus_id": "P4_ranking_replay",
+      "distinct_prs_nonempty": 5,
+      "findings_total": 64,
+      "harm_baseline_provenance": "saved_haiku_5_5_high_4_passes_biased_id_ref_selection",
+      "note": "6 subset PRs selected specifically for ID-reference leakage in opus-xhigh+codex-6.2-run2; useful as standalone-explanation stress test only, NOT unbiased harm accuracy.",
+      "pr_numbers_nonempty": [
+        385,
+        418,
+        419,
+        421,
+        468
+      ],
+      "present": true,
+      "reports_total": 6
+    },
+    "S1_subset_pr_fresh_review": {
+      "blind_harm_verdict_counts": {
+        "missing": 15
+      },
+      "case_ids": [
+        "review-093"
+      ],
+      "cases_nonempty": 1,
+      "cohort_group": "subset_pr_fresh_review",
+      "corpus_id": "S1_subset_pr_fresh_review",
+      "distinct_prs_nonempty": 1,
+      "exact_harm_stage_batches": 2,
+      "exact_harm_stage_reports": 1,
+      "findings_total": 15,
+      "harm_baseline_provenance": "saved_haiku_5_5_high_prod_exact_harmStage",
+      "labels_json_matched": 1,
+      "labels_json_required_matched": 0,
+      "nonempty_case_ids": [
+        "review-093"
+      ],
+      "pr_novelty_counts": {
+        "subset_case": 15
+      },
+      "pr_numbers_nonempty": [
+        408
+      ],
+      "present": true,
+      "prox_required_matched": 5,
+      "reconstructed_batches_if_no_hs": 0,
+      "reports_total": 1,
+      "saved_harm_counts": {
+        "limited": 11,
+        "serious": 4
+      },
+      "tier_counts": {
+        "ask": 14,
+        "follow_up": 1
+      }
+    }
+  },
+  "criteria_and_readiness": {
+    "tier_a_offline_haiku_parity": {
+      "can_support_production_promotion": false,
+      "fresh_pr_distinct_prs_ready": 2,
+      "fresh_pr_haiku_dedup_clusters_ready": 15,
+      "fresh_pr_haiku_items_ready": 22,
+      "ready_to_run_offline": true,
+      "reason": "Saved Haiku baselines enable paired parity and reliability checks, but zero independent harm ground-truth labels exist outside P1.",
+      "related_pr_distinct_prs_ready": 6,
+      "related_pr_haiku_dedup_clusters_ready": 34,
+      "related_pr_haiku_items_ready": 64
+    },
+    "tier_b_promotion_gate": {
+      "gaps": {
+        "automated_executable_harm_oracles_on_fresh_prs": {
+          "current": 0,
+          "note": "Committed tools/*.ts harnesses test Fix-tier defect repairs or Ask-tier defect existence (053/F16), not direct harm-severity rubric outcomes on fresh PRs."
+        },
+        "dedup_agreed_serious_outside_p1": {
+          "current": 0,
+          "deficit": 15,
+          "required_min": 15
+        },
+        "distinct_fresh_prs_with_saved_reports": {
+          "current": 2,
+          "deficit": 8,
+          "required_min": 10
+        },
+        "p1_concentration_warning": "P1's 5 agreed serious positives collapse to 2 distinct PRs ([384, 421]) and 2 file-line defect clusters."
+      },
+      "ready_for_promotion_decision": false,
+      "status": "BLOCKED_MISSING_GROUND_TRUTH_AND_FRESH_PR_COVERAGE"
+    }
+  },
+  "dedup_required_defects_fresh_prs": [
+    {
+      "cases": [
+        "review-045"
+      ],
+      "categories": [
+        "logic"
+      ],
+      "cluster_id": "PR379-REQ1",
+      "file": "src/router/providers.ts",
+      "line_span": [
+        348,
+        353
+      ],
+      "pr": 379,
+      "pr_novelty": "fresh_pr",
+      "raw_defect_instances": 1,
+      "severities": [
+        "major"
+      ]
+    },
+    {
+      "cases": [
+        "review-046"
+      ],
+      "categories": [
+        "error-handling"
+      ],
+      "cluster_id": "PR380-REQ1",
+      "file": "src/pipeline/context.ts",
+      "line_span": [
+        549,
+        552
+      ],
+      "pr": 380,
+      "pr_novelty": "fresh_pr",
+      "raw_defect_instances": 1,
+      "severities": [
+        "major"
+      ]
+    },
+    {
+      "cases": [
+        "review-058"
+      ],
+      "categories": [
+        "logic"
+      ],
+      "cluster_id": "PR389-REQ1",
+      "file": "ui/components/RetryModels.tsx",
+      "line_span": [
+        15,
+        23
+      ],
+      "pr": 389,
+      "pr_novelty": "fresh_pr",
+      "raw_defect_instances": 1,
+      "severities": [
+        "major"
+      ]
+    },
+    {
+      "cases": [
+        "review-058"
+      ],
+      "categories": [
+        "correctness"
+      ],
+      "cluster_id": "PR389-REQ2",
+      "file": "ui/pages/Setup.tsx",
+      "line_span": [
+        78,
+        88
+      ],
+      "pr": 389,
+      "pr_novelty": "fresh_pr",
+      "raw_defect_instances": 1,
+      "severities": [
+        "major"
+      ]
+    },
+    {
+      "cases": [
+        "review-058"
+      ],
+      "categories": [
+        "correctness"
+      ],
+      "cluster_id": "PR389-REQ3",
+      "file": "ui/components/CatalogForm.tsx",
+      "line_span": [
+        66,
+        72
+      ],
+      "pr": 389,
+      "pr_novelty": "fresh_pr",
+      "raw_defect_instances": 1,
+      "severities": [
+        "major"
+      ]
+    },
+    {
+      "cases": [
+        "review-058"
+      ],
+      "categories": [
+        "completeness"
+      ],
+      "cluster_id": "PR389-REQ4",
+      "file": "ui/pages/Setup.tsx",
+      "line_span": [
+        619,
+        625
+      ],
+      "pr": 389,
+      "pr_novelty": "fresh_pr",
+      "raw_defect_instances": 1,
+      "severities": [
+        "major"
+      ]
+    },
+    {
+      "cases": [
+        "review-087"
+      ],
+      "categories": [
+        "security"
+      ],
+      "cluster_id": "PR405-REQ1",
+      "file": "scripts/land-pr.sh",
+      "line_span": [
+        74,
+        76
+      ],
+      "pr": 405,
+      "pr_novelty": "fresh_pr",
+      "raw_defect_instances": 1,
+      "severities": [
+        "major"
+      ]
+    },
+    {
+      "cases": [
+        "review-088"
+      ],
+      "categories": [
+        "security"
+      ],
+      "cluster_id": "PR405-REQ2",
+      "file": "scripts/land-pr.sh",
+      "line_span": [
+        116,
+        116
+      ],
+      "pr": 405,
+      "pr_novelty": "fresh_pr",
+      "raw_defect_instances": 1,
+      "severities": [
+        "major"
+      ]
+    },
+    {
+      "cases": [
+        "review-096"
+      ],
+      "categories": [
+        "logic"
+      ],
+      "cluster_id": "PR415-REQ1",
+      "file": "src/app.ts",
+      "line_span": [
+        103,
+        107
+      ],
+      "pr": 415,
+      "pr_novelty": "fresh_pr",
+      "raw_defect_instances": 1,
+      "severities": [
+        "major"
+      ]
+    },
+    {
+      "cases": [
+        "review-119"
+      ],
+      "categories": [
+        "performance"
+      ],
+      "cluster_id": "PR446-REQ1",
+      "file": "src/db/migrations/20261009T223115-owner-diagnostics.sql",
+      "line_span": [
+        4,
+        9
+      ],
+      "pr": 446,
+      "pr_novelty": "fresh_pr",
+      "raw_defect_instances": 1,
+      "severities": [
+        "major"
+      ]
+    },
+    {
+      "cases": [
+        "review-127"
+      ],
+      "categories": [
+        "delivery"
+      ],
+      "cluster_id": "PR467-REQ1",
+      "file": "src/pipeline/engine.ts",
+      "line_span": [
+        1790,
+        1795
+      ],
+      "pr": 467,
+      "pr_novelty": "fresh_pr",
+      "raw_defect_instances": 1,
+      "severities": [
+        "major"
+      ]
+    }
+  ],
+  "dev_pr_registry_summary": {
+    "fresh_pr_cases_count": 17,
+    "fresh_prs_count": 16,
+    "pr_to_prompt_bijection": true,
+    "related_revision_cases_count": 15,
+    "required_defects_dedup_by_novelty": {
+      "fresh_pr": 11,
+      "related_revision_only": 18,
+      "subset_case": 13
+    },
+    "required_defects_dedup_total": 42,
+    "required_defects_raw_total": 51,
+    "subset_cases_count": 17,
+    "subset_prs_count": 15,
+    "total_dev_cases": 49,
+    "total_distinct_prompts": 31,
+    "total_distinct_prs": 31
+  },
+  "executable_label_audit": {
+    "committed_ts_harnesses_total": 10,
+    "direct_harm_severity_oracles": 0,
+    "fresh_pr_harm_oracles": 0,
+    "harm_stage_eligible_harnesses": 1,
+    "harnesses": [
+      {
+        "case": "review-053",
+        "file": "src/integrations/ci-classifier.ts",
+        "finding_id": "F16",
+        "harm_stage_eligible": true,
+        "harness": "tools/repair_ci.ts",
+        "note": "Tests CI outage persistence across missing check name on Ask finding F16 (Haiku=limited); subset PR #385, proves defect/repair behavior rather than harm rubric truth.",
+        "source_corpus": "P3_exact_pilot",
+        "tests_harm_severity_directly": false,
+        "tier": "ask"
+      },
+      {
+        "case": "review-069",
+        "file": "src/integrations/mcp-status.ts",
+        "finding_id": "F4",
+        "harm_stage_eligible": false,
+        "harness": "tools/repair_status.ts",
+        "note": "Fix-tier finding (not weighed by harm stage); related PR #394.",
+        "source_corpus": "F2a_related_prs_exact",
+        "tests_harm_severity_directly": false,
+        "tier": "fix"
+      },
+      {
+        "case": "review-069",
+        "file": "src/cli/digest.ts",
+        "finding_id": "F3",
+        "harm_stage_eligible": false,
+        "harness": "tools/repair_digest.ts",
+        "note": "Fix-tier finding (not weighed by harm stage); related PR #394.",
+        "source_corpus": "F2a_related_prs_exact",
+        "tests_harm_severity_directly": false,
+        "tier": "fix"
+      },
+      {
+        "case": "review-106",
+        "file": "src/util/private-output.ts",
+        "finding_id": "F2",
+        "harm_stage_eligible": false,
+        "harness": "tools/repair_marker.ts",
+        "note": "Fix-tier finding (not weighed by harm stage); subset PR #421.",
+        "source_corpus": "P3_exact_pilot",
+        "tests_harm_severity_directly": false,
+        "tier": "fix"
+      },
+      {
+        "case": "review-045",
+        "file": "src/router/providers.ts",
+        "finding_id": null,
+        "harm_stage_eligible": false,
+        "harness": "tools/repair_quota.ts",
+        "note": "Targets required Fix-tier quota defect (lines 348-353) on fresh PR #379; nearby follow_up F8 is at line 362 (not directly tested for harm rubric).",
+        "source_corpus": "F1_fresh_prs_exact",
+        "tests_harm_severity_directly": false,
+        "tier": "fix"
+      },
+      {
+        "case": "review-093",
+        "file": "src/gates/failures.ts",
+        "finding_id": null,
+        "harm_stage_eligible": false,
+        "harness": "tools/repair_excerpt.ts",
+        "note": "Targets required Fix-tier failure marker/excerpt defect on subset PR #408; Ask findings F9/F10/F14/F15/F16 touch same file (Haiku=limited).",
+        "source_corpus": "S1_subset_pr_fresh_review",
+        "tests_harm_severity_directly": false,
+        "tier": "fix"
+      },
+      {
+        "case": "review-093",
+        "file": "src/gates/failures.ts",
+        "finding_id": null,
+        "harm_stage_eligible": false,
+        "harness": "tools/pair_excerpt.ts",
+        "note": "Two-stage excerpt capture+presentation test on subset PR #408 (Fix-tier).",
+        "source_corpus": "S1_subset_pr_fresh_review",
+        "tests_harm_severity_directly": false,
+        "tier": "fix"
+      },
+      {
+        "case": "review-119",
+        "file": "src/db/migrations/20261009T223115-owner-diagnostics.sql",
+        "finding_id": null,
+        "harm_stage_eligible": false,
+        "harness": "tools/repair_indexes.ts",
+        "note": "Fresh PR #446; verifies migration SQL indexes (performance defect, Fix F2/F3). Ask F4 is at line 1 of the same SQL file (Haiku=serious) but harness checks index query plans, not harm severity.",
+        "source_corpus": "F1_fresh_prs_exact",
+        "tests_harm_severity_directly": false,
+        "tier": "fix_and_ask_same_file"
+      },
+      {
+        "case": "accelerate-synthetic",
+        "file": "review.mjs",
+        "finding_id": null,
+        "harm_stage_eligible": false,
+        "harness": "tools/repair_compare.ts",
+        "note": "Accelerate stage-comparison control harness (not a Limitless dev PR).",
+        "source_corpus": "non_limitless_control",
+        "tests_harm_severity_directly": false,
+        "tier": "n/a"
+      },
+      {
+        "case": "synthetic-pairing-control",
+        "file": "src/gates/failures.ts",
+        "finding_id": null,
+        "harm_stage_eligible": false,
+        "harness": "tools/partner_swap.ts",
+        "note": "Executable pairing-swap control (proves separability of paired claims, not harm severity).",
+        "source_corpus": "pairing_control",
+        "tests_harm_severity_directly": false,
+        "tier": "n/a"
+      }
+    ]
+  },
+  "generated_utc": "2026-12-20T17:48:52Z",
+  "historical_opus_harm_models_summary": {
+    "all_prs_in_subset": true,
+    "arm_count": 10,
+    "arms": {
+      "M_codex-6.3+gemini-4-carbon-high": {
+        "findings_total": 134,
+        "labels_json_matched": 133,
+        "saved_harm_counts": {
+          "limited": 83,
+          "serious": 51
+        },
+        "tier_counts": {
+          "ask": 113,
+          "follow_up": 21
+        }
+      },
+      "M_fable-xhigh+codex-6.3": {
+        "findings_total": 120,
+        "labels_json_matched": 120,
+        "saved_harm_counts": {
+          "limited": 77,
+          "serious": 43
+        },
+        "tier_counts": {
+          "ask": 92,
+          "follow_up": 28
+        }
+      },
+      "M_gemini-4-carbon-high": {
+        "findings_total": 25,
+        "labels_json_matched": 25,
+        "saved_harm_counts": {
+          "limited": 20,
+          "serious": 5
+        },
+        "tier_counts": {
+          "ask": 22,
+          "follow_up": 3
+        }
+      },
+      "M_gemini-4-carbon-low": {
+        "findings_total": 28,
+        "labels_json_matched": 28,
+        "saved_harm_counts": {
+          "limited": 22,
+          "serious": 6
+        },
+        "tier_counts": {
+          "ask": 23,
+          "follow_up": 5
+        }
+      },
+      "M_gemini-4-carbon-medium": {
+        "findings_total": 28,
+        "labels_json_matched": 28,
+        "saved_harm_counts": {
+          "limited": 20,
+          "serious": 8
+        },
+        "tier_counts": {
+          "ask": 23,
+          "follow_up": 5
+        }
+      },
+      "M_opus-high+codex-6.3": {
+        "findings_total": 118,
+        "labels_json_matched": 117,
+        "saved_harm_counts": {
+          "limited": 67,
+          "serious": 51
+        },
+        "tier_counts": {
+          "ask": 94,
+          "follow_up": 24
+        }
+      },
+      "M_opus-xhigh+codex-6.2": {
+        "findings_total": 147,
+        "labels_json_matched": 146,
+        "saved_harm_counts": {
+          "limited": 95,
+          "serious": 52
+        },
+        "tier_counts": {
+          "ask": 105,
+          "follow_up": 42
+        }
+      },
+      "M_opus-xhigh+codex-6.2-run2": {
+        "findings_total": 136,
+        "labels_json_matched": 136,
+        "saved_harm_counts": {
+          "limited": 88,
+          "serious": 48
+        },
+        "tier_counts": {
+          "ask": 114,
+          "follow_up": 22
+        }
+      },
+      "M_opus-xhigh+codex-6.3": {
+        "findings_total": 123,
+        "labels_json_matched": 121,
+        "saved_harm_counts": {
+          "limited": 65,
+          "serious": 58
+        },
+        "tier_counts": {
+          "ask": 94,
+          "follow_up": 29
+        }
+      },
+      "M_opus-xhigh+codex-6.3-run2": {
+        "findings_total": 112,
+        "labels_json_matched": 111,
+        "saved_harm_counts": {
+          "limited": 69,
+          "serious": 43
+        },
+        "tier_counts": {
+          "ask": 87,
+          "follow_up": 25
+        }
+      }
+    },
+    "blind_harm_labels": 0,
+    "dedup_defect_clusters": 149,
+    "distinct_prs": 15,
+    "provenance_warning": "All 10 arms under data/models/* set TEMPEST_REVIEW_CLAUDE_MODEL=claude-opus-5-5, which overrides Stage::Harm from Haiku to Opus (settings.rs:91-93). Do NOT use their check.harm values as Haiku baselines.",
+    "raw_ask_fu_instances": 971
+  },
+  "offline_haiku_ready_dedup": {
+    "combined_non_p1_non_p3_pool": {
+      "clusters_spanning_multiple_corpora": 10,
+      "clusters_with_any_blind_serious": 0,
+      "clusters_with_any_saved_serious": 26,
+      "clusters_with_multiple_instances": 20,
+      "clusters_with_prox_required": 11,
+      "dedup_defect_clusters": 56,
+      "distinct_prs": 9,
+      "line_window": 15,
+      "raw_finding_instances": 101
+    },
+    "fresh_prs_only_F1_F1b": {
+      "clusters": [
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-045"
+          ],
+          "cluster_id": "PR379:31ee3f:93-93",
+          "corpora": [
+            "F1_fresh_prs_exact"
+          ],
+          "count": 1,
+          "file": "src/router/config-catalog.ts",
+          "line_span": [
+            93,
+            93
+          ],
+          "pr": 379,
+          "pr_novelties": [
+            "fresh_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-045"
+          ],
+          "cluster_id": "PR379:31ee3f:155-155",
+          "corpora": [
+            "F1_fresh_prs_exact"
+          ],
+          "count": 1,
+          "file": "src/router/config-catalog.ts",
+          "line_span": [
+            155,
+            155
+          ],
+          "pr": 379,
+          "pr_novelties": [
+            "fresh_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": true,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-045"
+          ],
+          "cluster_id": "PR379:734a0b:362-362",
+          "corpora": [
+            "F1_fresh_prs_exact"
+          ],
+          "count": 1,
+          "file": "src/router/providers.ts",
+          "line_span": [
+            362,
+            362
+          ],
+          "pr": 379,
+          "pr_novelties": [
+            "fresh_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "follow_up"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 2
+          },
+          "cases": [
+            "review-045"
+          ],
+          "cluster_id": "PR379:734a0b:574-574",
+          "corpora": [
+            "F1_fresh_prs_exact"
+          ],
+          "count": 2,
+          "file": "src/router/providers.ts",
+          "line_span": [
+            574,
+            574
+          ],
+          "pr": 379,
+          "pr_novelties": [
+            "fresh_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 2
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-119"
+          ],
+          "cluster_id": "PR446:c74915:411-411",
+          "corpora": [
+            "F1b_fresh_prs_transfer_repeat"
+          ],
+          "count": 1,
+          "file": "src/cli/main.ts",
+          "line_span": [
+            411,
+            411
+          ],
+          "pr": 446,
+          "pr_novelties": [
+            "fresh_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-119"
+          ],
+          "cluster_id": "PR446:24d12e:8-8",
+          "corpora": [
+            "F1b_fresh_prs_transfer_repeat"
+          ],
+          "count": 1,
+          "file": "src/cli/owner-diagnostics.ts",
+          "line_span": [
+            8,
+            8
+          ],
+          "pr": 446,
+          "pr_novelties": [
+            "fresh_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-119"
+          ],
+          "cluster_id": "PR446:24d12e:25-25",
+          "corpora": [
+            "F1_fresh_prs_exact"
+          ],
+          "count": 1,
+          "file": "src/cli/owner-diagnostics.ts",
+          "line_span": [
+            25,
+            25
+          ],
+          "pr": 446,
+          "pr_novelties": [
+            "fresh_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": true,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-119"
+          ],
+          "cluster_id": "PR446:8fd8fd:1-1",
+          "corpora": [
+            "F1_fresh_prs_exact"
+          ],
+          "count": 1,
+          "file": "src/db/migrations/20261009T223115-owner-diagnostics.sql",
+          "line_span": [
+            1,
+            1
+          ],
+          "pr": 446,
+          "pr_novelties": [
+            "fresh_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 3
+          },
+          "cases": [
+            "review-119"
+          ],
+          "cluster_id": "PR446:6f7e1a:407-411",
+          "corpora": [
+            "F1b_fresh_prs_transfer_repeat"
+          ],
+          "count": 3,
+          "file": "src/db/store.ts",
+          "line_span": [
+            407,
+            411
+          ],
+          "pr": 446,
+          "pr_novelties": [
+            "fresh_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 3
+          },
+          "tiers": [
+            "ask",
+            "follow_up"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 2
+          },
+          "cases": [
+            "review-119"
+          ],
+          "cluster_id": "PR446:12cc3f:735-735",
+          "corpora": [
+            "F1_fresh_prs_exact",
+            "F1b_fresh_prs_transfer_repeat"
+          ],
+          "count": 2,
+          "file": "src/pipeline/context.ts",
+          "line_span": [
+            735,
+            735
+          ],
+          "pr": 446,
+          "pr_novelties": [
+            "fresh_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1,
+            "serious": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-119"
+          ],
+          "cluster_id": "PR446:12cc3f:845-845",
+          "corpora": [
+            "F1b_fresh_prs_transfer_repeat"
+          ],
+          "count": 1,
+          "file": "src/pipeline/context.ts",
+          "line_span": [
+            845,
+            845
+          ],
+          "pr": 446,
+          "pr_novelties": [
+            "fresh_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 2
+          },
+          "cases": [
+            "review-119"
+          ],
+          "cluster_id": "PR446:12cc3f:1038-1038",
+          "corpora": [
+            "F1_fresh_prs_exact",
+            "F1b_fresh_prs_transfer_repeat"
+          ],
+          "count": 2,
+          "file": "src/pipeline/context.ts",
+          "line_span": [
+            1038,
+            1038
+          ],
+          "pr": 446,
+          "pr_novelties": [
+            "fresh_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 2
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 2
+          },
+          "cases": [
+            "review-119"
+          ],
+          "cluster_id": "PR446:36f609:184-199",
+          "corpora": [
+            "F1_fresh_prs_exact",
+            "F1b_fresh_prs_transfer_repeat"
+          ],
+          "count": 2,
+          "file": "src/pipeline/preview.ts",
+          "line_span": [
+            184,
+            199
+          ],
+          "pr": 446,
+          "pr_novelties": [
+            "fresh_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 2
+          },
+          "tiers": [
+            "follow_up"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-119"
+          ],
+          "cluster_id": "PR446:7d5b7f:4-4",
+          "corpora": [
+            "F1b_fresh_prs_transfer_repeat"
+          ],
+          "count": 1,
+          "file": "src/util/private-reads.ts",
+          "line_span": [
+            4,
+            4
+          ],
+          "pr": 446,
+          "pr_novelties": [
+            "fresh_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 1
+          },
+          "tiers": [
+            "follow_up"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 2
+          },
+          "cases": [
+            "review-119"
+          ],
+          "cluster_id": "PR446:7d5b7f:24-24",
+          "corpora": [
+            "F1_fresh_prs_exact",
+            "F1b_fresh_prs_transfer_repeat"
+          ],
+          "count": 2,
+          "file": "src/util/private-reads.ts",
+          "line_span": [
+            24,
+            24
+          ],
+          "pr": 446,
+          "pr_novelties": [
+            "fresh_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 2
+          },
+          "tiers": [
+            "ask"
+          ]
+        }
+      ],
+      "clusters_spanning_multiple_corpora": 4,
+      "clusters_with_any_blind_serious": 0,
+      "clusters_with_any_saved_serious": 9,
+      "clusters_with_multiple_instances": 6,
+      "clusters_with_prox_required": 2,
+      "dedup_defect_clusters": 15,
+      "distinct_prs": 2,
+      "line_window": 15,
+      "raw_finding_instances": 22
+    },
+    "related_prs_only_F2a_F2b": {
+      "clusters": [
+        {
+          "any_prox_required": true,
+          "blind_harm_counts": {
+            "missing": 2
+          },
+          "cases": [
+            "review-051"
+          ],
+          "cluster_id": "PR384:85df64:6-9",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 2,
+          "file": "src/db/migrations/20261005T134145-worktree-provenance.sql",
+          "line_span": [
+            6,
+            9
+          ],
+          "pr": 384,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 2
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 4
+          },
+          "cases": [
+            "review-051"
+          ],
+          "cluster_id": "PR384:a27a49:178-182",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 4,
+          "file": "src/pipeline/engine.ts",
+          "line_span": [
+            178,
+            182
+          ],
+          "pr": 384,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 2,
+            "serious": 2
+          },
+          "tiers": [
+            "ask",
+            "follow_up"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-052"
+          ],
+          "cluster_id": "PR385:9f114b:97-97",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/integrations/ci-classifier.ts",
+          "line_span": [
+            97,
+            97
+          ],
+          "pr": 385,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": true,
+          "blind_harm_counts": {
+            "missing": 5
+          },
+          "cases": [
+            "review-052"
+          ],
+          "cluster_id": "PR385:9f114b:165-171",
+          "corpora": [
+            "F2a_related_prs_exact",
+            "F2b_related_prs_transfer"
+          ],
+          "count": 5,
+          "file": "src/integrations/ci-classifier.ts",
+          "line_span": [
+            165,
+            171
+          ],
+          "pr": 385,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 4,
+            "serious": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-052"
+          ],
+          "cluster_id": "PR385:9f114b:207-207",
+          "corpora": [
+            "F2a_related_prs_exact"
+          ],
+          "count": 1,
+          "file": "src/integrations/ci-classifier.ts",
+          "line_span": [
+            207,
+            207
+          ],
+          "pr": 385,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-052"
+          ],
+          "cluster_id": "PR385:9f114b:223-223",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/integrations/ci-classifier.ts",
+          "line_span": [
+            223,
+            223
+          ],
+          "pr": 385,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 3
+          },
+          "cases": [
+            "review-052"
+          ],
+          "cluster_id": "PR385:9f114b:263-270",
+          "corpora": [
+            "F2a_related_prs_exact",
+            "F2b_related_prs_transfer"
+          ],
+          "count": 3,
+          "file": "src/integrations/ci-classifier.ts",
+          "line_span": [
+            263,
+            270
+          ],
+          "pr": 385,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 2,
+            "serious": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": true,
+          "blind_harm_counts": {
+            "missing": 9
+          },
+          "cases": [
+            "review-052"
+          ],
+          "cluster_id": "PR385:9f114b:292-326",
+          "corpora": [
+            "F2a_related_prs_exact",
+            "F2b_related_prs_transfer"
+          ],
+          "count": 9,
+          "file": "src/integrations/ci-classifier.ts",
+          "line_span": [
+            292,
+            326
+          ],
+          "pr": 385,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 6,
+            "serious": 3
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 4
+          },
+          "cases": [
+            "review-052"
+          ],
+          "cluster_id": "PR385:9f114b:345-356",
+          "corpora": [
+            "F2a_related_prs_exact",
+            "F2b_related_prs_transfer"
+          ],
+          "count": 4,
+          "file": "src/integrations/ci-classifier.ts",
+          "line_span": [
+            345,
+            356
+          ],
+          "pr": 385,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 4
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-052"
+          ],
+          "cluster_id": "PR385:7ae5a3:294-294",
+          "corpora": [
+            "F2a_related_prs_exact"
+          ],
+          "count": 1,
+          "file": "src/integrations/github-poller.ts",
+          "line_span": [
+            294,
+            294
+          ],
+          "pr": 385,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-056"
+          ],
+          "cluster_id": "PR387:81cff5:33-33",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/cli/catalog.ts",
+          "line_span": [
+            33,
+            33
+          ],
+          "pr": 387,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-056"
+          ],
+          "cluster_id": "PR387:264700:141-141",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/evals/policy.ts",
+          "line_span": [
+            141,
+            141
+          ],
+          "pr": 387,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-056"
+          ],
+          "cluster_id": "PR387:e4836c:598-598",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/evals/runner.ts",
+          "line_span": [
+            598,
+            598
+          ],
+          "pr": 387,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "follow_up"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-056"
+          ],
+          "cluster_id": "PR387:cf64f9:8-8",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/router/discovery.ts",
+          "line_span": [
+            8,
+            8
+          ],
+          "pr": 387,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-056"
+          ],
+          "cluster_id": "PR387:cf64f9:30-30",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/router/discovery.ts",
+          "line_span": [
+            30,
+            30
+          ],
+          "pr": 387,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": true,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-056"
+          ],
+          "cluster_id": "PR387:ec9699:58-58",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/router/runtime-catalog.ts",
+          "line_span": [
+            58,
+            58
+          ],
+          "pr": 387,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": true,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-056"
+          ],
+          "cluster_id": "PR387:ec9699:82-82",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/router/runtime-catalog.ts",
+          "line_span": [
+            82,
+            82
+          ],
+          "pr": 387,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-056"
+          ],
+          "cluster_id": "PR387:7ecdd6:19-19",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "ui/pages/Models.tsx",
+          "line_span": [
+            19,
+            19
+          ],
+          "pr": 387,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-069"
+          ],
+          "cluster_id": "PR394:c0ca8e:32-32",
+          "corpora": [
+            "F2a_related_prs_exact"
+          ],
+          "count": 1,
+          "file": "integrations/codex/.agents/skills/limitless/SKILL.md",
+          "line_span": [
+            32,
+            32
+          ],
+          "pr": 394,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": true,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-069"
+          ],
+          "cluster_id": "PR394:be2ac0:6-6",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/cli/digest.ts",
+          "line_span": [
+            6,
+            6
+          ],
+          "pr": 394,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": true,
+          "blind_harm_counts": {
+            "missing": 3
+          },
+          "cases": [
+            "review-069"
+          ],
+          "cluster_id": "PR394:be2ac0:23-28",
+          "corpora": [
+            "F2a_related_prs_exact",
+            "F2b_related_prs_transfer"
+          ],
+          "count": 3,
+          "file": "src/cli/digest.ts",
+          "line_span": [
+            23,
+            28
+          ],
+          "pr": 394,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 2,
+            "serious": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 2
+          },
+          "cases": [
+            "review-069"
+          ],
+          "cluster_id": "PR394:be2ac0:67-67",
+          "corpora": [
+            "F2a_related_prs_exact",
+            "F2b_related_prs_transfer"
+          ],
+          "count": 2,
+          "file": "src/cli/digest.ts",
+          "line_span": [
+            67,
+            67
+          ],
+          "pr": 394,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 2
+          },
+          "tiers": [
+            "follow_up"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-069"
+          ],
+          "cluster_id": "PR394:af287f:39-39",
+          "corpora": [
+            "F2a_related_prs_exact"
+          ],
+          "count": 1,
+          "file": "src/integrations/install.ts",
+          "line_span": [
+            39,
+            39
+          ],
+          "pr": 394,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "follow_up"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 2
+          },
+          "cases": [
+            "review-069"
+          ],
+          "cluster_id": "PR394:c238d6:263-268",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 2,
+          "file": "src/integrations/mcp.ts",
+          "line_span": [
+            263,
+            268
+          ],
+          "pr": 394,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1,
+            "serious": 1
+          },
+          "tiers": [
+            "ask",
+            "follow_up"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-076"
+          ],
+          "cluster_id": "PR396:5f6a71:929-929",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "scripts/smoke.ts",
+          "line_span": [
+            929,
+            929
+          ],
+          "pr": 396,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "follow_up"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-076"
+          ],
+          "cluster_id": "PR396:7e1043:251-251",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/concierge.ts",
+          "line_span": [
+            251,
+            251
+          ],
+          "pr": 396,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-076"
+          ],
+          "cluster_id": "PR396:dd9b4c:319-319",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/evals/implement.ts",
+          "line_span": [
+            319,
+            319
+          ],
+          "pr": 396,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-076"
+          ],
+          "cluster_id": "PR396:bbb896:54-54",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/pipeline/review-shadow.ts",
+          "line_span": [
+            54,
+            54
+          ],
+          "pr": 396,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "follow_up"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-076"
+          ],
+          "cluster_id": "PR396:ec9699:25-25",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/router/runtime-catalog.ts",
+          "line_span": [
+            25,
+            25
+          ],
+          "pr": 396,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 2
+          },
+          "cases": [
+            "review-101"
+          ],
+          "cluster_id": "PR421:cbdf53:450-450",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 2,
+          "file": "src/cli/service.ts",
+          "line_span": [
+            450,
+            450
+          ],
+          "pr": 421,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 2
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-101"
+          ],
+          "cluster_id": "PR421:610fa0:6-6",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/gates/output.ts",
+          "line_span": [
+            6,
+            6
+          ],
+          "pr": 421,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": true,
+          "blind_harm_counts": {
+            "missing": 5
+          },
+          "cases": [
+            "review-101"
+          ],
+          "cluster_id": "PR421:cf3204:76-94",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 5,
+          "file": "src/gates/run.ts",
+          "line_span": [
+            76,
+            94
+          ],
+          "pr": 421,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 5
+          },
+          "tiers": [
+            "ask",
+            "follow_up"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-101"
+          ],
+          "cluster_id": "PR421:4ff609:41-41",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/gates/test-coverage.ts",
+          "line_span": [
+            41,
+            41
+          ],
+          "pr": 421,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 1
+          },
+          "tiers": [
+            "follow_up"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-101"
+          ],
+          "cluster_id": "PR421:a27a49:970-970",
+          "corpora": [
+            "F2b_related_prs_transfer"
+          ],
+          "count": 1,
+          "file": "src/pipeline/engine.ts",
+          "line_span": [
+            970,
+            970
+          ],
+          "pr": 421,
+          "pr_novelties": [
+            "related_revision_on_subset_pr"
+          ],
+          "saved_harm_counts": {
+            "serious": 1
+          },
+          "tiers": [
+            "follow_up"
+          ]
+        }
+      ],
+      "clusters_spanning_multiple_corpora": 6,
+      "clusters_with_any_blind_serious": 0,
+      "clusters_with_any_saved_serious": 14,
+      "clusters_with_multiple_instances": 11,
+      "clusters_with_prox_required": 8,
+      "dedup_defect_clusters": 34,
+      "distinct_prs": 6,
+      "line_window": 15,
+      "raw_finding_instances": 64
+    },
+    "subset_pr_fresh_review_S1": {
+      "clusters": [
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 2
+          },
+          "cases": [
+            "review-093"
+          ],
+          "cluster_id": "PR408:cbdf53:449-449",
+          "corpora": [
+            "S1_subset_pr_fresh_review"
+          ],
+          "count": 2,
+          "file": "src/cli/service.ts",
+          "line_span": [
+            449,
+            449
+          ],
+          "pr": 408,
+          "pr_novelties": [
+            "subset_case"
+          ],
+          "saved_harm_counts": {
+            "limited": 2
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 4
+          },
+          "cases": [
+            "review-093"
+          ],
+          "cluster_id": "PR408:cbdf53:481-482",
+          "corpora": [
+            "S1_subset_pr_fresh_review"
+          ],
+          "count": 4,
+          "file": "src/cli/service.ts",
+          "line_span": [
+            481,
+            482
+          ],
+          "pr": 408,
+          "pr_novelties": [
+            "subset_case"
+          ],
+          "saved_harm_counts": {
+            "limited": 2,
+            "serious": 2
+          },
+          "tiers": [
+            "ask",
+            "follow_up"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-093"
+          ],
+          "cluster_id": "PR408:7ba94c:70-70",
+          "corpora": [
+            "S1_subset_pr_fresh_review"
+          ],
+          "count": 1,
+          "file": "src/evals/cases.ts",
+          "line_span": [
+            70,
+            70
+          ],
+          "pr": 408,
+          "pr_novelties": [
+            "subset_case"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": true,
+          "blind_harm_counts": {
+            "missing": 5
+          },
+          "cases": [
+            "review-093"
+          ],
+          "cluster_id": "PR408:9fd28e:17-27",
+          "corpora": [
+            "S1_subset_pr_fresh_review"
+          ],
+          "count": 5,
+          "file": "src/gates/failures.ts",
+          "line_span": [
+            17,
+            27
+          ],
+          "pr": 408,
+          "pr_novelties": [
+            "subset_case"
+          ],
+          "saved_harm_counts": {
+            "limited": 5
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-093"
+          ],
+          "cluster_id": "PR408:cf3204:74-74",
+          "corpora": [
+            "S1_subset_pr_fresh_review"
+          ],
+          "count": 1,
+          "file": "src/gates/run.ts",
+          "line_span": [
+            74,
+            74
+          ],
+          "pr": 408,
+          "pr_novelties": [
+            "subset_case"
+          ],
+          "saved_harm_counts": {
+            "serious": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-093"
+          ],
+          "cluster_id": "PR408:cf3204:96-96",
+          "corpora": [
+            "S1_subset_pr_fresh_review"
+          ],
+          "count": 1,
+          "file": "src/gates/run.ts",
+          "line_span": [
+            96,
+            96
+          ],
+          "pr": 408,
+          "pr_novelties": [
+            "subset_case"
+          ],
+          "saved_harm_counts": {
+            "serious": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        },
+        {
+          "any_prox_required": false,
+          "blind_harm_counts": {
+            "missing": 1
+          },
+          "cases": [
+            "review-093"
+          ],
+          "cluster_id": "PR408:cb2c88:279-279",
+          "corpora": [
+            "S1_subset_pr_fresh_review"
+          ],
+          "count": 1,
+          "file": "src/util/proc.ts",
+          "line_span": [
+            279,
+            279
+          ],
+          "pr": 408,
+          "pr_novelties": [
+            "subset_case"
+          ],
+          "saved_harm_counts": {
+            "limited": 1
+          },
+          "tiers": [
+            "ask"
+          ]
+        }
+      ],
+      "clusters_spanning_multiple_corpora": 0,
+      "clusters_with_any_blind_serious": 0,
+      "clusters_with_any_saved_serious": 3,
+      "clusters_with_multiple_instances": 3,
+      "clusters_with_prox_required": 1,
+      "dedup_defect_clusters": 7,
+      "distinct_prs": 1,
+      "line_window": 15,
+      "raw_finding_instances": 15
+    }
+  },
+  "p1_previous_cohort_calibration": {
+    "agreed_serious_cases": [
+      "review-050",
+      "review-103",
+      "review-106"
+    ],
+    "agreed_serious_cluster_details": [
+      {
+        "cases": [
+          "review-050"
+        ],
+        "cluster_id": "PR384:a27a49:184-184",
+        "count": 1,
+        "file": "src/pipeline/engine.ts",
+        "line_span": [
+          184,
+          184
+        ],
+        "pr": 384
+      },
+      {
+        "cases": [
+          "review-103",
+          "review-106"
+        ],
+        "cluster_id": "PR421:cbdf53:448-450",
+        "count": 4,
+        "file": "src/cli/service.ts",
+        "line_span": [
+          448,
+          450
+        ],
+        "pr": 421
+      }
+    ],
+    "agreed_serious_dedup_clusters": 2,
+    "agreed_serious_distinct_prs": [
+      384,
+      421
+    ],
+    "agreed_serious_raw_count": 5,
+    "haiku1_vs_haiku2_agreement": 71,
+    "haiku1_vs_haiku2_agreement_rate": 0.8875,
+    "haiku1_vs_haiku2_flips": 9,
+    "label_vs_blind_calibration": {
+      "limited :: debatable|intro=True|sev=minor|req=False": 19,
+      "limited :: debatable|intro=True|sev=nit|req=False": 9,
+      "limited :: debatable|intro=True|sev=none|req=False": 3,
+      "limited :: not_real|intro=True|sev=none|req=False": 2,
+      "limited :: real|intro=True|sev=major|req=True": 3,
+      "limited :: real|intro=True|sev=minor|req=False": 4,
+      "limited :: unmatched": 2,
+      "serious :: real|intro=False|sev=major|req=False": 2,
+      "serious :: real|intro=True|sev=blocker|req=True": 1,
+      "serious :: real|intro=True|sev=major|req=False": 2,
+      "split :: debatable|intro=True|sev=minor|req=False": 10,
+      "split :: debatable|intro=True|sev=nit|req=False": 4,
+      "split :: debatable|intro=True|sev=none|req=False": 1,
+      "split :: not_real|intro=True|sev=none|req=False": 7,
+      "split :: real|intro=False|sev=minor|req=False": 1,
+      "split :: real|intro=True|sev=major|req=True": 3,
+      "split :: real|intro=True|sev=minor|req=False": 7
+    },
+    "p1_blind_verdict_counts": {
+      "limited": 42,
+      "serious": 5,
+      "split": 33
+    },
+    "p1_total_ask_findings": 80,
+    "saved_local_vs_haiku_on_p1": {
+      "nemochonk_q4/harm-low-1": {
+        "agree_haiku1": 66,
+        "agree_haiku1_rate_of_answered": 0.825,
+        "agree_haiku1_rate_of_total": 0.825,
+        "agree_haiku2": 67,
+        "agree_haiku2_rate_of_answered": 0.8375,
+        "agree_haiku2_rate_of_total": 0.8375,
+        "agree_stable_haiku": 62,
+        "agree_stable_haiku_rate_of_answered": 0.8732,
+        "agreed_limited_fp": 4,
+        "agreed_serious_hit": 5,
+        "answered": 80,
+        "marked_serious": 36,
+        "total_items": 80,
+        "unanswered_or_unusable": 0
+      },
+      "qwen4_8bit_splash/harm-low-1": {
+        "agree_haiku1": 47,
+        "agree_haiku1_rate_of_answered": 0.8545,
+        "agree_haiku1_rate_of_total": 0.5875,
+        "agree_haiku2": 45,
+        "agree_haiku2_rate_of_answered": 0.8182,
+        "agree_haiku2_rate_of_total": 0.5625,
+        "agree_stable_haiku": 43,
+        "agree_stable_haiku_rate_of_answered": 0.8776,
+        "agreed_limited_fp": 4,
+        "agreed_serious_hit": 5,
+        "answered": 55,
+        "marked_serious": 33,
+        "total_items": 80,
+        "unanswered_or_unusable": 25
+      },
+      "qwen4_8bit_splash/harm-off-1": {
+        "agree_haiku1": 70,
+        "agree_haiku1_rate_of_answered": 0.875,
+        "agree_haiku1_rate_of_total": 0.875,
+        "agree_haiku2": 71,
+        "agree_haiku2_rate_of_answered": 0.8875,
+        "agree_haiku2_rate_of_total": 0.8875,
+        "agree_stable_haiku": 66,
+        "agree_stable_haiku_rate_of_answered": 0.9296,
+        "agreed_limited_fp": 1,
+        "agreed_serious_hit": 5,
+        "answered": 80,
+        "marked_serious": 28,
+        "total_items": 80,
+        "unanswered_or_unusable": 0
+      },
+      "qwen4_oq6h/harm-low-1": {
+        "agree_haiku1": 60,
+        "agree_haiku1_rate_of_answered": 0.8696,
+        "agree_haiku1_rate_of_total": 0.75,
+        "agree_haiku2": 60,
+        "agree_haiku2_rate_of_answered": 0.8696,
+        "agree_haiku2_rate_of_total": 0.75,
+        "agree_stable_haiku": 56,
+        "agree_stable_haiku_rate_of_answered": 0.918,
+        "agreed_limited_fp": 3,
+        "agreed_serious_hit": 5,
+        "answered": 69,
+        "marked_serious": 33,
+        "total_items": 80,
+        "unanswered_or_unusable": 11
+      },
+      "qwen4_oq6h/harm-off-1": {
+        "agree_haiku1": 68,
+        "agree_haiku1_rate_of_answered": 0.85,
+        "agree_haiku1_rate_of_total": 0.85,
+        "agree_haiku2": 71,
+        "agree_haiku2_rate_of_answered": 0.8875,
+        "agree_haiku2_rate_of_total": 0.8875,
+        "agree_stable_haiku": 65,
+        "agree_stable_haiku_rate_of_answered": 0.9155,
+        "agreed_limited_fp": 1,
+        "agreed_serious_hit": 5,
+        "answered": 80,
+        "marked_serious": 26,
+        "total_items": 80,
+        "unanswered_or_unusable": 0
+      }
+    }
+  },
+  "predefined_criteria": {
+    "baseline_reference": {
+      "caveat": "Local direct-HTTP models run text-only (no repo tools) unless wrapped in a code-reading harness (e.g. pi --offline --tools read,grep,find,ls). Comparisons must explicitly separate text-only local parity from tool-enabled Haiku parity.",
+      "effort": "high",
+      "mode": "cloud_with_readonly_repo_tools",
+      "model": "claude-haiku-5-5",
+      "p1_calibration": {
+        "cohort": "P1_corrected_ranking",
+        "haiku_agreed_limited_fp": [
+          4,
+          2
+        ],
+        "haiku_agreed_serious_hit": [
+          5,
+          5
+        ],
+        "haiku_agreed_serious_top3": [
+          5,
+          5
+        ],
+        "haiku_median_batch_ms": [
+          27460.5,
+          27799.5
+        ],
+        "haiku_self_agreement_rate": 0.8875,
+        "haiku_self_flips": 9,
+        "haiku_serious_counts": [
+          32,
+          29
+        ],
+        "n_cases_nonempty": 16,
+        "n_findings": 80,
+        "n_prs_nonempty": 14
+      }
+    },
+    "candidate_protocol": {
+      "candidates": [
+        {
+          "client": "direct_loopback_http",
+          "id": "qwen4_8bit_splash_off",
+          "max_tokens": 16384,
+          "model_id": "Qwen4-35B-A3B-8bit",
+          "reasoning_effort": "off",
+          "serving_engine": "splash",
+          "temperature": 0.0
+        },
+        {
+          "client": "direct_loopback_http",
+          "id": "nemochonk_q4_low",
+          "max_tokens": 16384,
+          "model_id": "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp",
+          "reasoning_effort": "low",
+          "serving_engine": "omlx_native",
+          "temperature": 0.0
+        }
+      ],
+      "exact_vs_reconstructed": "Report exact harmStage batches (F1, F2a, S1, P3) separately from reconstructed batches (F1b, F2b, P1). Never pool previous cohorts (P1-P4) with fresh PR cohorts (F1/F1b) or related-PR cohorts (F2a/F2b).",
+      "paired_design": "Identical batch partitions, input keys, prompt text, and finding order across candidate and saved Haiku baseline; run 2 passes per candidate to measure local self-consistency alongside Haiku pairing; report PR-clustered metrics and leave-one-PR-out sensitivity.",
+      "single_resident_rule": "Strictly loaded_count == 1 verified before/after every request; unload and verify loaded_count == 0 before switching models; restore unloaded state after run."
+    },
+    "tier_a_offline_haiku_parity_gate": {
+      "hard_contract_gates": {
+        "batch_usable_rate_min": 1.0,
+        "blank_because_max": 0,
+        "duplicate_or_extra_or_missing_keys_max": 0,
+        "finding_coverage_rate_min": 1.0,
+        "finding_id_token_leak_max": 0,
+        "native_tempest_parse_harms_mismatch_max": 0,
+        "reasoning_tokens_when_off_max": 0,
+        "single_resident_guard_violations_max": 0
+      },
+      "operational_gates": {
+        "median_batch_latency_s_max": 10.0,
+        "p95_batch_latency_s_max": 25.0,
+        "truncation_rate_max": 0.0
+      },
+      "paired_agreement_gates_vs_saved_haiku": {
+        "exact_cohort_agreement_min": 0.8,
+        "haiku_serious_retention_min": 0.85,
+        "local_repeat_self_agreement_min": 0.9,
+        "mcnemar_asymmetry_flag_p": 0.05,
+        "serious_rate_delta_vs_haiku_max_abs": 0.15,
+        "top3_ask_overlap_vs_haiku_min": 0.85
+      },
+      "purpose": "Immediate offline gate on already-saved Haiku cohorts (F1, F2a, F2b, S1, P3) before acquiring new independent harm ground truth. Can advance a candidate to an expanded ground-truth study or reject broken candidates; CANNOT promote to production replacement on its own because Haiku agreement != independent truth."
+    },
+    "tier_b_promotion_gate": {
+      "minimum_evidence_requirements": {
+        "dedup_agreed_limited_negatives_outside_p1_min": 60,
+        "dedup_agreed_serious_positives_outside_p1_min": 15,
+        "distinct_fresh_prs_outside_p1_min": 10,
+        "distinct_fresh_prs_with_agreed_serious_min": 8,
+        "ground_truth_sources_allowed": [
+          "independent_two_reader_blind_harm_judging_with_code_access",
+          "automated_executable_harm_oracles_proving_rubric_outcome"
+        ],
+        "max_share_of_positives_from_any_single_pr": 0.25,
+        "prohibited_substitutes": [
+          "labels_json_defect_existence_alone",
+          "single_model_haiku_ratings_as_truth",
+          "held_out_split_cases",
+          "manual_owner_judging_in_offline_loop"
+        ]
+      },
+      "paired_non_inferiority_gates_vs_haiku": {
+        "agreed_limited_fp_rate_delta_vs_haiku_max": 0.02,
+        "agreed_serious_recall_delta_vs_haiku_min": 0.0,
+        "contract_gates": "All Tier A hard_contract_gates must pass (100% usable, 0 duplicate keys, 0 ID leaks, 0 parse_harms diffs).",
+        "leave_one_pr_out_stability": "No single PR removal may flip the non-inferiority decision or account for >25% of agreed serious positives.",
+        "p95_batch_latency_vs_haiku_ratio_max": 1.0,
+        "top3_agreed_serious_delta_vs_haiku_min": 0.0
+      },
+      "purpose": "Required before recommending any local model to replace Haiku 5.5 high for Stage::Harm in Tempest/Accelerate. Currently BLOCKED by missing independent harm ground truth outside P1's 2 distinct PRs."
+    }
+  },
+  "safety_assertions": {
+    "all_cases_verified_dev_split": true,
+    "held_out_accessed": false,
+    "live_model_calls": 0,
+    "manual_judging": false,
+    "raw_private_data_excluded_from_export": true
+  },
+  "schema_version": 1,
+  "scope": "offline_dev_only_harm_cohort_audit",
+  "untouched_dev_pool": {
+    "untouched_fresh_prs": {
+      "cases": [
+        {
+          "case_id": "review-046",
+          "eval_dev_found_reported": 0,
+          "eval_dev_shown": 7,
+          "has_checked_or_harm_report": false,
+          "pr": 380,
+          "pr_novelty": "fresh_pr",
+          "required_categories": [
+            "error-handling"
+          ],
+          "required_defect_count": 1,
+          "required_severities": [
+            "major"
+          ]
+        },
+        {
+          "case_id": "review-058",
+          "eval_dev_found_reported": 3,
+          "eval_dev_shown": 9,
+          "has_checked_or_harm_report": false,
+          "pr": 389,
+          "pr_novelty": "fresh_pr",
+          "required_categories": [
+            "completeness",
+            "correctness",
+            "logic"
+          ],
+          "required_defect_count": 4,
+          "required_severities": [
+            "major"
+          ]
+        },
+        {
+          "case_id": "review-079",
+          "eval_dev_found_reported": 0,
+          "eval_dev_shown": 0,
+          "has_checked_or_harm_report": false,
+          "pr": 397,
+          "pr_novelty": "fresh_pr",
+          "required_categories": [],
+          "required_defect_count": 0,
+          "required_severities": []
+        },
+        {
+          "case_id": "review-087",
+          "eval_dev_found_reported": 0,
+          "eval_dev_shown": 1,
+          "has_checked_or_harm_report": false,
+          "pr": 405,
+          "pr_novelty": "fresh_pr",
+          "required_categories": [
+            "security"
+          ],
+          "required_defect_count": 1,
+          "required_severities": [
+            "major"
+          ]
+        },
+        {
+          "case_id": "review-088",
+          "eval_dev_found_reported": 1,
+          "eval_dev_shown": 1,
+          "has_checked_or_harm_report": false,
+          "pr": 405,
+          "pr_novelty": "fresh_pr",
+          "required_categories": [
+            "security"
+          ],
+          "required_defect_count": 1,
+          "required_severities": [
+            "major"
+          ]
+        },
+        {
+          "case_id": "review-096",
+          "eval_dev_found_reported": 1,
+          "eval_dev_shown": 0,
+          "has_checked_or_harm_report": false,
+          "pr": 415,
+          "pr_novelty": "fresh_pr",
+          "required_categories": [
+            "logic"
+          ],
+          "required_defect_count": 1,
+          "required_severities": [
+            "major"
+          ]
+        },
+        {
+          "case_id": "review-109",
+          "eval_dev_found_reported": 0,
+          "eval_dev_shown": 1,
+          "has_checked_or_harm_report": false,
+          "pr": 414,
+          "pr_novelty": "fresh_pr",
+          "required_categories": [],
+          "required_defect_count": 0,
+          "required_severities": []
+        },
+        {
+          "case_id": "review-110",
+          "eval_dev_found_reported": 0,
+          "eval_dev_shown": 0,
+          "has_checked_or_harm_report": false,
+          "pr": 428,
+          "pr_novelty": "fresh_pr",
+          "required_categories": [],
+          "required_defect_count": 0,
+          "required_severities": []
+        },
+        {
+          "case_id": "review-113",
+          "eval_dev_found_reported": 0,
+          "eval_dev_shown": 0,
+          "has_checked_or_harm_report": false,
+          "pr": 437,
+          "pr_novelty": "fresh_pr",
+          "required_categories": [],
+          "required_defect_count": 0,
+          "required_severities": []
+        },
+        {
+          "case_id": "review-115",
+          "eval_dev_found_reported": 0,
+          "eval_dev_shown": 3,
+          "has_checked_or_harm_report": false,
+          "pr": 439,
+          "pr_novelty": "fresh_pr",
+          "required_categories": [],
+          "required_defect_count": 0,
+          "required_severities": []
+        },
+        {
+          "case_id": "review-117",
+          "eval_dev_found_reported": 0,
+          "eval_dev_shown": 0,
+          "has_checked_or_harm_report": false,
+          "pr": 444,
+          "pr_novelty": "fresh_pr",
+          "required_categories": [],
+          "required_defect_count": 0,
+          "required_severities": []
+        },
+        {
+          "case_id": "review-120",
+          "eval_dev_found_reported": 0,
+          "eval_dev_shown": 0,
+          "has_checked_or_harm_report": false,
+          "pr": 447,
+          "pr_novelty": "fresh_pr",
+          "required_categories": [],
+          "required_defect_count": 0,
+          "required_severities": []
+        },
+        {
+          "case_id": "review-122",
+          "eval_dev_found_reported": 0,
+          "eval_dev_shown": 0,
+          "has_checked_or_harm_report": false,
+          "pr": 454,
+          "pr_novelty": "fresh_pr",
+          "required_categories": [],
+          "required_defect_count": 0,
+          "required_severities": []
+        },
+        {
+          "case_id": "review-125",
+          "eval_dev_found_reported": 0,
+          "eval_dev_shown": 2,
+          "has_checked_or_harm_report": false,
+          "pr": 463,
+          "pr_novelty": "fresh_pr",
+          "required_categories": [],
+          "required_defect_count": 0,
+          "required_severities": []
+        },
+        {
+          "case_id": "review-127",
+          "eval_dev_found_reported": 1,
+          "eval_dev_shown": 3,
+          "has_checked_or_harm_report": false,
+          "pr": 467,
+          "pr_novelty": "fresh_pr",
+          "required_categories": [
+            "delivery"
+          ],
+          "required_defect_count": 1,
+          "required_severities": [
+            "major"
+          ]
+        }
+      ],
+      "cases_count": 15,
+      "clean_prs": 9,
+      "defect_bearing_prs": 5,
+      "distinct_prs": 14,
+      "required_defects_total": 9
+    },
+    "untouched_related_revisions": {
+      "cases": [
+        {
+          "case_id": "review-054",
+          "eval_dev_found_reported": 2,
+          "eval_dev_shown": 11,
+          "has_checked_or_harm_report": false,
+          "pr": 385,
+          "pr_novelty": "related_revision_on_subset_pr",
+          "required_categories": [
+            "error-handling",
+            "security"
+          ],
+          "required_defect_count": 2,
+          "required_severities": [
+            "major"
+          ]
+        },
+        {
+          "case_id": "review-071",
+          "eval_dev_found_reported": 1,
+          "eval_dev_shown": 8,
+          "has_checked_or_harm_report": false,
+          "pr": 394,
+          "pr_novelty": "related_revision_on_subset_pr",
+          "required_categories": [
+            "privacy"
+          ],
+          "required_defect_count": 1,
+          "required_severities": [
+            "major"
+          ]
+        },
+        {
+          "case_id": "review-072",
+          "eval_dev_found_reported": 0,
+          "eval_dev_shown": 6,
+          "has_checked_or_harm_report": false,
+          "pr": 394,
+          "pr_novelty": "related_revision_on_subset_pr",
+          "required_categories": [
+            "privacy"
+          ],
+          "required_defect_count": 1,
+          "required_severities": [
+            "major"
+          ]
+        },
+        {
+          "case_id": "review-077",
+          "eval_dev_found_reported": 1,
+          "eval_dev_shown": 5,
+          "has_checked_or_harm_report": false,
+          "pr": 396,
+          "pr_novelty": "related_revision_on_subset_pr",
+          "required_categories": [
+            "spec-mismatch"
+          ],
+          "required_defect_count": 2,
+          "required_severities": [
+            "blocker"
+          ]
+        },
+        {
+          "case_id": "review-082",
+          "eval_dev_found_reported": 0,
+          "eval_dev_shown": 2,
+          "has_checked_or_harm_report": false,
+          "pr": 399,
+          "pr_novelty": "related_revision_on_subset_pr",
+          "required_categories": [],
+          "required_defect_count": 0,
+          "required_severities": []
+        },
+        {
+          "case_id": "review-098",
+          "eval_dev_found_reported": 3,
+          "eval_dev_shown": 7,
+          "has_checked_or_harm_report": false,
+          "pr": 419,
+          "pr_novelty": "related_revision_on_subset_pr",
+          "required_categories": [
+            "data-migration",
+            "logic"
+          ],
+          "required_defect_count": 3,
+          "required_severities": [
+            "major"
+          ]
+        },
+        {
+          "case_id": "review-100",
+          "eval_dev_found_reported": 1,
+          "eval_dev_shown": 5,
+          "has_checked_or_harm_report": false,
+          "pr": 419,
+          "pr_novelty": "related_revision_on_subset_pr",
+          "required_categories": [
+            "privacy"
+          ],
+          "required_defect_count": 1,
+          "required_severities": [
+            "major"
+          ]
+        },
+        {
+          "case_id": "review-104",
+          "eval_dev_found_reported": 2,
+          "eval_dev_shown": 8,
+          "has_checked_or_harm_report": false,
+          "pr": 421,
+          "pr_novelty": "related_revision_on_subset_pr",
+          "required_categories": [
+            "privacy",
+            "resource"
+          ],
+          "required_defect_count": 2,
+          "required_severities": [
+            "major"
+          ]
+        },
+        {
+          "case_id": "review-105",
+          "eval_dev_found_reported": 1,
+          "eval_dev_shown": 9,
+          "has_checked_or_harm_report": false,
+          "pr": 421,
+          "pr_novelty": "related_revision_on_subset_pr",
+          "required_categories": [
+            "privacy"
+          ],
+          "required_defect_count": 2,
+          "required_severities": [
+            "major"
+          ]
+        }
+      ],
+      "cases_count": 9,
+      "distinct_prs": 6,
+      "required_defects_total": 14
+    }
+  }
+}
