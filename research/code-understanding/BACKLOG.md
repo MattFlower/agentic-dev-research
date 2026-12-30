@@ -1715,13 +1715,6 @@ reading Matt Pocock's `teach`.*
   neighbours. They never grade the change." Diagrams can be attached to a GitHub pull
   request or a GitLab merge request. The CLI runs deterministic layout-verification gates.
   Stars and the X post are on #7. Evidence: `vendor`. See "Changes (2026-11-26 sweep)".
-- **Intent Debt Paid, source-linked Records (2026-12-30).** The same paper as #1
-  ([arXiv 2612.41683](https://arxiv.org/abs/2612.41683)). Source-linked Records pair a
-  proposed constraint with a repository passage. Across 120 sampled Records, all 1,040
-  excerpts matched the cited lines after whitespace normalization, yet the cited passages
-  failed to support nine of the 120 statements. A citation that resolves is not a claim that
-  holds. Evidence: peer-unreviewed academic preprint, n=24. The quiz finding is #1. See
-  "Changes (2026-12-30 sweep)".
 - **grsp, drop what fails (2026-12-16).** The same docs as #18. "Every reference the agent
   returns is checked against the worktree. What fails is dropped." "The agent never
   supplies code text." Evidence: `vendor`. No user numbers on the pages read. See
@@ -1867,6 +1860,13 @@ reading Matt Pocock's `teach`.*
   The essay's example anchors each claim to a file and a line. Supports the grounded-claims
   footer. Evidence: `practitioner` (educator essay, classroom anecdotes, no controlled
   numbers). See "Changes (2026-12-09 sweep)".
+- **Intent Debt Paid, source-linked Records (2026-12-30).** The same paper as #1
+  ([arXiv 2612.41683](https://arxiv.org/abs/2612.41683)). Source-linked Records pair a
+  proposed constraint with a repository passage. Across 120 sampled Records, all 1,040
+  excerpts matched the cited lines after whitespace normalization, yet the cited passages
+  failed to support nine of the 120 statements. A citation that resolves is not a claim that
+  holds. Evidence: peer-unreviewed academic preprint, n=24. The quiz finding is #1. See
+  "Changes (2026-12-30 sweep)".
 - **A drawn map is a claim (2026-12-09).** The same post as #7
   ([X](https://x.com/Phantomstone2/status/2130533751801496059), 5 likes when checked).
   Compute the edges from real imports. The model only labels them. Low evidence. See
@@ -3015,8 +3015,9 @@ its 2026-12-28 changelog after the 2026-12-15 section, and inserts on #2. Open p
 [#97](https://github.com/MattFlower/agentic-dev-research/pull/97) inserts its 2026-12-29
 changelog after the 2026-12-02 section, and inserts on #3, #6, #7, #8, #18, and #21. This
 sweep does not edit those anchors. Source lines sit on #1 (after the Risk bullet), #8
-(after the Test bullet), #11 (after Archify, before grsp), #18 (after Why it helps), #19
-(after the Walkthrough skill bullet), and #21 (after Why it helps). #2 is not edited. #22
+(after the Test bullet), #11 (after Productive Friction, before A drawn map), #18 (after
+Why it helps), #19 (after the Walkthrough skill bullet), and #21 (after Why it helps). #2
+is not edited. #22
 is not on `main` and is not edited. The draft header is unchanged. There is no
 `RESEARCH.md`. No new numbered row. Notes:
 [`notes/2026-12-30.md`](notes/2026-12-30.md).
