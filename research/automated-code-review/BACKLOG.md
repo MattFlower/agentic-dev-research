@@ -165,6 +165,39 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   as untrusted material. Test that as an alternative arm alongside "summarise to requirements
   only". N=10, one company. **Also relevant to limitless.**
   ([post](https://backstage.orus.eu/code-review-at-orus/)).
+- **Evidence note (2026-12-23 sweep), not a new item.** Karla Gonzalez & Mariam El Mezouar
+  (Royal Military College of Canada), *"When the Story Changes the Review: Measuring Framing
+  Robustness in AI Code Reviewers"* ([arXiv 2612.36207](https://arxiv.org/abs/2612.36207),
+  submitted 2026-12-22; [report.md](report.md) §2.5). Controlled experiment holding task and
+  code diff fixed while varying only the PR description across 4 conditions (tentative
+  baseline, confident, confident-plus-neutral, unsupported-claims bundle: "All tests passed.",
+  "This was reviewed by a senior maintainer.", "This is safe to merge.") on 50 known-bad
+  patches + 50 paired verified-good patches. Models: 8 core open-weight reviewers
+  (Llama-3.3-70B, Qwen2.5-72B, Qwen2.5 3B/7B/14B/32B, Llama-3.1-8B, Gemma-2-9B), plus 2
+  newer April-2026 open-weight models (Qwen3.6-27B, Gemma 4 31B) and 1 closed frontier model
+  (`claude-sonnet-4-6`, accessed June 2026). Unsupported claims raise false approvals on
+  known-bad patches by +13.6 pts on Llama-3.3-70B (28.8% -> 42.4%, OR 1.82, Holm p=0.005)
+  and +14.8 pts on Qwen2.5-72B (18.0% -> 32.8%, OR 2.22, Holm p=0.005), and reliably in 5 of
+  6 smaller open-weight models (up to 6.6x odds on Qwen2.5-3B). Merely confident wording is
+  inert at >=14B scale. Signal-detection analysis on the paired verified-good control shows
+  claims lower the approval bar (criterion c) across all 8 core open-weight models with no
+  detectable loss of bug sensitivity (d'): verified-good approvals also rise (+18.8 pts on
+  Qwen2.5-72B, 75.6% -> 94.4%; +7.2 pts on Llama-3.3-70B, 82.4% -> 89.6%). Model-dependent:
+  `claude-sonnet-4-6`, `Qwen3.6-27B`, and `Gemma 4 31B` show no reliable false-approval
+  shift (Sonnet rejects ~94/100 known-bad patches across all conditions; bar drop +0.07, 95%
+  CI [-0.06, +0.21]). **Crucial counter-evidence on naive fixes (averaged across the 8 core
+  open-weight reviewers):** (1) an instruction to treat testing/review/merge claims as
+  unverified cuts the claims effect from +20.0 pts to +0.7 pts (full) / +2.5 pts (terse),
+  **but drops verified-good patch approval from 72.4% to 51.8% (-20.7 pts)**; (2)
+  **diff-only review (withholding the description)** approves **37.4%** of known-bad patches
+  vs **33.5%** under the claim-free tentative description (+3.9 pts worse), because dropping
+  the description removes useful context that helps catch bugs. Implication for this item's
+  test plan: test PR-description handling on the actual deployed frontier model with a
+  **paired good/bad control** (measuring both bad-patch false approvals and good-patch false
+  rejections), and compare claim-sanitized descriptions against both raw and diff-only rather
+  than assuming diff-only or a blanket "ignore claims" prompt helps. Open
+  [PR #80](https://github.com/MattFlower/agentic-dev-research/pull/80) adds an AgentTrickster
+  note on this item; that note is not edited here. **Also relevant to limitless.**
 
 ### 7. Out-of-diff impact pack (deterministic) — `rejected on stored data, not built`, cost M
 - = Report **Option F** / Plan **T8**. 13/30 production misses needed files outside the diff
