@@ -240,6 +240,19 @@ factory's deliver/review stages.
   the end of the page stays. Evidence: `vendor`. The guide is #3. Coverage is #2. See "Changes
   (2026-11-11 sweep)".
 - **Risk:** questions can leak held-back findings. Keep them after the pass, and phrase them about behavior, not bugs.
+- **Intent Debt Paid, stated is not understood (2026-12-30).** Haotian Liu, Mingyue Zhang,
+  Nianyu Li, and Jialong Li, "Intent Debt Paid, Cognitive Debt Remains: An Empirical Study of
+  Developer Understanding and Intent Traceability in Pre-Coding Review for LLM Coding Agents"
+  ([arXiv 2612.41683](https://arxiv.org/abs/2612.41683)), v1, 25 Dec 2026. Twenty-four
+  participants reviewed an agent's account of three tasks before coding, as prose or as
+  source-linked constraints. After two rounds of source-linked review, mean accuracy rose from
+  51.4% to 83.3%, and accounts fully stated 70 of 72 constraints. Participants still answered
+  11 item pairs incorrectly twice. For 10 of those 11, the account stated the rule in full.
+  Mean confidence on those 11 pairs rose from 31.2% to 55.6%. A stated rule is not an
+  understood rule. The quiz or check catches what the page alone does not. The paper's
+  implication: predict the result of a concrete call for a reviewed constraint. Evidence:
+  peer-unreviewed academic preprint, n=24. Source-linked claims are #11. The pre-coding
+  account is #18. See "Changes (2026-12-30 sweep)".
 - **Comprehension gap, reliance (2026-11-19).** Oertel, Klünder, and Hebig. Crossover, 35
   participants, a local Qwen3-32B chat. High reliance on generated lines, and prompts that copy
   the task, went with slower mutation finding.
@@ -1007,6 +1020,14 @@ reading Matt Pocock's `teach`.*
 - **Why it helps:** A reviewer can see where the pull request's story and the diff disagree. That is the
   drive-by, and the file the description forgot. #5 records why a choice was made. This item records
   which changed files no stated intent covers.
+- **Intent Debt Paid, pre-coding account (2026-12-30).** The same paper as #1
+  ([arXiv 2612.41683](https://arxiv.org/abs/2612.41683)). Developers reviewed an agent's
+  account of the task before coding. Review largely paid down intent debt: after two rounds
+  of source-linked review, accounts fully stated 70 of 72 constraints. Cognitive debt
+  remained: 11 item pairs stayed wrong twice, 10 of them with the rule fully stated. A
+  complete account is not a check that the reader can apply it. The same split applies to
+  limitless plan and spec review. Evidence: peer-unreviewed academic preprint, n=24. The
+  quiz finding is #1. Citation support is #11. See "Changes (2026-12-30 sweep)".
 - **Why it sits here:** Rank 7 by gain per effort. #1 and #2 stay first: nothing else can be ranked
   without a measure. #3 is a lesson about a repo, at cost M or L. #4 has a measured result for a traced
   example. #5 has more sources, and it answers a different question. #6 has a measured study, and
@@ -1265,6 +1286,13 @@ reading Matt Pocock's `teach`.*
   for human-review, and the before/after steps, are our synthesis. See "Changes (2026-12-04 sweep)".
 - **Why it helps:** Readers think in behavior, not files. A decision the agent made on the reader's
   behalf shows up as a behavior change, and that change is easy to miss in a diff.
+- **prfox, UI mockups (2026-12-30).** The same extension as #8
+  ([Marketplace](https://marketplace.visualstudio.com/items?itemName=prfox.prfox)), v1.0.1,
+  8 installs at 2026-12-30T13:33:35Z. When a change affects the user interface, the story
+  draws it before and after from the code, often clickable. This item still lists every
+  entry point the change touches, with before and after steps that cite `file:line`. A
+  mockup that is not tied to those lines is a picture, not a verified step. Evidence:
+  `vendor`, weak (8 installs). The story order is #8. See "Changes (2026-12-30 sweep)".
 - **AdversaryPR, paths through the change (2026-12-15).** The same post as #11. The sample
   lists each path through the changed function and marks it covered or missing. The spoken
   summary states the behavior before the change: one failed charge ended the checkout. It is
@@ -1398,6 +1426,14 @@ reading Matt Pocock's `teach`.*
 - **Test:** on 5–8 real PRs (limitless, plus public PRs like the perspica examples), compare HR's mechanical tags
   with perspica's noise tags by hand. Time the questions "what is the real logic delta?" and "do the tests hit
   the risky functions?" Check false move collapses.
+- **prfox, story steps (2026-12-30).** VS Code extension
+  [prfox.prfox](https://marketplace.visualstudio.com/items?itemName=prfox.prfox), v1.0.1.
+  Marketplace gallery API at 2026-12-30T13:33:35Z: 8 installs. A story starts with a summary,
+  then ordered steps, each with its slice of the diff. Inline explanations say what changed
+  and why. The page says it does not review the code. This item already walks changed symbols
+  from entry points. The story order is a vendor reading order. Evidence: `vendor`, weak
+  (8 installs). The five-minute path is #19. UI mockups are #21. See "Changes (2026-12-30
+  sweep)".
 - **Code Visualizer, rank by control-flow delta (2026-12-10).** The same post as #21. The
   highlights view walks the methods most worth studying, most important first, with a line
   saying why, for example "4 steps added, decisions 6 -> 2". The summary also lists the
@@ -1679,6 +1715,13 @@ reading Matt Pocock's `teach`.*
   neighbours. They never grade the change." Diagrams can be attached to a GitHub pull
   request or a GitLab merge request. The CLI runs deterministic layout-verification gates.
   Stars and the X post are on #7. Evidence: `vendor`. See "Changes (2026-11-26 sweep)".
+- **Intent Debt Paid, source-linked Records (2026-12-30).** The same paper as #1
+  ([arXiv 2612.41683](https://arxiv.org/abs/2612.41683)). Source-linked Records pair a
+  proposed constraint with a repository passage. Across 120 sampled Records, all 1,040
+  excerpts matched the cited lines after whitespace normalization, yet the cited passages
+  failed to support nine of the 120 statements. A citation that resolves is not a claim that
+  holds. Evidence: peer-unreviewed academic preprint, n=24. The quiz finding is #1. See
+  "Changes (2026-12-30 sweep)".
 - **grsp, drop what fails (2026-12-16).** The same docs as #18. "Every reference the agent
   returns is checked against the worktree. What fails is dropped." "The agent never
   supplies code text." Evidence: `vendor`. No user numbers on the pages read. See
@@ -2161,6 +2204,12 @@ numbered item. Notes:
   and i need to know which 3 to read" (0 likes).
   [@przytrzask](https://x.com/przytrzask/status/2128512436764332226): "I use guided review from
   @plannotator" (1 like). Signal: moderate practitioner interest. See "Changes (2026-12-04 sweep)".
+- **prfox, story then steps (2026-12-30).** The same extension as #8
+  ([Marketplace](https://marketplace.visualstudio.com/items?itemName=prfox.prfox)), v1.0.1,
+  8 installs at 2026-12-30T13:33:35Z. A story starts with a summary, then ordered steps.
+  A reader with five minutes can take the summary and the first steps. This item's
+  five-minute path stays the attention and risk cut. Evidence: `vendor`, weak (8 installs).
+  The reading order is #8. See "Changes (2026-12-30 sweep)".
 - **Corgi layers (2026-12-07).** The same post as #18. The diff is grouped into layers by intent
   (data model, API, consumer), ordered by risk or by reading order. Each layer says how closely to
   read it. Files are ticked as viewed. Evidence: `practitioner`, unverified.
@@ -2940,6 +2989,64 @@ The draft header, the notes list, and the shipped table are unchanged. Open PRs 
 - Rank: existing rows stay in their order. Nothing moved up or down. #20 is the new row, placed
   after #10 and before #11. The reason is in that item. A 0-star write-up does not pass a measured
   row or a better-sourced cost-S row. #19 stays on open PR #35 and is not a heading on this branch.
+
+## Changes (2026-12-30 sweep)
+
+This section sits after the 2026-12-01 changelog and before the 2026-11-10 changelog. Open
+pull request [#76](https://github.com/MattFlower/agentic-dev-research/pull/76) inserts its
+2026-12-17 changelog after the 2026-12-16 section, adds #22 between #19 and #15, and appends
+on #1, #11, #15, #16, #17, #19, and #21. Open pull request
+[#78](https://github.com/MattFlower/agentic-dev-research/pull/78) appends its 2026-12-18
+changelog at the end of the file, and inserts on #1, #5, #6, #8, #11, #15, #17, #19, #21,
+and the hand-off list. Open pull request
+[#81](https://github.com/MattFlower/agentic-dev-research/pull/81) inserts its 2026-12-21
+changelog before the 2026-12-14 section, and inserts on #1, #2, #3, #5, #18, and #21. Open
+pull request [#83](https://github.com/MattFlower/agentic-dev-research/pull/83) inserts its
+2026-12-22 changelog after the 2026-12-07 section, and inserts on #1, #3, #7, #8, #17, and
+#21. Open pull request [#85](https://github.com/MattFlower/agentic-dev-research/pull/85)
+inserts its 2026-12-23 changelog after the 2026-12-10 section, and inserts on #1, #3, #5,
+#7, #8, #9, #11, #15, and #18. Open pull request
+[#87](https://github.com/MattFlower/agentic-dev-research/pull/87) inserts its 2026-12-24
+changelog after the 2026-12-11 section, and inserts on #1, #3, #5, #10, #17, and #18. Open
+pull request [#89](https://github.com/MattFlower/agentic-dev-research/pull/89) inserts its
+2026-12-25 changelog after the 2026-12-09 section, and inserts on #3, #6, #11, and #18.
+Open pull request [#94](https://github.com/MattFlower/agentic-dev-research/pull/94) inserts
+its 2026-12-28 changelog after the 2026-12-15 section, and inserts on #2. Open pull request
+[#97](https://github.com/MattFlower/agentic-dev-research/pull/97) inserts its 2026-12-29
+changelog after the 2026-12-02 section, and inserts on #3, #6, #7, #8, #18, and #21. This
+sweep does not edit those anchors. Source lines sit on #1 (after the Risk bullet), #8
+(after the Test bullet), #11 (after Archify, before grsp), #18 (after Why it helps), #19
+(after the Walkthrough skill bullet), and #21 (after Why it helps). #2 is not edited. #22
+is not on `main` and is not edited. The draft header is unchanged. There is no
+`RESEARCH.md`. No new numbered row. Notes:
+[`notes/2026-12-30.md`](notes/2026-12-30.md).
+
+- #1 Comprehension quiz. Haotian Liu, Mingyue Zhang, Nianyu Li, and Jialong Li, "Intent
+  Debt Paid, Cognitive Debt Remains"
+  ([arXiv 2612.41683](https://arxiv.org/abs/2612.41683)), v1, 25 Dec 2026. n=24. After two
+  rounds of source-linked review, mean accuracy rose from 51.4% to 83.3%, and accounts
+  fully stated 70 of 72 constraints. Participants answered 11 item pairs incorrectly twice.
+  For 10 of those 11, the account stated the rule in full. Mean confidence on those pairs
+  rose from 31.2% to 55.6%. A stated rule is not an understood rule. Evidence:
+  peer-unreviewed academic preprint, n=24.
+- #11 Grounded claims. The same paper. Source-linked Records. All 1,040 excerpts matched
+  the cited lines, yet nine of 120 sampled statements were not supported by the cited
+  passage.
+- #18 Intent map. The same paper. Pre-coding review paid down intent debt in the account.
+  Cognitive debt remained. Relevant to limitless plan and spec review.
+- #8 Reading order. prfox
+  ([Marketplace](https://marketplace.visualstudio.com/items?itemName=prfox.prfox)),
+  v1.0.1, 8 installs at 2026-12-30T13:33:35Z. Story: summary, then ordered steps, each
+  with its slice of the diff. Does not review the code. Evidence: `vendor`, weak
+  (8 installs).
+- #19 Five-minute path. The same extension. Summary, then steps. This item's path stays
+  the attention and risk cut.
+- #21 Before and after. The same extension. UI mockups before and after, drawn from the
+  code.
+- Notes only. arXiv [2612.42245](https://arxiv.org/abs/2612.42245). Diffusion LLMs versus
+  autoregressive models for code comprehension. Model-side. No item line.
+- Trial merges: pending.
+- Rank: unchanged. No new row.
 
 ## Changes (2026-11-10 sweep)
 
