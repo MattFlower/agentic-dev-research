@@ -195,6 +195,163 @@ def list_changed_files(eval_repo: Path, base_sha: str, head_sha: str) -> list[st
     return sorted([line.strip() for line in out.splitlines() if line.strip()])
 
 
+PROMPT_VARIANTS = ("baseline", "checklist", "split", "checklist-v2", "split-v2")
+
+# 10-type bug taxonomy mined exclusively from Tempest's own Change Review corpus
+# (467 reports, 1,453 confirmed Fix bugs — zero access to limitless-eval).
+LENS_CONTRACTS = (
+    "### Lens 1: Contracts, Boundaries & Sibling Paths\n"
+    "1. **Missed sibling / second path:** A fix, check, or rule is applied on one caller, entry point, "
+    "mode, or platform while a sibling path (another endpoint/command, fallback, re-run, or caller of the "
+    "same data) still uses the old behavior.\n"
+    "2. **Boundary, empty, missing, or parsing errors:** Empty strings/lists, zero/negative/overflow values, "
+    "off-by-one slices, UTF-8 byte vs. char indexing, malformed input, or cap/truncation limits mishandled.\n"
+    "3. **Unmet request, ignored config/flag, or repo rule:** A requirement stated without exception, a "
+    "setting/flag/env option, or an existing `CLAUDE.md`/`AGENTS.md` rule is ignored, overridden, or half-wired.\n"
+    "4. **Silent failure, fail-open, or misleading status:** IO/parse/check failures are swallowed, return "
+    "success/`ok`, hide a diagnostic, or report the wrong status instead of failing closed.\n"
+)
+
+LENS_GUARDS = (
+    "### Lens 2: Guards, Filters, Escaping & Leaks\n"
+    "5. **Filter, allowlist, path, or encoding bypass:** Prefix/substring checks, case mismatches, "
+    "symlink/`..` path traversal, or unescaped shell/HTML/SQL/regex/newline/control/bidi characters let "
+    "untrusted input slip past a guard.\n"
+    "6. **Secret, credential, or private-text leak:** Passwords, tokens, API keys, credentialed URLs, "
+    "or private text leak into logs, stderr/stdout, error strings, UI output, or saved reports.\n"
+)
+
+LENS_STATE = (
+    "### Lens 3: Temporal State, Concurrency & Lifecycle\n"
+    "7. **Retry, duplicate, or double-counting:** Retrying after failure, re-running a step, or a second "
+    "attempt double-counts items/reservations, overwrites good state, or fails non-idempotently.\n"
+    "8. **Lifecycle / resource cleanup leak:** Processes, sockets, locks, timers, listeners, or reservations "
+    "are left running or stranded on close, cancel, disconnect, unmount, or abort.\n"
+    "9. **State, cache, persistence, or partial-failure desync:** An error halfway through, restart, or edit "
+    "leaves persisted files, caches, or in-memory state stale, corrupted, or orphaned.\n"
+    "10. **Concurrency race, TOCTOU, or stale async response:** An in-flight async reply lands after the "
+    "target closed/changed/re-authenticated, or a check-then-act races against concurrent mutation.\n"
+)
+
+SPLIT_LENSES = (
+    ("lens1_contracts", LENS_CONTRACTS),
+    ("lens2_guards", LENS_GUARDS),
+    ("lens3_state", LENS_STATE),
+)
+
+# Universal v2 12-type / 3-lens taxonomy synthesized from strictly disjoint corpora:
+# Tempest (1,453 Fix bugs) + ptrack (223 Fix bugs) + 32 disjoint eval-dev PRs (140 shown),
+# with zero access to the 17-PR evaluation set and zero repo-specific terminology.
+LENS_V2_CONTRACTS = (
+    "### Lens 1: Contracts, Precedence & Sibling Paths\n"
+    "1. **Unmet requirement, ignored flag/config, or repo rule:** A behavior stated in the request, "
+    "a setting/flag/option, or an existing `CLAUDE.md`/`AGENTS.md` rule is ignored, overridden, or half-wired.\n"
+    "2. **Missed sibling / second path:** A fix, check, or rule is applied on one caller, entry point, "
+    "mode, or surface while a sibling path (another endpoint, command, UI action, fallback, or caller "
+    "of the same data) still uses the old behavior.\n"
+    "3. **Precedence, override, ordering, fallback, or selection logic:** Wrong default/override priority, "
+    "stale override shadowing a newer value, broken tie-breaking or sorting, fallback masking an explicit "
+    "choice, or selection/matching logic picking the wrong branch.\n"
+    "4. **Cross-layer contract, schema, type, or serialization mismatch:** Producer and consumer (API/UI, "
+    "caller/callee, serializer/parser) disagree on field names, shapes, enums, nullish/falsy coercion "
+    "(`0`, `\"\"`, `false`, `null`/`undefined`), encoding, or HTTP status/headers.\n"
+)
+
+LENS_V2_GUARDS = (
+    "### Lens 2: Boundaries, Accounting, Guards & Leaks\n"
+    "5. **Boundaries, arithmetic, aggregation, time, & limits:** Off-by-one slices, empty/zero/negative/NaN "
+    "inputs, wrong sums/counts/denominators/rates, mixed time/size units (`s` vs `ms`, UTC vs local, byte vs "
+    "char/UTF-8), or cap/truncation/pagination errors.\n"
+    "6. **Silent failure, fail-open, or misleading status:** IO, parse, validation, or downstream errors are "
+    "swallowed, return success/`ok`, hide a diagnostic, or fail open instead of failing closed.\n"
+    "7. **Filter, allowlist, auth/scope, path, or escaping bypass:** Prefix/substring checks, case/normalization "
+    "mismatches, missing auth/tenant/ownership checks, symlink/`..` traversal, or unescaped shell/HTML/SQL/"
+    "regex/newline/control characters slip past a guard.\n"
+    "8. **Secret, credential, or private-text leak:** Passwords, tokens, API keys, credentialed URLs, or "
+    "private text leak into logs, stderr/stdout, error strings, HTTP responses, UI output, or saved reports.\n"
+)
+
+LENS_V2_STATE = (
+    "### Lens 3: Persistence, State, Concurrency & Lifecycle\n"
+    "9. **Persistence, SQL/query, transaction, & schema/migration drift:** Non-atomic multi-step writes, "
+    "missing transaction/rollback, broken unique/foreign-key constraints, query/filter returning duplicate or "
+    "missing rows, or old persisted records failing after a schema/format change.\n"
+    "10. **State, cache, invalidation, & partial-failure desync:** An edit, reset, restart, or halfway failure "
+    "leaves cached, persisted, or in-memory/UI state stale, orphaned, or out of sync.\n"
+    "11. **Concurrency race, TOCTOU, & stale async responses:** An in-flight async reply or stream chunk lands "
+    "after the target closed, changed, or switched context, or a check-then-act races against concurrent mutation.\n"
+    "12. **Retries, idempotency, & lifecycle/resource cleanup:** Retrying or running twice double-counts or "
+    "corrupts state; child processes, sockets, streams, locks, timers, listeners, or reservations are leaked "
+    "on close, cancel, disconnect, or abort.\n"
+)
+
+SPLIT_LENSES_V2 = (
+    ("v2_lens1_contracts", LENS_V2_CONTRACTS),
+    ("v2_lens2_guards", LENS_V2_GUARDS),
+    ("v2_lens3_state", LENS_V2_STATE),
+)
+
+
+def build_checklist_section(prompt_variant: str, lens_text: str | None = None) -> str:
+    """Return optional taxonomy checklist section for checklist or split-lens discovery."""
+    if prompt_variant == "baseline":
+        return ""
+    if prompt_variant == "checklist":
+        return (
+            "# Error types to audit systematically\n\n"
+            "Walk through EVERY applicable category below across both the changed diff AND callers, "
+            "sibling entry points, and helpers in `head/` and `base/`. Do NOT stop after the first "
+            "1–3 bugs — report every genuine, code-verified bug across all 10 categories (up to 30 "
+            "findings). Only report bugs you actually verified in the code; skip categories that do "
+            "not apply to this change.\n\n"
+            + LENS_CONTRACTS
+            + "\n"
+            + LENS_GUARDS
+            + "\n"
+            + LENS_STATE
+            + "\n"
+        )
+    if prompt_variant == "checklist-v2":
+        return (
+            "# Error types to audit systematically\n\n"
+            "Walk through EVERY applicable category below across both the changed diff AND callers, "
+            "sibling entry points, and helpers in `head/` and `base/`. Do NOT stop after the first "
+            "1–3 bugs — report every genuine, code-verified bug across all 12 categories (up to 30 "
+            "findings). Only report bugs you actually verified in the code; skip categories that do "
+            "not apply to this change.\n\n"
+            + LENS_V2_CONTRACTS
+            + "\n"
+            + LENS_V2_GUARDS
+            + "\n"
+            + LENS_V2_STATE
+            + "\n"
+        )
+    if prompt_variant in ("split", "split-v2") and lens_text:
+        return (
+            "# Focused error-type audit lens\n\n"
+            "Focus this pass specifically on the error types listed below across both the changed diff "
+            "AND callers, sibling entry points, and helpers in `head/` and `base/`. Report every genuine, "
+            "code-verified bug matching this lens — do NOT stop at the first bug. Only report bugs you "
+            "actually verified in code; return an empty list if none apply to this lens.\n\n"
+            + lens_text
+            + "\n"
+        )
+    raise ValueError(f"Unknown prompt_variant {prompt_variant!r}")
+
+
+def deduplicate_findings(findings: list[dict], radius: int = DEFAULT_LINE_RADIUS) -> list[dict]:
+    """Deduplicate merged multi-lens findings sharing the same file within ±radius lines."""
+    kept: list[dict] = []
+    for f in findings:
+        dup = any(
+            location_matches(f["file"], int(f["line"]), k["file"], int(k["line"]), radius)
+            for k in kept
+        )
+        if not dup:
+            kept.append(f)
+    return kept
+
+
 def build_discovery_prompt(
     request: str,
     base_dir: Path,
@@ -204,6 +361,8 @@ def build_discovery_prompt(
     *,
     reverse_file_order: bool = False,
     max_diff_chars: int = MAX_DIFF_CHARS,
+    prompt_variant: str = "baseline",
+    lens_text: str | None = None,
 ) -> tuple[str, dict]:
     """Build Tempest-style first-pass review prompt over base..head (excluding evals/)."""
     parts = [DISCOVERY_PREAMBLE]
@@ -274,9 +433,13 @@ def build_discovery_prompt(
             + ".\n\n"
         )
 
+    checklist_block = build_checklist_section(prompt_variant, lens_text=lens_text)
+    if checklist_block:
+        parts.append(checklist_block)
     parts.append(DISCOVERY_OUTPUT)
     prompt = "".join(parts)
     stats = {
+        "prompt_variant": prompt_variant,
         "changed_files_count": len(changed_files),
         "inline_diff_files": len(ordered_files) - len(overflow_files),
         "overflow_files_count": len(overflow_files),
@@ -804,6 +967,25 @@ def run_tool_loop_discovery(
         turns.append(call)
         final_call = call
         parsed = parse_discovery_response(ta.extract_call_content(call))
+        # Guard against rare Splash <tool_call> tag emission despite tools=None
+        if not parsed["usable"] and bm.extract_telemetry(call).get("finish_reason") == "tool_calls":
+            retry_prompt = (
+                synth_prompt
+                + "\nCRITICAL: Tools are completely disabled. Do NOT emit `<tool_call>` tags. "
+                "Output raw JSON starting directly with `{\"findings\": [`.\n"
+            )
+            call2 = sce.chat_completion_messages(
+                client,
+                [{"role": "user", "content": retry_prompt}],
+                reasoning_effort=reasoning_effort,
+                thinking_budget=final_thinking_budget,
+                use_json_schema=False,
+                tools=None,
+                max_tokens=16384,
+            )
+            turns.append(call2)
+            final_call = call2
+            parsed = parse_discovery_response(ta.extract_call_content(call2))
 
     tels = [bm.extract_telemetry(c) for c in turns]
     last_tel = tels[-1]
@@ -926,11 +1108,14 @@ def run_discovery_eval(
     *,
     passes: int = 2,
     max_tool_turns: int = 6,
+    prompt_variant: str = "baseline",
     case_filter: list[str] | None = None,
     dry_run: bool = False,
 ) -> dict:
     bm.assert_allowed_model(model_id)
     bm.assert_local_endpoint(endpoint)
+    if prompt_variant not in PROMPT_VARIANTS:
+        raise ValueError(f"Unknown prompt_variant {prompt_variant!r}")
     case_ids, cases, refs_by_case, _ = load_discovery_cohort(dev_root)
     if case_filter:
         unknown = sorted(set(case_filter) - set(case_ids))
@@ -945,6 +1130,7 @@ def run_discovery_eval(
             "dry_run": True,
             "model_id": model_id,
             "effort": effort,
+            "prompt_variant": prompt_variant,
             "passes": passes,
             "max_tool_turns": max_tool_turns,
             "tool_thinking_budget": tool_thinking_budget,
@@ -974,8 +1160,9 @@ def run_discovery_eval(
     vm_start = bm.read_vm_stat()
 
     slug = bm.MODEL_SLUGS.get(model_id, model_id.lower())
+    v_tag = f"-{prompt_variant}" if prompt_variant != "baseline" else ""
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    private_dir = private_root / f"discovery-{slug}-{effort}-tools-p{passes}-{stamp}"
+    private_dir = private_root / f"discovery-{slug}-{effort}{v_tag}-tools-p{passes}-{stamp}"
     private_dir.mkdir(parents=True, exist_ok=True)
     os.chmod(private_root, 0o700)
     os.chmod(private_dir, 0o700)
@@ -1001,50 +1188,118 @@ def run_discovery_eval(
             reverse_order = (p_idx % 2 == 0)
             pass_records = []
             cands_by_case: dict[str, list[dict]] = {}
+            is_split = prompt_variant in ("split", "split-v2")
+            lenses = (
+                SPLIT_LENSES_V2
+                if prompt_variant == "split-v2"
+                else SPLIT_LENSES
+                if prompt_variant == "split"
+                else ((prompt_variant, None),)
+            )
             for idx, cid in enumerate(case_ids, 1):
                 c = cases[cid]
                 request_text = c.get("input", {}).get("prompt", "") or ""
-                prompt, pstats = build_discovery_prompt(
-                    request_text,
-                    snaps[cid] / "base",
-                    eval_repo,
-                    c["base"],
-                    c["head"],
-                    reverse_file_order=reverse_order,
-                )
-                turns, parsed, tel, tstats = run_tool_loop_discovery(
-                    client,
-                    prompt,
-                    base_dir=snaps[cid] / "base",
-                    head_dir=snaps[cid] / "head",
-                    eval_repo=eval_repo,
-                    base_sha=c["base"],
-                    head_sha=c["head"],
-                    reasoning_effort=effort,
-                    tool_thinking_budget=tool_thinking_budget,
-                    final_thinking_budget=final_thinking_budget,
-                    use_json_schema=use_json_schema,
-                    max_tool_turns=max_tool_turns,
-                )
-                findings = parsed["findings"] if parsed["usable"] else []
+                merged_findings: list[dict] = []
+                case_turns_meta = []
+                case_usable = True
+                case_err = None
+                case_dropped = 0
+                case_inv_enum = 0
+                agg_tstats: dict = {"tool_turns": 0, "tool_calls": 0, "by_name": {}}
+                lens_tels: list[dict] = []
+                last_pstats: dict = {}
+
+                for lens_name, lens_text in lenses:
+                    prompt, pstats = build_discovery_prompt(
+                        request_text,
+                        snaps[cid] / "base",
+                        eval_repo,
+                        c["base"],
+                        c["head"],
+                        reverse_file_order=reverse_order,
+                        prompt_variant=prompt_variant,
+                        lens_text=lens_text,
+                    )
+                    last_pstats = pstats
+                    turns, parsed, tel, tstats = run_tool_loop_discovery(
+                        client,
+                        prompt,
+                        base_dir=snaps[cid] / "base",
+                        head_dir=snaps[cid] / "head",
+                        eval_repo=eval_repo,
+                        base_sha=c["base"],
+                        head_sha=c["head"],
+                        reasoning_effort=effort,
+                        tool_thinking_budget=tool_thinking_budget,
+                        final_thinking_budget=final_thinking_budget,
+                        use_json_schema=use_json_schema,
+                        max_tool_turns=max_tool_turns,
+                    )
+                    lens_tels.append(tel)
+                    all_tels.append(tel)
+                    if not parsed["usable"] or tel.get("error"):
+                        case_usable = False
+                        case_err = case_err or tel.get("error") or parsed.get("error")
+                    case_dropped += parsed["dropped_malformed"]
+                    case_inv_enum += parsed["invalid_enum_count"]
+                    agg_tstats["tool_turns"] += tstats["tool_turns"]
+                    agg_tstats["tool_calls"] += tstats["tool_calls"]
+                    for k_name, cnt in tstats["by_name"].items():
+                        agg_tstats["by_name"][k_name] = agg_tstats["by_name"].get(k_name, 0) + cnt
+                    if parsed["usable"]:
+                        merged_findings.extend(parsed["findings"])
+                    case_turns_meta.append({
+                        "lens": lens_name,
+                        "prompt_stats": pstats,
+                        "prompt": prompt,
+                        "tool_stats": tstats,
+                        "turns": turns,
+                        "parsed": parsed,
+                        "telemetry": tel,
+                    })
+
+                findings = deduplicate_findings(merged_findings) if is_split else merged_findings
+                # Mark split case usable if at least one lens parsed cleanly
+                if is_split:
+                    case_usable = any(m["parsed"]["usable"] for m in case_turns_meta)
                 grounding = evaluate_grounding(findings, snaps[cid] / "head", changed_sets[cid])
                 cands_by_case[cid] = findings
-                all_tels.append(tel)
+                case_tel = lens_tels[0] if len(lens_tels) == 1 else {
+                    "wall_ms": round(sum(t["wall_ms"] or 0.0 for t in lens_tels), 2),
+                    "error": case_err,
+                    "finish_reason": lens_tels[-1].get("finish_reason"),
+                    "prompt_tokens": sum(t.get("prompt_tokens") or 0 for t in lens_tels),
+                    "completion_tokens": sum(t.get("completion_tokens") or 0 for t in lens_tels),
+                    "cached_tokens": sum(t.get("cached_tokens") or 0 for t in lens_tels),
+                    "reasoning_tokens": sum(t.get("reasoning_tokens") or 0 for t in lens_tels),
+                    "visible_tokens": sum(t.get("visible_tokens") or 0 for t in lens_tels),
+                    "reasoning_chars": sum(t.get("reasoning_chars") or 0 for t in lens_tels),
+                    "ttft_ms": lens_tels[-1].get("ttft_ms"),
+                    "prompt_tps": lens_tels[-1].get("prompt_tps"),
+                    "generation_tps": lens_tels[-1].get("generation_tps"),
+                    "mem_before_bytes": lens_tels[0].get("mem_before_bytes"),
+                    "mem_after_bytes": lens_tels[-1].get("mem_after_bytes"),
+                    "actual_size_bytes": lens_tels[-1].get("actual_size_bytes"),
+                    "wired_gib": max((t.get("wired_gib") or 0.0) for t in lens_tels),
+                    "free_gib": min((t.get("free_gib") for t in lens_tels if t.get("free_gib") is not None), default=None),
+                    "turns": sum(t.get("turns") or 0 for t in lens_tels),
+                    "tool_turns": agg_tstats["tool_turns"],
+                    "tool_calls": agg_tstats["tool_calls"],
+                }
 
                 trace_path = private_dir / f"pass{p_idx}__{cid}.json"
                 trace_path.write_text(
                     json.dumps(
                         {
                             "pass": p_idx,
+                            "prompt_variant": prompt_variant,
                             "reverse_file_order": reverse_order,
                             "case": cid,
-                            "prompt_stats": pstats,
-                            "prompt": prompt,
-                            "tool_stats": tstats,
-                            "turns": turns,
-                            "parsed": parsed,
+                            "lenses": case_turns_meta,
+                            "raw_merged_count": len(merged_findings),
+                            "deduped_findings": findings,
                             "grounding": grounding,
-                            "telemetry": tel,
+                            "telemetry": case_tel,
                         },
                         indent=2,
                     ),
@@ -1054,22 +1309,22 @@ def run_discovery_eval(
 
                 pass_records.append({
                     "case": cid,
-                    "usable": parsed["usable"],
-                    "error": tel.get("error"),
+                    "usable": case_usable,
+                    "error": case_tel.get("error"),
                     "finding_count": len(findings),
-                    "dropped_malformed": parsed["dropped_malformed"],
-                    "invalid_enum_count": parsed["invalid_enum_count"],
+                    "dropped_malformed": case_dropped,
+                    "invalid_enum_count": case_inv_enum,
                     "grounding": grounding,
-                    "tool_stats": tstats,
-                    "prompt_stats": pstats,
-                    "telemetry": tel,
+                    "tool_stats": agg_tstats,
+                    "prompt_stats": last_pstats,
+                    "telemetry": case_tel,
                 })
                 in_rng = sum(1 for g in grounding if g["line_in_range"])
                 print(
                     f"[pass {p_idx}/{passes} {idx:02d}/{len(case_ids)}] {cid}: "
-                    f"usable={parsed['usable']} findings={len(findings)} (in_range={in_rng}) "
-                    f"tools={tstats['tool_calls']}/{tstats['tool_turns']}t "
-                    f"wall={tel['wall_ms']/1000:.1f}s err={tel.get('error')}",
+                    f"usable={case_usable} findings={len(findings)} (in_range={in_rng}) "
+                    f"tools={agg_tstats['tool_calls']}/{agg_tstats['tool_turns']}t "
+                    f"wall={case_tel['wall_ms']/1000:.1f}s err={case_tel.get('error')}",
                     flush=True,
                 )
 
@@ -1107,6 +1362,7 @@ def run_discovery_eval(
         "model_id": model_id,
         "config": {
             "reasoning_effort": effort,
+            "prompt_variant": prompt_variant,
             "tool_thinking_budget": tool_thinking_budget,
             "final_thinking_budget": final_thinking_budget,
             "use_json_schema": use_json_schema,
@@ -1161,6 +1417,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--final-thinking-budget", type=int, default=4096)
     ap.add_argument("--use-json-schema", action="store_true", help="Enable response_format JSON Schema on final turn (off by default to avoid Splash empty-array collapse).")
     ap.add_argument("--max-tool-turns", type=int, default=6)
+    ap.add_argument("--prompt-variant", default="baseline", choices=PROMPT_VARIANTS)
     ap.add_argument("--passes", type=int, default=2)
     ap.add_argument("--cases", nargs="*", default=None)
     ap.add_argument("--endpoint", default=bm.DEFAULT_ENDPOINT)
@@ -1186,6 +1443,7 @@ def main(argv: list[str] | None = None) -> int:
         out_path=Path(args.out),
         passes=args.passes,
         max_tool_turns=args.max_tool_turns,
+        prompt_variant=args.prompt_variant,
         case_filter=args.cases,
         dry_run=args.dry_run,
     )

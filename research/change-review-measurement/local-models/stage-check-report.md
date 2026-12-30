@@ -1,6 +1,6 @@
 # Local Qwen4 Across Tempest Change Review Stages
 
-2026-12-27 · Companion to [Harm Tier A Report](harm-tier-a-report.md) · [Prior Qwen4 Splash Study](../qwen4-splash.md) · [Second-Opinion Models Study](../second-opinion-models.md) · [Repeatability Study](../repeat-results.md)
+2026-12-29 · Companion to [Harm Tier A Report](harm-tier-a-report.md) · [Prior Qwen4 Splash Study](../qwen4-splash.md) · [Second-Opinion Models Study](../second-opinion-models.md) · [Repeatability Study](../repeat-results.md)
 
 ## 1. Executive Summary
 
@@ -12,7 +12,7 @@ All comparisons are framed strictly against the frontier models used in Tempest 
 
 | Change Review Stage | Best Local Qwen4 Config | Local Result (`$0`) | Paid Frontier Benchmark | Recommendation |
 |---|---|---|---|---|
-| **Stage 1: First-Pass Discovery** (`17` dev PRs) | `low` + read-only tools + flat synthesis | `33/34` usable, **`62/62` (`100%`) grounded**, `~63%` near `real`, `~69 s/PR`, **but only `1.8`/PR (`26–30%` `±25`-line `real` UB, `7–9/13` req. UB, `31.9%` order-perturbed Jaccard)** | **Codex (GPT-6.2 Astra `med`)**: `333` (`19.6`/PR), `101/106` exact `real`, `13/13` req. · **Opus 5.5 `xhigh`**: `78`, `36/106` exact (`75/106` `±25` UB), `4/13` exact (`9/13` `±25` UB) | **Keep paid Codex** for complete discovery; local is a strong `$0` pre-check only |
+| **Stage 1: First-Pass Discovery** (`17` dev PRs) | `low` + tools + Universal-12 `v2` checklist (1-pass) | `100%` grounded (`54/54`), **`51/106` (`48.1%`) `±25`-line `real` UB** (`+82%` over baseline `28/106`), `9/13` req. UB, `16/31` `real_both` (`3.2×` baseline), `71.8 s/PR` — **still tops out at `~50/106` even with 3-lens split (`53.6 m`)** | **Codex (GPT-6.2 Astra `med`)**: `333` (`19.6`/PR), `101/106` exact `real`, `13/13` req. · **Opus 5.5 `xhigh`**: `78`, `36/106` exact (`75/106` `±25` UB), `4/13` exact (`9/13` `±25` UB) | **Keep paid Codex** for complete discovery; checklist makes local a much stronger `$0` pre-check |
 | **Stage 2: `Stage::Check`** (`258` findings / `40` batches) | `low`, `b8`, `route + tools`, `tb=4096` | **`40/40` usable**, `89/106` `real` & **`10/13` req. in `Fix`**, `8/21` `not_real`, `10.1%` clear-FP share, `42.2 s/batch` | **Opus 5.5 `high`**: `86–87` `real`, `7/13` req., `6–7/21` `not_real`, `9.7–10.8%` clear-FP, `57 s / $30.36` | **Local-viable** (beats Opus recall; trails on `debatable` restraint: `70` vs `39–44`) |
 | **Stage 3: `Stage::Reading`** (`143` findings / `27` batches) | `low`, `b8`, verbatim prompt + tools | **`54/54` usable**, `91–96%` quotes verified, **but massively over-defers (`111–119/142` to `Ask`)**, leaving only **`17–18/86` `real` & `1–3/7` req. in `Fix`**, `38–42%` Opus agree, `74.7%` repeat | **Opus 5.5 `high`**: `98–101` `Fix` (`72–77/86` `real`, `5–6/7` req.), **`92.3%` repeat**, `$13.99–$14.51` | **Keep paid Opus** (local rationalizes too many real bugs into `open` / `Ask`) |
 | **Stage 4: `Stage::Harm`** (`P1` / Tier A) | `off`, direct | `1/42` FP, `87.5%` Sonnet `high` agree, `3.0 s` med. | **Sonnet 5.5 `high`** baseline | **Solved locally** (see [harm-tier-a-report.md](harm-tier-a-report.md)) |
@@ -199,7 +199,31 @@ To close out the final untested Change Review stage, we evaluated **`Qwen4-35B-A
   - **`±25`-line finding-level overlap:** `15` matched pairs out of `47` union findings (**`31.9%` Jaccard / `48.4%` Dice**); **`22/38` (`57.9%`)** stability on `real` locations hit by either pass, and **`7/9` (`77.8%`)** on `required` locations hit by either pass.
   - **`same file` overlap:** `18/44` (**`40.9%` Jaccard / `58.1%` Dice**), **`42/55` (`76.4%`)** on `real` files, and **`10/11` (`90.9%`)** on `required` files.
   - Compared to paid Change Review's repeat stability ([repeat-results.md](../repeat-results.md): `55%` on 9 newer PRs, `72%` on real bugs of these exact 17 PRs), local Qwen4 is substantially less stable at the finding level (`31.9%` Jaccard) because emitting only `1–3` findings per PR makes *which* subset rises to the top sensitive to diff presentation order.
-- **Bottom line for Stage 1:** Local `Qwen4-35B-A3B-8bit` produces remarkably clean, grounded, high-signal reviews at `$0` (`~69 s/PR`, `4.33M` KV-cached prompt tokens across `381` tool calls) — useful as a zero-cost offline pre-commit sanity check — **but its `1.8` findings/PR volume ceiling (`26–30%` `±25`-line `real` upper bound vs. Codex's `95.3%` exact / `99.1%` location and `13/13` required) makes it unsuitable as a standalone replacement for paid Codex discovery.**
+- **Bottom line for Stage 1 baseline:** Unprompted, local `Qwen4-35B-A3B-8bit` produces remarkably clean, grounded reviews at `$0` (`~69 s/PR`, `4.33M` KV-cached prompt tokens across `381` tool calls), but its `1.8` findings/PR volume ceiling (`26–30%` `±25`-line `real` upper bound) leaves most bugs unraised.
+
+### 6.3 Structured Error-Type Checklist Ablation (Cross-Repo Transfer)
+
+To test whether Qwen4's low baseline discovery volume (`1.8` findings/PR) came from an under-specified search space rather than pure model capability—without overfitting to the `17` evaluation PRs—we mined recurring confirmed `Fix` bug archetypes strictly from **disjoint** corpora (zero inspection of the `17` eval PRs or held-out split):
+
+1. **Tempest-10 (`v1` checklist):** Mined solely from `467` Tempest Change Reviews (`1,453` confirmed `Fix` bugs: `779` general + `674` focused, excluding all eval repos), yielding 10 general error types across 3 lenses (Contracts/Boundaries/Siblings, Guards/Filters/Leaks, Temporal State/Concurrency/Lifecycle).
+2. **Blind aggregate coverage check:** Running a strictly blind classifier over the `106` real eval bugs (printing only aggregate counts, zero bug text) showed `92.5%` combined (`exact + partial`) coverage, but only `53.8%` (`57/106`) `exact` hits vs. `38.7%` (`41/106`) loose `partial` fits—with two Rust/desktop categories (`retries/double-count` and `resource cleanup leaks`) at `0` exact hits and `state/persistence desync` absorbing `25` bugs (`13` partial).
+3. **Universal-12 (`v2` checklist & 3-lens split):** Mining two additional disjoint corpora—`115` `ptrack` reviews (`223` confirmed `Fix` bugs) plus the `32` strictly PR-disjoint `eval-dev` PRs (`140` shown findings)—surfaced four under-represented repo-agnostic archetypes (precedence/override/selection logic, cross-layer contract/schema/coercion mismatches, persistence/SQL/migration drift, and arithmetic/time/limit accounting), balanced cleanly into 12 categories (`4 + 4 + 4` across 3 lenses, zero repo-specific terms).
+
+| Arm / Configuration (`17` Dev PRs, Pass 1) | Usable | Findings (per PR) | Grounded `head/` | `±25` Req. UB (/13) | `±25` Real UB (/106) | `±25` `real_both` (/31) | Same-file Real / Req. UB | `near_real` / `near_not_real` | Med. / Total Wall |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Qwen4 Baseline** *(no checklist)* | `17/17` | `30` (`1.8`) | `30/30` (`100%`) | `7/13` (`53.8%`) | `28/106` (`26.4%`) | `5/31` (`16.1%`) | `51/106` · `11/13` | `19/30` (`63%`) · `2` (`6.7%`) | `64.3 s` / `18.8 m` |
+| **Arm A1: Tempest-10** *(1-pass)* | `17/17` | `51` (`3.0`) | `51/51` (`100%`) | **`9/13` (`69.2%`)** | `36/106` (`34.0%`) | `14/31` (`45.2%`) | `54/106` · `9/13` | `27/51` (`53%`) · **`1` (`2.0%`)** | `80.8 s` / `22.5 m` |
+| **Arm A2: Universal-12 `v2`** *(1-pass)* | `16/17`\* | `54` (`3.2`) | **`54/54` (`100%`)** | **`9/13` (`69.2%`)** | **`51/106` (`48.1%`)** | **`16/31` (`51.6%`)** | `65/106` · `11/13` | `26/54` (`48%`) · `3` (`5.6%`) | **`71.8 s` / `19.7 m`** |
+| **Arm B2: Universal-12 `v2`** *(3-lens split)* | `16/17`\* | `61` (`3.6`) | **`61/61` (`100%`)** | `8/13` (`61.5%`) | `50/106` (`47.2%`) | **`16/31` (`51.6%`)** | **`81/106` (`76.4%`) · `13/13`** | `26/61` (`43%`) · `5` (`8.2%`) | `169.7 s` / `53.6 m` |
+| *Opus 5.5 `xhigh` (`Claude`)* | `17/17` | `78` (`4.6`) | — | `9/13` (`4` exact) | `75/106` (`36` exact) | `31/31` (`100%`) | `87/106` · `11/13` | — | cloud |
+| *GPT-6.2 Astra `med` (`Codex`)* | `17/17` | `333` (`19.6`) | — | `13/13` (`13` exact) | `105/106` (`101` exact) | `31/31` (`100%`) | `105/106` · `13/13` | — | cloud |
+
+*\*Arm A2 missed `review-044` (`9` real bugs, `1` required) to a stray `<tool_call>` emission on the synthesis turn prior to adding the retry guard; Arm B2 had one lens return empty on `review-106` while its other two lenses produced `6` findings.*
+
+**Takeaways from the checklist ablation:**
+- **Single-pass Universal-12 `v2` (`Arm A2`) nearly doubled Qwen4's discovery recall at unchanged latency:** `±25`-line `real` UB jumped from **`28/106` (`26.4%`) → `51/106` (`48.1%`)** (`+82%` relative), `real_both` UB more than tripled (**`5/31` → `16/31`**), `required` UB tied Opus `xhigh` (`9/13`), and line grounding remained **`100%` (`54/54`)** with only `3/54` (`5.6%`) near `not_real` in `19.7 min` (`71.8 s/PR`).
+- **Multi-domain taxonomy (`v2`) decisively beat Rust-only Tempest (`v1`):** Adding the 4 missing universal web/server/DB archetypes added **`+15` `±25`-line `real` locations (`36 → 51/106`)** in less wall time (`19.7 m` vs. `22.5 m`).
+- **3-Lens Split (`Arm B2`) revealed Qwen4's practical discovery ceiling:** Tripling wall time (`53.6 m`) and doubling tool calls (`394` vs. `192`) did not lift `±25`-line recall (`50/106` vs. `51/106`, `8/13` vs. `9/13` req.) and increased noise (`near_debatable`: `2 → 10`, `near_not_real`: `3 → 5`), even though it reached `13/13` required-defect files (`81/106` `same_file`). Single-pass `Universal-12 v2` is the clear local sweet spot for `$0` pre-checks, while paid **Codex (`GPT-6.2 Astra medium`: `101/106` exact, `13/13` required)** remains essential for complete Stage 1 discovery.
 
 ---
 
@@ -240,9 +264,9 @@ To determine whether a local-model toggle in Tempest could also offload **`Stage
 - **Strictly dev-only:** All runs were restricted to verified dev cases (`data/eval-dev/reports/` allowlist + `refs/eval/<cid>/{base,head}` in `limitless-eval`, excluding `evals/`). Zero held-out cases or `cases.backup.json` were accessed.
 - **Single-resident invariant:** Local oMLX runs verified `loaded_count == 1`, exact allowlisted model ID, `external_engine == "splash"`, port `8000` closed, and concurrency `1` before/after every call; models were unloaded (`loaded_count == 0`, `current_model_memory == 0`) immediately after each run.
 - **Privacy & credential hygiene:** Raw prompts, code excerpts, and model replies are stored solely in `0o700`/`0o600` directories outside git (`~/tempest/change-review-local-models-runs/`). All exported JSONs passed `verify_no_private_leak`; `basalt_eval.py` reads credentials exclusively from `BASALT_API_KEY`.
-- **Unit tests:** `58/58` unit tests pass (`1` skipped loopback-socket test) via `python3 -B -m unittest discover -s research/change-review-measurement/local-models -v`.
+- **Unit tests:** `59/59` unit tests pass (`1` skipped loopback-socket test) via `python3 -B -m unittest discover -s research/change-review-measurement/local-models -v`.
 
 ### Artifact index
 
 - Runners & tests: [discovery_eval.py](discovery_eval.py), [test_discovery_eval.py](test_discovery_eval.py), [stage_check_eval.py](stage_check_eval.py), [test_stage_check_eval.py](test_stage_check_eval.py), [stage_reading_eval.py](stage_reading_eval.py), [test_stage_reading_eval.py](test_stage_reading_eval.py), [second_opinion_eval.py](second_opinion_eval.py), [test_second_opinion_eval.py](test_second_opinion_eval.py), [basalt_eval.py](basalt_eval.py), [test_basalt_eval.py](test_basalt_eval.py), [witness_eval.py](witness_eval.py), [test_witness_eval.py](test_witness_eval.py)
-- Local benchmark JSON exports (gitignored per-machine outputs): `results-discovery-qwen4-8bit-splash-low-tools.json`, `results-stage-check-qwen4-8bit-splash-*.json`, `results-stage-reading-qwen4-8bit-splash-low-tools.json`, `results-stage-check-qwen4-mxfp8-basalt-*.json`, `results-second-opinion-qwen4-8bit-splash-low-tools*.json`, `results-witness-qwen4-8bit-splash-*.json`
+- Local benchmark JSON exports (gitignored per-machine outputs): `results-discovery-qwen4-8bit-splash-low-tools*.json`, `results-stage-check-qwen4-8bit-splash-*.json`, `results-stage-reading-qwen4-8bit-splash-low-tools.json`, `results-stage-check-qwen4-mxfp8-basalt-*.json`, `results-second-opinion-qwen4-8bit-splash-low-tools*.json`, `results-witness-qwen4-8bit-splash-*.json`

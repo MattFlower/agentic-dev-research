@@ -138,6 +138,33 @@ class TestDiscoveryEval(unittest.TestCase):
         self.assertEqual(fb["gpt_6_2_astra_medium_codex"]["exact_semantic"]["real"], 101)
         self.assertEqual(fb["gpt_6_2_astra_medium_codex"]["exact_semantic"]["required_unique"], 13)
 
+    def test_checklist_sections_and_deduplication(self):
+        self.assertEqual(de.build_checklist_section("baseline"), "")
+        chk = de.build_checklist_section("checklist")
+        self.assertIn("1. **Missed sibling / second path:**", chk)
+        self.assertIn("10. **Concurrency race, TOCTOU, or stale async response:**", chk)
+        self.assertEqual(len(de.SPLIT_LENSES), 3)
+        for _, ltext in de.SPLIT_LENSES:
+            sp = de.build_checklist_section("split", lens_text=ltext)
+            self.assertIn("# Focused error-type audit lens", sp)
+
+        chk2 = de.build_checklist_section("checklist-v2")
+        self.assertIn("3. **Precedence, override, ordering, fallback, or selection logic:**", chk2)
+        self.assertIn("9. **Persistence, SQL/query, transaction, & schema/migration drift:**", chk2)
+        self.assertIn("12. **Retries, idempotency, & lifecycle/resource cleanup:**", chk2)
+        self.assertEqual(len(de.SPLIT_LENSES_V2), 3)
+        for _, ltext in de.SPLIT_LENSES_V2:
+            sp2 = de.build_checklist_section("split-v2", lens_text=ltext)
+            self.assertIn("# Focused error-type audit lens", sp2)
+
+        merged = de.deduplicate_findings([
+            {"file": "src/a.ts", "line": 40, "title": "A"},
+            {"file": "src/a.ts", "line": 55, "title": "A-dup"},
+            {"file": "src/a.ts", "line": 120, "title": "B"},
+            {"file": "src/b.ts", "line": 42, "title": "C"},
+        ], radius=25)
+        self.assertEqual([f["title"] for f in merged], ["A", "B", "C"])
+
 
 if __name__ == "__main__":
     unittest.main()
