@@ -3046,7 +3046,9 @@ is not on `main` and is not edited. The draft header is unchanged. There is no
   code.
 - Notes only. arXiv [2612.42245](https://arxiv.org/abs/2612.42245). Diffusion LLMs versus
   autoregressive models for code comprehension. Model-side. No item line.
-- Trial merges: pending.
+- Trial merges of #76, #78, #81, #83, #85, #87, #89, #94, and #97 into this branch were
+  clean, including all nine on one throwaway. The throwaway was deleted. Nothing from those
+  branches is in this one.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-11-10 sweep)
