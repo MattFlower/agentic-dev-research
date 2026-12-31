@@ -1,5 +1,7 @@
 # Code review skill — backlog
 
+*Sweep 2026-12-17: matched-comment cost metric (C47), read-before-you-claim grounding (C48), evidence notes on C24, C30, and C45. Opened 2026-12-17.*
+
 *Draft 1, 2026-10-31.*
 
 **How this is ranked.** By expected gain per unit of effort, where gain is judged blocking recall on real
@@ -1933,6 +1935,141 @@ are not edited here.
   95.2% of actioned comments while filtering 22.3% of non-actioned ones (random OSS
   splits, 95% validation-recall policy). Caveat: "actioned" is not a real major or
   blocker defect under our rubric. C23's body is not edited here.
+
+*2026-12-17 sweep.* Sits at the end of section C. Rechecked origin/main and open pull
+requests on 2026-12-17: no open PRs, and the highest section-C item on main is 46, so
+these are 47 and 48.
+
+47. **Compare reviewer arms at matched comment counts, and report cost per confirmed serious bug** — `proposed`, cost S. **Also relevant to limitless**
+    (it runs its reviewer at medium effort and unions two samples).
+    Ranks near the top of section C, with C30, behind C1 and C2 and behind the harness
+    (item 1). Cost is S, a scoring change on the v1 eval. C1 and C2 are measured on
+    escaped defects at cost S. This paper is one author at one company, so it stays under
+    those. It is the comparison rule for C30's effort arm, C27's tiering, C16's fan-out
+    versus union, and item 2's two-sample union. Those arms can look better because they
+    post more comments. An S change that stops an arm from winning only by commenting
+    more outranks a later lens. It sits ahead of C45, which changes what the verifier is
+    shown. This decides whether an arm's recall edge is a real gain.
+    - **Idea:** When comparing reviewer arms, report recall at a matched finding count
+      next to raw recall. Truncate each arm to the same top-k by severity. Also report
+      cost per gold-matched blocker or major over every eval PR, including reviews that
+      post nothing. A recall edge that disappears at the matched count is a comment-volume
+      effect.
+    - **Source:** [arXiv 2612.25690](https://arxiv.org/abs/2612.25690) (*What does it cost
+      an AI reviewer to find a bug?*; Tuhin Kanti Sharma; Salesforce; submitted
+      2026-12-16). Opened 2026-12-17. [report.md](report.md) §2.4.
+    - **Why:** C30 (effort), C27 (tiering), C16 (fan-out vs union), and item 2 (two-sample
+      union) can look better just by commenting more. Matching the count makes the
+      comparison fair. Cost per confirmed serious bug over all PRs, including silent
+      reviews, is the production cost the paper says to measure. Seven models, on 150
+      benchmark PRs and on 160 historical plus 20 new open-source PRs. With no comment
+      limit, on a four-model length check, 3 of 4 models found a larger share of known
+      bugs at high effort. Those three also posted more comments, and the gain
+      disappeared once comment counts were matched. Under a two-comment cap, high effort
+      raised the cost per matched bug for all five models. Only GPT-6.2 Sol's gain was
+      significant, and the interval still includes the paper's +5 pp bar, so the paper
+      does not show that the gain is meaningful. At low
+      effort, Claude Haiku 5.5 matched more known bugs than GPT-6.2 Sol (68 vs 45) and
+      almost as many as Sonnet 5.5 (73), at one-twelfth the cost per match. On the
+      historical replay, one low-effort pass cost less per judge-confirmed bug than one
+      high-effort pass or two low-effort passes.
+    - **Test:** In the v1 eval, report recall at matched finding count (truncate each arm
+      to the same top-k by severity) next to raw recall, plus cost per gold-matched
+      blocker or major, counting reviews that post nothing. Check whether any arm's
+      advantage survives matching. Do not contaminate escapes-heldout.
+    - **Caveats:** ⚠️ One author, one company. "Known bugs" and judge-confirmed bugs, not
+      our rubric's gold. The comment-capped setting differs from our must-fix channel.
+      Repository browsing and tool use were off, so this is not an agentic reviewer. The
+      paper recommends cost per human-confirmed serious bug and says it did not measure
+      that cost. The replay bugs were confirmed by two AI judges. The Haiku OpenFeature
+      replay is a handful of bugs, and under a stricter grouping high effort had the
+      lower cost there.
+
+48. **Grounding instruction: only report a problem in code you have actually read** — `proposed`, cost S. **Also relevant to limitless**
+    (its bug lens; 13/30 production misses needed files outside the diff).
+    Ranks in the upper middle of section C, behind C45 and ahead of C46. Cost is S, one
+    sentence on the bug lens, testable on the v1 eval. It stays behind C1, C2, the harness
+    (item 1), and C47. C47 is how a precision gain is told from an arm that simply posted
+    fewer comments, and this note is a vendor field report. It stays behind C45, the same
+    cost, which stops a second pass from inheriting a dismissal. Ahead of C46: that item
+    is one project's anecdote and extra fields on the finding. This has a measured
+    false-alarm drop. The out-of-diff risk keeps it below C45. A sentence that forbids
+    speculation can also drop finds that need a file outside the diff (13/30, §1.2). The
+    test has to show that out-of-diff recall holds.
+    - **Idea:** Add one instruction to the bug lens: only report problems in code you have
+      actually read; do not speculate about code you have not seen. Word it as "read
+      before you claim". The reviewer is agentic and has the repo, so this is not a
+      diff-only rule. The sentence fails the eval if out-of-diff blocker recall drops.
+    - **Source:** Coral (coralhub.dev / Subgentic.ai), "Personas don't make AI agents
+      better reviewers. Plain instructions do." (Dec 3, 2026)
+      ([post](https://coralhub.dev/blog/personas-dont-make-ai-agents-better-reviewers.html)).
+      Their sentence was "Only report problems you can see in the code shown; do not
+      speculate about code that is not here." Opened 2026-12-17.
+      [report.md](report.md) §2.2.
+    - **Why:** Cheap precision lever for the bug lens. On Claude Haiku 5.5, that sentence
+      cut false alarms in every setup they tried (first 25 items: three persona reviewers
+      7.8→3.6 per review; one plain reviewer 2.5→1.8) with no measurable loss of the
+      defects written down beforehand, and reviews were 15–30% cheaper. The post calls the
+      cut halved. The one-reviewer cell is a smaller drop. Personas did not find more
+      defects. They raised false alarms (about 3.5 vs 2.7 per review; 7.2 vs 3.8–4.1 for
+      three-agent teams). One plain reviewer found the same defects as the teams, within
+      one to three of 76, at a third to a half of the cost. On the small models, the merge
+      step threw away most of the extra UI friction the separate agents had caught.
+      Limitless misses were mostly out-of-diff (13/30 production misses needed files
+      outside the diff, [report.md](report.md) §1.2), so a "code shown" rule aimed only at
+      the diff would miss the case we care about.
+    - **Test:** A/B the sentence on the v1 eval. Measure clean-PR false-alarm rate and
+      blocker recall, split in-diff vs out-of-diff. Do not contaminate escapes-heldout.
+    - **Caveats:** ⚠️ Vendor field notes, not peer reviewed. Haiku was near the ceiling on
+      recall (90–100% of 76 major defects either way), so "no recall loss" is weak. Part
+      of the run is four small open models. The grader is an LLM (Claude Sonnet 5.5), with
+      a 20% blind hand check (93–97% agreement on defect labels). 64 items: 55 short code
+      changes, some seeded, plus 9 UI and command-line flows. The merge-step loss is UI
+      friction on the small models.
+
+- **C30 evidence note (2026-12-17).** Not a new item. Sharma (C47,
+  [arXiv 2612.25690](https://arxiv.org/abs/2612.25690);
+  [report.md](report.md) §2.4) is the comparison rule for this arm. With no comment
+  limit, the high-effort recall gain disappeared once comment counts were matched, and
+  under a two-comment cap high effort raised the cost per matched bug. Score C30's
+  low, medium, and high arms at a matched finding count, and report cost per
+  gold-matched blocker or major over every PR, including reviews that post nothing.
+  C30's body is not edited here. **Also relevant to limitless** (it runs at medium
+  effort).
+- **C24 evidence note (2026-12-17), Selvanayagam and Lam.** Not a new item.
+  [arXiv 2612.25697](https://arxiv.org/abs/2612.25697) (*Claimed Fixed, Merged, but
+  Verified? The Verification Gap in Security Review of Agent-Authored Pull Requests*;
+  Niruthiha Selvanayagam and Cedric Lam; submitted 2026-12-16;
+  [report.md](report.md) §2.3). 120 review concerns raised before merge on 74 merged,
+  agent-authored security-fix PRs. Of 93 security concerns, 57 likely inapplicable, 32
+  plausible, and 4 unassessable. The merged code supported a full repair for 15 of 55
+  fix claims. None of the 22 replies that said a concern was fixed cited a test or
+  check on the changed code. Likely-inapplicable and plausible warnings drew fix claims
+  at similar rates (34 of 57 and 18 of 32). In seven concerns the change appears to
+  have broken working code: five on likely-inapplicable warnings and two on plausible
+  ones. One breakage was reproduced and the other six were inferred from the code. A
+  re-review has to check each "fixed" claim against the new code. A false warning can
+  cause a harmful edit, which raises the cost of imprecision (C48, and any precision
+  gate). C24's body is not edited here. **Also relevant to limitless** (agent-authored
+  PRs).
+- **C24 evidence note (2026-12-17), Tomeček.** Not a new item.
+  [post](https://blog.tomecek.net/post/how-we-do-code-review/) (*How we do code review
+  with agents*; Tomáš Tomeček; Dec 15, 2026; [report.md](report.md) §2.3). Practitioner
+  practice. On a new head, every previous finding is listed as fixed, with a quote from
+  the new code, or still open. Each finding carries a quote, and the code checks that
+  the quote is in the file at that head. Unread changed files block approval. Loops are
+  capped (at most two reviews per round of his activity; the author may dispute a
+  finding once per head). One-week audit: 62 of 69 findings (90%) led to a change (a
+  later commit fixed the code, or the author fixed the description), and 2 were
+  withdrawn. ⚠️ Single practitioner, self-measured. The count is in the section he
+  attributes to his agent. C24's body is not edited here. **Also relevant to
+  limitless** (agent-authored PRs, review→fix loop).
+- **C45 evidence note (2026-12-17).** Not a new item. Caution only. C45's skeptical
+  persona cut rubber-stamping of approvals. Coral (C48;
+  [report.md](report.md) §2.2) found that personas did not find more defects and did
+  raise false alarms while generating findings. The two can both hold: one is approval
+  leniency, the other is finding generation. The eval should not treat a persona result
+  on one as evidence for the other. C45's body is not edited here.
 
 ---
 
