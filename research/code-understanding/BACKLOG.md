@@ -215,6 +215,27 @@ factory's deliver/review stages.
   the last against the code or the tests. Have the build write the answer key, with
   `path:line`, before the quiz renders, so the key cannot drift to fit the reader. Keep HR's
   quiz a self-check. A merge gate is out of scope for human-review.
+- **git-signoff, four axes (2026-12-18).** Jerry Lin, Boston University,
+  [arXiv 2612.13894](https://arxiv.org/abs/2612.13894)
+  ([html](https://arxiv.org/html/2612.13894)), 2026-12-08, surfaced 2026-12-18.
+  A harness-agnostic pre-merge comprehension interview. The agent interviews the
+  human on four fixed axes: mechanics and intent, trade-offs and edge cases,
+  boundary conditions and failure loudness, and ownership. It records a Git
+  Signoff Attestation commit, mirrored to `refs/notes/signoff`, binding the
+  commit and tree, a transcript digest, interviewer metadata, reviewer identity,
+  and the accepted trade-offs and risks. Evidence: preprint, plus observations
+  from one scientific-analysis repo. No controlled study. **Our own idea:** use
+  those four axes, especially boundary conditions and failure loudness, and
+  record the accepted trade-offs and risks in the Copy feedback export. Do not
+  require a git-notes merge gate. See "Changes (2026-12-18 sweep)".
+- **Whiteboard defense, and Antique (2026-12-18).** Prior art Whiteboard cites.
+  The product is on #5. Mitchell Hashimoto, "whiteboard defense"
+  ([post](https://x.com/mitchellh/status/2100249348345057389), 2026-09-16;
+  10,671 likes, 4,735 bookmarks, 1,185 reposts): explain how a shipped system
+  works and defend its design decisions without needing line-level recall.
+  Anthropic, "Redesigning source control at Anthropic" / Antique, 2026-10-13
+  ([page](https://www.anthropic.com/research/redesigning-source-control)).
+  Notes only. See "Changes (2026-12-18 sweep)".
 - **Why it helps:** today the page shows what changed but never checks that it landed in your head. A quiz turns
   passive reading into retrieval, and it shows you which part you didn't get. It also gives us a **comprehension
   metric**, which the earlier report said human-review lacks.
@@ -870,6 +891,27 @@ reading Matt Pocock's `teach`.*
   intent debt. On this item, the decision log should show the alternatives that were
   rejected. Evidence: `practitioner` (educator essay, classroom anecdotes, no controlled
   numbers). See "Changes (2026-12-09 sweep)".
+- **Whiteboard, the session trace (2026-12-18).**
+  [whiteboard.build](https://whiteboard.build/), YC W26, launched 2026-12-17.
+  [Quick start](https://docs.whiteboard.build/quick-start). Show HN, 2026-12-17
+  19:35Z, 55 points, 21 comments, by sidharthkmenon
+  ([item](https://news.ycombinator.com/item?id=50941287)). Launch post,
+  2026-12-17 19:43Z
+  ([@sidharthkmenon](https://x.com/sidharthkmenon/status/2133649204472123860)):
+  446 likes, 614 bookmarks, 33 reposts, 29,637 views. Dark Factory Dev,
+  2026-12-17 23:25Z
+  ([story](https://darkfactory.dev/news/2026-12-17-extra-3/story-1)).
+  Two rules for agents that author the walkthroughs. Every diagram or animation
+  must link to the code underneath. Every claim about a requirement or a design
+  decision must link its source of evidence, such as the exact user instruction
+  in the agent session, pushed alongside the commits via the `wb` CLI or MCP.
+  That session trace, and the link from a requirement or design claim back to
+  the user instruction that caused it, are this item. The diagram rule and the
+  zoom to the line diff are #11. Video scrubbing tied to frontend-to-backend
+  code paths is #15 and #21. The periodic digest is #17. Customer claims naming
+  Brilliant and Fieldguide are vendor-reported and unverified. Evidence:
+  `vendor` launch, plus strong practitioner `engagement`. No re-rank. See
+  "Changes (2026-12-18 sweep)".
 
 ### 6. "Ask about this" from any line or block, answered in the agent session — `proposed`, cost S, target HR
 - **Idea:** next to **Comment**, add **Ask** (a question tagged `?`). The feedback export puts questions first. The
@@ -942,6 +984,9 @@ reading Matt Pocock's `teach`.*
   callout where you pointed. When the answer has steps, Next and Back move to each box or
   line and pulse it. The agent can also run a guided tour that dims the window and lights
   one control or line at a time. Evidence: `vendor`. See "Changes (2026-12-10 sweep)".
+- **Layer 2, ask the diff (2026-12-18).** The same article as #8. Interactive
+  Q&A against the diff. Evidence: `practitioner`. Counts are on #8. See
+  "Changes (2026-12-18 sweep)".
 
 ### 18. Intent map and unexplained files — `proposed`, cost S, target HR
 - **Idea:** Quote, verbatim, each thing the author says the pull request does. Take the words from a spec,
@@ -1237,6 +1282,10 @@ reading Matt Pocock's `teach`.*
   surface the agent could not trace is a gap, not a guess. Mark each step verified or inferred. Verified
   means a separate pass checked that the cited lines support the step. Inferred carries the reason. A
   citation that is only a test does not count as verified.
+- **Whiteboard, video on the path (2026-12-18).** The same launch as #5.
+  Video scrubbing tied to frontend-to-backend code paths. The narrated
+  modality stays on #15. Evidence: `vendor`. Counts are on #5. See "Changes
+  (2026-12-18 sweep)".
 - **grsp, what's affected (2026-12-16).** The same docs as #18. "Every entry point whose
   behaviour changes, and the ones the PR should have touched and didn't." Change status
   (new, changed, unchanged, not covered) "comes from the diff", "never from the model."
@@ -1436,6 +1485,25 @@ reading Matt Pocock's `teach`.*
   follow code flow: entry point, then handler, then storage, then test, not alphabetical.
   Evidence: single-author launch, weak (`vendor`). The 1 to 7 cap and the comparison test
   are on #18. See "Changes (2026-12-09 sweep)".
+- **TESTING.md, audit the suites first (2026-12-18).** @GoogleCloudTech /
+  @ykdojo, "7 practical ways to review massive agent-generated PRs",
+  2026-12-17 16:45Z
+  ([article](https://x.com/GoogleCloudTech/status/2133604470655180843)):
+  1,727 likes, 3,391 bookmarks, 131 reposts, 193,291 views. About two
+  bookmarks to one like. Layer 3 writes a `TESTING.md` that summarizes every
+  test suite run, what behaviors each verifies, and how it ran, instead of
+  reading dozens of generated test files line by line. The reviewer audits
+  that file first for missing edge cases or mocked-out assertions, then opens
+  specific test files. Demonstrated on one 11,000-line, 24-file pull request
+  ([pull/1567](https://github.com/GoogleCloudPlatform/devrel-demos/pull/1567)).
+  Example
+  [TESTING.md](https://github.com/GoogleCloudPlatform/devrel-demos/blob/main/agents/repo-walkthrough/TESTING.md).
+  The skill is
+  [repo-walkthrough](https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough).
+  A low-cost first pass on generated tests. The five-minute cut is #19. The
+  layer graph and the audio page are #11 and #15. Asking the diff is #6.
+  Evidence: `practitioner`, strong `engagement`. No controlled study. No
+  re-rank. See "Changes (2026-12-18 sweep)".
 
 ### 9. Two-depth background (newcomer vs. owner) — `proposed`, cost S, target HR
 - **Idea:** split `background` into a *deep background* (collapsed when the git signals say the reader has history in
@@ -1828,6 +1896,21 @@ reading Matt Pocock's `teach`.*
   ([X](https://x.com/Phantomstone2/status/2130533751801496059), 5 likes when checked).
   Compute the edges from real imports. The model only labels them. Low evidence. See
   "Changes (2026-12-09 sweep)".
+- **Whiteboard, diagram to the line (2026-12-18).** The same launch as #5.
+  Every diagram or animation must link to the code underneath. Clicking an
+  architecture diagram zooms to the line-by-line AST-based semantic diff. A
+  Rust library folds unchanged code and jumps to definitions. That is a
+  diagram step that opens the code. The session-trace rule is #5. The fold of
+  an unedited move stays #20. Evidence: `vendor`. Counts are on #5. See
+  "Changes (2026-12-18 sweep)".
+- **repo-walkthrough, the layer graph (2026-12-18).** The same article as #8.
+  An Agent Skill (`SKILL.md` for Claude Code, Codex, Cursor, and Antigravity)
+  generates an interactive layer-by-layer architecture graph website, and an
+  optional voice-narrated MP4, for a repo or a git diff. An audio-review
+  webpage pairs each paragraph with TTS playback and a completion checkbox.
+  Practitioner suggestion. No controlled study. The narrated MP4 and the audio
+  page are also #15. Evidence: `practitioner`. Counts are on #8. See "Changes
+  (2026-12-18 sweep)".
 
 ### 12. Split and size advisor — `proposed`, cost S–M, target HR
 - **Idea:** when the concerns show more than one independent cluster, or the estimated reading time is more than one
@@ -2154,6 +2237,12 @@ numbered item. Notes:
   widen outward, as a choice beside a top-down order. Garden's `bottom-up` layout, in
   "Changes (2026-11-20 sweep)", is the closest prior art. Evidence: `practitioner`. The
   test is on #8.
+- **TESTING.md, first pass on the tests (2026-12-18).** The same article as
+  #8. A generated `TESTING.md` summarizes every test suite, the behaviors it
+  verifies, and how it ran. The reviewer audits that summary for missing edge
+  cases or mocked-out assertions before opening test files. A five-minute cut
+  for generated tests. Test reach stays on #8. Evidence: `practitioner`.
+  Counts are on #8. See "Changes (2026-12-18 sweep)".
 - **Walkthrough skill (2026-12-04).** [@o_kwasniewski](https://x.com/o_kwasniewski/status/2128492364553494715)
   is building a pull-request walkthrough that "highlights me the most important parts I need to check",
   rendering Pierre diffs as HTML in T3 Code (34 likes, 11 bookmarks, fxtwitter 2026-12-04).
@@ -2223,6 +2312,17 @@ numbered item. Notes:
   listen-along, a voice over the change while the lines light up, exportable as an MP4, a PDF, or a `.prtour`
   file. It does not replace the page. A video cannot be grepped, and a link to it cannot point at a sentence
   (see the Scrimba note on the item above).
+- **Whiteboard, scrub the path (2026-12-18).** The same launch as #5. Video
+  scrubbing tied to frontend-to-backend code paths. The before/after behavior
+  steps stay on #21. Evidence: `vendor`. Counts are on #5. See "Changes
+  (2026-12-18 sweep)".
+- **repo-walkthrough, narrated MP4 and audio review (2026-12-18).** The same
+  article as #8. An optional voice-narrated MP4 of a layer-by-layer
+  architecture graph, for a repo or a git diff. A webpage pairs each paragraph
+  with TTS playback and a completion checkbox, to cut reading fatigue and catch
+  logical gaps. Novel modality. Practitioner suggestion. No controlled study.
+  The graph is also #11. Evidence: `practitioner`. Counts are on #8. See
+  "Changes (2026-12-18 sweep)".
 - **Sources:** [Simon Willison, interactive explanations](https://simonwillison.net/guides/agentic-engineering-patterns/interactive-explanations/).
   Litt: "Why are we still reading raw code diffs as the primary UI?"
   ([X](https://x.com/geoffreylitt/status/2019792700023672859): 446 likes, 122 bookmarks). The Claude Code account's tip
@@ -2415,6 +2515,10 @@ numbered item. Notes:
   themes in the codebase. That digest is not the delta of this page, so the item stays put. The
   guides page keeps every push's guide and marks what is new or updated since the previous one
   ([home](https://theseus.dev/), [guides](https://theseus.dev/product/guides)). Evidence: `vendor`.
+- **Whiteboard digest (2026-12-18).** The same launch as #5. A periodic
+  "Whiteboard digest" covers codebase changes since you last looked. This item
+  stays the interdiff of hunks and notes since the last page. Evidence:
+  `vendor`. Counts are on #5. See "Changes (2026-12-18 sweep)".
 - **Idea:** when a page is rebuilt after feedback, show the delta from the last version the reviewer saw (changed
   hunks, and which notes changed) and keep the old comments attached to unchanged lines. Today the new page "starts
   clean" (`HR/SKILL.md` "When feedback comes back").
@@ -2868,6 +2972,19 @@ Rank unchanged. No new numbered item. Notes:
   sensitive data goes, who may do what) and resilience page (fault trees, timing axis, sandboxed
   probes) are review-quality, out of scope here. The post is on #18.
 - **ClaudeDevs, which PRs still need a human (2026-12-10).** Review policy, not a way to understand a change. The post says they wrote up how they decide which pull requests still need a human review ([X](https://x.com/ClaudeDevs/status/2130803209757458886), [blog](https://claude.dev/blog/our-prs-doubled-every-45-days/)). fxtwitter at 2026-12-10T13:34:12Z: 3,574 likes, 4,091 bookmarks, 199 reposts, 177 replies, 377,605 views. X API `get_posts_by_id` returned `client-forbidden`.
+- **Show HN: AI Code Review (2026-12-17).** Self-hosted MIT pull-request
+  reviewer. Four specialist agents (security, correctness, reliability, bloat).
+  A separate verifier model tries to refute each finding before posting. "By
+  design" and "won't fix" suppression memory across pull requests. Review
+  quality.
+  [repo](https://github.com/hemanth1999k/ai-code-review).
+  [HN](https://news.ycombinator.com/item?id=50946214).
+- **Google Cloud article, Layers 1 and 5 (2026-12-17).** The same article as
+  #8. Layer 1 is parallel multi-reviewer severity voting. Layer 5 is
+  multi-viewport visual QA sub-agents, with a coordinator filtering false
+  positives. Review quality. The test summary, the walkthrough, and the diff
+  questions stay on #8, #11, #15, and #6.
+  [article](https://x.com/GoogleCloudTech/status/2133604470655180843).
 
 ## Merged
 
@@ -3967,3 +4084,91 @@ is unchanged. Notes:
 - Rank: unchanged. No new row.
 
 
+## Changes (2026-12-18 sweep)
+
+This section sits at the end of the file, after the 2026-12-14 changelog. Open pull
+request [#76](https://github.com/MattFlower/agentic-dev-research/pull/76) inserts its
+2026-12-17 changelog after the 2026-12-16 section, adds #22 between #19 and #15, and
+appends on #1 (after Productive Friction), #11 (after the tldraw bullet, before
+Sources), #15 (after GitDiagram), #16 (after PR Atlas), #17 (after Code Visualizer),
+#19 (after PR Atlas), and #21 (after Codex Capture, before Code Visualizer). This
+sweep does not edit those anchors. Source lines sit on #1 before Why it helps, on #5
+before #6, on #6 before #18, on #8 before #9, on #11 before #12, on #15 after the
+Idea bullet, on #17 after the Theseus digest, on #19 after the inside-out bullet, on
+#21 after the Idea bullet, and on the hand-off list before Merged. Open pull requests
+[#75](https://github.com/MattFlower/agentic-dev-research/pull/75) and
+[#77](https://github.com/MattFlower/agentic-dev-research/pull/77) edit
+`research/automated-code-review/` only. The draft header is unchanged. There is no
+`RESEARCH.md`. No new numbered row, so this does not collide with #22. Notes:
+[`notes/sweep-2026-12-18.md`](notes/sweep-2026-12-18.md).
+
+- #5 Decision log. Whiteboard ([whiteboard.build](https://whiteboard.build/), YC W26),
+  launched 2026-12-17.
+  [Quick start](https://docs.whiteboard.build/quick-start). Show HN, 2026-12-17 19:35Z,
+  55 points, 21 comments, by sidharthkmenon
+  ([item](https://news.ycombinator.com/item?id=50941287)). Launch post, 2026-12-17
+  19:43Z, 446 likes, 614 bookmarks, 33 reposts, 29,637 views
+  ([@sidharthkmenon](https://x.com/sidharthkmenon/status/2133649204472123860)).
+  Dark Factory Dev, 2026-12-17 23:25Z
+  ([story](https://darkfactory.dev/news/2026-12-17-extra-3/story-1)).
+  The session trace is pushed with the commits, via the `wb` CLI or MCP. Every claim
+  about a requirement or a design decision links its evidence, such as the exact user
+  instruction that caused it. Customer names Brilliant and Fieldguide are
+  vendor-reported and unverified. Evidence: `vendor` launch, plus strong practitioner
+  `engagement`. No re-rank.
+- #11 Grounded claims. The same launch. Every diagram or animation must link to the
+  code underneath. Clicking an architecture diagram zooms to the line-by-line
+  AST-based semantic diff. A Rust library folds unchanged code and jumps to
+  definitions. #20 is unchanged.
+- #15 Narrated video, and #21 before/after. The same launch. Video scrubbing tied to
+  frontend-to-backend code paths. The behavior steps stay on #21.
+- #17 Since you last looked. The same launch. A periodic Whiteboard digest covers
+  codebase changes since you last looked. The item stays the interdiff of hunks and
+  notes since the last page.
+- #8 Lines to read, and #19 five-minute path. @GoogleCloudTech / @ykdojo, "7 practical
+  ways to review massive agent-generated PRs", 2026-12-17 16:45Z
+  ([article](https://x.com/GoogleCloudTech/status/2133604470655180843)): 1,727 likes,
+  3,391 bookmarks, 131 reposts, 193,291 views. About two bookmarks to one like. Layer 3
+  writes a `TESTING.md` that summarizes every test suite run, what behaviors each
+  verifies, and how it ran. The reviewer audits that file first for missing edge cases
+  or mocked-out assertions, then opens specific test files. Demonstrated on one
+  11,000-line, 24-file pull request
+  ([pull/1567](https://github.com/GoogleCloudPlatform/devrel-demos/pull/1567)).
+  Example
+  [TESTING.md](https://github.com/GoogleCloudPlatform/devrel-demos/blob/main/agents/repo-walkthrough/TESTING.md).
+  Evidence: `practitioner`, strong `engagement`. No controlled study.
+- #11 and #15. The same article. Layer 4 is an Agent Skill, `SKILL.md` for Claude Code,
+  Codex, Cursor, and Antigravity
+  ([repo-walkthrough](https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough)).
+  It generates an interactive layer-by-layer architecture graph website and an optional
+  voice-narrated MP4, for a repo or a git diff. Layer 6 pairs each paragraph with TTS
+  playback and a completion checkbox. Practitioner suggestion. No controlled study.
+- #6 Ask. The same article. Layer 2 is interactive Q&A against the diff.
+- #1 Quiz. git-signoff, Jerry Lin, Boston University,
+  [arXiv 2612.13894](https://arxiv.org/abs/2612.13894), 2026-12-08, surfaced
+  2026-12-18. Four fixed axes: mechanics and intent, trade-offs and edge cases,
+  boundary conditions and failure loudness, and ownership. The attestation records
+  accepted trade-offs and risks. This item takes the rubric and the export. It does
+  not require a git-notes merge gate. Evidence: preprint, plus observations from one
+  scientific-analysis repo. No controlled study.
+- #1, brief. Prior art Whiteboard cites. Mitchell Hashimoto, "whiteboard defense",
+  2026-09-16
+  ([post](https://x.com/mitchellh/status/2100249348345057389)): 10,671 likes, 4,735
+  bookmarks, 1,185 reposts. Explain how a shipped system works and defend its design
+  decisions without line-level recall. Anthropic, "Redesigning source control at
+  Anthropic" / Antique, 2026-10-13
+  ([page](https://www.anthropic.com/research/redesigning-source-control)). Notes only.
+- Hand-off. Show HN: AI Code Review, 2026-12-17
+  ([repo](https://github.com/hemanth1999k/ai-code-review),
+  [HN](https://news.ycombinator.com/item?id=50946214)). Self-hosted MIT reviewer. Four
+  specialist agents (security, correctness, reliability, bloat), a verifier model that
+  tries to refute each finding before posting, and "by design" / "won't fix"
+  suppression memory across pull requests. The same Google Cloud article, Layer 1
+  (parallel multi-reviewer severity voting) and Layer 5 (multi-viewport visual QA
+  sub-agents, with a coordinator filtering false positives). Review quality. Not
+  ranked.
+- Trial merge of
+  [#76](https://github.com/MattFlower/agentic-dev-research/pull/76)
+  (`origin/cursor/code-understanding-sweep-2026-12-17-c403`) into this branch was
+  clean. The throwaway was deleted. Nothing from that branch is in this one.
+- Rank: unchanged. No new row.
