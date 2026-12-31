@@ -41,6 +41,8 @@ findings (§2.4). Opened 2026-12-11.*
 
 *Sweep 2026-12-16: verifier independence (Google Cloud "Designing Better Loops", C45; §2.2), reachability and fix proportionality (Evil Martians, C46; §2.3), actionability prediction (arXiv 2612.24188, C23; §2.3), Semgrep Preflight later-history replay (§2.5). Opened 2026-12-16.*
 
+*Sweep 2026-12-24: Validation Bench v0.1 and two-family judged precision (C52; §2.4), Greptile v6 vendor note (C2; §2.2), one-session vs partitioned spec search (arXiv 2612.37939; §2.5, item 8 and C16), OpenAI Agents API prebuilt code-review agent (§2.6). Opened 2026-12-24.*
+
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
 
 *Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
@@ -51,7 +53,7 @@ findings (§2.4). Opened 2026-12-11.*
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16), and Validation Bench v0.1, the Validation Bench repo, the Greptile v6 post, arXiv 2612.37939, and the OpenAI Agents API code-review agent docs (opened 2026-12-24); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -528,6 +530,14 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   that looks less relevant is not free to drop. Also C40, the find-something-else passes, in
   open [PR #63](https://github.com/MattFlower/agentic-dev-research/pull/63); that item is not
   edited here. No new backlog item.
+
+- *2026-12-24 sweep.* **Greptile v6**
+  [post](https://www.greptile.com/blog/greptile-v6) (Rohan Kumar; Dec 23, 2026) **[VB]**:
+  combines a custom mixture of frontier models. Claims 83.3% P0/P1 recall at 81.5%
+  precision (Apex) and 69.8% at $1/review (Base, against Codex Astra 6.3 xhigh at
+  69.6% and $2.68) on Validation Bench. ⚠️ Vendor headline numbers on its own
+  benchmark. No per-ablation breakdown. Vendor note on **C2**, not a new item. The
+  bench itself is **C52** (§2.4). **Also relevant to limitless.**
 
 ### 2.3 Severity, caps and what developers act on
 
@@ -1289,6 +1299,35 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   future source of "tests pass but wrong" cases for a maintainability lens.
   **Also relevant to limitless** (factory output that passes tests).
 
+- *2026-12-24 sweep.* **Validation Bench v0.1**, *Introducing Validation Bench v0.1*
+  [site](https://validationbench.com) (Rohan S. Kumar, Erel Ozen, Nikita Agarwal;
+  Dec 23, 2026) **[VB]**, open-source Apache-2.0
+  [repo](https://github.com/greptileai/validation-bench): 168 merged PRs across 36
+  OSS repos (merged Jul 1–Oct 22, 2026; median 5 files / 179 LOC; 33 PRs > 1,000
+  LOC), 1,046 verified bugs: 3 P0, 224 P1 (227 critical/severe), 819 P2 minor.
+  Sourced to limit single-reviewer attribution bias: 174 bugs (169 P0/P1) from
+  subsequent fixes and reverts; 424 (43 P0/P1) from frontier models (Opus 5.5,
+  GPT-6 Astra, Gemini 4 Neon); 448 (15 P0/P1) from commercial reviewers
+  (CodeRabbit, Qodo, Cursor Bugbot). Zero bugs sourced exclusively from Greptile
+  (4 Greptile-only findings excluded). Commercial-reviewer bugs required at least
+  2 of 3 frontier models to verify as real and PR-introduced; blind cross-family
+  severity rating. Every reviewer except Greptile scored higher recall on bugs
+  attributed to itself or its model family than on the remaining bugs (Opus 5.5
+  xhigh 88.2% vs 71.3%; Codex Astra 6.3 xhigh 72.7% vs 69.3%; Qodo 74.1% vs
+  25.1%; CodeRabbit 33.3% vs 11.1%). Also critiques GitHub ReviewBench: 98/181
+  (54.1%) of high-severity bugs attributed to Copilot, and default grounded
+  precision ignores hallucinated unmatched comments. Two-family judged precision:
+  unmatched comments are independently checked by Claude Code (Opus 5.5) and
+  Codex (GPT-6.2 Sol); both must agree the comment identifies a real P0–P2 bug
+  in code changed or made reachable by the PR. Recall is P0+P1 via a Claude
+  Sonnet 5.5 cross-file matcher, across up to 3 independent attempts per PR.
+  Backlog **C52**. ⚠️ Vendor-built (Greptile). Every PR has at least one P0/P1
+  bug, so it cannot measure false alarms on bug-free PRs; pair with C18. 80% of
+  PRs merged before Oct 2026; Claude Sonnet 5.6 / Opus 5.6 were excluded from
+  headline comparisons. Web-enabled reviewers can still find later fixes unless
+  network-blocked (C34). **Also relevant to limitless.** Companion vendor launch
+  and headline numbers are the Greptile v6 note in §2.2.
+
 - *2026-12-10 sweep.* **Practitioner floor and ceiling**,
   [status](https://x.com/PyBitz/status/2130452370383315397) (@PyBitz, Dec 9, 2026) **[X]**: 759
   reviews, 960 blocker-or-major findings (logic or unmet criteria), reported as a range rather
@@ -1564,7 +1603,43 @@ scaling agent systems [2512.08296](https://arxiv.org/abs/2512.08296).
   open [PR #63](https://github.com/MattFlower/agentic-dev-research/pull/63)); that item
   is not edited here. Report note only, no backlog item.
 
+- *2026-12-24 sweep.* **One session or many**, *One Session or Many? Comparing How
+  LLM Agents Search Code for Specification Violations*
+  [arXiv 2612.37939](https://arxiv.org/abs/2612.37939) (Lev Zyurikov and Maria
+  Khodorchenko; ITMO University; Dec 22, 2026) **[arXiv]**: 87 SWE-bench instances
+  from 6 Python repos, with natural-language specs. NVIDIA Nemotron 3.5 Super VL
+  120B A12B at temperature 0. Same-model LLM judge. Direct (one session for all
+  requirements) found 18/87 (20.7%, 43 incomplete, 631.21M tokens). Direct +
+  Criteria found 14/87 (54 incomplete, 304.36M tokens, p=0.34). Partitioned (a
+  separate session per planner-formed requirement group) found 26/87 (29.9%,
+  fewest incomplete at 36, 961.87M tokens; McNemar exact two-sided p=0.096,
+  suggestive, not established). Partitioned + Mapper found 24/87 (50 incomplete,
+  729.99M tokens, −24% tokens). Partitioned + Critic found 22/87 (47 incomplete,
+  911.23M tokens, 11–21% fewer findings). Full Pipeline found 20/87 (57
+  incomplete, 718.89M tokens). Union across all 6 workflows: 34/87. On fixed repo
+  versions: 0 fixed issues reported, 82% fewer findings. Author-acknowledged
+  caveats: spec-to-repo task with no PR diff; single open model; unvalidated
+  same-model judge; no precision or false-positive ground truth; run-to-run
+  variance of 4 targets (Full Pipeline detected 20 vs 24 on two runs of the same
+  base commits), as large as the mapper and critic stage effects. Every added
+  stage also increased incomplete reviews by 7–14. Evidence note on item 8:
+  splitting requirements into separate sessions beat one monolithic session
+  (suggestive, p=0.096), while spec-only criteria rewriting hurt. Evidence note
+  on C16, and a caution for C45: extra mapper and critic stages sat inside
+  run-to-run noise and increased incomplete runs. Not a new backlog item.
+
 ### 2.6 Runtime facts for a Claude Code + Codex skill [doc]
+
+- *2026-12-24 sweep.* **OpenAI Agents API, prebuilt code review agent**
+  [docs](https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review)
+  (OpenAI Developers; Dec 23–24, 2026) **[doc]**, announcement
+  [status](https://x.com/i/status/2135824420178682339) (@OpenAIDevs, Dec 23, 2026):
+  three customizable prebuilt agents in the Agents API beta, including
+  `openai-code-review-v1` for catching functional regressions in PRs via
+  read-only GitHub MCP (`https://api.githubcopilot.com/mcp/readonly`, Contents
+  and Pull requests scopes). No public eval numbers or published prompt or
+  architecture breakdown yet. Report note only, no backlog item. The
+  announcement post was not opened; the facts above are from the docs page.
 
 - Claude Code ships a bundled `/code-review` skill (alias `/review`) that runs as a forked
   subagent, reads `CLAUDE.md` (not `REVIEW.md`), widens scope (reuse, simplification, efficiency) depending
@@ -1676,6 +1751,11 @@ rejected on cost; see [BACKLOG.md](BACKLOG.md) Rejected, "Claude Code ultrarevie
   ([status](https://x.com/capydotai/status/2128210896514376031)), which was not
   opened.
 
+- *2026-12-24 sweep.* The @OpenAIDevs announcement
+  ([status](https://x.com/i/status/2135824420178682339), Dec 23, 2026) was not
+  opened. The §2.6 note is from the Agents API code-review docs page, opened
+  2026-12-24.
+
 
 ## Changes (2026-11-18 sweep)
 
@@ -1740,3 +1820,28 @@ and the status paragraph at the top.
   suggestions are not counted), misclassification bias (follow-up fixes count against precision),
   representation bias (filtering to repos with 10+ contributors or 500+ line PRs leaves one tool),
   and measurement bias (critical-only shows no tools), and that Qodo shared feedback with Martian.
+
+## Changes (2026-12-24 sweep)
+
+Opened 2026-12-24. Open
+[PR #75](https://github.com/MattFlower/agentic-dev-research/pull/75),
+[PR #77](https://github.com/MattFlower/agentic-dev-research/pull/77), and
+[PR #82](https://github.com/MattFlower/agentic-dev-research/pull/82) hold C47–C51,
+so the new item is **C52**. Open
+[PR #80](https://github.com/MattFlower/agentic-dev-research/pull/80) and
+[PR #84](https://github.com/MattFlower/agentic-dev-research/pull/84) add notes on
+item 6 and report notes; those are not edited here.
+
+- **C52** ([BACKLOG.md](BACKLOG.md) section C; §2.4): Validation Bench v0.1 as an
+  external eval slice, with two-family judged precision for unmatched findings.
+  Pair with C18 clean-PR fixtures and the C34 answer-lookup guard. **Also
+  relevant to limitless.**
+- **C2 vendor note** ([BACKLOG.md](BACKLOG.md) C2; §2.2): Greptile v6 headline
+  numbers on Validation Bench. ⚠️ Vendor, own benchmark, no per-ablation
+  breakdown.
+- **Item 8 and C16 evidence notes** ([BACKLOG.md](BACKLOG.md) item 8 and C16;
+  §2.5): arXiv 2612.37939. Partitioned requirement sessions beat one session
+  (suggestive, p=0.096); spec-only criteria rewriting hurt; mapper and critic
+  stages sat inside run-to-run noise. Not a new item.
+- **§2.6:** OpenAI Agents API prebuilt `openai-code-review-v1`. Report note
+  only. No public eval numbers.
