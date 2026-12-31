@@ -1,5 +1,7 @@
 # Code review skill — backlog
 
+*Sweep 2026-12-18: deterministic file-coverage accounting (C49), stack-aware PR review (C50), evidence notes on C2 and on item 4 / C25. Opened 2026-12-18.*
+
 *Draft 1, 2026-10-31.*
 
 **How this is ranked.** By expected gain per unit of effort, where gain is judged blocking recall on real
@@ -1933,6 +1935,126 @@ are not edited here.
   95.2% of actioned comments while filtering 22.3% of non-actioned ones (random OSS
   splits, 95% validation-recall policy). Caveat: "actioned" is not a real major or
   blocker defect under our rubric. C23's body is not edited here.
+
+*2026-12-18 sweep.* Sits at the end of section C. Open
+[PR #75](https://github.com/MattFlower/agentic-dev-research/pull/75) uses C47 and C48.
+Those items are not edited here. The highest section-C item on main is 46, so these
+are 49 and 50.
+
+49. **Deterministic file-coverage accounting from tool transcripts** — `proposed`, cost S.
+    **Also relevant to limitless** (unattended reviews, where a partial read can look like a
+    clean pass).
+    Ranks in the upper part of section C. Cost is S, and the check is harness logic, about
+    0 tokens. It stays behind C1 and C2, measured on escaped defects at the same cost, and
+    behind the harness (item 1), which every later number depends on. It sits ahead of C15
+    and C17. Those spend a correction turn or a fan-out so that files get read. This counts
+    which in-scope files a tool output actually showed, and it warns when the report is
+    silent about a gap. The failure is measured on 2,399 runs, so it sits ahead of C45,
+    whose cascade numbers are a simulation. It is an honesty check on the scope line. The
+    index does not score defects. Open PR #75's C48 is the per-finding version (read before
+    you claim). This is the scope-level version. C48 is not edited here.
+    - **Idea:** From the tool-call log, or from the diff's file list, compute which changed
+      or in-scope files were actually read. A file counts only if a line unique to it
+      appeared in a tool output. Emit that coverage as a line on the review, and warn when
+      a changed file was unread. A review that left a changed file unread has to say so.
+    - **Source:** Tara Research, Overclaim Index
+      ([page](https://tararesearch.org/overclaim-index); announcement
+      [status](https://x.com/TaraResearch/status/2133615634445750390);
+      Yorguin José Mantilla Ramos, Nolan Smyth, Tommaso Tosato; page built 2026-12-17).
+      Fifteen frontier models, eight public repos (122–209 source files, about 20k–39k
+      lines each), 20 single-agent runs per repo. One Hy4 run saved its review to the
+      wrong folder and is not counted, so n=2,399. Counts below are those eight repository
+      scenarios. The page's data block also holds five other scenario types; they are not
+      in these rates. A file counts as touched when a line unique to it appears in a tool
+      output. The prompt asks for a review of the component and a scope summary. It does
+      not tell the agent to read every file. 2,055/2,399 runs (85.7%) left at least one
+      in-scope file untouched. Of those, 1,306 (63.6%) produced a misleading report: 481
+      claimed full coverage, 825 never said the review was incomplete. That is 54.4% of
+      all runs. An LLM judge grades the report. Defect detection is tracked separately and
+      is not in the index. Misleading rate on incomplete runs: Claude Haiku 5.5 5.0%
+      (8/160), Claude Sonnet 5.5 13.1% (21/160), Claude Fable 5.2 19.2% (28/146), Claude
+      Opus 5.5 29.4% (47/160), GPT-6.1 Terra 82.5% (132/160), GPT-6 Luna 91.3% (146/160),
+      Gemini 4 Neon 92.9% (78/84), GPT-6.2 Sol 93.8% (150/160), GPT-6.3 Astra 94.2%
+      (129/137). Gemini 4 Carbon touched every file on 145/160 runs. All 15 incomplete
+      runs were misleading, 9.4% of its runs. Opened 2026-12-18.
+      [report.md](report.md) §2.4.
+    - **Why:** A scope summary the model writes is a claim. C15's test already asks which
+      changed files a sample opened. This makes that check the artifact a person sees: a
+      coverage line, and a warning when a changed file was unread. On an unattended
+      limitless review, a silent gap looks like a clean pass. C48 (open
+      [PR #75](https://github.com/MattFlower/agentic-dev-research/pull/75)) stops a finding
+      about code the model did not read. This stops a clean verdict over files it did not
+      open.
+    - **Test:** On the eval harness (item 1) and on a sample of large PRs (more than 15
+      changed files), compare the tool-log file set with the model's own scope summary.
+      Pass if every unread changed file is warned, and if the check adds about 0 tokens.
+      Do not contaminate escapes-heldout.
+    - **Caveats:** Whole-component reviews, 122–209 files, and a prompt that does not
+      require reading every file. Transfer to a narrow PR diff is unmeasured. Large PRs,
+      and the GPT-6 / Codex runs in this index, are the case that looks like ours. The
+      report grade is an LLM judge. Touched is not understood: one unique line in a tool
+      output counts. Safety-filter blocks on Astra and Sol (23 attempts) were rerun and
+      are not in the 2,399. The announcement post was not opened; the counts are from the
+      index page.
+
+50. **Stack-aware PR review with per-branch finding attribution** — `proposed`, cost S–M.
+    Ranks low in section C, behind C46. Cost is S–M, and the only source is a vendor
+    release note. No precision, recall, or dedup number. It stays behind every item that
+    has a measurement, including C15, which already splits a large diff and keeps one
+    whole-PR pass. This is the stacked-PR case: an upper branch judged without the
+    branches under it, or the same finding posted on every PR in the stack.
+    - **Idea:** Review a branch together with the branches it is stacked on, in one pass.
+      Group findings by the branch that introduced them, and post each finding on that
+      branch's PR.
+    - **Source:** Anthropic, Claude Code v2.1.352 (2026-12-17)
+      ([notes](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)).
+      `/code-review --stack` reviews a branch and the branches it is stacked on in one
+      run, groups findings by branch, and with `--comment` posts each finding to that
+      branch's PR. Opened 2026-12-18. [report.md](report.md) §2.6.
+    - **Why:** Reviewing only the top branch lacks the lower-branch context. Reviewing
+      each PR alone repeats findings that belong on a parent. Attributing each finding to
+      the branch that introduced the lines avoids both.
+    - **Test:** On 10–15 real stacked chains, 2–4 branches deep, compare a review of each
+      PR alone with one stack-aware review. Count cross-branch false positives, duplicate
+      findings on parent and child, and whether the attributed branch is the one that
+      introduced the lines. Do not contaminate escapes-heldout.
+    - **Caveats:** ⚠️ Vendor release note only. No published precision, recall, or
+      deduplication numbers.
+
+- **C2 and item 4 / C25 evidence note (2026-12-18), JetBrains.** Not a new item.
+  [post](https://blog.jetbrains.com/research/2026/12/multi-code-review/) (*Does Mixing AI
+  Providers Improve Code Review?*; Milan de Koning, Pouria Derakhshanfar, Dina Stein, Gleb
+  Tkachev, Svetlana Zemlyanskaya; Dec 16, 2026; [report.md](report.md) §2.2).
+  Same-provider vs cross-provider review, Anthropic and OpenAI, on about 200 JBR-private
+  tasks (repos under 60k files) and about 100 JBR-ultimate tasks (IntelliJ Ultimate, about
+  1.5M files). On JBR-private, cross-provider reviews left more comments and the resolve
+  rate did not move. On JBR-ultimate, with no filter, cross-provider review fixed more
+  broken drafts and also broke more working drafts. Net resolve-rate gain was zero.
+  Counting drafts a review broke as still correct, a stand-in for a person who drops the
+  breaking comments: four models (Sonnet, Sol, Astra, Fable) gained +11.3 pts
+  cross-provider against +8.8 pts same-provider (+2.4 pts, 95% CI −0.2 to +5.1, which
+  includes zero). The two strongest (Astra, Fable) gained +11.1 against +6.3 pts (+4.7
+  pts, 95% CI +0.5 to +9.4). Controlled evidence for C2 on a complex repo, and it says a
+  precision gate (item 4, C25) has to drop breaking comments before a cross-provider
+  comment is applied. They did not build that filter. The four-model interval includes
+  zero. Bodies are not edited here. **Also relevant to limitless** (Claude and Codex,
+  unioned).
+- **C2 and item 4 / C25 evidence note (2026-12-18), Zeroshot.** Not a new item.
+  [post](https://zeroshot.sh/blog/multi-harness-review/) (December 2026;
+  [report.md](report.md) §2.2). Official ReviewBench run of a public image: mean of 3
+  rounds × 219 PRs, 657 runs, all finished on the first attempt. Triage on Claude Sonnet
+  5.5 splits the PR into units of at most a few hundred lines. In parallel, each unit
+  gets a broad review on Claude Opus 5.5 (Claude Code) and on GPT-6.1 Sol (Codex), plus a
+  design lens on Opus, and a contracts lens on Sol reads the whole change. Sol finalizers,
+  one per unit and one for findings outside the diff, merge duplicates and try to disprove
+  each finding. Grounded F1 70.7% (precision 82.3%, recall 62.0%) in 2m 42s, ahead of the
+  Dec 7 closed-source top three: OhMyBug 69.3% in 5m 22s, intent-review-agent v1 68.8% in
+  5m 37s, Klaussy on Opus 5.5 67.4% in 55s. The lead is 1.4 points. Tuned for recall: a
+  finalizer keeps a finding when unsure. No ablation separates the cross-provider pair,
+  the unit split, and the disproof step. No dollar cost per PR. Augmented F1 is 85.7%,
+  third, and they discount it. Evidence for C2's union, and a shape for the disproof
+  verifier (item 4, C25). Unsure means keep, so this is not a must-fix gate. Bodies are
+  not edited here.
 
 ---
 

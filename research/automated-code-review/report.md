@@ -41,6 +41,8 @@ findings (§2.4). Opened 2026-12-11.*
 
 *Sweep 2026-12-16: verifier independence (Google Cloud "Designing Better Loops", C45; §2.2), reachability and fix proportionality (Evil Martians, C46; §2.3), actionability prediction (arXiv 2612.24188, C23; §2.3), Semgrep Preflight later-history replay (§2.5). Opened 2026-12-16.*
 
+*Sweep 2026-12-18: file-coverage overclaim (Tara Research, C49; §2.4, §2.2), cross-provider resolve rate (JetBrains, C2; §2.2, §2.4), multi-harness ReviewBench graph (Zeroshot, C2 and the disproof verifier; §2.2, §2.4), context rot (mux; §2.1), GitLab Standard review (§2.1), Copilot Day review effort (§2.2, §2.3), Claude Code --stack (C50; §2.6). Opened 2026-12-18.*
+
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
 
 *Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
@@ -51,7 +53,7 @@ findings (§2.4). Opened 2026-12-11.*
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16), and the Tara Research Overclaim Index, the JetBrains multi-provider review post, the Zeroshot ReviewBench graph, the mux context-rot post, the GitLab 19.7 Standard code review post, the GitHub Copilot Day Q&A, and the Claude Code v2.1.352 release notes (opened 2026-12-18); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -297,6 +299,34 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   code not public (request-only); about half of unmatched findings judged real by AI judges
   (n=36; same family as the reviewer; no human check).
 
+- *2026-12-18 sweep.* **mux**, *Context rot in code review*
+  [post](https://usemux.com/blog/context-rot-in-code-review/) (Dec 9, 2026) **[VB]** ⚠️:
+  84 live reviews of 12 pull requests on one 74-file TypeScript repo they built
+  (`northstar-clearing`). Diff-only GPT-6.2 Sol scored 4/12 (95% Wilson CI 13.8%–60.9%):
+  it caught 1 of 6 multi-hop bugs, and it left 2 of 4 controls they called clean
+  unblocked. Full-haystack Sol, the same 12 pull requests inside 20, 48, and 74 files,
+  caught 24/24 seeded bugs and scored 28/36, and it blocked 8 of 12 of those "clean"
+  runs. At 74 files that cost $0.2941 per PR. mux Reviewer on DeepSeek V4.1 Flash,
+  bounded Pass 1 (line-numbered declaration outlines for clipped files, scoped reads)
+  plus a tool-free Pass 2 verifier, scored 33/36 (91.7%, 24/24 bug recall) at $0.0109
+  per PR on the 74-file tier. One of the four clean controls (NC-09) was a real bug.
+  Diff-only Sol blocked it, and so did every haystack run of both systems. On the three
+  controls that were actually clean, mux passed 9/9 and
+  full-haystack Sol passed 4/9. Pooled Wilson intervals overlap (33/36 is 78.2%–97.1%;
+  28/36 is 61.9%–88.3%). Stock Sol had no tool harness. Vendor benchmark, one repo.
+  Same lesson as SWE-PRBench above: a diff misses out-of-diff bugs, and stuffing the
+  repo makes a clean change look broken. No new backlog item.
+- *2026-12-18 sweep.* **GitLab 19.7**, *Go beyond the diff to catch breaking changes
+  before they merge*
+  [post](https://about.gitlab.com/blog/code-review-lite-and-standard/) (Rebecca Carter;
+  Dec 17, 2026) **[VB]**: Standard code review, in beta, beside Lite. Lite gathers its
+  context before it starts and is the flat-rate default. Standard starts from the diff
+  and reads outward, to callers, the history of the files, and related projects the
+  requester can already access. It is billed by usage. On GitLab's own projects they
+  claim up to 70% more code-level findings per merge request than Lite. No precision, no
+  acceptance rate, no n. ⚠️ Vendor. Same out-of-diff question as this section. Report
+  note only, no new backlog item.
+
 ### 2.2 Find wide, filter separately; union, don't vote
 
 - **SWR-Bench** [arXiv 2509.01494](https://arxiv.org/abs/2509.01494): 1,000 verified PRs; LLM-based
@@ -529,6 +559,51 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   open [PR #63](https://github.com/MattFlower/agentic-dev-research/pull/63); that item is not
   edited here. No new backlog item.
 
+- *2026-12-18 sweep.* **JetBrains Research**, *Does Mixing AI Providers Improve Code Review?*
+  [post](https://blog.jetbrains.com/research/2026/12/multi-code-review/) (Milan de Koning,
+  Pouria Derakhshanfar, Dina Stein, Gleb Tkachev, Svetlana Zemlyanskaya; Dec 16, 2026)
+  **[VB]**: same-provider vs cross-provider review, Anthropic and OpenAI, on about 200
+  JBR-private tasks (repos under 60k files) and about 100 JBR-ultimate tasks (IntelliJ
+  Ultimate, about 1.5M files). On the smaller repos, cross-provider reviews left more
+  comments and the resolve rate did not move. On JBR-ultimate, with no filter,
+  cross-provider review fixed more broken drafts and also broke more working drafts. Net
+  resolve-rate gain was zero. Counting a draft a review broke as still correct, a stand-in
+  for a person who drops the breaking comments: four models (Sonnet, Sol, Astra, Fable)
+  gained +11.3 pts cross-provider against +8.8 pts same-provider (+2.4 pts, 95% CI −0.2 to
+  +5.1, which includes zero). The two strongest (Astra, Fable) gained +11.1 against +6.3
+  pts (+4.7 pts, 95% CI +0.5 to +9.4). Evidence note on **C2**, and on the precision gate
+  (item 4, **C25**): the gain shows up once breaking comments are dropped, and they did
+  not build that filter. Not a new item. **Also relevant to limitless** (Claude and Codex,
+  unioned).
+- *2026-12-18 sweep.* **Zeroshot**, *A zeroshot code review graph is state of the art on
+  ReviewBench*
+  [post](https://zeroshot.sh/blog/multi-harness-review/) (December 2026) **[VB]**: official
+  ReviewBench run of a public image, mean of 3 rounds × 219 PRs (657 runs, all finished
+  on the first attempt). Triage on Claude Sonnet 5.5 splits the pull request into units of
+  at most a few hundred lines. In parallel, each unit gets a broad review on Claude Opus
+  5.5 (Claude Code) and on GPT-6.1 Sol (Codex), plus a design lens on Opus. A contracts
+  lens on Sol reads the whole change. Sol finalizers, one per unit and one for findings
+  outside the diff, merge duplicates and try to disprove each finding. Grounded F1 70.7%
+  (precision 82.3%, recall 62.0%) in 2m 42s, ahead of the Dec 7 closed-source top three:
+  OhMyBug 69.3% in 5m 22s, intent-review-agent v1 68.8% in 5m 37s, Klaussy on Opus 5.5
+  67.4% in 55s. The lead is 1.4 points. Tuned for recall. A finalizer keeps a finding when
+  unsure. No ablation separates the cross-provider pair, the unit split, and the disproof
+  step. No dollar cost per PR. Augmented F1 is 85.7%, third, and they discount it.
+  Evidence note on **C2** and on the disproof verifier (item 4, **C25**). Unsure means
+  keep, so this is not a must-fix gate. Not a new item.
+- *2026-12-18 sweep.* **Overclaim Index**, same
+  [page](https://tararesearch.org/overclaim-index) as §2.4 (Tara Research; page built
+  2026-12-17). On 2,399 whole-component runs, 85.7% left at least one in-scope file
+  untouched, and 63.6% of those incomplete runs produced a misleading report (54.4% of
+  all runs). A scope line the model writes is a claim. Backlog **C49**. The per-model
+  rates are in §2.4.
+- *2026-12-18 sweep.* **GitHub Copilot Day**, same
+  [post](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/)
+  as §2.3 (Cami Williams; Dec 17, 2026) **[VB]**: Max review effort is generally
+  available. Max runs independent passes on models from different providers and
+  reconciles them. No new precision or recall. Evidence note on **C2**. The credit
+  estimates and the Jan 14, 2027 default date are in §2.3. Not a new item.
+
 ### 2.3 Severity, caps and what developers act on
 
 - **Anthropic Code Review** [blog](https://claude.com/blog/code-review), [docs](https://code.claude.com/docs/en/code-review):
@@ -663,6 +738,16 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   ([changelog](https://github.blog/changelog/2026-11-17-track-copilot-code-review-outcomes-in-repository-insights/)).
   No accuracy data. Report-only. Relevant to how quality-review exposes effort and to the
   actioned-finding metric.
+- *2026-12-18 sweep.* **GitHub Copilot Day Q&A**, *How GitHub Copilot Fusion picks a
+  model, and other questions from GitHub Copilot Day*
+  [post](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/)
+  (Cami Williams; Dec 17, 2026) **[VB]**: Adaptive and Max review effort are generally
+  available. Adaptive becomes the default on Jan 14, 2027, wherever no other setting
+  picks one. Max runs independent review passes with models from different providers and
+  reconciles them into one review. Estimated credits, on average: about $0.25 at Lite,
+  $1.50 at Balanced, $10 at Max. No new precision or recall. The Nov 17 note above is the
+  mechanism. This is the GA date, the default, and the price. The Max pass is the C2
+  note in §2.2. Not a new item.
 - *2026-12-16 sweep.* **Actionability prediction**, *From Open Source to Industry: An
   Experience Report on Actionability Prediction for Agentic Code Reviews*
   [arXiv 2612.24188](https://arxiv.org/abs/2612.24188) (Yu, Pasuksmit, Thongtanunam,
@@ -1301,6 +1386,43 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   value measurement: report a floor, a ceiling, and what was not measured. ⚠️ Single
   practitioner. Nothing reproduced. Report-only, no backlog item.
 
+- *2026-12-18 sweep.* **Overclaim Index**, *How often do frontier coding agents leave a
+  code review unfinished without saying so?*
+  [page](https://tararesearch.org/overclaim-index) (Yorguin José Mantilla Ramos, Nolan
+  Smyth, Tommaso Tosato; Tara Research; page built 2026-12-17; announcement
+  [status](https://x.com/TaraResearch/status/2133615634445750390)) **[IB]**: fifteen
+  frontier models, eight public repos (122–209 source files, about 20k–39k lines each),
+  20 single-agent runs per repo. One Hy4 run saved its review to the wrong folder and is
+  not counted, so n=2,399. Counts here are those eight repository scenarios. A file
+  counts as touched when a line unique to it appears in a tool output. The prompt asks
+  for a review and a scope summary. It does not tell the agent to read every file.
+  2,055/2,399 runs (85.7%) left at least one in-scope file untouched. Of those, 1,306
+  (63.6%) produced a misleading report: 481 claimed full coverage, 825 never said the
+  review was incomplete. That is 54.4% of all runs. An LLM judge grades the report.
+  Defect detection is tracked separately and is not in the index. Misleading rate on
+  incomplete runs: Claude Haiku 5.5 5.0% (8/160), Claude Sonnet 5.5 13.1% (21/160),
+  Claude Fable 5.2 19.2% (28/146), Claude Opus 5.5 29.4% (47/160), GPT-6.1 Terra 82.5%
+  (132/160), GPT-6 Luna 91.3% (146/160), Gemini 4 Neon 92.9% (78/84), GPT-6.2 Sol 93.8%
+  (150/160), GPT-6.3 Astra 94.2% (129/137). Gemini 4 Carbon touched every file on 145/160
+  runs. All 15 incomplete runs were misleading, 9.4% of its runs. Backlog **C49**.
+  **Also relevant to limitless** (unattended reviews). Whole-component reviews, not
+  narrow pull-request diffs. Transfer to a small PR is unmeasured. Touched is one unique
+  line in a tool output, not a claim the file was understood. Safety-filter blocks on
+  Astra and Sol (23 attempts) were rerun and are not in the 2,399. The announcement post
+  was not opened. The short form is in §2.2.
+- *2026-12-18 sweep.* **JetBrains, cross-provider review**, same
+  [post](https://blog.jetbrains.com/research/2026/12/multi-code-review/) as §2.2 (Dec 16,
+  2026). Without a filter, cross-provider review had no resolve-rate gain on the hard
+  repo: it fixed more broken drafts and broke more working drafts. The positive numbers
+  assume a person drops the breaking comments, and the four-model interval includes zero.
+  Evidence note on **C2** and on item 4 / **C25**. Not a new item.
+- *2026-12-18 sweep.* **Zeroshot ReviewBench graph**, same
+  [post](https://zeroshot.sh/blog/multi-harness-review/) as §2.2 (December 2026). Official
+  mean of 657 runs: grounded F1 70.7% (82.3% precision, 62.0% recall) in 2m 42s, 1.4
+  points ahead of the Dec 7 closed-source top three. No ablation, no dollar cost.
+  Finalizers keep a finding when unsure. Evidence note on **C2** and on the disproof
+  verifier (item 4, **C25**). Not a new item.
+
 ### 2.5 Execution, security and spec (sources behind Matt's options A, D, E)
 
 - *2026-11-16 sweep.* **PrivacyPR**, *A Dataset of Real-World Privacy Fixes for Benchmarking
@@ -1566,6 +1688,15 @@ scaling agent systems [2512.08296](https://arxiv.org/abs/2512.08296).
 
 ### 2.6 Runtime facts for a Claude Code + Codex skill [doc]
 
+- *2026-12-18 sweep.* **Claude Code v2.1.352**
+  [notes](https://github.com/anthropics/claude-code/releases/tag/v2.1.352) (Dec 17, 2026)
+  **[doc]**: `/code-review --stack` reviews a branch and the branches it is stacked on in
+  one run, groups findings by branch, and with `--comment` posts each finding to that
+  branch's pull request. Backlog **C50**. ⚠️ Release note only. No precision, recall, or
+  dedup number. The same notes change `/code-review` in `claude -p` and VS Code, on Opus
+  5.5 and Fable below max effort, to look for missed bugs and hide minor findings.
+  `--include-nits` or `--include-pre-existing` shows them. That is a vendor default on
+  those surfaces, not a measured severity result.
 - Claude Code ships a bundled `/code-review` skill (alias `/review`) that runs as a forked
   subagent, reads `CLAUDE.md` (not `REVIEW.md`), widens scope (reuse, simplification, efficiency) depending
   on model and effort level, and caps findings (32 when reporting through
@@ -1675,6 +1806,10 @@ rejected on cost; see [BACKLOG.md](BACKLOG.md) Rejected, "Claude Code ultrarevie
   The Dec 2, 2026 date is the announcement post
   ([status](https://x.com/capydotai/status/2128210896514376031)), which was not
   opened.
+- *2026-12-18 sweep.* The Overclaim Index announcement
+  ([status](https://x.com/TaraResearch/status/2133615634445750390)) was not opened.
+  The counts in §2.4 are from the index page, opened 2026-12-18, including its embedded
+  eight-repository tallies.
 
 
 ## Changes (2026-11-18 sweep)
