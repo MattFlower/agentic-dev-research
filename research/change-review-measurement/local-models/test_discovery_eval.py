@@ -165,6 +165,15 @@ class TestDiscoveryEval(unittest.TestCase):
         ], radius=25)
         self.assertEqual([f["title"] for f in merged], ["A", "B", "C"])
 
+    def test_direct_loopback_client_guards(self):
+        c = de.DirectLoopbackOpenAIClient("http://127.0.0.1:8000", "glm-5.3-flash")
+        self.assertEqual(c.endpoint, "http://127.0.0.1:8000")
+        self.assertEqual(c.expected_model, "glm-5.3-flash")
+        with self.assertRaises(ValueError):
+            de.DirectLoopbackOpenAIClient("https://api.openai.com", "glm-5.3-flash")
+        with self.assertRaises(ValueError):
+            de.DirectLoopbackOpenAIClient("http://127.0.0.1:8000", "unknown-model")
+
 
 if __name__ == "__main__":
     unittest.main()

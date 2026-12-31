@@ -810,8 +810,9 @@ def chat_completion_messages(
         "messages": messages,
         "temperature": temperature,
         "max_tokens": max_tokens,
-        "reasoning_effort": reasoning_effort,
     }
+    if reasoning_effort and reasoning_effort != "none":
+        payload["reasoning_effort"] = reasoning_effort
     if thinking_budget is not None:
         payload["thinking_budget"] = thinking_budget
     if tools:

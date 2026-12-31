@@ -43,12 +43,16 @@ ALLOWED_MODELS = frozenset({
     "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp",
     "Qwen4-35B-A3B-oQ6h-mtp",
     "Qwen4-35B-A3B-8bit",
+    "Muse-Glimmer-1.5-30B-MLX-8bit",
+    "glm-5.3-flash",
 })
 
 MODEL_SLUGS = {
     "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp": "nemochonk-q4",
     "Qwen4-35B-A3B-oQ6h-mtp": "qwen4-35b-oq6h-mtp",
     "Qwen4-35B-A3B-8bit": "qwen4-35b-8bit-splash",
+    "Muse-Glimmer-1.5-30B-MLX-8bit": "muse-glimmer-1.5-30b-8bit",
+    "glm-5.3-flash": "glm-5.3-flash",
 }
 
 DEFAULT_ENDPOINT = "http://127.0.0.1:8989"

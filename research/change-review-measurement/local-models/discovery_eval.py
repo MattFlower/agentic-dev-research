@@ -37,10 +37,12 @@ import json
 import os
 from pathlib import Path
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
 import time
+import urllib.request
 
 LOCAL_DIR = Path(__file__).resolve().parent
 ROOT = LOCAL_DIR.parent
@@ -1093,6 +1095,61 @@ def summarize_pass(
     }
 
 
+class DirectLoopbackOpenAIClient:
+    """Loopback-only OpenAI-compatible client for non-oMLX local servers (e.g. port 8000).
+
+    Enforces loopback endpoint, refuses HTTP 3xx redirects, verifies oMLX port 8989 is
+    unloaded/closed (single-resident invariant), and verifies `expected_model` in /v1/models.
+    """
+
+    def __init__(self, endpoint: str, expected_model: str, timeout_s: float = 600.0, api_key: str = "") -> None:
+        self.endpoint = bm.assert_local_endpoint(endpoint)
+        self.expected_model = bm.assert_allowed_model(expected_model)
+        self.timeout_s = timeout_s
+        self.api_key = api_key
+        self._opener = urllib.request.build_opener(bm._NoRedirectHandler())
+
+    def _request_json(self, path: str, payload: dict | None = None) -> dict:
+        headers: dict[str, str] = {}
+        if payload is not None:
+            headers["Content-Type"] = "application/json"
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+        data = json.dumps(payload).encode("utf-8") if payload is not None else None
+        req = urllib.request.Request(f"{self.endpoint}{path}", data=data, headers=headers)
+        with self._opener.open(req, timeout=self.timeout_s) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    def preflight(self) -> dict:
+        # Ensure oMLX on 8989 is not holding a second model simultaneously
+        s = socket.socket()
+        try:
+            omlx_open = s.connect_ex(("127.0.0.1", 8989)) == 0
+        finally:
+            s.close()
+        if omlx_open:
+            omlx_key = bm.load_local_api_key()
+            omlx_req = urllib.request.Request(
+                "http://127.0.0.1:8989/v1/models/status",
+                headers={"Authorization": f"Bearer {omlx_key}"},
+            )
+            with self._opener.open(omlx_req, timeout=15.0) as resp:
+                ost = json.loads(resp.read().decode("utf-8"))
+            if ost.get("loaded_count", 0) != 0:
+                raise RuntimeError(f"Single-resident violation: oMLX port 8989 has loaded_count={ost.get('loaded_count')}")
+        models = self._request_json("/v1/models")
+        ids = [m.get("id") for m in (models.get("data") or []) if isinstance(m, dict)]
+        if self.expected_model not in ids:
+            raise RuntimeError(f"Expected model {self.expected_model!r} not in /v1/models: {ids}")
+        return {
+            "loaded_count": 1,
+            "loaded_model": self.expected_model,
+            "omlx_8989_open": omlx_open,
+            "models_listed": ids,
+            "vm_stat": bm.read_vm_stat(),
+        }
+
+
 def run_discovery_eval(
     model_id: str,
     effort: str,
@@ -1110,6 +1167,8 @@ def run_discovery_eval(
     max_tool_turns: int = 6,
     prompt_variant: str = "baseline",
     case_filter: list[str] | None = None,
+    timeout_s: float = 900.0,
+    direct_openai: bool = False,
     dry_run: bool = False,
 ) -> dict:
     bm.assert_allowed_model(model_id)
@@ -1148,14 +1207,21 @@ def run_discovery_eval(
             },
         }
 
-    api_key = bm.load_local_api_key()
-    client = bm.LocalOmlxClient(
-        endpoint=endpoint,
-        api_key=api_key,
-        expected_model=model_id,
-        timeout_s=360.0,
-        required_engine=required_engine,
-    )
+    if direct_openai:
+        client = DirectLoopbackOpenAIClient(
+            endpoint=endpoint,
+            expected_model=model_id,
+            timeout_s=timeout_s,
+        )
+    else:
+        api_key = bm.load_local_api_key()
+        client = bm.LocalOmlxClient(
+            endpoint=endpoint,
+            api_key=api_key,
+            expected_model=model_id,
+            timeout_s=timeout_s,
+            required_engine=required_engine,
+        )
     preflight_start = client.preflight()
     vm_start = bm.read_vm_stat()
 
@@ -1412,7 +1478,7 @@ def run_discovery_eval(
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Local-only First-Pass Bug Discovery benchmark (17 dev PRs).")
     ap.add_argument("--model", required=True)
-    ap.add_argument("--effort", default="low", choices=("off", "low", "medium", "high", "xhigh"))
+    ap.add_argument("--effort", default="low", choices=("none", "off", "low", "medium", "high", "xhigh"))
     ap.add_argument("--tool-thinking-budget", type=int, default=2048)
     ap.add_argument("--final-thinking-budget", type=int, default=4096)
     ap.add_argument("--use-json-schema", action="store_true", help="Enable response_format JSON Schema on final turn (off by default to avoid Splash empty-array collapse).")
@@ -1422,6 +1488,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cases", nargs="*", default=None)
     ap.add_argument("--endpoint", default=bm.DEFAULT_ENDPOINT)
     ap.add_argument("--require-engine", default="splash")
+    ap.add_argument("--direct-openai", action="store_true", help="Use direct loopback OpenAI /v1/models preflight instead of oMLX /v1/models/status.")
+    ap.add_argument("--timeout-s", type=float, default=900.0)
     ap.add_argument("--dev-root", default="/private/tmp/change-review-dev.WVDLCIlO")
     ap.add_argument("--eval-repo", default=str(Path.home() / "tempest/change-review-eval/limitless-eval"))
     ap.add_argument("--private-root", default=str(Path.home() / "tempest/change-review-local-models-runs"))
@@ -1445,6 +1513,8 @@ def main(argv: list[str] | None = None) -> int:
         max_tool_turns=args.max_tool_turns,
         prompt_variant=args.prompt_variant,
         case_filter=args.cases,
+        timeout_s=args.timeout_s,
+        direct_openai=args.direct_openai,
         dry_run=args.dry_run,
     )
     if args.dry_run:
