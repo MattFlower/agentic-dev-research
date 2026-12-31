@@ -41,6 +41,8 @@ findings (§2.4). Opened 2026-12-11.*
 
 *Sweep 2026-12-16: verifier independence (Google Cloud "Designing Better Loops", C45; §2.2), reachability and fix proportionality (Evil Martians, C46; §2.3), actionability prediction (arXiv 2612.24188, C23; §2.3), Semgrep Preflight later-history replay (§2.5). Opened 2026-12-16.*
 
+*Sweep 2026-12-31: Sashiko TLA+ stage pilot (C57; §2.2), OpenDRS risk-score vs diff-size practitioner test (§2.3, C12 and C44). Opened 2026-12-31.*
+
 *Sweep 2026-12-04: security-lens eval with matched benign controls (VeilPRBench, C35; §2.5). Opened 2026-12-04.*
 
 *Sweep 2026-12-03: answer-lookup guard (Frontier Review, C34; §2.4), cross-lab pairs
@@ -51,7 +53,7 @@ findings (§2.4). Opened 2026-12-11.*
 Status: first draft, written to be revised once Matt's prior docs are folded in further. Every
 external source below was opened on 2026-10-31, except the 2026-11-02 sweep items named above,
 CR-Bench-v2 (opened in the 2026-11-04 daily sweep and again on 2026-11-05), Foresight-SWE
-(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
+(opened 2026-11-05), KG-AST, CIVER, and the Brokk post (opened 2026-11-06), ReviewBoundary, the Codex custom-rules post, and Devin Review 2.0 (opened 2026-11-09), Alibaba Open Code Review (opened 2026-11-10), CodeReviewBench and Sam on verification layers (opened 2026-11-11), Unblocked, CodePanel, and Patchlight (opened 2026-11-12), the Kodus engine article (opened 2026-11-13), the Claude Code verification post and instruction-file review paper (opened 2026-11-17), Sashiko and the extracted-rules study (opened 2026-11-20), Orus, Claude Ship, Teamscale, ReviewBench gold provenance and CodeHealth (opened 2026-11-24), trajectory-informed review and operational security ground truth (opened 2026-11-25), reviewer effort, CyberDual, fix-loop deletion, Grapim and AI-code taxonomy (opened 2026-11-26), unneeded agent edits (opened 2026-11-27), ChainVul, reviewer overlap, Sensor and link ranking (opened 2026-11-30), GitHub Copilot multi-reviewer and explain-and-fix replication (opened 2026-12-01), LegoReview, FineCR and Codit-Bench (opened 2026-12-02), the 2026-12-03 sweep (Frontier Review, MergeReady-Bench, and "Did the Finding Go Away?"), VeilPRBench (opened 2026-12-04), the Anthropic logic-bugs post and ReviewBench-M (opened 2026-12-07), and Green CI swallowed errors, reviewer-effort v2, and the QuantLib spec census (opened 2026-12-08), and SteelYourHeart, the Qodo ReviewBench volume post, the Claude Code PR-doubling post, the Oct 15 Claude Code review post, and StrixBench White (opened 2026-12-09), and the ode.com answer-key post, the CodeRabbit v2 harness post, and The Shelf Life of LLM Findings (opened 2026-12-11), and the Roblox review paper (arXiv 2612.17494) and Kurokawa's parallel-lens post (opened 2026-12-14), and the Amazon CRAFT rule-authoring paper (arXiv 2612.20439), Anthropic's /eval-builder docs, the JustMao hands-on, and PreMortem (arXiv 2612.21234) (opened 2026-12-15), and the Google Cloud "Designing Better Loops" post and its technical report, arXiv 2612.24188, the Evil Martians post, and Semgrep Preflight (opened 2026-12-16), and the Sashiko TLA+ stage design and the OpenDRS practitioner post (opened 2026-12-31); anything that could not be opened is listed in "Not verified". Numbers from different benchmarks are not comparable.
 
 **Precedence for Matt's figures** (as instructed): the 2026-10-31 escapes-dev run beats Phase 0
 `RESULTS.md` (2026-10-29), which beats the working notes on overlapping figures; where the notes
@@ -427,6 +429,34 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   Distinct from the rejected reproduce-or-drop filter, which only drops. The specialist
   sessions are the C16 cost/precision trade-off (PR #20), not this step.
 
+- *2026-12-31 sweep.* **Sashiko TLA+ stage pilot**, *Design: Optional TLA+ (TLC)
+  Protocol-Model Expert Stage*
+  [designs/DESIGN_TLA_STAGE.md](https://github.com/sashiko-dev/sashiko/blob/main/designs/DESIGN_TLA_STAGE.md)
+  ([commit](https://github.com/sashiko-dev/sashiko/commit/4600e667285893d28a45b48f4e2e63c1204e1ae3),
+  Roman Gushchin) **[doc]**: optional, default-off `tla` expert stage for Linux
+  patch reviews, backed by a sandboxed, stage-scoped `run_tlc` tool that runs
+  stock `tla2tools.jar`. Blind pilot on 2026-12-28, 14 kernel commits,
+  gemini-4-neon-2-high workers plus stock TLC and a separate blind adversarial
+  grounding pass. 4/10 exact target matches on bugs Sashiko had missed
+  (`mm/pagewalk`, `mm/slab` 5-step ABA, `bpf` `rhtab`, `rcu/srcu`). Of the
+  other 6 buggy commits, 5 produced grounded concurrency/FSM findings (1
+  confirmed distinct upstream `io_uring` fix, 4 not yet verified) and 1
+  returned NO_BUG from a model-vs-code gap. Clean controls: 3/3 truly clean
+  returned NO_BUG (0 false positives); the 4th "clean" control exposed a real
+  unfixed 3-actor deadlock (`ASoC: Intel: catpt`) verified at v7.4-rc1. TLC
+  cost: 65 calls, 0.9–9.0 s per BUG_FOUND case, 15.3–86.1 s per NO_BUG case.
+  Key confounder: 0/10 hits self-reported TLC as discoverer, 10/10 as
+  confirmer — the model suspected the bug while reading code or writing the
+  spec. No-TLC ablation and baseline Sashiko re-run not yet run, so the
+  effect of new model + single-focus prompt vs forced formalization vs
+  actually running TLC cannot be separated. Shipped default-off, with a
+  two-tier gate: a deterministic pre-gate (enabled, not cheap mode, 1..800
+  executable changed lines) and a semantic coordinator gate (locking contract
+  change, lockless/CAS/retry loops, etc.). Backlog **C57**, ranked low.
+  ⚠️ Thin: n=14, one project, no ablation, unreleased model. **Also relevant
+  to limitless** only as a gating-pattern note (deterministic pre-gate +
+  semantic gate for an expensive specialist stage).
+
 - *2026-12-16 sweep.* **Designing Better Loops**, *How to Build Reliable Guardrails for
   Multi-Agent Coding*
   [post](https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding)
@@ -776,6 +806,27 @@ Only items I opened. Where Matt's docs already cite an item, it's marked "(in Ma
   before/after; this is a preregistered negative on that use. ⚠️ One company, network-config
   rules not app code, n=81 with 9 positives. Moderate for the negative result, thin for
   generality. **Also relevant to limitless** (its factory review stage gates merges).
+
+- *2026-12-31 sweep.* **OpenDRS risk-score vs diff-size**, practitioner X post
+  by @nicholasjconn, 2026-12-30
+  [status](https://x.com/nicholasjconn/status/2138329555634933808) **[X]** ⚠️:
+  he ran OpenDRS
+  ([repo](https://github.com/error-path/opendrs), MIT, open-source take on
+  Meta's Diff Risk Score) out of the box (`--no-llm`, default weights) on 268
+  of his own coding-agent PRs. Labels = blocking findings from his own
+  multi-agent review on the initial implementation (LLM labels, not ground
+  truth). 35% of green (<0.30) PRs still had at least one blocking finding vs
+  35% yellow and 36% red; ROC AUC 0.54. Counting changed lines scored AUC
+  0.70. At OpenDRS's default gate (reviewing 58% of PRs) the score caught 59%
+  of blocker PRs at 35% precision; reviewing the largest 58% of diffs caught
+  73% at 44% precision. The smallest third (≤136 lines) still had blockers
+  15% of the time. Separately, 3 real bugs in high-scoring merged PRs had
+  been written down by a post-merge reviewer but nobody read the report
+  because the overall grade was 8/10. Takeaways: any risk router or
+  auto-clear rule must beat a diff-size baseline in the C44 backtest; never
+  use an aggregate grade to hide an individual blocking finding. Evidence
+  note on **C12** and **C44**, not a new item. ⚠️ Thin: one practitioner, one
+  repo, LLM labels. **Also relevant to limitless.**
 
 ### 2.4 Benchmarks and eval method
 
