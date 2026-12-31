@@ -955,17 +955,6 @@ reading Matt Pocock's `teach`.*
   [repo](https://github.com/moritzwilksch/diffle). Evidence: `vendor`. No X engagement found
   (X search 2026-11-10..23 returned nothing). The tour itself confirms the shipped reading order
   and "What I need from you". See "Changes (2026-11-23 sweep)".
-
-- **Diff Broker, ask about a selection (2026-11-30).** "Select a line of code, a comment or a
-  paragraph and ask your own agent about exactly that. It gets the quote and where it came from,
-  the file and lines or the comment, and answers in the Chat tab." "A small companion runs the
-  Claude Code or Codex you already have, in a separate git worktree."
-  [site](https://diff.broker/). The gem says asking from a PR card "creates a worktree and runs
-  your own agent there" ([diffbroker](https://rubygems.org/gems/diffbroker)). Evidence: `vendor`.
-  The quiz and the sticker are #1 and #17. See "Changes (2026-11-30 sweep)".
-- **Corgi, ask the map (2026-12-07).** The same post as #18. Ask the map a question about a card, a
-  layer, or selected lines. The answer highlights the cards and edges and links evidence by
-  `file:line`. Evidence: `practitioner`, unverified. See "Changes (2026-12-07 sweep)".
 - **claude-skill-explain, classify the gap first (2026-12-31).**
   [wuchengwei1996/claude-skill-explain](https://github.com/wuchengwei1996/claude-skill-explain),
   [README.en.md](https://github.com/wuchengwei1996/claude-skill-explain/blob/main/README.en.md).
@@ -978,6 +967,17 @@ reading Matt Pocock's `teach`.*
   triggers Repair: a different method, and the answer must not be longer than the
   previous one. Ask stays one button. Evidence: `practitioner`, weak (0 stars). The
   jargon check is #9. See "Changes (2026-12-31 sweep)".
+
+- **Diff Broker, ask about a selection (2026-11-30).** "Select a line of code, a comment or a
+  paragraph and ask your own agent about exactly that. It gets the quote and where it came from,
+  the file and lines or the comment, and answers in the Chat tab." "A small companion runs the
+  Claude Code or Codex you already have, in a separate git worktree."
+  [site](https://diff.broker/). The gem says asking from a PR card "creates a worktree and runs
+  your own agent there" ([diffbroker](https://rubygems.org/gems/diffbroker)). Evidence: `vendor`.
+  The quiz and the sticker are #1 and #17. See "Changes (2026-11-30 sweep)".
+- **Corgi, ask the map (2026-12-07).** The same post as #18. Ask the map a question about a card, a
+  layer, or selected lines. The answer highlights the cards and edges and links evidence by
+  `file:line`. Evidence: `practitioner`, unverified. See "Changes (2026-12-07 sweep)".
 - **Code Visualizer, ask on a box (2026-12-10).** The same post as #21. Ask on a chart box, a
   line of code, or any text in the window goes to the coding agent over MCP. The answer is a
   callout where you pointed. When the answer has steps, Next and Back move to each box or
@@ -3430,8 +3430,8 @@ changelog after the 2026-12-02 section, and inserts on #3, #6, #7, #8, #18, and 
 pull request [#98](https://github.com/MattFlower/agentic-dev-research/pull/98) inserts its
 2026-12-30 changelog after the 2026-12-01 section, and inserts on #1, #8, #11, #18, #19,
 and #21. This sweep does not edit those anchors. Source lines sit on #1 (after Explain the
-solution, before Learning Opportunities), #2 (after Dan Vega, before Capy), #6 (after Corgi,
-before Code Visualizer), #9 (after Hierarchical documentation context, before code-slowmo),
+solution, before Learning Opportunities), #2 (after Dan Vega, before Capy), #6 (after diffle,
+before Diff Broker), #9 (after Hierarchical documentation context, before code-slowmo),
 and #17 (after Test, before grsp). #3 and #7 are not edited. codebase-map is notes only.
 The draft header is unchanged. There is no `RESEARCH.md`. No new numbered row. Notes:
 [`notes/sweep-2026-12-31.md`](notes/sweep-2026-12-31.md).
