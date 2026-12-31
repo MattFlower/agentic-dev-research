@@ -182,6 +182,20 @@ defects, k=2 (eval-mvw0y6v31sec2vc1agx2t1; cheap arms eval-mvvv3pum0kriw040gi0x2
   a changed line, and only 5 fix commits edited a source file outside the diff. Limits: this shows where the
   defect and fix live, not which files a reviewer had to read to see it, and it covers one repo's dev split.
   Reopen if a corpus shows misses that depend on unread files.
+- **Evidence note (2026-12-29 sweep), not a new item.** FlashCodeReview
+  ([arXiv 2612.45092](https://arxiv.org/abs/2612.45092);
+  [HTML](https://arxiv.org/html/2612.45092v1); submitted 2026-12-28;
+  [report.md](report.md) §2.2). DeepSeek-V4.1-Flash, thinking off, reviewer =
+  judge. Versus OpenCodeReview, the full system used 94.7–95.4% fewer tokens
+  per PR and was 3.0–7.3× faster, with equal-or-higher F1 on AACR-Bench v2,
+  SWE-PRBench, and LegoReview-Bench. On SWE-PRBench, 75.2k tokens vs Claude
+  Code review plugin 2,428.4k, at F1 48.2 vs 47.9. Across five models on
+  AACR-Bench v2, 59.6–95.4% fewer tokens than OpenCodeReview. This is a cost
+  lever for the whole review, not evidence that out-of-diff context finds the
+  misses this item targeted. Status and reopen criterion unchanged: reopen if
+  a corpus shows misses that depend on unread files. ⚠️ Single preprint, one
+  day old. Comment-match F1, not known-defect recall. Same model reviews and
+  judges.
 
 ### 8. Acceptance claims from the request — `proposed`, cost S–M
 - = Report **Option E** / Plan **T7**. Spec-mismatch 0/6 (research/14); Rubric Q3 makes unmet explicit
@@ -1550,6 +1564,18 @@ is unchanged.
       [2608.09290](https://arxiv.org/abs/2608.09290) — asymmetric reflector sees only the diff; claims
       up to 2.17× SEM-F1 vs Claude Code on AACR at 5–15× fewer tokens. ⚠️ thin; 2026-08 preprint;
       SEM-F1 ≠ known-defect recall.
+    - **Evidence note (2026-12-29 sweep), not a new item.** FlashCodeReview
+      ([arXiv 2612.45092](https://arxiv.org/abs/2612.45092);
+      [HTML](https://arxiv.org/html/2612.45092v1); submitted 2026-12-28;
+      [report.md](report.md) §2.2) compares against OpenCodeReview. DeepSeek-V4.1-Flash,
+      thinking off. Versus OpenCodeReview, the full system used 94.7–95.4% fewer
+      tokens per PR and was 3.0–7.3× faster, with equal-or-higher F1 on three
+      comment-match benches. On SWE-PRBench, 75.2k tokens vs Claude Code review
+      plugin 2,428.4k, at F1 48.2 vs 47.9. Across five models on AACR-Bench v2,
+      59.6–95.4% fewer tokens than OpenCodeReview. Cost lever only. This item's
+      status is unchanged. ⚠️ Single preprint. Comment-match F1, not known-defect
+      recall. Same model reviews and judges. Gains shrink on frontier models
+      (Claude Sonnet 5.5: w/ SA F1 31.7 vs OpenCodeReview 30.0).
 
 12. **Optional commit-risk prefilter** — low expected gain for the skill itself (orchestration); below item 13.
     - **Idea:** Optional commit-risk prefilter before invoking `quality-review` (or the factory review
@@ -1933,6 +1959,73 @@ are not edited here.
   95.2% of actioned comments while filtering 22.3% of non-actioned ones (random OSS
   splits, 95% validation-recall policy). Caveat: "actioned" is not a real major or
   blocker defect under our rubric. C23's body is not edited here.
+
+*2026-12-29 sweep.* Sits at the end of section C. Rechecked origin/main and open
+pull requests on 2026-12-29. Open
+[PR #75](https://github.com/MattFlower/agentic-dev-research/pull/75) uses C47 and
+C48. Open [PR #77](https://github.com/MattFlower/agentic-dev-research/pull/77)
+uses C49 and C50. Open
+[PR #82](https://github.com/MattFlower/agentic-dev-research/pull/82) uses C51.
+Open [PR #86](https://github.com/MattFlower/agentic-dev-research/pull/86) uses
+C52. Open [PR #88](https://github.com/MattFlower/agentic-dev-research/pull/88)
+uses C53 and C54. Open
+[PR #93](https://github.com/MattFlower/agentic-dev-research/pull/93) uses C55.
+Open [PR #80](https://github.com/MattFlower/agentic-dev-research/pull/80) and open
+[PR #84](https://github.com/MattFlower/agentic-dev-research/pull/84) add notes
+on item 6 and report notes. Those items and notes are not edited here. The
+highest section-C item on main is 46, and open PRs hold C47–C55, so this is 56.
+
+56. **Old-vs-new scenario pass (regression lens) inside the reviewer** —
+    `proposed`, cost S–M. **Also relevant to limitless.**
+    Ranks low-to-mid in section C, with C40. Cost is S for the prompt arm in
+    the test below, S–M if a second agent is built. Behind the measured union
+    (item 2, C1, C2), the harness (item 1), the S eval checks (C9–C10), C30,
+    and C55 (open
+    [PR #93](https://github.com/MattFlower/agentic-dev-research/pull/93)).
+    The evidence is one preprint, comment-match F1, and mixed: recall rose on
+    three benches, F1 fell on AACR-Bench v2. With C40: that item is also an
+    extra finder pass, cost S, with no numbers. This pass has an ablation.
+    - **Idea:** Inside the reviewer, add a scenario pass: pick a concrete
+      input or call that hits the changed code; state old behavior vs new
+      behavior; flag unintended differences. Distinct from a second general
+      review of the same evidence.
+    - **Source:** FlashCodeReview, *Efficient Agentic Code Review with
+      Breadth-First Reasoning*
+      [arXiv 2612.45092](https://arxiv.org/abs/2612.45092)
+      ([HTML](https://arxiv.org/html/2612.45092v1); Xuning He, Zibin Feng,
+      Qingyuan Shi, Anping Su, Binghuan Wang, Yu Wu, Xue Jiang, Yihong Dong;
+      submitted 2026-12-28). Groups functionally related changes, assembles
+      each group's changes plus relevant dependencies into one shared context
+      before reasoning, then runs two agents in parallel: a General Agent
+      (implementation errors) and a Scenario Agent that compares old and new
+      code under the same concrete scenario to find regressions. Follow-up
+      retrieval only when evidence is insufficient. A PR-level pass verifies
+      findings against code and merges comments with the same root cause.
+      Main experiments: DeepSeek-V4.1-Flash, thinking off, reviewer = judge.
+      Adding the Scenario Agent raised recall on all three benchmarks
+      (AACR-Bench v2, SWE-PRBench, LegoReview-Bench). SWE-PRBench ablation:
+      recall 54.7→62.2, precision 56.5→52.8, F1 46.8→48.2, tokens
+      46.3k→75.2k/PR. On AACR-Bench v2 the no-scenario variant had higher F1
+      (33.02 vs 31.03). Ablations: w/o PR-level additional review F1 −5.8
+      (recall); w/o refinement F1 −6.2 (precision). Opened 2026-12-29.
+      [report.md](report.md) §2.2.
+    - **Why:** A general review of the new code can miss a regression that
+      shows only when the same caller, input, and preconditions are held
+      fixed across revisions. The paper's Scenario Agent is that lens.
+    - **Test:** On escapes-dev, add a scenario prompt ("pick a concrete
+      input/call that hits the changed code; state old behavior vs new
+      behavior; flag unintended differences") as an arm vs the current core
+      reviewer (item 2). Measure blocking recall on regression-type defects
+      and clean must-fix rate. Pre-register a bar. Do not contaminate
+      escapes-heldout.
+    - **Caveats:** ⚠️ Single preprint, one day old. Benchmarks are
+      comment-match F1, not known-defect recall. Same model reviews and
+      judges. Reported F1 is not the harmonic mean of reported P/R (e.g.
+      SWE-PRBench 52.8/62.2 vs F1 48.2), so probably per-PR averaging.
+      Cross-model table (AACR-Bench v2) shows gains shrink on frontier
+      models (Claude Sonnet 5.5: w/ SA F1 31.7 vs OpenCodeReview 30.0;
+      no-SA variant 29.6 and lower recall).
+    - **Cost:** S–M.
 
 ---
 
