@@ -1590,6 +1590,24 @@ is unchanged.
       fix-forwards are not counted. ⚠️ Vendor's own numbers about products it sells,
       confounded with other process changes, eval set not published. **Also relevant to
       limitless.**
+    - **Evidence note (2026-12-31 sweep), not a new item.** [X] ⚠️ Thin. Nick Conn
+      (@nicholasjconn), practitioner post, 2026-12-30
+      ([status](https://x.com/nicholasjconn/status/2138329555634933808);
+      [report.md](report.md) §2.3). He ran OpenDRS
+      ([repo](https://github.com/error-path/opendrs), MIT, open-source take on Meta's
+      Diff Risk Score) out of the box (`--no-llm`, default weights) on 268 of his own
+      coding-agent PRs. Labels = blocking findings from his own multi-agent review on
+      the initial implementation (LLM labels, not ground truth). 35% of green (<0.30)
+      PRs still had at least one blocking finding vs 35% yellow and 36% red; ROC AUC
+      0.54. Counting changed lines scored AUC 0.70. At OpenDRS's default gate
+      (reviewing 58% of PRs) the score caught 59% of blocker PRs at 35% precision;
+      reviewing the largest 58% of diffs caught 73% at 44% precision. The smallest
+      third (≤136 lines) still had blockers 15% of the time. Separately, 3 real bugs
+      in high-scoring merged PRs had been written down by a post-merge reviewer but
+      nobody read the report because the overall grade was 8/10. Takeaways: any risk
+      router or auto-clear rule must beat a diff-size baseline in the C44 backtest;
+      never use an aggregate grade to hide an individual blocking finding. Status
+      unchanged. **Also relevant to limitless.** Same note on C44.
 
 *2026-11-30 sweep.*
 
@@ -1770,6 +1788,24 @@ is unchanged.
       Network-config rules, not app code. n=81 with 9 positives. Anthropic's `/eval-builder`
       (the item 1 note in this sweep) also offers a classifier eval on past PRs for Claude
       Approvals, so the vendor tooling assumes this kind of backtest too. ⚠️
+    - **Evidence note (2026-12-31 sweep), not a new item.** [X] ⚠️ Thin. Same
+      @nicholasjconn post as the C12 note
+      ([status](https://x.com/nicholasjconn/status/2138329555634933808);
+      [report.md](report.md) §2.3). OpenDRS
+      ([repo](https://github.com/error-path/opendrs), MIT) out of the box (`--no-llm`,
+      default weights) on 268 of his own coding-agent PRs. Labels = blocking findings
+      from his own multi-agent review on the initial implementation (LLM labels, not
+      ground truth). 35% of green (<0.30) PRs still had at least one blocking finding
+      vs 35% yellow and 36% red; ROC AUC 0.54. Counting changed lines scored AUC 0.70.
+      At OpenDRS's default gate (reviewing 58% of PRs) the score caught 59% of blocker
+      PRs at 35% precision; reviewing the largest 58% of diffs caught 73% at 44%
+      precision. The smallest third (≤136 lines) still had blockers 15% of the time.
+      Separately, 3 real bugs in high-scoring merged PRs had been written down by a
+      post-merge reviewer but nobody read the report because the overall grade was
+      8/10. Takeaways for this backtest: any risk router or auto-clear rule must beat
+      a diff-size baseline; never use an aggregate grade to hide an individual
+      blocking finding. Status unchanged. **Also relevant to limitless.** C12's body
+      is not edited here beyond the matching note.
 
 - **Item 1 evidence note (2026-12-15).** Not a new item. Anthropic shipped `/eval-builder` in
   Claude Code (public beta, v2.1.346+;
@@ -1933,6 +1969,72 @@ are not edited here.
   95.2% of actioned comments while filtering 22.3% of non-actioned ones (random OSS
   splits, 95% validation-recall policy). Caveat: "actioned" is not a real major or
   blocker defect under our rubric. C23's body is not edited here.
+
+*2026-12-31 sweep.* Sits at the end of section C. Rechecked origin/main and open
+pull requests on 2026-12-31. Open
+[PR #75](https://github.com/MattFlower/agentic-dev-research/pull/75) uses C47 and
+C48. Open [PR #77](https://github.com/MattFlower/agentic-dev-research/pull/77)
+uses C49 and C50. Open
+[PR #82](https://github.com/MattFlower/agentic-dev-research/pull/82) uses C51.
+Open [PR #86](https://github.com/MattFlower/agentic-dev-research/pull/86) uses
+C52. Open [PR #88](https://github.com/MattFlower/agentic-dev-research/pull/88)
+uses C53 and C54. Open
+[PR #93](https://github.com/MattFlower/agentic-dev-research/pull/93) uses C55.
+Open [PR #96](https://github.com/MattFlower/agentic-dev-research/pull/96) uses
+C56. Open [PR #80](https://github.com/MattFlower/agentic-dev-research/pull/80)
+and open [PR #84](https://github.com/MattFlower/agentic-dev-research/pull/84)
+add notes on item 6 and report notes. Those items and notes are not edited here.
+The highest section-C item on main is 46, and open PRs hold C47–C56, so this is
+57. C57 was unused on main and on every open PR branch.
+
+57. **Optional, deterministically gated formal-model concurrency stage** —
+    `proposed`, cost L. Ranks low in section C. High cost (Java/TLC sandbox,
+    extra stage). The evidence is a 14-commit pilot with no ablation. accelerate
+    is a general-purpose skill, and kernel-style concurrency diffs are rare.
+    Behind the measured union (item 2, C1, C2), the harness (item 1), the S eval
+    checks (C9–C10), C30, and C56 (open
+    [PR #96](https://github.com/MattFlower/agentic-dev-research/pull/96)). Same
+    specialist-stage family as C16 and C25; those stay ahead of this item.
+    - **Idea:** An optional, default-off specialist stage for concurrency and
+      state-machine diffs. A deterministic pre-gate (enabled, not cheap mode,
+      1..800 executable changed lines) plus a semantic coordinator gate (locking
+      contract change, lockless/CAS/retry loops, and the related criteria in the
+      design) decide whether the expensive stage runs. The cheap first arm is a
+      "formalize the protocol" prompt with no checker.
+    - **Source:** Sashiko, *Design: Optional TLA+ (TLC) Protocol-Model Expert
+      Stage*
+      ([designs/DESIGN_TLA_STAGE.md](https://github.com/sashiko-dev/sashiko/blob/main/designs/DESIGN_TLA_STAGE.md);
+      [commit](https://github.com/sashiko-dev/sashiko/commit/4600e667285893d28a45b48f4e2e63c1204e1ae3),
+      Roman Gushchin; Google's Linux-kernel review tool, already in this file as
+      C25 / Sashiko). Opened 2026-12-31. [report.md](report.md) §2.2. Verified
+      from §2: blind pilot on 2026-12-28, 14 kernel commits, gemini-4-neon-2-high
+      workers plus stock TLC (`tla2tools.jar`) and a separate blind adversarial
+      grounding pass. 4/10 exact target matches on bugs Sashiko had missed
+      (`mm/pagewalk`, `mm/slab` 5-step ABA, `bpf` `rhtab`, `rcu/srcu`); 5 of the
+      other 6 buggy commits produced grounded concurrency/FSM findings (1
+      confirmed distinct upstream `io_uring` fix, 4 not yet verified); 1 NO_BUG
+      from a model-vs-code gap. Clean controls: 3/3 truly clean returned NO_BUG
+      (0 false positives); the 4th "clean" control exposed a real unfixed
+      3-actor deadlock (`ASoC: Intel: catpt`) verified at v7.4-rc1. TLC cost: 65
+      calls, 0.9–9.0 s per BUG_FOUND case, 15.3–86.1 s per NO_BUG case. Key
+      confounder: 0/10 hits self-reported TLC as discoverer, 10/10 as confirmer
+      — the model suspected the bug while reading code or writing the spec.
+      No-TLC ablation and baseline Sashiko re-run not yet run, so the effect of
+      new model + single-focus prompt vs forced formalization vs actually
+      running TLC cannot be separated. Shipped default-off, with the two-tier
+      gate above.
+    - **Why:** May add recall on concurrency/state-machine bugs that line-reading
+      reviewers miss. The gating pattern (deterministic pre-gate + semantic gate
+      for an expensive specialist stage) is reusable even without TLC.
+      **Also relevant to limitless** only as a gating-pattern note.
+    - **Test:** The cheap arm first — a "formalize the protocol" prompt with no
+      checker vs baseline on concurrency-touching diffs in our eval set (measure
+      recall and clean-PR false-positive rate). Only add a real model checker if
+      the formalization arm wins and the checker adds confirmed finds beyond it.
+      If our eval set has too few concurrency diffs, do not run it. Do not
+      contaminate escapes-heldout.
+    - **Cost:** high.
+    - **Evidence:** ⚠️ Thin (n=14, one project, no ablation, unreleased model).
 
 ---
 
