@@ -169,6 +169,24 @@ factory's deliver/review stages.
   authors say the patterns are descriptive and do not generalize. Keep "explain the solution"
   questions separate from "what did the agent do" questions. Passing tests is not evidence of
   understanding. Evidence: low (n=10, descriptive). See "Changes (2026-12-03 sweep)".
+  **Sarne & Sagi, line-anchored explanation (2026-12-31).** David Sarne and Shachar Sagi,
+  "Can Submitted Code Tell Whether Its Author Can Explain It? Scores, Similarity and AI
+  Style in Two Programming Courses"
+  ([arXiv 2612.43630](https://arxiv.org/abs/2612.43630)), v1, 27 Dec 2026. Two programming
+  courses, one that permitted AI and one that forbade it. An LLM questioned students in
+  writing about specific lines of their own submissions, in nearly 600 examinations of
+  almost 400 students. In neither course did a higher submission score go with a better
+  explanation. Automated tests, where they existed, did no better. Code that resembled a
+  classmate's code or an AI solution, or that reads as AI-generated, was explained less
+  well (the AI-style result partly scorer-dependent), yet scored higher. Among submissions
+  with good scores, weak explanations were more than twice as common for the most
+  AI-styled code as for the least. The paper prints no fill-in question template. The
+  examination asked three questions, each anchored to specific lines, with the line
+  highlighted, and marked each answer from 1 to 5. Line-anchored questions about specific
+  lines. Passing tests, or working code, is not evidence of understanding. Aim quiz
+  questions first at the most agent-styled or least familiar hunks. Signs in the code
+  show where to ask first. Evidence: preprint, education setting (students, not
+  professional developers). The separate score is #2. See "Changes (2026-12-31 sweep)".
   **Learning Opportunities** (Cat Hicks) offers an optional 10 to 15 minute exercise after architectural work,
   using prediction, generation, and retrieval on the reader's own project
   ([repo](https://github.com/DrCatHicks/learning-opportunities), 2,540 stars per the GitHub API on 2026-11-05).
@@ -383,6 +401,17 @@ factory's deliver/review stages.
   2026-11-18 ~13:35 UTC, not re-counted: 93 likes, 9 bookmarks. "Comprehension debt" is the new tech
   debt. "if I can't explain the diff, or don't have verifications and gates I trust. I don't merge
   it." The page description ends at "Small PRs. Read every…". Evidence: `engagement`.
+- **Sarne & Sagi, quiz score is a separate signal (2026-12-31).** The same paper as #1
+  ([arXiv 2612.43630](https://arxiv.org/abs/2612.43630)). The oral score, how well the
+  student explained the code, did not follow the submission score. Keep the quiz score
+  in the export as a signal separate from code quality. Evidence: preprint, education
+  setting. See "Changes (2026-12-31 sweep)".
+- **Litt, how far behind (2026-12-31).**
+  [@geoffreylitt](https://x.com/geoffreylitt/status/2138452983830794363),
+  2026-12-31T01:51:36Z. fxtwitter on 2026-12-31: 47 likes, 24 bookmarks. "The correct
+  amount of cognitive debt is nonzero." Show how far behind the reader is and the cost
+  to catch up. Evidence: `practitioner` + weak-moderate `engagement`. The same pointer
+  is on #17. See "Changes (2026-12-31 sweep)".
 - **Capy, chapters marked reviewed (2026-12-14).** The same page as #21. A chapter, and the
   Tests, Database, and Generated groups, show Reviewed. That is a peer of the viewed state
   this item already notes. It is not a time-per-file measure. Evidence: `vendor`. Signal
@@ -937,6 +966,18 @@ reading Matt Pocock's `teach`.*
 - **Corgi, ask the map (2026-12-07).** The same post as #18. Ask the map a question about a card, a
   layer, or selected lines. The answer highlights the cards and edges and links evidence by
   `file:line`. Evidence: `practitioner`, unverified. See "Changes (2026-12-07 sweep)".
+- **claude-skill-explain, classify the gap first (2026-12-31).**
+  [wuchengwei1996/claude-skill-explain](https://github.com/wuchengwei1996/claude-skill-explain),
+  [README.en.md](https://github.com/wuchengwei1996/claude-skill-explain/blob/main/README.en.md).
+  Claude Code skill that also runs in Codex CLI. GitHub API on 2026-12-31: 0 stars,
+  created 2026-09-15. First classifies which of ten comprehension gaps the reader is
+  stuck on (vocabulary, prerequisite, structure, mechanism, causal, boundary,
+  comparison, application, quantity intuition, wrong model), then picks one or two of
+  ten explanation methods. Ten faithfulness checks before sending, including undefined
+  new terms, circular definitions, and a flagged analogy breakdown. "Still unclear"
+  triggers Repair: a different method, and the answer must not be longer than the
+  previous one. Ask stays one button. Evidence: `practitioner`, weak (0 stars). The
+  jargon check is #9. See "Changes (2026-12-31 sweep)".
 - **Code Visualizer, ask on a box (2026-12-10).** The same post as #21. Ask on a chart box, a
   line of code, or any text in the window goes to the coding agent over MCP. The answer is a
   callout where you pointed. When the answer has steps, Next and Back move to each box or
@@ -1523,6 +1564,12 @@ reading Matt Pocock's `teach`.*
   In silico. [arXiv 2611.18964](https://arxiv.org/abs/2611.18964). Submitted 13 Nov 2026. The arXiv
   comment says accepted and presented at SBQS 2026. Weak relevance to the newcomer-versus-owner
   split. The same pointer is on #3. No design change.
+- **claude-skill-explain, vocabulary and jargon (2026-12-31).** The same skill as #6
+  ([README.en.md](https://github.com/wuchengwei1996/claude-skill-explain/blob/main/README.en.md)).
+  GitHub API on 2026-12-31: 0 stars. Vocabulary and prerequisite are two of the ten
+  gap types. Faithfulness checks refuse undefined new terms and circular definitions.
+  That is a cheap lint for this item's newcomer depth. Evidence: `practitioner`, weak
+  (0 stars). Ask is #6. See "Changes (2026-12-31 sweep)".
 - **code-slowmo, plain-language check (2026-12-07).** precious112,
   [repo](https://github.com/precious112/code-slowmo). Show HN around 2026-12-01, as supplied. This
   session did not open a Hacker News item. The sweep brief said 0 stars. GitHub API at
@@ -2437,6 +2484,13 @@ numbered item. Notes:
   large review. This item remains the interdiff of hunks and notes since the last page. See #6 for the
   repo. Evidence: `vendor`.
 - **Test:** count re-read minutes on the second round across 5 feedback loops.
+- **Litt, catch-up cost since you last looked (2026-12-31).** The same post as #2
+  ([X](https://x.com/geoffreylitt/status/2138452983830794363)). fxtwitter on
+  2026-12-31: 47 likes, 24 bookmarks. Be honest about how far behind you are and what
+  it takes to catch up. On this item, the delta since the last page can show that gap
+  and the cost to catch up. This item stays the interdiff of hunks and notes since
+  the last page. Evidence: `practitioner` + weak-moderate `engagement`. See "Changes
+  (2026-12-31 sweep)".
 - **grsp, since you last looked (2026-12-16).** The same app as #18. Changelog 0.2.0, 9 Oct
   2026: point it at a commit, or at "everything since you last looked." "The commit message
   stands in for the PR description." This item stays the interdiff of hunks and notes
@@ -3347,6 +3401,59 @@ bullet, which that pull request does not touch. #21's body is not in that diff. 
   executable specifications, property-based tests, and stated business invariants. The piece
   re-quotes the LeadDev AI Code Review Report 2026 figure already on #8 (26% fully understand
   the AI code they review). Not added again.
+- Rank: unchanged. No new row.
+
+## Changes (2026-12-31 sweep)
+
+This section sits after the 2026-12-08 changelog and before the 2026-12-09 changelog. Open
+pull request [#76](https://github.com/MattFlower/agentic-dev-research/pull/76) inserts its
+2026-12-17 changelog after the 2026-12-16 section, adds #22 between #19 and #15, and appends
+on #1, #11, #15, #16, #17, #19, and #21. Open pull request
+[#78](https://github.com/MattFlower/agentic-dev-research/pull/78) appends its 2026-12-18
+changelog at the end of the file, and inserts on #1, #5, #6, #8, #11, #15, #17, #19, #21,
+and the hand-off list. Open pull request
+[#81](https://github.com/MattFlower/agentic-dev-research/pull/81) inserts its 2026-12-21
+changelog before the 2026-12-14 section, and inserts on #1, #2, #3, #5, #18, and #21. Open
+pull request [#83](https://github.com/MattFlower/agentic-dev-research/pull/83) inserts its
+2026-12-22 changelog after the 2026-12-07 section, and inserts on #1, #3, #7, #8, #17, and
+#21. Open pull request [#85](https://github.com/MattFlower/agentic-dev-research/pull/85)
+inserts its 2026-12-23 changelog after the 2026-12-10 section, and inserts on #1, #3, #5,
+#7, #8, #9, #11, #15, and #18. Open pull request
+[#87](https://github.com/MattFlower/agentic-dev-research/pull/87) inserts its 2026-12-24
+changelog after the 2026-12-11 section, and inserts on #1, #3, #5, #10, #17, and #18. Open
+pull request [#89](https://github.com/MattFlower/agentic-dev-research/pull/89) inserts its
+2026-12-25 changelog after the 2026-12-09 section, and inserts on #3, #6, #11, and #18.
+Open pull request [#94](https://github.com/MattFlower/agentic-dev-research/pull/94) inserts
+its 2026-12-28 changelog after the 2026-12-15 section, and inserts on #2. Open pull request
+[#97](https://github.com/MattFlower/agentic-dev-research/pull/97) inserts its 2026-12-29
+changelog after the 2026-12-02 section, and inserts on #3, #6, #7, #8, #18, and #21. Open
+pull request [#98](https://github.com/MattFlower/agentic-dev-research/pull/98) inserts its
+2026-12-30 changelog after the 2026-12-01 section, and inserts on #1, #8, #11, #18, #19,
+and #21. This sweep does not edit those anchors. Source lines sit on #1 (after Explain the
+solution, before Learning Opportunities), #2 (after Dan Vega, before Capy), #6 (after Corgi,
+before Code Visualizer), #9 (after Hierarchical documentation context, before code-slowmo),
+and #17 (after Test, before grsp). #3 and #7 are not edited. codebase-map is notes only.
+The draft header is unchanged. There is no `RESEARCH.md`. No new numbered row. Notes:
+[`notes/sweep-2026-12-31.md`](notes/sweep-2026-12-31.md).
+
+- #1 Comprehension quiz. David Sarne and Shachar Sagi, "Can Submitted Code Tell Whether
+  Its Author Can Explain It?" ([arXiv 2612.43630](https://arxiv.org/abs/2612.43630)), v1,
+  27 Dec 2026. Nearly 600 examinations of almost 400 students, two courses. Higher
+  submission score did not go with better explanation. Automated tests did no better.
+  Line-anchored questions. Aim first at the most agent-styled or least familiar hunks.
+  Evidence: preprint, education setting.
+- #2 Measure it. The same paper. Quiz score is a separate signal from code quality.
+  Litt, 47 likes, 24 bookmarks: show how far behind the reader is and the cost to catch
+  up.
+- #17 Since you last looked. The same Litt post. The delta can show the gap and the
+  catch-up cost. The item stays the interdiff.
+- #6 Ask. claude-skill-explain, 0 stars. Classify the gap first, then pick a method.
+  Repair switches method and does not grow longer.
+- #9 Two-depth background. The same skill. Vocabulary and prerequisite gaps, and a
+  jargon check.
+- Notes only. fadhlirahim/codebase-map, 4 stars on the GitHub API. Offline HTML map.
+  Redundant with existing map entries. No item line.
+- Trial merges pending.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-12-09 sweep)
