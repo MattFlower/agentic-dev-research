@@ -3453,7 +3453,9 @@ The draft header is unchanged. There is no `RESEARCH.md`. No new numbered row. N
   jargon check.
 - Notes only. fadhlirahim/codebase-map, 4 stars on the GitHub API. Offline HTML map.
   Redundant with existing map entries. No item line.
-- Trial merges pending.
+- Trial merges of #76, #78, #81, #83, #85, #87, #89, #94, #97, and #98 into this
+  branch were clean, including all ten on one throwaway. The throwaway was deleted.
+  Nothing from those branches is in this one.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-12-09 sweep)
