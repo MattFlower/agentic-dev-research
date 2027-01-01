@@ -325,6 +325,28 @@ factory's deliver/review stages.
   ([agent contract](https://sdsvn.github.io/co-review/docs/reference/agent-contract/)). That is a
   reading signal, next to the quiz. It is not itself a comprehension score. Evidence: `vendor`. The
   guide is #3. See "Changes (2026-11-11 sweep)".
+  **agent-strace cognitive-debt (2026-12-28).**
+  [Siddhant-K-code/agent-trace](https://github.com/Siddhant-K-code/agent-trace), PyPI
+  `agent-strace`, MIT, marked experimental. Records a coding agent's session locally via
+  hooks. `agent-strace cognitive-debt` reports how many observed agent-written lines have
+  review evidence, and keeps reviewed, unreviewed, and unknown lines separate. Unknown
+  never becomes zero debt. Versioned JSON (`schema_version` 1) plus a Shields badge. The
+  docs say this is review coverage, not code quality or comprehension. Review evidence is
+  a `Reviewed-by:` trailer naming another person (weight 0.75), or, with a GitHub token,
+  another person's review on a merged pull request (0.75), review comment (0.85), or line
+  comment on that file (1.0). Commits, merges, co-author trailers, and commit-message
+  words are not review evidence. A team or repo number for how much agent-written code a
+  human actually looked at, next to HR's per-reviewer timing and quiz. Not a
+  comprehension score.
+  [Docs](https://github.com/Siddhant-K-code/agent-trace/blob/main/docs/cognitive-debt.md),
+  [review evidence](https://github.com/Siddhant-K-code/agent-trace/blob/main/docs/cognitive-debt-review-coverage.md).
+  X: [@hsianghui](https://x.com/hsianghui/status/2137124159792804116), 2026-12-27, 11
+  likes, 5 bookmarks (fxtwitter 2026-12-28). Weak engagement. Evidence: `practitioner`
+  tool (open source, author-described, no user study). Suggested test: on a real merged
+  agent-written PR in MattFlower/limitless or accelerate, run
+  `agent-strace cognitive-debt --since 30d --format json` and compare its reviewed/unknown
+  split with HR's viewed-file state. Before merge it cannot see reviews; the PR check
+  defaults off on `pull_request` events. See "Changes (2026-12-28 sweep)".
   **Run-to-run variance (2026-12-01).** explain-diff-html ran the same pull request six times and
   got pages of 2,245 to 2,552 words. One page before a prompt change and one page after it cannot
   separate the edit from that spread. The write-up judges a change on several checks at once:
@@ -3845,6 +3867,59 @@ Notes: [`notes/2026-12-15.md`](notes/2026-12-15.md).
   reviewer something concrete to check against the spec. Weak pointer for #15. No item line.
 - Hand-off. AdversaryPR's review comments, the fix as a GitHub suggested change, and
   approve-before-post. Handed to Code Review Research Bot. Not added to the hand-off list.
+- Rank: unchanged. No new row.
+
+## Changes (2026-12-28 sweep)
+
+This section sits after the 2026-12-15 changelog and before the 2026-11-25 changelog. Open
+pull request [#76](https://github.com/MattFlower/agentic-dev-research/pull/76) inserts its
+2026-12-17 changelog after the 2026-12-16 section, adds #22 between #19 and #15, and appends
+on #1, #11, #15, #16, #17, #19, and #21. Open pull request
+[#78](https://github.com/MattFlower/agentic-dev-research/pull/78) appends its 2026-12-18
+changelog at the end of the file, and inserts on #1, #5, #6, #8, #11, #15, #17, #19, #21,
+and the hand-off list. Open pull request
+[#81](https://github.com/MattFlower/agentic-dev-research/pull/81) inserts its 2026-12-21
+changelog before the 2026-12-14 section, and inserts on #1, #2 (after Capy), #3, #5, #18,
+and #21. Open pull request
+[#83](https://github.com/MattFlower/agentic-dev-research/pull/83) inserts its 2026-12-22
+changelog after the 2026-12-07 section, and inserts on #1, #3, #7, #8, #17, and #21. Open
+pull request [#85](https://github.com/MattFlower/agentic-dev-research/pull/85) inserts its
+2026-12-23 changelog after the 2026-12-10 section, and inserts on #1, #3, #5, #7, #8, #9,
+#11, #15, and #18. Open pull request
+[#87](https://github.com/MattFlower/agentic-dev-research/pull/87) inserts its 2026-12-24
+changelog after the 2026-12-11 section, and inserts on #1, #3, #5, #10, #17, and #18. Open
+pull request [#89](https://github.com/MattFlower/agentic-dev-research/pull/89) inserts its
+2026-12-25 changelog after the 2026-12-09 section, and inserts on #3, #6, #11, and #18.
+This sweep does not edit those anchors. The source line sits on #2 after Co-Review
+coverage. #22 is not on `main` and is not edited. The draft header is unchanged. There is
+no `RESEARCH.md`. No new numbered row. Notes:
+[`notes/2026-12-28.md`](notes/2026-12-28.md).
+
+- #2 Measure it. agent-strace `cognitive-debt`
+  ([repo](https://github.com/Siddhant-K-code/agent-trace),
+  [docs](https://github.com/Siddhant-K-code/agent-trace/blob/main/docs/cognitive-debt.md),
+  [review evidence](https://github.com/Siddhant-K-code/agent-trace/blob/main/docs/cognitive-debt-review-coverage.md)).
+  PyPI `agent-strace`, MIT, marked experimental. Reviewed / unreviewed / unknown lines
+  stay separate. Unknown never becomes zero debt. `schema_version` 1 JSON and a Shields
+  badge. Review coverage, not code quality or comprehension. Review evidence: a
+  `Reviewed-by:` trailer naming another person (0.75), or another person's GitHub review
+  (0.75), review comment (0.85), or line comment on that file (1.0) on a merged pull
+  request. Commits, merges, co-author trailers, and commit-message words are not review
+  evidence. Team/repo coverage next to HR's per-reviewer timing and quiz. Not a
+  comprehension score. X:
+  [@hsianghui](https://x.com/hsianghui/status/2137124159792804116), 2026-12-27, 11 likes,
+  5 bookmarks (fxtwitter 2026-12-28). Weak engagement. Evidence: `practitioner` tool
+  (open source, author-described, no user study). Suggested test: on a real merged
+  agent-written PR in MattFlower/limitless or accelerate, run
+  `agent-strace cognitive-debt --since 30d --format json` and compare the reviewed/unknown
+  split with HR's viewed-file state. Before merge it cannot see reviews; the PR check
+  defaults off on `pull_request` events.
+- Notes only. `review` and `share` grade what a session proved with no LLM, and write a
+  privacy-minimized evidence packet. Review quality. Routed to the automated-code-review
+  research. No backlog change.
+- Trial merges of #76, #78, #81, #83, #85, #87, and #89 into this branch were clean,
+  including all seven on one throwaway. The throwaway was deleted. Nothing from those
+  branches is in this one.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-11-25 sweep)
