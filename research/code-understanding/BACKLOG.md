@@ -4017,4 +4017,8 @@ only backlog change is this appended section. The draft header is unchanged. The
   bookmarks when seen on 2027-01-01. Corroborating signal on #2 and #17 for the Litt
   framing already filed on open pull request
   [#100](https://github.com/MattFlower/agentic-dev-research/pull/100). No ranking change.
+- Trial merges of #76, #81, #83, #85, #87, #89, #94, #97, #98, and #100 into this
+  branch were clean. #78 conflicts at the end of this file: both branches append a
+  changelog there. #78 merges cleanly into `main`. This sweep keeps the end-of-file
+  append. The throwaway was deleted. Nothing from those branches is in this one.
 - Rank: unchanged. No new numbered item.
