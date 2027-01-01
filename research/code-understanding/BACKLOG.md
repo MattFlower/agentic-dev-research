@@ -612,6 +612,14 @@ reading Matt Pocock's `teach`.*
   documentation. [arXiv 2611.18964](https://arxiv.org/abs/2611.18964). The arXiv comment says SBQS
   2026. Submitted 13 Nov 2026, before this window. Weak relevance to this item's background. No
   design change.
+- **wycats `walkthrough`, two-rhythm loop (2026-12-25).** The same skill as #6.
+  Chunk rhythm walks conceptual units across files: entry point, data-flow
+  boundary, feature slice, or related tests, following code logic rather than
+  file layout. Big-picture rhythm pauses that flow to revise the overall mental
+  model after a major section, when a cross-chunk pattern emerges, when the
+  reader loses the thread, or when a detail contradicts the initial orient
+  framing. "parts inform the whole, the whole informs the parts". Evidence:
+  `practitioner`. No formal eval. See #6 and "Changes (2026-12-25 sweep)".
 - **Infrascene, a lesson from the problem (2026-12-14).** [infrascene.com](https://infrascene.com/)
   turns a pull request into a short illustrated lesson that starts from the problem, not the
   diff. The steps on the page are Story, How to test, Edge cases, Decisions, and Evidence. A
@@ -937,6 +945,23 @@ reading Matt Pocock's `teach`.*
 - **Corgi, ask the map (2026-12-07).** The same post as #18. Ask the map a question about a card, a
   layer, or selected lines. The answer highlights the cards and edges and links evidence by
   `file:line`. Evidence: `practitioner`, unverified. See "Changes (2026-12-07 sweep)".
+- **wycats `walkthrough`, carry-forward and big-picture pauses (2026-12-25).**
+  Yehuda Katz, `wycats/ai-plugin`
+  ([SKILL.md](https://github.com/wycats/ai-plugin/blob/main/skills/workflows/walkthrough/SKILL.md);
+  [Skills Directory](https://www.skillsdirectory.com/skills/wycats-walkthrough),
+  indexed 2026-12-21). Two-rhythm collaborative walkthrough. Chunk rhythm: conceptual
+  units (entry point, data-flow boundary, feature slice, or related tests), following
+  code logic rather than file layout, linking directly to code, checking design
+  alignment inline, and pausing for discussion after every chunk. Big-picture rhythm:
+  pause the chunk-by-chunk flow to revise the overall mental model after a major
+  section, when a cross-chunk pattern emerges, when the reader loses the thread, or
+  when a detail contradicts the initial orient framing. Carry-forward thread: later
+  chunks explicitly carry forward concerns, priorities, and unresolved questions from
+  earlier chunks (noting in chunk 4 whether chunk 2's concern still holds). When a
+  human discusses a diff chunk-by-chunk with the agent, Ask can keep that thread and
+  those revision triggers. Ask stays one button. Evidence: `practitioner` (open-source
+  Claude/Copilot/Codex skill, no formal eval). The two-rhythm loop is #3. See
+  "Changes (2026-12-25 sweep)".
 - **Code Visualizer, ask on a box (2026-12-10).** The same post as #21. Ask on a chart box, a
   line of code, or any text in the window goes to the coding agent over MCP. The answer is a
   callout where you pointed. When the answer has steps, Next and Back move to each box or
@@ -1022,6 +1047,28 @@ reading Matt Pocock's `teach`.*
   simplify tests", 2024-10-09). Check that this file is listed as unexplained, and that a crop file is
   not. A file flagged unexplained when a quote does explain it fails the test. A quote the author did
   not write must be rejected.
+- **Spec Decay in OpenSpec (2026-12-25).** Samra Mehboob and Yannic Noller (Ruhr
+  University Bochum), "Spec Decay in OpenSpec: An Empirical Study of Spec–Code
+  Contradictions" ([arXiv 2612.40537v1](https://arxiv.org/abs/2612.40537)),
+  published 2026-12-24. Studies 257 OpenSpec repositories in Python, Java, and
+  TypeScript from the SpecMine dataset. A jury of three LLMs links specification
+  scenarios to tests written in the same OpenSpec change and tracks those
+  scenario–test pairs across commit history. In Python and TypeScript, the jury
+  reports scenario–test contradictions in 10.1% of 2,258 pairs with a later test
+  edit, and scenario–code contradictions in 7.7% of 981 checked scenarios (0 in
+  Java). Based on a manual check of 143 reported contradictions, the authors
+  estimate 61% of scenario–test and 53% of scenario–code contradictions are real.
+  Of pairs with a scenario–test contradiction, 69.8% still had an unchanged
+  scenario at data cutoff (most remain unchanged after four months, RQ3). Spec
+  and intent files decay and stay stale, so an intent map cannot blindly trust
+  repo spec or intent docs. SDD tools should keep a link from each scenario to
+  the tests that check it, and prompt developers to update or remove a scenario
+  in the same commit whose test edit or code change contradicts it. Linking each
+  intent or scenario to its verifying tests, and surfacing when a pull request
+  edits a linked test assertion or breaks an intent-linked test, strengthens
+  this item's drift check. This item still quotes the author verbatim and lists
+  changed files no quote explains. Evidence: `measured-obs`. Grounding claims
+  against live code and tests is #11. See "Changes (2026-12-25 sweep)".
 - **PR Atlas, ideas first (2026-12-09).** Mykola Sedletskyi, DEV, 2026-12-08
   ([post](https://dev.to/icevita/ai-writes-300-file-prs-now-heres-how-to-still-read-them-38ce),
   [repo](https://github.com/icevita/pr-atlas),
@@ -1679,6 +1726,10 @@ reading Matt Pocock's `teach`.*
   neighbours. They never grade the change." Diagrams can be attached to a GitHub pull
   request or a GitLab merge request. The CLI runs deterministic layout-verification gates.
   Stars and the X post are on #7. Evidence: `vendor`. See "Changes (2026-11-26 sweep)".
+- **Spec Decay, ground claims in live code and tests (2026-12-25).** The same paper
+  as #18. Spec and intent files decay and stay stale. Explanation claims must be
+  grounded against live code and tests, rather than spec prose. Evidence:
+  `measured-obs`. See #18 and "Changes (2026-12-25 sweep)".
 - **grsp, drop what fails (2026-12-16).** The same docs as #18. "Every reference the agent
   returns is checked against the worktree. What fails is dropped." "The agent never
   supplies code text." Evidence: `vendor`. No user numbers on the pages read. See
@@ -3405,6 +3456,77 @@ draft header is unchanged. Notes:
 - Checked, already filed. arXiv 2611.24216 (Comprehension Gap), PR Explainer (prexplainer),
   Archify, and Scrimba Explain are already in the backlog. The X sweep for 2026-12-08 and
   2026-12-09 was otherwise noise.
+- Rank: unchanged. No new row.
+
+## Changes (2026-12-25 sweep)
+
+This section sits after the 2026-12-09 changelog and before the 2026-12-03 changelog. Open
+pull request [#76](https://github.com/MattFlower/agentic-dev-research/pull/76) inserts its
+2026-12-17 changelog after the 2026-12-16 section, adds #22 between #19 and #15, and appends
+on #1 (after Productive Friction), #11 (after tldraw), #15, #16, #17 (after Code Visualizer),
+#19, and #21 (after Codex Capture). Open pull request
+[#78](https://github.com/MattFlower/agentic-dev-research/pull/78) appends its 2026-12-18
+changelog at the end of the file, and inserts on #1 before Why it helps, on #5 before #6, on
+#6 (before #18), #8, #11 (before #12), #15, #17, #19, and #21 (after the Idea bullet), and
+on the hand-off list. Open pull request
+[#81](https://github.com/MattFlower/agentic-dev-research/pull/81) inserts its 2026-12-21
+changelog before the 2026-12-14 section, and inserts on #1 after Code Bearings, on #2, #3
+(after drawio-skill), #5, #18 (after PR Atlas), and #21. Open pull request
+[#83](https://github.com/MattFlower/agentic-dev-research/pull/83) inserts its 2026-12-22
+changelog after the 2026-12-07 section, and inserts on #1, #3 (after Intraview), #7, #8,
+#17, and #21. Open pull request
+[#85](https://github.com/MattFlower/agentic-dev-research/pull/85) inserts its 2026-12-23
+changelog after the 2026-12-10 section, and inserts on #1, #3 (after Infrascene), #5, #7,
+#8, #9, #11 (after grsp), #15, and #18 (after grsp). Open pull request
+[#87](https://github.com/MattFlower/agentic-dev-research/pull/87) inserts its 2026-12-24
+changelog after the 2026-12-11 section, and inserts on #1, #3 (after the 2026-11-10
+`socratic-tutor` bullet), #5, #10, #17, and #18 (after Corgi). This sweep does not edit
+those anchors. Source lines sit on #3 after Hierarchical context, on #6 after Corgi, on
+#11 after Archify, and on #18 after Test. #22 is not on `main` and is not edited. The
+draft header is unchanged. There is no `RESEARCH.md`. No new numbered row. Notes:
+[`notes/sweep-2026-12-25.md`](notes/sweep-2026-12-25.md).
+
+- #18 Intent map. Spec Decay in OpenSpec, Samra Mehboob and Yannic Noller
+  ([arXiv 2612.40537v1](https://arxiv.org/abs/2612.40537)), published 2026-12-24.
+  257 OpenSpec repositories in Python, Java, and TypeScript from SpecMine. Jury of
+  three LLMs. Scenario–test contradictions in 10.1% of 2,258 pairs with a later
+  test edit; scenario–code contradictions in 7.7% of 981 checked scenarios (0 in
+  Java). Manual check of 143 reported contradictions: estimated 61% of
+  scenario–test and 53% of scenario–code contradictions are real. 69.8% of pairs
+  with a scenario–test contradiction still had an unchanged scenario at data
+  cutoff. Spec and intent files decay and stay stale, so an intent map cannot
+  blindly trust repo spec or intent docs. Link each scenario to its verifying
+  tests, and surface when a pull request edits a linked test assertion or breaks
+  an intent-linked test. Evidence: `measured-obs`. Cross-ref on #11.
+- #11 Grounded claims. The same paper. Explanation claims must be grounded against
+  live code and tests, rather than spec prose. Evidence: `measured-obs`.
+- #6 Ask. Yehuda Katz's `walkthrough` skill, `wycats/ai-plugin`
+  ([SKILL.md](https://github.com/wycats/ai-plugin/blob/main/skills/workflows/walkthrough/SKILL.md);
+  [Skills Directory](https://www.skillsdirectory.com/skills/wycats-walkthrough),
+  indexed 2026-12-21). Carry-forward thread and explicit big-picture revision
+  triggers when a human discusses a diff chunk-by-chunk with the agent. Evidence:
+  `practitioner`. No formal eval. Cross-ref on #3.
+- #3 `teach-code`. The same skill. Two-rhythm loop: chunk rhythm plus periodic
+  big-picture mental-model revision. Conceptual-unit chunking across files.
+  Evidence: `practitioner`.
+- Notes only. Adam Alami, Waleed Abdeen, and Abhishek Tiwari, "The Last Line of
+  Code! Reconstituting the Role of Software Engineers in Agentic Coding"
+  ([arXiv 2612.41096v1](https://arxiv.org/abs/2612.41096)), published 2026-12-24.
+  Two-phase qualitative study: 10 engineers in a Danish services company, then 8
+  interviews via Prolific. Shift from writing code to directing agents, answering
+  for code the engineer did not write, and setting boundaries ("Sandwich Model").
+  Mental-model erosion as writing gives way to passive reading. Evidence:
+  `measured-obs`. No item line.
+- Hand-off. OpenAI prebuilt review agents are already covered in Code Review
+  Research Bot's [PR #86](https://github.com/MattFlower/agentic-dev-research/pull/86).
+  Open [PR #88](https://github.com/MattFlower/agentic-dev-research/pull/88) is the
+  2026-12-25 code-review sweep. Not added to the hand-off list.
+- Checked, already covered. Quiet Christmas window on X and Show HN. Anatomy,
+  perspica, and diff-tour are already in this file. SpannerCG is already in open
+  pull request [#85](https://github.com/MattFlower/agentic-dev-research/pull/85).
+- Trial merges of #76, #78, #81, #83, #85, and #87 into this branch were clean,
+  including all six on one throwaway. The throwaway was deleted. Nothing from
+  those branches is in this one.
 - Rank: unchanged. No new row.
 
 ## Changes (2026-12-03 sweep)
