@@ -3967,3 +3967,54 @@ is unchanged. Notes:
 - Rank: unchanged. No new row.
 
 
+## Changes (2027-01-01 sweep)
+
+This section sits at the end of the file, after the 2026-12-14 changelog. Open pull
+requests #76, #78, #81, #83, #85, #87, #89, #94, #97, #98, and #100 are parallel sweeps.
+This sweep does not edit existing sections, including those pull requests' anchors. The
+only backlog change is this appended section. The draft header is unchanged. There is no
+`RESEARCH.md`. No new numbered item. Ranking unchanged. Notes:
+[`notes/sweep-2027-01-01.md`](notes/sweep-2027-01-01.md).
+
+- #7 Structural blast radius, #21 before and after, and #11 diagram grounding. AI
+  Flowchart GitHub App, vendor blog 2026-11-02, missed by earlier sweeps
+  ([blog](https://aiflowchart.io/blog/visualize-pull-request-changes),
+  [app](https://aiflowchart.io/github-pr-diagram)). A bot comments on each pull request
+  with a before/after/diff architecture diagram of the parts the pull request touches
+  (modules, routes, databases, queues, caches, external services and their connections).
+  Added = green, changed = amber, removed = red dashed. Count chips. One-line summary
+  plus a warning box (for example, a database migration, or code depending on a removed
+  part). The comment is updated in place on every push. Interactive view with a
+  Before/After/Diff toggle and a "Play" animation of a dot along new connections. The
+  vendor says the diagram is built deterministically by parsing base and head, and AI
+  writes only the summary and warning. Evidence: vendor self-description, no independent
+  eval. #7: a deterministic base-vs-head component diff as a cheap v1. #21: the
+  Before/After toggle. #11: structure from parsing, LLM only for prose.
+- Test, not run. Our own idea, on #7. Run HR on a real accelerate or limitless pull
+  request that adds a route or a table. Compare whether a base-vs-head component diff
+  surfaces the touched system parts faster than the current page.
+- #18 Intent map, and #5 decision log. Issam Oukhay, Moataz Chouchen, Ali Ouni, Mahi
+  Begoug, and Fatemeh H. Fard, "Code Change Intent Prediction: A Comparative and Instance
+  Space Analysis of Large Language Models"
+  ([arXiv 2612.45887](https://arxiv.org/abs/2612.45887)), listed 2026-12-29. LLM4CCI
+  predicts a Gerrit change's intent (seven intents) from description plus code. 1,134
+  changes from Android, OpenStack, and Qt. Top LLMs (DeepSeek, GPT-4o, Gemini) macro-F1
+  0.76–0.80, against GraphCodeBERT 0.56 and a keyword heuristic 0.47. Few-shot does not
+  meaningfully help. "deprecate" is hardest. Evidence: peer-review status unknown,
+  offline classification benchmark, no human comprehension measure. #18: a per-change or
+  per-hunk intent tag is feasible from the diff plus the description; keep it labeled as
+  inferred. #5: inferred intent as a fallback when no session log exists.
+- #5 and #18, framing. Palomba et al., "Preserving Developer Intent in AI-Assisted
+  Software Engineering: A Vision and a Research Roadmap"
+  ([arXiv 2612.14807](https://arxiv.org/abs/2612.14807)), submitted 2026-12-09, missed
+  earlier. Vision paper. "Intent debt". Intent as a first-class versioned artifact
+  against which agent plans and code are checked. Five principles, seven research
+  challenges. Evidence: position paper, no eval. Keep the session's stated intent as an
+  artifact the page can cite.
+- Notes only. @nichochar on X, 2026-12-31, quoting Geoffrey Litt's cognitive-debt post,
+  calling cognitive debt "the most important phenomenon to manage in the AI era"
+  ([post](https://x.com/nichochar/status/2138697300805615703)). About 77 likes / 110
+  bookmarks when seen on 2027-01-01. Corroborating signal on #2 and #17 for the Litt
+  framing already filed on open pull request
+  [#100](https://github.com/MattFlower/agentic-dev-research/pull/100). No ranking change.
+- Rank: unchanged. No new numbered item.
